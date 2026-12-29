@@ -1,0 +1,26 @@
+# Build output and caches
+build/
+__pycache__/
+*.py[cod]
+*.o
+*.d
+.DS_Store
+
+# Large third-party files: scripts/fetch_assets.sh puts them back (assets.sha256 lists them)
+/models/
+/third_party/onnxruntime/aarch64/
+/third_party/yt_runtime/*.tar.gz
+/dist/
+
+# Never publish: keys, robot state, vendor material that may not be redistributed, private notes
+secrets.env
+*.key
+*.pem
+*.pcap
+/state/
+/logs/
+/re/
+/loona_core/data/intent.sqlite3
+/loona_core/data/voice_intents.json
+/third_party/th1520_fw/*.th1520
+/docs/history/

@@ -1,0 +1,149 @@
+{
+  "state_dir": "/userdata/loona_hal/state",
+  "location": {
+    "city": "",
+    "region": "",
+    "country": "",
+    "lat": null,
+    "lng": null,
+    "timezone": ""
+  },
+  "language": {
+    "default": "ro",
+    "name": "Romanian",
+    "force_chat_language": true,
+    "force_tts_language": true,
+    "tts_language_code": "ro",
+    "tts_voice_id": "3z9q8Y7plHbvhDZehEII",
+    "stt_language_code": "ron"
+  },
+  "providers": {
+    "chat": {
+      "backend": "gemini",
+      "gemini_model": "gemini-3.6-flash",
+      "gemini_api_key_env": "GEMINI_API_KEY",
+      "gemini_thinking_level": "minimal",
+      "fallback_to_ollama": false,
+      "timeout_seconds": 30.0
+    },
+    "agent_intent": {
+      "backend": "gemini",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "gemini_thinking_level": "minimal",
+      "gemini_api_key_env": "GEMINI_API_KEY",
+      "timeout_seconds": 1.8
+    },
+    "resolve_intent": {
+      "backend": "gemini",
+      "gemini_api_key_env": "GEMINI_API_KEY",
+      "gemini_embed_model": "gemini-embedding-2",
+      "gemini_embed_dim": 384,
+      "threshold": 0.89,
+      "max_semantic_words": 7,
+      "timeout_seconds": 2.0,
+      "preindex_on_startup": true
+    },
+    "tts": {
+      "backend": "elevenlabs",
+      "elevenlabs_api_key_env": "ELEVENLABS_API_KEY",
+      "elevenlabs_model": "eleven_flash_v2_5",
+      "default_voice_id": "3z9q8Y7plHbvhDZehEII",
+      "voice_map": {
+        "ro-RO": "3z9q8Y7plHbvhDZehEII",
+        "ro": "3z9q8Y7plHbvhDZehEII",
+        "en-US": "cgSgspJ2msm6clMCkdW9",
+        "en-GB": "Xb7hH8MSUJpSbSDYk0k2",
+        "default": "3z9q8Y7plHbvhDZehEII"
+      },
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.0,
+      "timeout_seconds": 20.0,
+      "fallback_to_cloud": true,
+      "supertonic_worker_bin": "/userdata/loona_hal/bin/supertonic_worker",
+      "supertonic_model_dir": "/userdata/loona_hal/models/supertonic3_q8",
+      "supertonic_voice": "F1",
+      "supertonic_steps": 4,
+      "supertonic_speed": 1.05,
+      "supertonic_threads": 3,
+      "supertonic_lang": "ro",
+      "supertonic_timeout_seconds": 45.0
+    },
+    "stt": {
+      "backend": "elevenlabs",
+      "elevenlabs_api_key_env": "ELEVENLABS_API_KEY",
+      "elevenlabs_model": "scribe_v2",
+      "fallback_to_gemini": true,
+      "gemini_api_key_env": "GEMINI_API_KEY",
+      "gemini_model": "gemini-3.5-transcribe",
+      "language_code": "ron",
+      "dedup_cache_seconds": 10.0,
+      "timeout_seconds": 15.0
+    },
+    "image": {
+      "backend": "gemini",
+      "gemini_api_key_env": "GEMINI_API_KEY",
+      "gemini_model": "gemini-3.1-flash-lite-image",
+      "max_size": 1024,
+      "timeout_seconds": 45.0
+    },
+    "weather": {
+      "backend": "open_meteo",
+      "cache_ttl_seconds": 900,
+      "timeout_seconds": 5.0
+    }
+  },
+  "music": {
+    "enabled": true,
+    "sources": [
+      "youtube"
+    ],
+    "yt_dlp_bin": "/userdata/loona_hal/yt_runtime/bin/yt-dlp-musl",
+    "query_correction_enabled": true,
+    "playback_backend": "alsa_loop2jack",
+    "alsa_device": "loop2jack",
+    "volume": 1.0,
+    "max_cache_mb": 300,
+    "max_duration_seconds": 600,
+    "download_timeout_seconds": 35.0,
+    "play_chimes": true,
+    "announce_errors": true,
+    "visual_stop_enabled": true,
+    "stop_gestures": [
+      "fist"
+    ],
+    "gesture_actions": {
+      "stop": [
+        "fist"
+      ],
+      "next": [
+        "point_right"
+      ],
+      "prev": [
+        "point_left"
+      ],
+      "vol_up": [
+        "thumbs_up"
+      ],
+      "vol_down": [
+        "thumbs_down"
+      ]
+    },
+    "dance_enabled": false,
+    "dance_style": "gentle",
+    "gesture_arm_delay_seconds": 2.0
+  },
+  "live_voice": {
+    "fallback_model": "gemini-3.1-flash-live-preview",
+    "gemini_api_key_env": "GEMINI_API_KEY",
+    "voice": "Aoede",
+    "echo_mode": "smart",
+    "silence_duration_ms": 550,
+    "barge_in_min_rms": 2800,
+    "barge_in_ratio": 0.55,
+    "idle_timeout_seconds": 600.0,
+    "enable_google_search": true,
+    "play_chimes": true,
+    "model": "gemini-3.8-live"
+  }
+}

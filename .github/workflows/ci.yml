@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The robot's own Python version, with a compiler and the SQLite headers
+    container: python:3.8-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          for f in scripts/*.sh tools/*.sh tests/*.sh; do bash -n "$f"; done
+          for f in robot/*.sh; do sh -n "$f"; done
+      - name: C++ programs on simulated hardware
+        run: make -j"$(nproc)" EXTRA_CXXFLAGS=-Werror test
+      - name: Python
+        run: make test-python

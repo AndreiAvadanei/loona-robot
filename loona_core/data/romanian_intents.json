@@ -1,0 +1,677 @@
+{
+  "description": "Curated Romanian + bilingual English voice command & chat-exit phrases mapped to canonical 1.2.82.MII_app intent names.",
+  "intents": {
+    "EndGPT": [
+      "gata",
+      "gata loona",
+      "gata cu vorba",
+      "gata pentru azi",
+      "pa",
+      "pa loona",
+      "pa pa",
+      "la revedere",
+      "la revedere loona",
+      "ne vedem",
+      "ne vedem mai tarziu",
+      "ne auzim",
+      "pe curand",
+      "pe mai tarziu",
+      "opreste te",
+      "opreste chatul",
+      "opreste conversatia",
+      "opreste discutia",
+      "inchide chatul",
+      "inchide conversatia",
+      "incheie conversatia",
+      "incheie discutia",
+      "iesi",
+      "iesi din chat",
+      "iesi din conversatie",
+      "nu mai vorbim",
+      "nu mai vreau sa vorbim",
+      "nu mai vorbi",
+      "ajunge",
+      "destul",
+      "las o balta",
+      "am treaba",
+      "te las acum",
+      "stop",
+      "stop loona",
+      "stop chatting",
+      "stop talking",
+      "exit",
+      "exit chat",
+      "quit",
+      "quit chat",
+      "end chat",
+      "close chat",
+      "bye",
+      "bye bye",
+      "goodbye",
+      "see you",
+      "see you later",
+      "done",
+      "i am done",
+      "im done",
+      "i am done chatting",
+      "that is all",
+      "thats all",
+      "never mind",
+      "nevermind"
+    ],
+    "BeQuiet": [
+      "taci",
+      "taci din gura",
+      "liniste",
+      "liniste te rog",
+      "fii linistita",
+      "stai linistita",
+      "stai cuminte",
+      "fara sunet",
+      "sunt la telefon",
+      "vorbesc la telefon",
+      "lasa ma in pace",
+      "nu ma deranja",
+      "shh",
+      "sst",
+      "be quiet",
+      "quiet please",
+      "shut up",
+      "leave me alone"
+    ],
+    "ComeForward": [
+      "vino",
+      "vino aici",
+      "vino la mine",
+      "vino incoace",
+      "vino mai aproape",
+      "apropie te",
+      "hai aici",
+      "hai incoace",
+      "hai la mine",
+      "mergi inainte",
+      "mergi drept",
+      "mergi in fata",
+      "inainte",
+      "plimba te",
+      "plimba te pe aici",
+      "mergi pe aici",
+      "misca te",
+      "come here",
+      "come forward",
+      "walk around",
+      "move forward"
+    ],
+    "BackUp": [
+      "inapoi",
+      "da te inapoi",
+      "mergi inapoi",
+      "da inapoi",
+      "mergi cu spatele",
+      "retrage te",
+      "pas inapoi",
+      "fa un pas inapoi",
+      "back up",
+      "go back",
+      "move back"
+    ],
+    "TurnAround": [
+      "intoarce te",
+      "invarte te",
+      "roteste te",
+      "fa o pirueta",
+      "fa o tura",
+      "invarte te in cerc",
+      "intoarce te pe loc",
+      "turn around",
+      "spin around"
+    ],
+    "TurnBack": [
+      "uita te in spate",
+      "priveste in spate",
+      "cine e in spate",
+      "ce e in spatele tau",
+      "uita te in urma"
+    ],
+    "TurnLeft": [
+      "stanga",
+      "la stanga",
+      "intoarce te la stanga",
+      "uita te la stanga",
+      "mergi la stanga",
+      "vireaza la stanga"
+    ],
+    "TurnRight": [
+      "dreapta",
+      "la dreapta",
+      "intoarce te la dreapta",
+      "uita te la dreapta",
+      "mergi la dreapta",
+      "vireaza la dreapta"
+    ],
+    "Follow": [
+      "urmeaza ma",
+      "vino dupa mine",
+      "hai dupa mine",
+      "mergi dupa mine",
+      "tine te dupa mine",
+      "urmareste ma",
+      "follow me"
+    ],
+    "Run": [
+      "alearga",
+      "fugi",
+      "mai repede",
+      "accelereaza",
+      "hai sa alergam",
+      "fa o cursa",
+      "cursa"
+    ],
+    "StandStill": [
+      "stai pe loc",
+      "nu te misca",
+      "stai nemiscata",
+      "stai drept",
+      "stai acolo",
+      "ingheata",
+      "opreste miscarea",
+      "stand still",
+      "freeze"
+    ],
+    "Jump": [
+      "sari",
+      "sari in fata",
+      "fa un salt",
+      "hop"
+    ],
+    "GoToCharge": [
+      "du te la incarcat",
+      "mergi la incarcat",
+      "mergi la incarcare",
+      "du te la incarcare",
+      "incarca te",
+      "la incarcare",
+      "la incarcat",
+      "du te la statie",
+      "mergi la statie",
+      "mergi la statia de incarcare",
+      "du te la priza",
+      "du te acasa",
+      "go charge",
+      "go to charge",
+      "charge yourself"
+    ],
+    "AutoChargeSetting": [
+      "setari incarcare",
+      "setari auto incarcare",
+      "incarcare automata",
+      "reseteaza incarcarea",
+      "configureaza incarcarea"
+    ],
+    "PowerDisplay": [
+      "baterie",
+      "cata baterie ai",
+      "cat la suta baterie ai",
+      "nivel baterie",
+      "nivelul bateriei",
+      "arata bateria",
+      "cat mai ai baterie",
+      "cati la suta mai ai",
+      "battery level",
+      "show battery"
+    ],
+    "Sleep": [
+      "culca te",
+      "du te la somn",
+      "mergi la somn",
+      "la culcare",
+      "somn",
+      "dormi",
+      "noapte buna",
+      "odihneste te",
+      "mod somn",
+      "standby",
+      "go to sleep",
+      "sleep mode"
+    ],
+    "PowerOff": [
+      "inchide te",
+      "opreste te de tot",
+      "stinge te",
+      "shut down",
+      "power off"
+    ],
+    "PlayDead": [
+      "fa te mort",
+      "fa te moarta",
+      "prefa te ca esti mort",
+      "prefa te ca esti moarta",
+      "bang",
+      "bang bang",
+      "pac pac",
+      "pistol",
+      "te am impuscat",
+      "impuscat",
+      "play dead"
+    ],
+    "FistBump": [
+      "bate palma",
+      "da palma",
+      "da mi palma",
+      "bate pumnul",
+      "da pumnul",
+      "da mi pumnul",
+      "high five",
+      "fist bump"
+    ],
+    "ActCute": [
+      "fii draguta",
+      "fii simpatica",
+      "fa o fata draguta",
+      "fa ochi de catelus",
+      "ochi de catelus",
+      "alinta te",
+      "fa pe draguta",
+      "be cute",
+      "act cute"
+    ],
+    "Sing": [
+      "canta",
+      "canta ceva",
+      "canta mi ceva",
+      "canta un cantec",
+      "canta o melodie",
+      "canta mi o melodie",
+      "pune muzica",
+      "muzica",
+      "karaoke",
+      "sing a song",
+      "sing for me"
+    ],
+    "BBOX": [
+      "beatbox",
+      "fa beatbox",
+      "da un beat",
+      "fa un beat",
+      "canta rap",
+      "drop a beat"
+    ],
+    "Show": [
+      "fa un spectacol",
+      "spectacol",
+      "arata mi ce stii sa faci",
+      "ce stii sa faci",
+      "fa un truc",
+      "arata mi un truc",
+      "fa un show",
+      "talent show"
+    ],
+    "PassGas": [
+      "da un part",
+      "fa un part",
+      "part",
+      "trage un vant",
+      "make a fart"
+    ],
+    "Attack": [
+      "ataca",
+      "mod atac",
+      "apara ma",
+      "protejeaza ma",
+      "lupta",
+      "attack mode"
+    ],
+    "Accompany": [
+      "tine mi companie",
+      "mod companie",
+      "stai cu mine",
+      "fii alaturi de mine",
+      "companion mode"
+    ],
+    "EndAccompany": [
+      "joaca te singura",
+      "du te si joaca te",
+      "joaca te de una singura"
+    ],
+    "RightHand": [
+      "mainile sus",
+      "ridica mana",
+      "ridica mainile",
+      "fa cu mana",
+      "saluta cu mana",
+      "hands up"
+    ],
+    "RightEar": [
+      "arata mi urechea",
+      "misca urechile",
+      "misca urechea",
+      "unde sunt urechile",
+      "da din urechi"
+    ],
+    "TellStory": [
+      "spune mi o poveste",
+      "spune o poveste",
+      "zi mi o poveste",
+      "zi o poveste",
+      "vreau o poveste",
+      "poveste",
+      "povesteste mi ceva",
+      "spune o poveste scurta",
+      "tell me a story",
+      "tell a story"
+    ],
+    "Weather": [
+      "cum e vremea",
+      "cum e vremea azi",
+      "cum e vremea afara",
+      "ce vreme e",
+      "ce vreme e afara",
+      "vremea",
+      "vremea azi",
+      "prognoza meteo",
+      "ploua azi",
+      "o sa ploua",
+      "e frig afara",
+      "e cald afara",
+      "cate grade sunt afara",
+      "how is the weather",
+      "what is the weather"
+    ],
+    "Date": [
+      "cat e ceasul",
+      "cat este ceasul",
+      "ce ora e",
+      "ce ora este",
+      "ce data e azi",
+      "in ce zi suntem",
+      "what time is it"
+    ],
+    "Recognition": [
+      "cine sunt",
+      "cine sunt eu",
+      "ma recunosti",
+      "ma cunosti",
+      "stii cine sunt",
+      "who am i",
+      "do you know me"
+    ],
+    "Christmas": [
+      "mos craciun",
+      "craciun fericit",
+      "craciun",
+      "brad de craciun",
+      "jingle bells",
+      "merry christmas"
+    ],
+    "Birthday": [
+      "la multi ani",
+      "e ziua mea",
+      "astazi e ziua mea",
+      "azi e ziua mea",
+      "canta la multi ani",
+      "happy birthday"
+    ],
+    "ChineseNewYear": [
+      "an nou fericit",
+      "la multi ani de anul nou",
+      "anul nou chinezesc"
+    ],
+    "TurnDowmVolume": [
+      "da mai incet",
+      "mai incet",
+      "volum mai mic",
+      "scade volumul",
+      "micsoreaza volumul",
+      "da sonorul mai incet",
+      "vorbeste mai incet",
+      "esti prea tare",
+      "prea tare"
+    ],
+    "TurnDownBrightness": [
+      "luminozitate mai mica",
+      "scade luminozitatea",
+      "micsoreaza luminozitatea",
+      "ecran mai intunecat"
+    ],
+    "Games": [
+      "hai sa ne jucam",
+      "vreau sa ne jucam",
+      "sa ne jucam",
+      "ce jocuri ai",
+      "ce jocuri stii",
+      "jocuri",
+      "timp de joaca",
+      "let us play games",
+      "lets play games"
+    ],
+    "Bullfight": [
+      "corida",
+      "jocul cu taurul",
+      "fa ca un taur",
+      "fii un taur",
+      "taur",
+      "torea",
+      "bullfight"
+    ],
+    "Gameball": [
+      "unde e mingea",
+      "adu mingea",
+      "cauta mingea",
+      "joaca te cu mingea",
+      "minge",
+      "mingea"
+    ],
+    "Fishing": [
+      "pescuit",
+      "hai la pescuit",
+      "joc de pescuit",
+      "prinde peste",
+      "fishing game"
+    ],
+    "WhackAMole": [
+      "jocul cu cartita",
+      "cartita",
+      "loveste cartita",
+      "whack a mole"
+    ],
+    "ShellGame": [
+      "alba neagra",
+      "jocul cu pahare",
+      "jocul cu scoici",
+      "shell game"
+    ],
+    "HandSlap": [
+      "joc de palme",
+      "jocul cu palme",
+      "loveste palma",
+      "hand slap"
+    ],
+    "TossACoin": [
+      "da cu banul",
+      "arunca moneda",
+      "cap sau pajura",
+      "toss a coin",
+      "flip a coin"
+    ],
+    "PlayAndGuess": [
+      "mima",
+      "hai sa jucam mima",
+      "joc de mima",
+      "charades"
+    ],
+    "Cat": [
+      "fa ca o pisica",
+      "imita o pisica",
+      "fii o pisica",
+      "pisica",
+      "pisicuta",
+      "miau",
+      "miau miau",
+      "act like a cat"
+    ],
+    "Dog": [
+      "fa ca un caine",
+      "fa ca un catel",
+      "imita un caine",
+      "latra",
+      "ham ham",
+      "act like a dog"
+    ],
+    "Chicken": [
+      "fa ca o gaina",
+      "fa ca un pui",
+      "imita o gaina",
+      "cotcodac",
+      "gaina",
+      "act like a chicken"
+    ],
+    "Cow": [
+      "fa ca o vaca",
+      "imita o vaca",
+      "vaca",
+      "muu",
+      "act like a cow"
+    ],
+    "Duck": [
+      "fa ca o rata",
+      "imita o rata",
+      "rata",
+      "mac mac",
+      "act like a duck"
+    ],
+    "Frog": [
+      "fa ca o broasca",
+      "imita o broasca",
+      "broasca",
+      "oac oac",
+      "act like a frog"
+    ],
+    "Pig": [
+      "fa ca un porc",
+      "imita un porc",
+      "porc",
+      "groh",
+      "act like a pig"
+    ],
+    "Wolf": [
+      "fa ca un lup",
+      "urla ca un lup",
+      "imita un lup",
+      "lup",
+      "act like a wolf"
+    ],
+    "Tiger": [
+      "fa ca un tigru",
+      "imita un tigru",
+      "tigru",
+      "act like a tiger"
+    ],
+    "Panda": [
+      "fa ca un panda",
+      "imita un panda",
+      "urs panda",
+      "panda",
+      "act like a panda"
+    ],
+    "Rabbit": [
+      "fa ca un iepure",
+      "fa ca un iepuras",
+      "iepuras",
+      "iepure"
+    ],
+    "Dinosaur": [
+      "fa ca un dinozaur",
+      "imita un dinozaur",
+      "dinozaur",
+      "act like a dinosaur"
+    ],
+    "Sloth": [
+      "fa ca un lenes",
+      "imita un lenes",
+      "lenes",
+      "act like a sloth"
+    ],
+    "Bee": [
+      "vine o albina",
+      "vine albina",
+      "albina",
+      "albine"
+    ],
+    "TheMonkeyKing": [
+      "fa ca o maimuta",
+      "imita o maimuta",
+      "maimuta",
+      "be a monkey"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "fa kung fu",
+      "bruce lee",
+      "arte martiale",
+      "karate"
+    ],
+    "Pirate": [
+      "fa ca un pirat",
+      "fii un pirat",
+      "pirat",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "fa ca un cowboy",
+      "fii un cowboy",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "agent secret",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "artificii",
+      "foc de artificii",
+      "flacara",
+      "fireworks"
+    ],
+    "Lightning": [
+      "fulger",
+      "furtuna",
+      "tunet",
+      "electricitate"
+    ],
+    "Snow": [
+      "ninge",
+      "zapada",
+      "viscol"
+    ],
+    "Wind": [
+      "bate vantul",
+      "tornada"
+    ],
+    "Water": [
+      "inoata",
+      "valuri",
+      "in apa"
+    ],
+    "Earthquake": [
+      "cutremur",
+      "se misca pamantul"
+    ],
+    "Lumos": [
+      "lumos",
+      "aprinde lumina"
+    ],
+    "Protego": [
+      "protego",
+      "scut",
+      "casca"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "lesina"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  }
+}
