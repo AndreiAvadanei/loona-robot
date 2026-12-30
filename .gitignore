@@ -24,3 +24,6 @@ secrets.env
 /loona_core/data/voice_intents.json
 /third_party/th1520_fw/*.th1520
 /docs/history/
+/examples/stock_api_gateway/state/
+/examples/stock_api_gateway/config.json
+/examples/stock_api_gateway/robot/*.so

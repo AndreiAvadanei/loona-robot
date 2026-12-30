@@ -345,6 +345,7 @@ The scripts connect over SSH to the host `loona`; change it with `LOONA_ROBOT_HO
 | [Hardware protocol](docs/HARDWARE_PROTOCOL.md) | Motor controller, sensors, screen and microphones |
 | [Behavior engine](docs/BEHAVIOR_ENGINE_SPEC.md) | How animations, reactions and modes work |
 | [Perception and navigation](docs/PERCEPTION_AND_NAV_SPEC.md) | Vision libraries and network isolation |
+| [Stock app API gateway (PoC)](docs/STOCK_APP_API_GATEWAY.md) | Replace all cloud APIs on a Raspberry Pi / LAN host while keeping stock `1.2.82.MII_app` intact (plus optional outbound blocking) |
 | [Research on the stock robot](docs/re/README.md) | Notes on the hardware, system, data flows and app protocol |
 
 ## Disclaimer

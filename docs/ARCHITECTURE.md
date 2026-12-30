@@ -70,6 +70,7 @@ tools/             Stock SSH bootstrapper (bootstrap_ssh.py), rootfs puller (pul
                    vendor intent extractor (extract_vendor_intents.py), Wi-Fi boot decoder, live SSH monitor,
                    SLAM hardware simulator & log replayer; acts/ builds our own songs, scenes & games
 tests/             C++ & Python test suites (~12k LOC) + Docker end-to-end installer rehearsal
+examples/          Standalone PoCs, including `stock_api_gateway/` (replace all cloud APIs while keeping stock `1.2.82.MII_app`)
 docs/              First-time setup, verified HAL/behavior/perception specs, debugging,
                    Web Studio screenshots & architecture diagram (docs/images/), and the
                    sanitized stock Loona reverse-engineering archive (docs/re/)

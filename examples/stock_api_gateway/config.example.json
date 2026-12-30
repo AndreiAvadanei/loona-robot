@@ -1,0 +1,116 @@
+{
+  "listen_host": "0.0.0.0",
+  "state_dir": "state",
+  "ports": {
+    "https_443": 443,
+    "api_8001": 8001,
+    "ai_proxy_8500": 8500,
+    "remote_8701": 8701,
+    "wakeauth_10088": 10088,
+    "botclient_5050": 5050
+  },
+  "tls": {
+    "validity_days": 3650,
+    "extra_ips": ["127.0.0.1"],
+    "domains": [
+      "euloona.keyirobot.cn",
+      "usloona.keyirobot.cn",
+      "bjloona.keyirobot.cn",
+      "jploona.keyirobot.cn",
+      "auloona.keyirobot.cn",
+      "loonaotacdn.keyirobot.cn",
+      "factory.loonaai.com",
+      "joyinside.jd.com",
+      "api.weatherapi.com",
+      "api.openai.com",
+      "generativelanguage.googleapis.com"
+    ]
+  },
+  "robot": {
+    "advertised_host": "euloona.keyirobot.cn",
+    "advertised_api_port": 8001,
+    "advertised_ai_proxy_port": 8500,
+    "freeze_version": "1.5.22.MII",
+    "finish_guide": 100,
+    "lex_region": "eu-central-1",
+    "accept_any_botclient_token": true,
+    "allow_wakeup_audio_upload": false,
+    "allow_snapshot_upload": false,
+    "allow_whisper_log_upload": false,
+    "allow_joyinside": false,
+    "datapoint_batch_count": 50
+  },
+  "location": {
+    "city": "London",
+    "region": "London",
+    "country": "United Kingdom",
+    "country_id": "GB",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "tz_id": "Europe/London"
+  },
+  "providers": {
+    "chat": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-4o-mini",
+      "system_prompt_prefix": "",
+      "timeout_seconds": 30
+    },
+    "agent_intent": {
+      "backend": "heuristic",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-4o-mini",
+      "timeout_seconds": 1.8
+    },
+    "resolve_intent": {
+      "intent_sqlite_path": ""
+    },
+    "stt": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "whisper-1",
+      "language": "",
+      "timeout_seconds": 20
+    },
+    "tts": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-4o-mini-tts",
+      "voice": "nova",
+      "input_sample_rate": 24000,
+      "command": "",
+      "timeout_seconds": 20
+    },
+    "image": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-image-1-mini",
+      "size": "1024x1024",
+      "timeout_seconds": 60
+    },
+    "embeddings": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "text-embedding-3-small",
+      "timeout_seconds": 20
+    },
+    "weather": {
+      "backend": "open_meteo",
+      "cache_ttl_seconds": 900,
+      "timeout_seconds": 5,
+      "static_temp_c": 20.0,
+      "static_condition": "Partly cloudy"
+    }
+  },
+  "logging": {
+    "audit_jsonl": true,
+    "save_generated_images": false
+  }
+}
