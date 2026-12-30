@@ -2,6 +2,7 @@ CXX            ?= g++
 PYTHON         ?= python3
 EXTRA_CXXFLAGS ?=
 ENABLE_AV      ?= 0
+MII_APP_DIR    ?= /app/MII/1.5.22.MII
 
 UNAME_S        := $(shell uname -s)
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude $(EXTRA_CXXFLAGS)
@@ -14,7 +15,7 @@ ifeq ($(UNAME_S),Linux)
 # Use --disable-new-dtags so ELF emits DT_RPATH (transitively inherited by dlopen()'d vendor .so deps),
 # not DT_RUNPATH (which glibc ld.so does NOT propagate to transitive DT_NEEDED of dlopen() targets).
 HAL_RPATH_LDFLAGS  := -Wl,--disable-new-dtags,-rpath,/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam
-PERC_RPATH_LDFLAGS := -Wl,--disable-new-dtags,-rpath,/app/MII/1.5.22.MII/lib:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam
+PERC_RPATH_LDFLAGS := -Wl,--disable-new-dtags,-rpath,$(MII_APP_DIR)/lib:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam
 endif
 
 ifeq ($(ENABLE_AV),1)

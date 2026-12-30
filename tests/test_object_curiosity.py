@@ -42,7 +42,9 @@ from intent.loona_intentd import LoonaIntentDaemon  # noqa: E402
 from loona_core import extra_acts  # noqa: E402
 
 
-MATERIAL_DB = ROOTFS / "app/MII/resource/material/1.2.70.MII.material/material.db"
+from tests.rootfs_paths import find_material_db  # noqa: E402
+
+MATERIAL_DB = find_material_db(ROOTFS)
 
 
 class TestMaterialDbDirectStateSafety(unittest.TestCase):

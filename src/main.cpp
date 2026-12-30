@@ -1,4 +1,5 @@
 #include "loona_hal/display_player.hpp"
+#include "loona_hal/mii_paths.hpp"
 #include "loona_hal/lpc54113_client.hpp"
 #include "loona_hal/spi_protocol.hpp"
 #include "loona_hal/sysfs_hw.hpp"
@@ -80,29 +81,7 @@ bool dir_exists(const std::string& p) {
 }
 
 std::string find_default_material_root() {
-    // 1. Standard symlink used by 1.5.22.MII -> /app/MII/resource/material/1.2.70.MII.material
-    const std::string symlink_path = "/app/MII/1.5.22.MII/resource/material";
-    if (dir_exists(symlink_path)) {
-        return symlink_path;
-    }
-    // 2. Auto-pick highest versioned *.MII.material directory under /app/MII/resource/material
-    const std::string base_dir = "/app/MII/resource/material";
-    DIR* d = ::opendir(base_dir.c_str());
-    if (d) {
-        std::string best;
-        while (auto* ent = ::readdir(d)) {
-            std::string name = ent->d_name;
-            if (name.find(".MII.material") != std::string::npos) {
-                std::string full = base_dir + "/" + name;
-                if (dir_exists(full) && name > best) {
-                    best = name;
-                }
-            }
-        }
-        ::closedir(d);
-        if (!best.empty()) return base_dir + "/" + best;
-    }
-    return symlink_path;
+    return detect_mii_material_dir();
 }
 
 const char* gesture_name(TouchGesture g) {

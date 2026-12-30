@@ -147,7 +147,7 @@ void print_usage(const char* argv0) {
         "  --hald-socket <path>       loona-hald Unix socket (default /tmp/loona_hald.sock)\n"
         "  --ctl-socket <path>        Control Unix socket (default /tmp/loona_perceptiond.sock)\n"
         "  --shm-vivid <path>         Shared-memory NV12 frame path (default /tmp/loona_vivideyes_nv12.bin)\n"
-        "  --vendor-lib-dir <dir>     Vendor .so dir (default /app/MII/1.5.22.MII/lib)\n"
+        "  --vendor-lib-dir <dir>     Vendor .so dir (default: auto-detected /app/MII/<ver>.MII/lib)\n"
         "  --config-dir <dir>         MII config dir for face_call_cfg (default /userdata/MII/config)\n"
         "  --log-dir <dir>            Directory for 2-day rotating perceptiond.log (empty disables)\n"
         "  --help                     Show this help\n",

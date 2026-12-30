@@ -202,7 +202,8 @@ def test_intent_mapper_regressions() -> None:
 
 def main() -> int:
     hald_bin = HAL_DIR / "build" / "host" / "loona-hald"
-    db_path = ROOTFS / "app/MII/resource/material/1.2.70.MII.material/material.db"
+    from tests.rootfs_paths import find_material_db
+    db_path = find_material_db(ROOTFS)
     mat_dir = db_path.parent
     if not hald_bin.exists():
         print(f"ERROR: Build host loona-hald first: {hald_bin}", file=sys.stderr)

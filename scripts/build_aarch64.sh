@@ -29,7 +29,16 @@ docker run --rm --platform linux/arm64 \
         libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libasound2-dev >/dev/null
     fi
 
-    make BUILD_DIR=build/aarch64 CXX=g++ ENABLE_AV=1 \
+    MII_VER=$(ls -1 /rootfs/app/MII 2>/dev/null | grep -E "^[0-9]+\.[0-9]+\.[0-9]+\.MII$" | sort -t. -k1,1n -k2,2n -k3,3n | while read -r d; do if [ -d "/rootfs/app/MII/$d/lib" ]; then echo "$d"; fi; done | tail -n 1 || true)
+    [ -n "$MII_VER" ] || { echo "ERROR: no /rootfs/app/MII/<ver>.MII/lib found" >&2; exit 1; }
+    MAT_VER=$(ls -1 /rootfs/app/MII/resource/material 2>/dev/null | grep -E "^[0-9]+\.[0-9]+\.[0-9]+\.MII\.material$" | sort -t. -k1,1n -k2,2n -k3,3n | while read -r d; do if [ -f "/rootfs/app/MII/resource/material/$d/material.db" ]; then echo "$d"; fi; done | tail -n 1 || true)
+    [ -n "$MAT_VER" ] || { echo "ERROR: no /rootfs/app/MII/resource/material/<ver>.MII.material/material.db found" >&2; exit 1; }
+    echo "==> Detected robot rootfs versions: app=$MII_VER material=$MAT_VER"
+    if [ -f build/aarch64/loona-perceptiond ] && ! readelf -d build/aarch64/loona-perceptiond 2>/dev/null | grep -Fq "/app/MII/$MII_VER/lib"; then
+      rm -f build/aarch64/loona-perceptiond
+    fi
+
+    make BUILD_DIR=build/aarch64 CXX=g++ ENABLE_AV=1 MII_APP_DIR="/app/MII/$MII_VER" \
       EXTRA_CXXFLAGS="-O3 -mcpu=cortex-a53 -fomit-frame-pointer -Werror" \
       all tests
 
@@ -58,9 +67,9 @@ docker run --rm --platform linux/arm64 \
 
     ROBOT_LD="/rootfs/lib/ld-linux-aarch64.so.1"
     ROBOT_LIB="/rootfs/lib/hbmedia:/rootfs/lib/hbbpu:/rootfs/lib/sensorlib:/rootfs/etc/vio:/rootfs/etc/cam:/rootfs/lib:/rootfs/usr/lib"
-    VENDOR_LIB="/rootfs/app/MII/1.5.22.MII/lib"
-    WORKFLOW_JSON="/rootfs/app/MII/1.5.22.MII/solution_configs/workflow.json"
-    MAT_ROOT="/rootfs/app/MII/resource/material/1.2.70.MII.material"
+    VENDOR_LIB="/rootfs/app/MII/$MII_VER/lib"
+    WORKFLOW_JSON="/rootfs/app/MII/$MII_VER/solution_configs/workflow.json"
+    MAT_ROOT="/rootfs/app/MII/resource/material/$MAT_VER"
     MAT_DB="$MAT_ROOT/material.db"
     MAT_DIR="$MAT_ROOT/AST_F_heart_1"
 

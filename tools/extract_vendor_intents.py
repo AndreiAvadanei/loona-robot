@@ -22,6 +22,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import shutil
 import sqlite3
 import sys
@@ -38,7 +39,11 @@ def find_rootfs_intent_db(rootfs: pathlib.Path) -> Optional[pathlib.Path]:
     mat_root = rootfs / "app" / "MII" / "resource" / "material"
     if not mat_root.is_dir():
         return None
-    candidates = sorted(mat_root.glob("*.material/intent.sqlite3"), reverse=True)
+    candidates = sorted(
+        mat_root.glob("*.material/intent.sqlite3"),
+        key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.parent.name)),
+        reverse=True,
+    )
     for cand in candidates:
         if cand.is_file():
             try:

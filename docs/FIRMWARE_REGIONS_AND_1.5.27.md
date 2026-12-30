@@ -139,7 +139,7 @@ Below is the verified static diff across all components (`1.2.87.MII_app` built 
 
 ## 5. Practical Notes for `loona-robot` & Stock API Gateway Users
 
-- **If you already run `loona-robot` (`1.5.22.MII` baseline):** Stock `MII_app` does not run, so this forced OTA is never triggered. Keep your `1.5.22.MII` backup if you plan to roll back to stock. Our current build/install scripts and default paths target `1.5.22.MII` (`1.0.72.MII.image` / `1.2.82.MII_app` / `1.2.70.MII.material`) and have not yet been live-tested on `1.5.27.MII`.
+- **If you already run `loona-robot` (`1.5.22.MII` baseline):** Stock `MII_app` does not run, so this forced OTA is never triggered. Keep your `1.5.22.MII` backup if you plan to roll back to stock. Build/install scripts, runtime daemons, and tests now auto-detect `/app/MII/<ver>.MII`, `*MII_app`, and `*.MII.material` across both `1.5.22.MII` and `1.5.27.MII` (verified against the extracted `1.5.27.MII` firmware; physical hardware live-testing so far is on `1.5.22.MII`).
 - **If you run the stock API gateway PoC ([`STOCK_APP_API_GATEWAY.md`](STOCK_APP_API_GATEWAY.md)):**
   - On `1.5.22.MII`, the gateway's `/check/loona` handler already freezes OTA updates so `1.5.27.MII` will not overwrite your `/etc/init.d/appinit.sh` SSH hook or `system` partition.
   - **What changes if a robot is already on `1.5.27.MII` (`1.2.87.MII_app`):**

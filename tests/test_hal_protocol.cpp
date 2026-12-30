@@ -899,6 +899,56 @@ static void test_rotating_logger() {
     std::printf("[PASS] test_rotating_logger (size rotation, max_backup_files cap, 48h expiry pruning)\n");
 }
 
+static void test_mii_path_detection() {
+    char tmpl[] = "/tmp/loona_mii_paths_test_XXXXXX";
+    char* root_c = ::mkdtemp(tmpl);
+    assert(root_c != nullptr);
+    const std::string root(root_c);
+    auto mk = [](const std::string& p) { assert(::mkdir(p.c_str(), 0755) == 0); };
+    mk(root + "/app");
+    mk(root + "/app/MII");
+    mk(root + "/app/MII/1.4.78.MII");
+    mk(root + "/app/MII/1.4.78.MII/lib");
+    mk(root + "/app/MII/1.5.9.MII");
+    mk(root + "/app/MII/1.5.9.MII/lib");
+    mk(root + "/app/MII/1.5.27.MII");
+    mk(root + "/app/MII/1.5.27.MII/lib");
+    mk(root + "/app/MII/1.5.99.MII"); // no lib/ or solution_configs/ -> ignored in favor of 1.5.27
+    mk(root + "/app/MII/resource");
+    mk(root + "/app/MII/resource/material");
+    mk(root + "/app/MII/resource/material/1.2.70.MII.material");
+    mk(root + "/app/MII/resource/material/1.2.71.MII.material");
+    mk(root + "/app/MII/resource/material/1.2.9.MII.material");
+    for (const char* mv : {"1.2.9.MII.material", "1.2.70.MII.material", "1.2.71.MII.material"}) {
+        std::string db = root + "/app/MII/resource/material/" + mv + "/material.db";
+        FILE* f = std::fopen(db.c_str(), "wb");
+        assert(f != nullptr);
+        std::fclose(f);
+    }
+
+    assert(detect_mii_app_dir(root) == root + "/app/MII/1.5.27.MII");
+    assert(detect_mii_material_dir(root) == root + "/app/MII/resource/material/1.2.71.MII.material");
+    // Missing rootfs falls back cleanly
+    assert(detect_mii_app_dir(root + "/missing") == root + "/missing/app/MII/1.5.22.MII");
+    assert(detect_mii_material_dir(root + "/missing") == root + "/missing/app/MII/resource/material/1.2.70.MII.material");
+
+    for (const char* mv : {"1.2.9.MII.material", "1.2.70.MII.material", "1.2.71.MII.material"}) {
+        ::unlink((root + "/app/MII/resource/material/" + mv + "/material.db").c_str());
+        ::rmdir((root + "/app/MII/resource/material/" + mv).c_str());
+    }
+    ::rmdir((root + "/app/MII/resource/material").c_str());
+    ::rmdir((root + "/app/MII/resource").c_str());
+    ::rmdir((root + "/app/MII/1.5.99.MII").c_str());
+    for (const char* av : {"1.4.78.MII", "1.5.9.MII", "1.5.27.MII"}) {
+        ::rmdir((root + "/app/MII/" + av + "/lib").c_str());
+        ::rmdir((root + "/app/MII/" + av).c_str());
+    }
+    ::rmdir((root + "/app/MII").c_str());
+    ::rmdir((root + "/app").c_str());
+    ::rmdir(root.c_str());
+    std::printf("[PASS] test_mii_path_detection (numeric semver 1.5.9 < 1.5.27, 1.2.70 < 1.2.71)\n");
+}
+
 int main(int argc, char** argv) {
     test_spi_crc16();
     test_spi_framing_and_escaping();
@@ -908,6 +958,7 @@ int main(int argc, char** argv) {
     test_nv12_and_yuv420p_rotation();
     test_jack_ringbuffer();
     test_rotating_logger();
+    test_mii_path_detection();
     std::string sample_txt =
         (argc > 1)
             ? argv[1]

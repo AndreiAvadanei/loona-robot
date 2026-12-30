@@ -2,7 +2,7 @@
 # Installs the native Loona stack on the robot for good, and takes it off again.
 #
 # Safety:
-#   1. /init.rc, /etc/init.d/adbd and /app/MII/1.5.22.MII/1.2.82.MII_app are never modified.
+#   1. /init.rc, /etc/init.d/adbd and /app/MII/<ver>.MII/<ver>.MII_app are never modified.
 #   2. Everything lives in /userdata/loona_hal: app/ (code, replaced as a whole), bin/, lib/, models/, yt_runtime/,
 #      config/ (settings, API keys), state/ (music, maps, memory...), logs/.
 #   3. SSH and Wi-Fi start before any app (robot/boot_hooks.py).
@@ -82,7 +82,8 @@ case "$ACTION" in
       echo "loona-intentd     : $(_pid_alive /tmp/loona_intentd.pid)"
       echo "loona-webapp      : $(_pid_alive /tmp/loona_webapp.pid)"
       echo "loona-supervisor  : $(_pid_alive /tmp/loona_supervisor.pid)"
-      echo "1.2.82.MII_app    : $(pidof 1.2.82.MII_app 2>/dev/null || echo NONE)"
+      _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}" | tr "\n" " " | sed "s/ $//"; }
+      echo "stock MII_app     : $(_mii_pids | grep . || echo NONE)"
       echo "loona_sshd        : $(pidof dropbear sshd 2>/dev/null || echo CHECK)"
       echo "=== Installed Files ==="
       ls -lh /userdata/loona_hal /userdata/loona_hal/bin 2>/dev/null || echo "(not installed)"
@@ -93,7 +94,7 @@ case "$ACTION" in
     ;;
 
   disable)
-    rssh "$ROBOT_HOST" 'mkdir -p /userdata/loona_hal && touch /userdata/loona_hal/DISABLE && sync && echo "Kill-switch ENABLED (/userdata/loona_hal/DISABLE). Stock 1.2.82.MII_app will boot next."'
+    rssh "$ROBOT_HOST" 'mkdir -p /userdata/loona_hal && touch /userdata/loona_hal/DISABLE && sync && echo "Kill-switch ENABLED (/userdata/loona_hal/DISABLE). Stock MII_app will boot next."'
     exit 0
     ;;
 
@@ -114,12 +115,13 @@ case "$ACTION" in
       done
       touch /userdata/loona_hal/DISABLE 2>/dev/null || true
       sync
-      if [ -z "$(pidof 1.2.82.MII_app 2>/dev/null)" ]; then
+      _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}"; }
+      if [ -z "$(_mii_pids)" ]; then
         export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/"
         nohup /usr/sbin/init.sh </dev/null >/dev/null 2>&1 &
         sleep 2
       fi
-      echo "Rollback complete! MII_app PID: $(pidof 1.2.82.MII_app 2>/dev/null || echo starting)"
+      echo "Rollback complete! MII_app PID: $(_mii_pids | tr "\n" " " | sed "s/ $//" | grep . || echo starting)"
     '
     exit 0
     ;;

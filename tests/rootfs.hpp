@@ -2,6 +2,8 @@
 // manufacturer, so it is not in the repository: without it those tests are skipped.
 #pragma once
 
+#include "loona_hal/mii_paths.hpp"
+
 #include <unistd.h>
 
 #include <cstdio>
@@ -14,7 +16,7 @@ inline std::string robot_rootfs() {
 }
 
 inline std::string robot_materials() {
-    return robot_rootfs() + "/app/MII/resource/material/1.2.70.MII.material";
+    return loona_hal::detect_mii_material_dir(robot_rootfs());
 }
 
 inline bool have_robot_file(const std::string& path, const char* tests) {

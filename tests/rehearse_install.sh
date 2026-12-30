@@ -36,7 +36,10 @@ app_runs() { for _ in $(seq 1 20); do in_box 'grep -q "MII_app" /tmp/started 2>/
 install() { GEMINI_API_KEY=test ELEVENLABS_API_KEY=test bash "$1/scripts/install_permanent_on_robot.sh" --install "${@:2}" > "$WORK/log" 2>&1; }
 
 # The stock app cannot work here; this stand-in only tells that it was started
-APP=/app/MII/1.5.22.MII/1.2.82.MII_app
+APP_DIR=$(in_box 'for d in /app/MII/*.*.*.MII; do [ -d "$d" ] && echo "${d##*/}"; done | awk -F. "/^[0-9]+\.[0-9]+\.[0-9]+\.MII$/ {n=\$1*1000000+\$2*1000+\$3; if (n>m) {m=n; b=\$0}} END {if (b) print \"/app/MII/\" b}"')
+APP_BIN=$(in_box "ls -1 '$APP_DIR' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.MII_app$' | head -n 1")
+APP="$APP_DIR/$APP_BIN"
+[ -n "$APP_DIR" ] && [ -n "$APP_BIN" ] || fail "could not detect stock /app/MII/<ver>.MII/<ver>.MII_app in rootfs"
 in_box "printf '#!/bin/sh\necho MII_app >> /tmp/started\nexec sleep 600\n' > $APP && chmod 755 $APP"
 in_box 'md5sum /etc/init.d/appinit.sh /usr/sbin/init.sh' > "$WORK/boot0"
 

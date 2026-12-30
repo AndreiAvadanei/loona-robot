@@ -11,8 +11,7 @@ MIGRATED=0
 cd "$HOME_DIR"
 
 app_pids() {
-  ps | awk '/loona_gateway serve/ && !/awk/ {print $1}'
-  pidof 1.2.82.MII_app 2>/dev/null || true
+  ps | awk '(/loona_gateway serve/ || /(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|$)/) && !/awk/ {print $1}'
 }
 
 stop_everything() {

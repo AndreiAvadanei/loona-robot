@@ -1707,7 +1707,7 @@ bool RealPerceptionBackend::start(PerceptionBridgeCallbacks cb) {
     // libvision_control.so, and /usr/sbin/init.sh:77): ALL three vendor .so libs open relative paths
     // under "solution_configs/..."! Derive MII root from workflow_json and chdir() BEFORE init!
     {
-        std::string mii_root = "/app/MII/1.5.22.MII";
+        std::string mii_root = detect_mii_app_dir();
         const std::string suffix = "/solution_configs/workflow.json";
         if (cfg_.workflow_json.size() > suffix.size() &&
             cfg_.workflow_json.compare(cfg_.workflow_json.size() - suffix.size(), suffix.size(), suffix) == 0) {

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Starts the native Loona stack; called by /usr/sbin/init.sh at boot and by the installer.
-# Returns non-zero when loona-hald does not come up, so that init.sh falls back to the stock 1.2.82.MII_app.
+# Returns non-zero when loona-hald does not come up, so that init.sh falls back to the stock MII_app.
 # Its settings are in config/stack.env.
 unset LD_PRELOAD
 unset LOONA_LOCAL_CA
@@ -47,7 +47,8 @@ for h in 0 1 2 3; do
   echo 1 2>/dev/null > "/sys/class/vps/mipi_host${h}/param/stop_check_instart" || true
 done
 
-export LD_LIBRARY_PATH=/app/MII/1.5.22.MII/lib:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib
+MII_LIB="$(for d in /app/MII/*.*.*.MII; do [ -d "$d/lib" ] && echo "${d##*/}"; done | awk -F. '/^[0-9]+\.[0-9]+\.[0-9]+\.MII$/ {n=$1*1000000+$2*1000+$3; if (n>m) {m=n; b=$0}} END {if (b) print "/app/MII/" b "/lib"}')"
+export LD_LIBRARY_PATH="${MII_LIB:-/app/MII/1.5.22.MII/lib}:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib"
 export WEB_PORT WEB_HTTPS_PORT
 
 # 1. loona-hald: its process and its socket must be there within 8 seconds

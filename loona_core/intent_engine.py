@@ -593,7 +593,11 @@ class LocalIntentEngine:
         for mat_root in roots:
             if not mat_root.is_dir():
                 continue
-            for cand in sorted(mat_root.glob("*.material/intent.sqlite3"), reverse=True):
+            for cand in sorted(
+                mat_root.glob("*.material/intent.sqlite3"),
+                key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.parent.name)),
+                reverse=True,
+            ):
                 try:
                     if cand.is_file() and cand.stat().st_size > 0:
                         return cand

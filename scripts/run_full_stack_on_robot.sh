@@ -71,7 +71,8 @@ echo "==> Starting..."
 rssh "$ROBOT_HOST" "
   for sig in TERM KILL; do
     for i in 1 2 3 4 5 6 7 8 9 10; do
-      p=\$(pidof 1.2.82.MII_app) || break
+      p=\$(ps | awk '/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}')
+      [ -n \"\$p\" ] || break
       [ \$i -gt 1 ] || kill -\$sig \$p
       sleep 0.3
     done

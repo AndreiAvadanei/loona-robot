@@ -164,7 +164,7 @@ the conversation history. You can delete maps, photos, faces, notes and the hist
 ## Install
 
 > **Tested factory firmware:** **`1.5.22.MII`** (`1.0.72.MII.image` / `1.2.82.MII_app` / `1.2.70.MII.material`).  
-> KEYi Tech began pushing a forced global update (**`1.5.27.MII`**: `1.0.74.MII.image` / `1.2.87.MII_app` / `1.2.71.MII.material`) on 2026-12-30. Our build/install scripts and default robot paths currently target **`1.5.22.MII`** and have **not yet been live-tested on `1.5.27.MII`** (see [regional firmware & `1.5.27.MII` analysis](docs/FIRMWARE_REGIONS_AND_1.5.27.md)). If your robot is still on `1.5.22.MII`, unlock and install before accepting the `1.5.27.MII` OTA.
+> KEYi Tech began pushing a forced global update (**`1.5.27.MII`**: `1.0.74.MII.image` / `1.2.87.MII_app` / `1.2.71.MII.material`) on 2026-12-30. Our build/install scripts, daemons, and tests auto-detect `/app/MII/<ver>.MII`, `*MII_app`, and `*.MII.material` across both **`1.5.22.MII`** and **`1.5.27.MII`** (verified against the extracted `1.5.27.MII` firmware, though physical hardware live-testing so far is on `1.5.22.MII` — see [regional firmware & `1.5.27.MII` analysis](docs/FIRMWARE_REGIONS_AND_1.5.27.md)).
 
 **Is it for you?** Today the installation is for people who are comfortable with a terminal, or have a friend who is. After
 that, everybody at home only uses the web app.
@@ -242,8 +242,9 @@ Once, to connect the new robot to Wi-Fi and unlock her. Not for daily use.
 Built and live-tested on Loona running factory release <code>1.5.22.MII</code> (OS image <code>1.0.72.MII.image</code>,
 application <code>1.2.82.MII_app</code>, behavior DB <code>1.2.70.MII.material</code>). The newer forced global update
 <code>1.5.27.MII</code> (<code>1.0.74.MII.image</code> / <code>1.2.87.MII_app</code> / <code>1.2.71.MII.material</code>)
-keeps the same OS hooks and BlockPy graphical runner on static inspection, but uses different version directories/binary names
-and has <strong>not yet been live-tested</strong> — see
+keeps the same OS hooks, vendor libraries, and BlockPy graphical runner; our scripts and daemons auto-detect
+<code>/app/MII/&lt;ver&gt;.MII</code>, <code>*MII_app</code>, and <code>*.MII.material</code> across both releases (verified
+against extracted <code>1.5.27.MII</code> firmware; physical hardware live-testing so far is on <code>1.5.22.MII</code>) — see
 <a href="docs/FIRMWARE_REGIONS_AND_1.5.27.md">docs/FIRMWARE_REGIONS_AND_1.5.27.md</a>. Every build is checked against the
 files pulled from your own robot before it is installed.
 </details>

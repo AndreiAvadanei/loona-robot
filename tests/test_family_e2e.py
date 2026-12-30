@@ -40,7 +40,9 @@ from intent.proactive_loop import ProactiveArbitrator, ProactiveConfig  # noqa: 
 from loona_core.family_store import FamilyDirectory, decode_uid_from_param_hex, parse_face_call_cfg_data  # noqa: E402
 from web.loona_webapp import LoonaWebApp  # noqa: E402
 
-MATERIAL_DB = HAL_ROOT.parent / "system/rootfs/app/MII/resource/material/1.2.70.MII.material/material.db"
+from tests.rootfs_paths import default_rootfs, find_material_db  # noqa: E402
+
+MATERIAL_DB = find_material_db(default_rootfs(HAL_ROOT))
 
 
 def _http_json(base: str, path: str, body=None, timeout: float = 15.0):

@@ -254,7 +254,8 @@ def test_wifi_boot_xor_decoder() -> None:
 def test_webapp_e2e() -> None:
     hald_bin = HAL_DIR / "build" / "host" / "loona-hald"
     perc_bin = HAL_DIR / "build" / "host" / "loona-perceptiond"
-    db_path = ROOTFS / "app/MII/resource/material/1.2.70.MII.material/material.db"
+    from tests.rootfs_paths import find_material_db
+    db_path = find_material_db(ROOTFS)
     mat_dir = db_path.parent
     if not db_path.exists():
         print(f"[SKIP] the web page with all daemons: {db_path} is not here (set LOONA_ROOTFS)")

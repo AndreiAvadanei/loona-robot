@@ -5,6 +5,7 @@
 #include "loona_hal/robot_config.hpp"
 #include "loona_hal/rotating_logger.hpp"
 #include "loona_hal/manual_drive.hpp"
+#include "loona_hal/mii_paths.hpp"
 #include "loona_hal/spatial_motion.hpp"
 #include "loona_hal/status_ui.hpp"
 
@@ -467,13 +468,8 @@ void print_usage(const char* argv0) {
 int main(int argc, char** argv) {
     bool mock_hw = false;
     std::string sock_path = "/tmp/loona_hald.sock";
-    // Prefer stock symlink /app/MII/1.5.22.MII/resource/material when present (falls back to 1.2.70)
-    std::string mat_root = "/app/MII/1.5.22.MII/resource/material";
+    std::string mat_root = detect_mii_material_dir();
     std::string db_path = mat_root + "/material.db";
-    if (::access(db_path.c_str(), R_OK) != 0) {
-        mat_root = "/app/MII/resource/material/1.2.70.MII.material";
-        db_path = mat_root + "/material.db";
-    }
     const char* home = std::getenv("LOONA_HOME");
     std::string acts_dir = std::string(home && *home ? home : "/userdata/loona_hal") + "/app/loona_core/data/acts";
     int behavior = 0;

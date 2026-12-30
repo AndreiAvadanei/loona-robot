@@ -106,8 +106,9 @@ class TestFullStackNewFeatures(unittest.TestCase):
     def setUp(self) -> None:
         self.hald_bin = _find_bin("loona-hald")
         self.perc_bin = _find_bin("loona-perceptiond")
+        from tests.rootfs_paths import find_material_db
         rootfs = pathlib.Path(os.environ.get("LOONA_ROOTFS", _HAL_DIR.parent / "system" / "rootfs"))
-        db_path = rootfs / "app" / "MII" / "resource" / "material" / "1.2.70.MII.material" / "material.db"
+        db_path = find_material_db(rootfs)
         if not db_path.is_file():
             raise unittest.SkipTest(f"material.db not present at {db_path} (set LOONA_ROOTFS)")
 

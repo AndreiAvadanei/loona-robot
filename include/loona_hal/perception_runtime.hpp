@@ -1,6 +1,7 @@
 #pragma once
 
 #include "loona_hal/alg_registry.hpp"
+#include "loona_hal/mii_paths.hpp"
 #include "loona_hal/material_db.hpp"
 
 #include <atomic>
@@ -157,8 +158,8 @@ public:
 };
 
 struct RealPerceptionConfig {
-    std::string vendor_lib_dir = "/app/MII/1.5.22.MII/lib";
-    std::string workflow_json  = "/app/MII/1.5.22.MII/solution_configs/workflow.json";
+    std::string vendor_lib_dir = detect_mii_app_dir() + "/lib";
+    std::string workflow_json  = detect_mii_app_dir() + "/solution_configs/workflow.json";
     std::string lang_code      = "en"; // used by EarPrompt (320..327) /tmp/ear_hint_audio/<lang>_<name>
     bool enable_vision         = true;
     bool enable_navigation     = true;

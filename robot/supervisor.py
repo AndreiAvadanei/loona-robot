@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import shlex
 import signal
 import socket
@@ -484,6 +485,23 @@ class StackSupervisor:
         return 0
 
 
+_MII_DIR_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)\.MII$")
+
+
+def detect_mii_lib_dir(mii_root: pathlib.Path = pathlib.Path("/app/MII")) -> str:
+    best_ver = (-1, -1, -1)
+    best_dir: Optional[pathlib.Path] = None
+    if mii_root.is_dir():
+        for d in mii_root.iterdir():
+            m = _MII_DIR_RE.match(d.name)
+            if m and (d / "lib").is_dir():
+                ver = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                if ver > best_ver:
+                    best_ver = ver
+                    best_dir = d / "lib"
+    return str(best_dir) if best_dir is not None else "/app/MII/1.5.22.MII/lib"
+
+
 def build_robot_services(
     hal_base: pathlib.Path,
     log_dir: pathlib.Path,
@@ -496,7 +514,7 @@ def build_robot_services(
     hald_extra: str = "",
     intent_extra: str = "",
 ) -> List[ManagedService]:
-    ld_path = "/app/MII/1.5.22.MII/lib:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib"
+    ld_path = f"{detect_mii_lib_dir()}:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib"
     cpp_env = {"LD_LIBRARY_PATH": ld_path}
     py_env = {"PYTHONPATH": str(hal_base / "app"), "LOONA_HOME": str(hal_base)}
 

@@ -1259,8 +1259,14 @@ class LoonaWebApp:
         ours = extra_acts.DATA_DIR / "acts" / name / f"{name}.mp4"
         if ours.is_file():
             return ours
-        root = pathlib.Path(os.environ.get("LOONA_MATERIALS", "/app/MII/resource/material/1.2.70.MII.material"))
-        for folder in (root, *sorted((d for d in root.parent.glob("*.material") if d != root), reverse=True)):
+        env_mat = os.environ.get("LOONA_MATERIALS", "").strip()
+        mat_parent = pathlib.Path(env_mat).parent if env_mat else pathlib.Path("/app/MII/resource/material")
+        others = sorted(
+            (d for d in mat_parent.glob("*.material") if not env_mat or d != pathlib.Path(env_mat)),
+            key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.name)),
+            reverse=True,
+        )
+        for folder in ([pathlib.Path(env_mat)] if env_mat else []) + others:
             film = next(iter(sorted((folder / name).glob("*.mp4"))), None)
             if film is not None:
                 return film

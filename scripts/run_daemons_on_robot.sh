@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Safe, anti-brick two-daemon SSH runner for loona-hald + loona-perceptiond on real Loona X3M.
 # - Uploads build/aarch64/loona-hald and build/aarch64/loona-perceptiond to /tmp (zero rootfs edits).
-# - Cleanly stops stock 1.2.82.MII_app and cleans stale FastDDS SHM segments.
+# - Cleanly stops stock MII_app and cleans stale FastDDS SHM segments.
 # - Runs stock cold-boot ToF pinmux (setup_tof @ 0xd84620: devmem + gpio50) and sleep-recovery sysfs
 #   resets (iar_panel_standby=0, gpio51=0, mipi_host0..3 stop_check_instart=1).
 # - Probes Linux unshare(CLONE_NEWNET) support before starting loona-perceptiond (warns loudly if
 #   kernel lacks CONFIG_NET_NS and falls back to --no-isolate-net only when requested/necessary).
-# - ALWAYS cleanly stops both daemons and restores stock 1.2.82.MII_app on Ctrl+C / EXIT!
+# - ALWAYS cleanly stops both daemons and restores stock MII_app on Ctrl+C / EXIT!
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -24,7 +24,7 @@ Usage: $(basename "$0") [options] [-- <extra loona-hald args...>]
 
 Options:
   --robot <ssh-host>     SSH host alias/IP (default: loona or \$LOONA_ROBOT_HOST)
-  --keep-stopped         Leave stock 1.2.82.MII_app stopped on exit
+  --keep-stopped         Leave stock MII_app stopped on exit
   --allow-no-netns       Fall back to --no-isolate-net if kernel lacks CLONE_NEWNET
   --enable-sys-power     Pass --enable-sys-power to loona-hald (enables real PowerOFF)
   -h, --help             Show this help
@@ -72,35 +72,37 @@ restore_robot() {
     rm -f /tmp/loona_hald.sock /tmp/loona_perceptiond.sock /tmp/loona_vivideyes_nv12.bin
   ' || true
   if [ "$KEEP_STOPPED" -eq 1 ]; then
-    echo "==> --keep-stopped set: leaving 1.2.82.MII_app stopped."
+    echo "==> --keep-stopped set: leaving stock MII_app stopped."
     return
   fi
-  echo "==> Restoring stock 1.2.82.MII_app via /usr/sbin/init.sh..."
+  echo "==> Restoring stock MII_app via /usr/sbin/init.sh..."
   ssh "$ROBOT_HOST" '
-    if [ -z "$(pidof 1.2.82.MII_app 2>/dev/null)" ]; then
+    _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}"; }
+    if [ -z "$(_mii_pids)" ]; then
       export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/"
       nohup /usr/sbin/init.sh </dev/null >/dev/null 2>&1 &
       sleep 2
     fi
-    pidof 1.2.82.MII_app || echo "WARNING: MII_app did not appear yet"
+    _mii_pids | grep . || echo "WARNING: MII_app did not appear yet"
   ' || true
 }
 trap restore_robot EXIT INT TERM
 
-echo "==> Stopping stock 1.2.82.MII_app and preparing X3M hardware (ToF pinmux, camera, display)..."
+echo "==> Stopping stock MII_app and preparing X3M hardware (ToF pinmux, camera, display)..."
 ssh "$ROBOT_HOST" '
-  PIDS=$(pidof 1.2.82.MII_app 2>/dev/null || true)
+  _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}"; }
+  PIDS=$(_mii_pids)
   if [ -n "$PIDS" ]; then
     kill -TERM $PIDS 2>/dev/null || true
     for i in 1 2 3 4 5 6 7 8 9 10; do
-      [ -n "$(pidof 1.2.82.MII_app 2>/dev/null)" ] || break
+      [ -n "$(_mii_pids)" ] || break
       sleep 0.3
     done
-    PIDS=$(pidof 1.2.82.MII_app 2>/dev/null || true)
+    PIDS=$(_mii_pids)
     if [ -n "$PIDS" ]; then
       kill -KILL $PIDS 2>/dev/null || true
       for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
-        [ -n "$(pidof 1.2.82.MII_app 2>/dev/null)" ] || break
+        [ -n "$(_mii_pids)" ] || break
         sleep 0.3
       done
     fi
@@ -155,7 +157,8 @@ if [ -t 0 ]; then
 fi
 ssh $SSH_TTY_FLAG "$ROBOT_HOST" "
   set -e
-  export LD_LIBRARY_PATH=/app/MII/1.5.22.MII/lib:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib
+  MII_LIB=\$(for d in /app/MII/*.*.*.MII; do [ -d \"\$d/lib\" ] && echo \"\${d##*/}\"; done | awk -F. '/^[0-9]+\.[0-9]+\.[0-9]+\.MII\$/ {n=\$1*1000000+\$2*1000+\$3; if (n>m) {m=n; b=\$0}} END {if (b) print \"/app/MII/\" b \"/lib\"}')
+  export LD_LIBRARY_PATH=\"\${MII_LIB:-/app/MII/1.5.22.MII/lib}:/lib/hbmedia:/lib/hbbpu:/lib/sensorlib:/etc/vio:/etc/cam:/lib:/usr/lib\"
   /tmp/loona-hald$REMOTE_HALD_ARGS &
   HALD_PID=\$!
   for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do

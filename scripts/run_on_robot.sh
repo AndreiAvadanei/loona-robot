@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Safe, anti-brick SSH runner for loona-hald-poc.
 # - Uploads build/aarch64/loona-hald-poc to /tmp (zero persistent edits to /app or rootfs).
-# - Cleanly stops 1.2.82.MII_app so /dev/spidev2.0, /dev/lpc54113, /dev/ttyS3, and HB_VOT are free.
+# - Cleanly stops stock MII_app so /dev/spidev2.0, /dev/lpc54113, /dev/ttyS3, and HB_VOT are free.
 # - Runs your loona-hald-poc command interactively.
-# - ALWAYS restarts 1.2.82.MII_app via /usr/sbin/init.sh on exit or Ctrl+C!
+# - ALWAYS restarts stock MII_app via /usr/sbin/init.sh on exit or Ctrl+C!
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -54,37 +54,39 @@ restore_mii_app() {
   fi
   RESTORED=1
   if [ "$KEEP_STOPPED" -eq 1 ]; then
-    echo "==> --keep-stopped set: leaving 1.2.82.MII_app stopped."
+    echo "==> --keep-stopped set: leaving stock MII_app stopped."
     return
   fi
   echo ""
-  echo "==> Restoring stock 1.2.82.MII_app via /usr/sbin/init.sh..."
+  echo "==> Restoring stock MII_app via /usr/sbin/init.sh..."
   ssh "$ROBOT_HOST" '
     killall -q loona-hald-poc 2>/dev/null || true
-    if [ -z "$(pidof 1.2.82.MII_app 2>/dev/null)" ]; then
+    _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}"; }
+    if [ -z "$(_mii_pids)" ]; then
       export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/"
       nohup /usr/sbin/init.sh </dev/null >/dev/null 2>&1 &
       sleep 2
     fi
-    pidof 1.2.82.MII_app || echo "WARNING: MII_app did not appear yet"
+    _mii_pids | grep . || echo "WARNING: MII_app did not appear yet"
   ' || true
 }
 trap restore_mii_app EXIT INT TERM
 
-echo "==> Stopping 1.2.82.MII_app temporarily on $ROBOT_HOST..."
+echo "==> Stopping stock MII_app temporarily on $ROBOT_HOST..."
 ssh "$ROBOT_HOST" '
-  PIDS=$(pidof 1.2.82.MII_app 2>/dev/null || true)
+  _mii_pids() { ps | awk "/(^|[[:space:]\/])[0-9]+\.[0-9]+\.[0-9]+\.MII_app([[:space:]]|\$)/ && !/awk/ {print \$1}"; }
+  PIDS=$(_mii_pids)
   if [ -n "$PIDS" ]; then
     kill -TERM $PIDS 2>/dev/null || true
     for i in 1 2 3 4 5 6 7 8 9 10; do
-      [ -n "$(pidof 1.2.82.MII_app 2>/dev/null)" ] || break
+      [ -n "$(_mii_pids)" ] || break
       sleep 0.3
     done
-    PIDS=$(pidof 1.2.82.MII_app 2>/dev/null || true)
+    PIDS=$(_mii_pids)
     if [ -n "$PIDS" ]; then
       kill -KILL $PIDS 2>/dev/null || true
       for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
-        [ -n "$(pidof 1.2.82.MII_app 2>/dev/null)" ] || break
+        [ -n "$(_mii_pids)" ] || break
         sleep 0.3
       done
     fi

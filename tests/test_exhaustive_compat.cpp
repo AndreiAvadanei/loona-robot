@@ -1776,7 +1776,7 @@ int main(int argc, char** argv) {
     const std::string mat_parent = rootfs_dir + "/app/MII/resource/material";
     const std::string mat_dir = (argc >= 3)
         ? argv[2]
-        : (mat_parent + "/1.2.70.MII.material");
+        : loona_hal::detect_mii_material_dir(rootfs_dir);
     const std::string db_path = mat_dir + "/material.db";
 
     std::printf("=== Loona HAL Exhaustive Component-by-Component Compatibility & Fuzz Suite ===\n");

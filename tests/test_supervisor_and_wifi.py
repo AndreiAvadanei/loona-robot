@@ -36,7 +36,7 @@ from loona_core.wifi_manager import (  # noqa: E402
     render_wpa_supplicant_conf,
     save_wifi_profiles,
 )
-from robot.supervisor import ManagedService, StackSupervisor  # noqa: E402
+from robot.supervisor import ManagedService, StackSupervisor, detect_mii_lib_dir  # noqa: E402
 from web.screen_renderer import render_wifi_ap_card  # noqa: E402
 
 
@@ -314,6 +314,15 @@ class TestProcessSupervisorAndOOM(unittest.TestCase):
                 except OSError:
                     pass
                 sthr.join(timeout=1.5)
+
+    def test_detect_mii_lib_dir_prefers_highest_semver(self):
+        with tempfile.TemporaryDirectory() as td:
+            mii = pathlib.Path(td)
+            for ver in ("1.4.78.MII", "1.5.9.MII", "1.5.22.MII", "1.5.27.MII"):
+                (mii / ver / "lib").mkdir(parents=True)
+            (mii / "1.5.99.MII").mkdir(parents=True)  # missing lib/ -> ignored
+            self.assertEqual(detect_mii_lib_dir(mii), str(mii / "1.5.27.MII" / "lib"))
+            self.assertEqual(detect_mii_lib_dir(mii / "missing"), "/app/MII/1.5.22.MII/lib")
 
 
 if __name__ == "__main__":
