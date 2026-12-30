@@ -2,7 +2,7 @@
 # Anti-brick, reversible installer for Stock Loona API Gateway PoC (LAN-Server / Raspberry Pi mode).
 #
 # Safety guarantees:
-#   - NEVER modifies /app/MII/1.5.22.MII/1.2.82.MII_app, /init.rc, or sshd.
+#   - NEVER modifies /app/MII/<ver>.MII/<ver>.MII_app, /init.rc, or sshd.
 #   - Runs a pre-flight TLS check FROM the robot to your gateway BEFORE editing
 #     /usr/sbin/init.sh or /etc/hosts; aborts if unreachable or cert fails.
 #   - Stores all files under /userdata/loona_api_poc/.
@@ -65,6 +65,7 @@ REMOTE_DIR="/userdata/loona_api_poc"
 DOMAINS=(
   "euloona.keyirobot.cn"
   "usloona.keyirobot.cn"
+  "apiusloona.keyirobot.cn"
   "bjloona.keyirobot.cn"
   "jploona.keyirobot.cn"
   "auloona.keyirobot.cn"
@@ -195,22 +196,55 @@ if [ -n "$NTP_IP" ]; then
 fi
 
 if [ "$RESTART_APP" = "1" ]; then
-  echo "==> [4/4] Restarting stock 1.2.82.MII_app with Private-CA shim..."
-  ssh -o BatchMode=yes "$ROBOT" '
-    p=$(ps | grep "1.2.82.MII_app" | grep -v grep | awk "{print \$1}" | head -n 1)
-    [ -n "$p" ] && kill -TERM "$p"
+  echo "==> [4/4] Restarting stock MII_app with Private-CA shim..."
+  ssh -o BatchMode=yes "$ROBOT" sh -s <<'REMOTE_EOF'
+    set -e
+    TARGET=$(python3 - <<'PY'
+import os, pathlib, re, sys
+
+root = pathlib.Path('/app/MII')
+ver_re = re.compile(r'^(\d+)\.(\d+)\.(\d+)\.MII$')
+app_re = re.compile(r'^(\d+)\.(\d+)\.(\d+)\.MII_app$')
+
+best = None
+if root.is_dir():
+    for d in root.iterdir():
+        m = ver_re.match(d.name)
+        if m and d.is_dir():
+            ver = tuple(int(x) for x in m.groups())
+            if best is None or ver > best[0]:
+                best = (ver, d)
+
+if best is None:
+    sys.exit('ABORT: no /app/MII/<ver>.MII directory found')
+
+apps = [f for f in best[1].iterdir() if app_re.match(f.name) and os.access(str(f), os.X_OK)]
+if len(apps) != 1:
+    sys.exit('ABORT: expected 1 executable *.MII_app in %s, found %d' % (best[1], len(apps)))
+
+print(str(best[1]) + ' ' + apps[0].name)
+PY
+)
+    APP_DIR="${TARGET%% *}"
+    APP_BIN="${TARGET##* }"
+
+    pids=$(ps | grep -E "[0-9]+\.[0-9]+\.[0-9]+\.MII_app" | grep -v grep | awk '{print $1}' || true)
+    for p in $pids; do kill -TERM "$p" 2>/dev/null || true; done
     sleep 2
-    p2=$(ps | grep "1.2.82.MII_app" | grep -v grep | awk "{print \$1}" | head -n 1)
-    [ -n "$p2" ] && kill -9 "$p2"
+    pids2=$(ps | grep -E "[0-9]+\.[0-9]+\.[0-9]+\.MII_app" | grep -v grep | awk '{print $1}' || true)
+    for p in $pids2; do kill -9 "$p" 2>/dev/null || true; done
     sleep 1
-    cd /app/MII/1.5.22.MII
+
+    cd "$APP_DIR"
+    PRELOAD="/userdata/loona_api_poc/libmii_local_ca.so"
+    [ -f /usr/lib/libtcmalloc.so ] && PRELOAD="/usr/lib/libtcmalloc.so:$PRELOAD"
     nohup env LD_LIBRARY_PATH=:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/ \
       LOONA_LOCAL_CA=/userdata/loona_api_poc/loona_local_ca.pem \
-      LD_PRELOAD=/usr/lib/libtcmalloc.so:/userdata/loona_api_poc/libmii_local_ca.so \
+      LD_PRELOAD="$PRELOAD" \
       SSL_CERT_DIR=/etc/ssl/certs \
-      ./1.2.82.MII_app >/userdata/MII/log/MII_app_api_poc.out 2>&1 &
-    echo "  MII_app restarted (pid=$!)"
-  '
+      "./$APP_BIN" </dev/null >/userdata/MII/log/MII_app_api_poc.out 2>&1 &
+    echo "  $APP_BIN restarted from $APP_DIR (pid=$!)"
+REMOTE_EOF
 else
   echo "==> [4/4] Installed cleanly! Reboot the robot or re-run with --restart-app to activate."
 fi

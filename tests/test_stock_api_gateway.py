@@ -135,6 +135,16 @@ class TestStockAPIGatewayUnits(unittest.TestCase):
                 "bash -n failed for %s: %s" % (sh_file, proc.stderr.decode("utf-8", "replace")),
             )
 
+    def test_default_domains_stay_in_sync(self) -> None:
+        from stock_api_gateway.server import DEFAULT_DOMAINS
+
+        cfg = json.loads((POC_ROOT / "config.example.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["tls"]["domains"], DEFAULT_DOMAINS)
+        self.assertIn("apiusloona.keyirobot.cn", DEFAULT_DOMAINS)
+        installer = (POC_ROOT / "robot" / "install_on_robot.sh").read_text(encoding="utf-8")
+        for domain in DEFAULT_DOMAINS:
+            self.assertIn('"%s"' % domain, installer)
+
     def test_openssl_cli_ca_fallback(self) -> None:
         from stock_api_gateway import tls_ca
 

@@ -61,15 +61,55 @@ rm -f /userdata/loona_api_poc/libmii_local_ca.so /userdata/loona_api_poc/SAFE_MO
 "
 
 if [ "$RESTART_APP" = "1" ]; then
-  ssh -o BatchMode=yes "$ROBOT" '
-    p=$(ps | grep "1.2.82.MII_app" | grep -v grep | awk "{print \$1}" | head -n 1)
-    [ -n "$p" ] && kill -TERM "$p"
+  ssh -o BatchMode=yes "$ROBOT" sh -s <<'REMOTE_EOF'
+    set -e
+    TARGET=$(python3 - <<'PY'
+import os, pathlib, re, sys
+
+root = pathlib.Path('/app/MII')
+ver_re = re.compile(r'^(\d+)\.(\d+)\.(\d+)\.MII$')
+app_re = re.compile(r'^(\d+)\.(\d+)\.(\d+)\.MII_app$')
+
+best = None
+if root.is_dir():
+    for d in root.iterdir():
+        m = ver_re.match(d.name)
+        if m and d.is_dir():
+            ver = tuple(int(x) for x in m.groups())
+            if best is None or ver > best[0]:
+                best = (ver, d)
+
+if best is None:
+    sys.exit('ABORT: no /app/MII/<ver>.MII directory found')
+
+apps = [f for f in best[1].iterdir() if app_re.match(f.name) and os.access(str(f), os.X_OK)]
+if len(apps) != 1:
+    sys.exit('ABORT: expected 1 executable *.MII_app in %s, found %d' % (best[1], len(apps)))
+
+print(str(best[1]) + ' ' + apps[0].name)
+PY
+)
+    APP_DIR="${TARGET%% *}"
+    APP_BIN="${TARGET##* }"
+
+    pids=$(ps | grep -E "[0-9]+\.[0-9]+\.[0-9]+\.MII_app" | grep -v grep | awk '{print $1}' || true)
+    for p in $pids; do kill -TERM "$p" 2>/dev/null || true; done
     sleep 2
-    cd /app/MII/1.5.22.MII
-    nohup env LD_LIBRARY_PATH=:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/ \
-      LD_PRELOAD=/usr/lib/libtcmalloc.so SSL_CERT_DIR=/etc/ssl/certs \
-      ./1.2.82.MII_app >/userdata/MII/log/MII_app_restored.out 2>&1 &
-    echo "  stock MII_app restarted cleanly (pid=$!)"
-  '
+    pids2=$(ps | grep -E "[0-9]+\.[0-9]+\.[0-9]+\.MII_app" | grep -v grep | awk '{print $1}' || true)
+    for p in $pids2; do kill -9 "$p" 2>/dev/null || true; done
+    sleep 1
+
+    cd "$APP_DIR"
+    if [ -f /usr/lib/libtcmalloc.so ]; then
+      nohup env LD_LIBRARY_PATH=:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/ \
+        LD_PRELOAD=/usr/lib/libtcmalloc.so SSL_CERT_DIR=/etc/ssl/certs \
+        "./$APP_BIN" </dev/null >/userdata/MII/log/MII_app_restored.out 2>&1 &
+    else
+      nohup env LD_LIBRARY_PATH=:/lib/sensorlib/:/lib/hbmedia/:/etc/vio/ \
+        SSL_CERT_DIR=/etc/ssl/certs \
+        "./$APP_BIN" </dev/null >/userdata/MII/log/MII_app_restored.out 2>&1 &
+    fi
+    echo "  stock $APP_BIN restarted cleanly from $APP_DIR (pid=$!)"
+REMOTE_EOF
 fi
 echo "==> Rollback complete."

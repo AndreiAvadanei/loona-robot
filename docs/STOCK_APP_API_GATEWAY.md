@@ -4,6 +4,8 @@ This guide documents a minimal, self-contained **Proof of Concept (PoC)** in [`e
 
 It is designed to run on a **Raspberry Pi, Linux box, or macOS machine** on your LAN (pure Python 3.8+ standard library, zero `pip` packages required) and works out of the box with **OpenAI / ChatGPT** or any **OpenAI-compatible local server** (such as Ollama).
 
+> **Firmware status:** All API contracts below are live-verified on **`1.5.22.MII` (`1.2.82.MII_app`)**. On **`1.5.27.MII` (`1.2.87.MII_app`)**, strict TLS verification was enabled on `:8500` too (so the `LD_PRELOAD` shim is required for `:8500` as well; `libmii_local_ca.so` already hooks all six OpenSSL CA-store entrypoints, and `install_on_robot.sh` / `rollback_robot.sh` auto-detect the active `/app/MII/<ver>.MII/<ver>.MII_app`), **but `1.5.27.MII` has not yet been live-tested on hardware**. See [Regional Firmware Comparison & `1.5.27.MII` Analysis](FIRMWARE_REGIONS_AND_1.5.27.md) for details.
+>
 > **Disclaimer:** Provided **"AS IS"** for personal, educational, and interoperability use on hardware you own. See the main [README](../README.md#disclaimer) for full disclaimer and risk notes.
 
 ---
@@ -27,7 +29,7 @@ Stock `1.2.82.MII_app` uses **two different TLS validation paths**:
 
 | Ports / Services | How `1.2.82.MII_app` verifies TLS | Can DNS/proxy override work with **0 robot changes**? |
 |---|---|---|
-| **`:8500`** (Unified AI Proxy: ChatGPT `/v1/chat/completions`, Azure TTS SSML, Whisper, Images) | Disables peer verification (`CURLOPT_SSL_VERIFYPEER = 0`). | **Yes (partial):** Redirecting `<region>loona.keyirobot.cn` in your router DNS to a Raspberry Pi lets you terminate TLS on `:8500` with a self-signed cert and forward ChatGPT to your own API key — *provided* you raw-TCP passthrough `:443`, `:8001`, `:10088`, and `:5050` to KEYI's real servers. STT (`:8001/inference/stt`), intents, auth, and cloud telemetry remain on KEYI's cloud. |
+| **`:8500`** (Unified AI Proxy: ChatGPT `/v1/chat/completions`, Azure TTS SSML, Whisper, Images) | Disables peer verification (`CURLOPT_SSL_VERIFYPEER = 0`) on `1.2.82.MII_app` (**fixed in `1.2.87.MII_app` / `1.5.27.MII`**, which enforces `CURLOPT_SSL_VERIFYPEER = 1` + `VERIFYHOST = 2`). | **Yes on `1.5.22.MII` only (partial); No on `1.5.27.MII`:** On `1.2.82.MII_app`, redirecting `<region>loona.keyirobot.cn` in your router DNS lets you terminate TLS on `:8500` with a self-signed cert and forward ChatGPT to your own API key — *provided* you raw-TCP passthrough `:443`, `:8001`, `:10088`, and `:5050` to KEYI's real servers (STT, intents, auth, and telemetry stay on KEYI's cloud). On `1.2.87.MII_app` (`1.5.27.MII`), this DNS-only shortcut no longer works and the `LD_PRELOAD` shim is required for `:8500` too. |
 | **`:443`**, **`:8001`** (Login, Keys, STT, Intents, OTA, Privacy gates), **`:10088`** (Wakeauth), **`factory.loonaai.com`** | `HttpsBase::sslctx_function()` → `FM1230::ssl_ctx_load_cert()` builds a brand-new `X509_STORE` containing **only** KEYI's root & intermediate CAs from the FM1230 hardware secure element, ignoring `/etc/ssl/certs`. | **No:** Without trusting your own CA inside `MII_app`'s `X509_STORE`, `MII_app` rejects the proxy cert (`X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT`) and fails login/STT/intents. |
 
 To replace **all** APIs cleanly without patching the `1.2.82.MII_app` binary, this PoC installs a tiny, thread-safe `LD_PRELOAD` shim ([`mii_local_ca.c`](../examples/stock_api_gateway/robot/mii_local_ca.c)) that appends **only your own Private Root CA** into OpenSSL's `X509_STORE` while keeping strict hostname verification (`CURLOPT_SSL_VERIFYHOST = 2`) and rejecting unrelated/rogue CAs.
@@ -135,7 +137,7 @@ cp config.example.json config.json
 ```
 
 Edit `config.json`:
-- Set `robot.advertised_host` to your robot's regional KEYI host (`euloona.keyirobot.cn` for EU, `usloona.keyirobot.cn` for US, `bjloona.keyirobot.cn` for CN, etc.).
+- Set `robot.advertised_host` to your robot's regional KEYI host (`euloona.keyirobot.cn` for EU, `apiusloona.keyirobot.cn` or `usloona.keyirobot.cn` for US, `bjloona.keyirobot.cn` for CN, etc.).
 - Set `tls.extra_ips` to include your Raspberry Pi's LAN IP (e.g. `["127.0.0.1", "192.168.1.50"]`).
 - Configure `providers`:
   - **OpenAI / ChatGPT (default):** export `OPENAI_API_KEY="sk-..."` in your shell; adjust `chat.model` (e.g. `gpt-4o-mini` or `gpt-5-mini`), `stt.model` (`whisper-1`), and `tts.voice` (`nova`, `alloy`, etc.).
@@ -188,7 +190,7 @@ Watch live traffic hitting your Raspberry Pi in stdout or `state/logs/gateway_au
   ```bash
   bash examples/stock_api_gateway/robot/rollback_robot.sh --robot loona --restart-app
   ```
-  Restores `/usr/sbin/init.sh`, `/etc/hosts`, and `/etc/chrony.conf` from backups, removes any blackhole routes and `libmii_local_ca.so`, and restarts unmodified `1.2.82.MII_app`.
+  Restores `/usr/sbin/init.sh`, `/etc/hosts`, and `/etc/chrony.conf` from backups, removes any blackhole routes and `libmii_local_ca.so`, and restarts unmodified stock `MII_app`.
 
 ---
 

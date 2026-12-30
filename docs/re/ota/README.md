@@ -23,6 +23,7 @@ Dedicated OTA analysis folder. Static analysis of the local firmware dump (`../s
 | [05-ota-security-findings.md](05-ota-security-findings.md) | Security bugs/risks, exploitability, hardening notes |
 | [06-open-questions-and-testing.md](06-open-questions-and-testing.md) | Unverified items, safe testing plan, next static-analysis targets |
 | [07-ota-cdn-download-and-image.md](07-ota-cdn-download-and-image.md) | Local-rev OTA CDN endpoint, downloaded package, hashes, GPT/disk.img analysis, what is complete vs missing |
+| [Regional firmware & `1.5.27.MII` analysis](../../FIRMWARE_REGIONS_AND_1.5.27.md) | Mainland China vs. EU/US/JP/AU OTA & GeoDNS CDN byte-for-byte comparison, regional `:8001` runtime differences, and `1.5.27.MII` vs. `1.5.22.MII` diff |
 
 ## Folder layout
 

@@ -24,6 +24,7 @@ from .tls_ca import SNICertManager, ensure_root_ca, sign_server_cert
 DEFAULT_DOMAINS: List[str] = [
     "euloona.keyirobot.cn",
     "usloona.keyirobot.cn",
+    "apiusloona.keyirobot.cn",
     "bjloona.keyirobot.cn",
     "jploona.keyirobot.cn",
     "auloona.keyirobot.cn",

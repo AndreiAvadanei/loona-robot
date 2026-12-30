@@ -163,6 +163,9 @@ the conversation history. You can delete maps, photos, faces, notes and the hist
 
 ## Install
 
+> **Tested factory firmware:** **`1.5.22.MII`** (`1.0.72.MII.image` / `1.2.82.MII_app` / `1.2.70.MII.material`).  
+> KEYi Tech began pushing a forced global update (**`1.5.27.MII`**: `1.0.74.MII.image` / `1.2.87.MII_app` / `1.2.71.MII.material`) on 2026-12-30. Our build/install scripts and default robot paths currently target **`1.5.22.MII`** and have **not yet been live-tested on `1.5.27.MII`** (see [regional firmware & `1.5.27.MII` analysis](docs/FIRMWARE_REGIONS_AND_1.5.27.md)). If your robot is still on `1.5.22.MII`, unlock and install before accepting the `1.5.27.MII` OTA.
+
 **Is it for you?** Today the installation is for people who are comfortable with a terminal, or have a friend who is. After
 that, everybody at home only uses the web app.
 
@@ -236,8 +239,13 @@ Once, to connect the new robot to Wi-Fi and unlock her. Not for daily use.
 <details>
 <summary><b>Which Loona models and versions work?</b></summary>
 
-It was built and tested on our own Loona, with the factory application <code>1.2.82.MII_app</code>. Other versions may differ. Every
-build is checked against the files from your own robot before it is installed.
+Built and live-tested on Loona running factory release <code>1.5.22.MII</code> (OS image <code>1.0.72.MII.image</code>,
+application <code>1.2.82.MII_app</code>, behavior DB <code>1.2.70.MII.material</code>). The newer forced global update
+<code>1.5.27.MII</code> (<code>1.0.74.MII.image</code> / <code>1.2.87.MII_app</code> / <code>1.2.71.MII.material</code>)
+keeps the same OS hooks and BlockPy graphical runner on static inspection, but uses different version directories/binary names
+and has <strong>not yet been live-tested</strong> — see
+<a href="docs/FIRMWARE_REGIONS_AND_1.5.27.md">docs/FIRMWARE_REGIONS_AND_1.5.27.md</a>. Every build is checked against the
+files pulled from your own robot before it is installed.
 </details>
 
 <details>
@@ -346,6 +354,7 @@ The scripts connect over SSH to the host `loona`; change it with `LOONA_ROBOT_HO
 | [Behavior engine](docs/BEHAVIOR_ENGINE_SPEC.md) | How animations, reactions and modes work |
 | [Perception and navigation](docs/PERCEPTION_AND_NAV_SPEC.md) | Vision libraries and network isolation |
 | [Stock app API gateway (PoC)](docs/STOCK_APP_API_GATEWAY.md) | Replace all cloud APIs on a Raspberry Pi / LAN host while keeping stock `1.2.82.MII_app` intact (plus optional outbound blocking) |
+| [Regional firmware & `1.5.27.MII` analysis](docs/FIRMWARE_REGIONS_AND_1.5.27.md) | Mainland China vs. global OTA/CDN byte-for-byte comparison, regional cloud config diffs, and `1.5.27.MII` GDPR/security diff |
 | [Research on the stock robot](docs/re/README.md) | Notes on the hardware, system, data flows and app protocol |
 
 ## Disclaimer
