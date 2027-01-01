@@ -152,18 +152,22 @@ def detect_frontiers(
     # P0-8: Strictly define frontier as confirmed FREE traversable cell adjacent to a cell
     # ABSENT from grid.log_odds (never 1-hit tentative obstacles with lo=0.42!).
     frontier_cells: Set[Tuple[int, int]] = set()
-    for (gx, gy), lo in log_odds.items():
-        if lo > -0.35:
+    cand_cells = costmap._traversable if costmap._traversable is not None else log_odds.keys()
+    lo_get = log_odds.get
+    for key in cand_cells:
+        lo = lo_get(key)
+        if lo is None or lo > -0.35:
             continue
-        if not costmap.is_traversable(gx, gy):
+        if costmap._traversable is None and not costmap.is_traversable(key[0], key[1]):
             continue
+        gx, gy = key
         if (
             (gx + 1, gy) not in log_odds
             or (gx - 1, gy) not in log_odds
             or (gx, gy + 1) not in log_odds
             or (gx, gy - 1) not in log_odds
         ):
-            frontier_cells.add((gx, gy))
+            frontier_cells.add(key)
 
     if not frontier_cells:
         return []

@@ -130,12 +130,18 @@ class SpatialManager:
         self._escape_start_ts: float = 0.0
         self._escape_dist_target_m: float = 0.12
         self._escape_turn_dir: float = 1.0
+        self._escape_turn_deg: float = 45.0
         self._escape_turning_phase: bool = False
+        self._last_cliff_turn_dir: float = -1.0
+        self._last_cliff_escape_ts: float = -100.0
         self._nav_replans: int = 0
         self._nav_is_dock: bool = False
         self._was_charging: bool = False
         self._ticks: int = 0
         self._last_auto_seg_kfs: int = 0
+        self._room_edit_epoch: int = 0
+        self._bg_seg_busy: bool = False
+        self._bg_seg_pending: bool = False
         # P1-11: Relocalization spin-limit tracking
         self._reloc_accum_rad: float = 0.0
         self._reloc_attempts: int = 0
@@ -705,13 +711,14 @@ class SpatialManager:
                         right_min = d
         return clear, left_min, right_min
 
-    def _start_escape(self, turn_dir: float, dist_m: float = 0.12) -> None:
+    def _start_escape(self, turn_dir: float, dist_m: float = 0.12, turn_deg: float = 45.0) -> None:
         """Arm a distance-driven back-off + turn-away escape maneuver (P0-7)."""
-        self._escape_ticks = 12  # max safety ticks (~1.2 s)
+        self._escape_ticks = 15  # max safety ticks (~1.5 s)
         self._escape_start_pose = self.slam.pose.copy()
         self._escape_start_ts = time.time()
         self._escape_dist_target_m = float(dist_m)
         self._escape_turn_dir = 1.0 if turn_dir >= 0.0 else -1.0
+        self._escape_turn_deg = float(turn_deg)
         self._escape_turning_phase = False
 
     def _run_escape_maneuver(self) -> bool:
@@ -731,13 +738,13 @@ class SpatialManager:
             moved = self.slam.pose.distance_to(self._escape_start_pose)
             elapsed = time.time() - self._escape_start_ts
             self._escape_ticks = max(0, self._escape_ticks - 1)
-            if moved < self._escape_dist_target_m and elapsed < 1.2 and self._escape_ticks > 0:
-                self.bridge.set_velocity(-0.15, 0.0)
+            if moved < self._escape_dist_target_m and elapsed < 2.5 and self._escape_ticks > 0:
+                self.bridge.set_velocity(-0.16, 0.0)
                 return True
             self.bridge.stop()
             self._escape_ticks = 0
             # Always turn in the chosen away direction after backing off so side-clipped corners & chair legs clear!
-            if self.bridge.request_imu_turn(45.0 * self._escape_turn_dir):
+            if self.bridge.request_imu_turn(self._escape_turn_deg * self._escape_turn_dir):
                 self._escape_turning_phase = True
                 return True
             return False
@@ -985,7 +992,23 @@ class SpatialManager:
             self._sweep_remaining_rad += self._last_sweep_step_rad
             self._last_sweep_step_rad = 0.0
         if reason == "edge_cliff" and self.mode in ("learning_auto", "navigating", "patrolling"):
-            self._start_escape(1.0, dist_m=0.15)
+            now = time.time()
+            _clr, gl, gr = self._corridor_clear_in_grid(self.slam.pose)
+            if abs(gl - gr) > 0.08:
+                turn_dir = -1.0 if gl < gr else 1.0
+            elif (now - self._last_cliff_escape_ts) < 15.0:
+                turn_dir = -self._last_cliff_turn_dir
+            else:
+                turn_dir = 1.0
+            self._last_cliff_turn_dir = turn_dir
+            self._last_cliff_escape_ts = now
+            self._start_escape(turn_dir, dist_m=0.18, turn_deg=55.0)
+            # Command reverse velocity immediately on the resume tick so the robot moves off the edge at once
+            # instead of sitting at v=0 waiting for the next tick while alg 101 re-fires EDGE_CLIFF!
+            if self.bridge.has_imu_turns:
+                self.bridge.set_velocity(-0.16, 0.0)
+            else:
+                self.bridge.set_velocity(-0.16, 0.75 * turn_dir)
             if self.mode == "learning_auto":
                 self.active_path = []  # choose the next place again, now knowing about the edge
             else:
@@ -1037,6 +1060,7 @@ class SpatialManager:
 
             if not additive:
                 self._save_if_unsaved()
+                self._room_edit_epoch += 1
                 self._slam_op("reset_new_map", map_name=(map_name or "").strip() or self.slam.map_name)
                 self._saved_kf_count = 0
                 self._pose_trusted = True
@@ -1459,7 +1483,8 @@ class SpatialManager:
 
     def auto_segment_rooms(self) -> List[Dict[str, Any]]:
         with self._lock:
-            # P0-12: Stop wheels during live segmentation so Loona never drives unguarded!
+            self._room_edit_epoch += 1
+            # P0-12: Stop wheels during synchronous manual segmentation so Loona never drives unguarded!
             if self.bridge.bridge_type == "live_loona" and self.mode in ("learning_auto", "navigating", "patrolling"):
                 self.bridge.stop()
             rooms, cell_map = segment_rooms(
@@ -1478,8 +1503,64 @@ class SpatialManager:
             self._last_auto_seg_kfs = len(self.slam.keyframes)
             return [r.to_dict() for r in self.slam.rooms.values()]
 
+    def _schedule_auto_segment_rooms(self) -> None:
+        """Refresh UI room segmentation on a background snapshot without stalling the 10 Hz control loop."""
+        with self._lock:
+            self._last_auto_seg_kfs = len(self.slam.keyframes)
+            if self._bg_seg_busy:
+                self._bg_seg_pending = True
+                return
+            g = self.slam.grid_2d
+            if len(g.free_cells) < 20:
+                return
+            from .occupancy_map import OccupancyMap2D
+            from .models import Room
+            snap_grid = OccupancyMap2D(resolution=g.resolution)
+            snap_grid.log_odds = dict(g.log_odds)
+            snap_grid.free_cells = set(g.free_cells)
+            snap_grid.occ_cells = set(g.occ_cells)
+            snap_rooms = {rid: Room.from_dict(r.to_dict()) for rid, r in self.slam.rooms.items()}
+            snap_cell_map = dict(self.slam.room_cell_map)
+            snap_dividers = list(self.slam.dividers)
+            snap_merges = list(self.slam.merged_room_anchors)
+            snap_map_id = self.slam.map_id
+            snap_epoch = self._room_edit_epoch
+            self._bg_seg_busy = True
+            self._bg_seg_pending = False
+
+        def _worker() -> None:
+            re_run = False
+            try:
+                rooms, cell_map = segment_rooms(
+                    grid=snap_grid,
+                    existing_rooms=snap_rooms,
+                    existing_cell_map=snap_cell_map,
+                    dividers=snap_dividers,
+                    merged_anchor_pairs=snap_merges,
+                )
+                with self._lock:
+                    if self.slam.map_id == snap_map_id and self._room_edit_epoch == snap_epoch:
+                        self.slam.rooms = rooms
+                        self.slam.room_cell_map = cell_map
+                        for lm in self.slam.landmarks:
+                            gx, gy = self.slam.grid_2d.world_to_grid(lm.x, lm.y)
+                            lm.room_id = cell_map.get((gx, gy))
+            except Exception:
+                pass
+            finally:
+                with self._lock:
+                    self._bg_seg_busy = False
+                    if self._bg_seg_pending and self.slam.map_id == snap_map_id:
+                        self._bg_seg_pending = False
+                        re_run = True
+            if re_run:
+                self._schedule_auto_segment_rooms()
+
+        threading.Thread(target=_worker, name="spatial-room-seg", daemon=True).start()
+
     def rename_room(self, room_id: int, name: str, color: Optional[str] = None, icon: Optional[str] = None) -> Dict[str, Any]:
         with self._lock:
+            self._room_edit_epoch += 1
             rid = int(room_id)
             if rid not in self.slam.rooms:
                 raise KeyError(f"Room {rid} not found")
@@ -1497,6 +1578,7 @@ class SpatialManager:
 
     def split_room(self, x1: float, y1: float, x2: float, y2: float) -> List[Dict[str, Any]]:
         with self._lock:
+            self._room_edit_epoch += 1
             div = RoomDivider(x1=float(x1), y1=float(y1), x2=float(x2), y2=float(y2))
             self.slam.dividers.append(div)
             rooms, cell_map = split_room_by_line(
@@ -1521,6 +1603,7 @@ class SpatialManager:
 
     def merge_two_rooms(self, room_id_a: int, room_id_b: int, new_name: Optional[str] = None) -> Dict[str, Any]:
         with self._lock:
+            self._room_edit_epoch += 1
             ra = self.slam.rooms.get(int(room_id_a))
             rb = self.slam.rooms.get(int(room_id_b))
             if ra is None or rb is None or ra is rb:
@@ -1677,6 +1760,7 @@ class SpatialManager:
     def _adopt_map(self, slam: HomeSLAMEngine) -> None:
         """Swap in an already validated map. The robot could be anywhere on it until it has looked around."""
         self._save_if_unsaved()
+        self._room_edit_epoch += 1
         self.stop_all(release_control=False)
         for flag in ("corrections_enabled", "manhattan_enabled", "matcher_heading_enabled", "matcher_enabled",
                      "loop_closure_enabled", "real_hw_loop_closure", "slip_estimation_enabled", "turn_bias_enabled",
@@ -1784,9 +1868,14 @@ class SpatialManager:
             if self.bridge.bridge_type == "live_loona" and self.mode in ("learning_auto", "learning_guided"):
                 obs.picked_up = False
 
+            # Suppress mapping/loop-closure ONLY during backward linear escape (_escape_ticks > 0) so we never
+            # trigger an 8s rebuild while backing off a cliff, while keeping mapping_now=True when the post-backup
+            # escape turn finishes so all buffered mid-turn wall scans are replayed into the grid!
+            escaping_reverse = self._escape_ticks > 0
             mapping_now = (
                 self._mapping_active
                 and self._paused is None
+                and not escaping_reverse
                 and not self.slam.relocalizer.active
                 and not self.bridge.is_turning
             )
@@ -1952,12 +2041,12 @@ class SpatialManager:
                     f"Am recunoscut un loc deja văzut și am îndreptat harta (până la {cm:.0f} cm).",
                     f"I recognised a place I'd seen before and straightened the map (by up to {cm:.0f} cm).",
                 )
-                self.auto_segment_rooms()
+                self._schedule_auto_segment_rooms()
                 self._replan_current_route()
 
             # Periodically refresh room segmentation while learning (preserving user tags & merges!)
             if mapping_now and (len(self.slam.keyframes) - self._last_auto_seg_kfs) >= 12:
-                self.auto_segment_rooms()
+                self._schedule_auto_segment_rooms()
 
             if self.mode == "relocalizing":
                 self._step_relocalization(slam_res)

@@ -15,7 +15,7 @@ import math
 from typing import Dict, List, Optional, Set, Tuple
 
 from .models import NoGoZone, Pose2D
-from .occupancy_map import CELL_FREE, CELL_OCCUPIED, OccupancyMap2D, bresenham_2d
+from .occupancy_map import CELL_FREE, CELL_OCCUPIED, LO_FREE_THRESH, LO_OCC_THRESH, OccupancyMap2D, bresenham_2d
 
 
 class GlobalCostmap:
@@ -39,6 +39,8 @@ class GlobalCostmap:
         self.blocked: Set[Tuple[int, int]] = set()
         self.obs_dist: Dict[Tuple[int, int], int] = {}
         self._obs_dist_ch5: Dict[Tuple[int, int], int] = {}
+        self._penalty: Dict[Tuple[int, int], float] = {}
+        self._traversable: Optional[Set[Tuple[int, int]]] = None
         self._hard_seeds: Set[Tuple[int, int]] = set()
         self._despeckled_occ: Set[Tuple[int, int]] = set()
         self._build(no_go_zones or [])
@@ -100,8 +102,26 @@ class GlobalCostmap:
                             self.blocked.add(nb)
                         buckets[nd].append(nb)
 
+        denom = float(max(1, max_d5 - lethal_d5))
+        pen_lut = [
+            100.0 if d5 < lethal_d5 else 3.2 * ((max_d5 - d5) / denom) ** 2
+            for d5 in range(max_d5 + 1)
+        ]
+        self._penalty = {k: pen_lut[d5] for k, d5 in dist5.items()}
+        if not self.allow_unknown:
+            blocked = self.blocked
+            despeckled = self._despeckled_occ
+            # Exact algebraic equivalence to get_state() + _despeckled_occ for all log-odds values
+            self._traversable = {
+                k
+                for k, lo in self.grid.log_odds.items()
+                if k not in blocked and (lo <= LO_FREE_THRESH or (lo >= LO_OCC_THRESH and k not in despeckled))
+            }
+
     def is_traversable(self, gx: int, gy: int) -> bool:
         key = (gx, gy)
+        if self._traversable is not None:
+            return key in self._traversable
         if key in self.blocked:
             return False
         st = self.grid.get_state(gx, gy)
@@ -113,14 +133,7 @@ class GlobalCostmap:
         return self.allow_unknown
 
     def cell_penalty(self, gx: int, gy: int) -> float:
-        d5 = self._obs_dist_ch5.get((gx, gy))
-        if d5 is None:
-            return 0.0
-        if d5 < self._lethal_ch5:
-            return 100.0
-        # Smooth isotropic repulsive gradient encouraging doorway & hallway centering
-        frac = (self._soft_ch5 - d5) / max(1, (self._soft_ch5 - self._lethal_ch5))
-        return 3.2 * frac * frac
+        return self._penalty.get((gx, gy), 0.0)
 
     def snap_to_traversable(
         self, gx: int, gy: int, max_radius: int = 12
@@ -333,6 +346,92 @@ def dijkstra_cost_field(
     expansions = 0
     if max_expansions is None:
         max_expansions = 30000 + 2 * len(costmap.grid.free_cells)
+
+    trav = costmap._traversable
+    pen_get = costmap._penalty.get
+    g_get = g_score.get
+    heappop = heapq.heappop
+    heappush = heapq.heappush
+    diag_step = 1.41421356
+
+    if trav is not None:
+        while open_heap and expansions < max_expansions:
+            g_cur, cur = heappop(open_heap)
+            if cur in closed:
+                continue
+            closed.add(cur)
+            expansions += 1
+            cx, cy = cur
+
+            n_e = (cx + 1, cy)
+            n_w = (cx - 1, cy)
+            n_n = (cx, cy + 1)
+            n_s = (cx, cy - 1)
+            t_e = n_e in trav
+            t_w = n_w in trav
+            t_n = n_n in trav
+            t_s = n_s in trav
+
+            if t_e and n_e not in closed:
+                tg = g_cur + 1.0 + pen_get(n_e, 0.0)
+                if tg < g_get(n_e, 1e18):
+                    g_score[n_e] = tg
+                    came_from[n_e] = cur
+                    heappush(open_heap, (tg, n_e))
+            if t_w and n_w not in closed:
+                tg = g_cur + 1.0 + pen_get(n_w, 0.0)
+                if tg < g_get(n_w, 1e18):
+                    g_score[n_w] = tg
+                    came_from[n_w] = cur
+                    heappush(open_heap, (tg, n_w))
+            if t_n and n_n not in closed:
+                tg = g_cur + 1.0 + pen_get(n_n, 0.0)
+                if tg < g_get(n_n, 1e18):
+                    g_score[n_n] = tg
+                    came_from[n_n] = cur
+                    heappush(open_heap, (tg, n_n))
+            if t_s and n_s not in closed:
+                tg = g_cur + 1.0 + pen_get(n_s, 0.0)
+                if tg < g_get(n_s, 1e18):
+                    g_score[n_s] = tg
+                    came_from[n_s] = cur
+                    heappush(open_heap, (tg, n_s))
+
+            if t_e:
+                if t_n:
+                    nb = (cx + 1, cy + 1)
+                    if nb not in closed and nb in trav:
+                        tg = g_cur + diag_step + pen_get(nb, 0.0)
+                        if tg < g_get(nb, 1e18):
+                            g_score[nb] = tg
+                            came_from[nb] = cur
+                            heappush(open_heap, (tg, nb))
+                if t_s:
+                    nb = (cx + 1, cy - 1)
+                    if nb not in closed and nb in trav:
+                        tg = g_cur + diag_step + pen_get(nb, 0.0)
+                        if tg < g_get(nb, 1e18):
+                            g_score[nb] = tg
+                            came_from[nb] = cur
+                            heappush(open_heap, (tg, nb))
+            if t_w:
+                if t_n:
+                    nb = (cx - 1, cy + 1)
+                    if nb not in closed and nb in trav:
+                        tg = g_cur + diag_step + pen_get(nb, 0.0)
+                        if tg < g_get(nb, 1e18):
+                            g_score[nb] = tg
+                            came_from[nb] = cur
+                            heappush(open_heap, (tg, nb))
+                if t_s:
+                    nb = (cx - 1, cy - 1)
+                    if nb not in closed and nb in trav:
+                        tg = g_cur + diag_step + pen_get(nb, 0.0)
+                        if tg < g_get(nb, 1e18):
+                            g_score[nb] = tg
+                            came_from[nb] = cur
+                            heappush(open_heap, (tg, nb))
+        return g_score, came_from
 
     while open_heap and expansions < max_expansions:
         g_cur, cur = heapq.heappop(open_heap)

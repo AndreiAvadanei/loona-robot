@@ -77,6 +77,10 @@ public:
     // Immediate hardware safety preemption (stops wheels synchronously, aborts drive/turn, fires callback).
     void preempt(const std::string& reason, bool mark_cliff = false);
 
+    // True when an EDGE_CLIFF event must stop motion: always true for forward drive or turns, false when actively
+    // reversing away from the front cliff or still stationary right after a cliff preempt waiting for reverse drive.
+    bool should_preempt_on_cliff() const;
+
     // Shutdown worker thread cleanly (called during hald shutdown before hw->stop()).
     void stop();
 
@@ -190,6 +194,7 @@ private:
     int charge_type_ = 0;
     int posture_ = 0;
     bool cliff_active_ = false;
+    int64_t last_cliff_preempt_ms_ = 0;
     std::string preempt_reason_;
 };
 

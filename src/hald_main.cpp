@@ -3106,7 +3106,9 @@ int main(int argc, char** argv) {
             if (spatial_ctrl.is_active()) {
                 bool is_cliff = false;
                 if (const char* pre_reason = spatial_preempt_reason_for_event(static_cast<int32_t>(code), is_cliff)) {
-                    spatial_ctrl.preempt(pre_reason, is_cliff);
+                    if (!is_cliff || spatial_ctrl.should_preempt_on_cliff()) {
+                        spatial_ctrl.preempt(pre_reason, is_cliff);
+                    }
                 }
             }
             manual_safety_event(static_cast<int32_t>(code));
@@ -4247,7 +4249,9 @@ int main(int argc, char** argv) {
                             if (spatial_ctrl.is_active()) {
                                 bool is_cliff = false;
                                 if (const char* pre_reason = spatial_preempt_reason_for_event(qe.hw_ev.code, is_cliff)) {
-                                    spatial_ctrl.preempt(pre_reason, is_cliff);
+                                    if (!is_cliff || spatial_ctrl.should_preempt_on_cliff()) {
+                                        spatial_ctrl.preempt(pre_reason, is_cliff);
+                                    }
                                 }
                             }
                             if (qe.hw_ev.code == EventCode::KEY_POWER_TRIGGER) {

@@ -84,6 +84,23 @@ def _wide_kernel(radius: int, resolution: float) -> List[Tuple[int, int, float]]
     return k
 
 
+_FOOTPRINT_DISKS: Dict[int, Tuple[Tuple[int, int], ...]] = {}
+
+
+def _footprint_disk(fp_cells: int) -> Tuple[Tuple[int, int], ...]:
+    disk = _FOOTPRINT_DISKS.get(fp_cells)
+    if disk is None:
+        r2 = fp_cells * fp_cells
+        disk = tuple(
+            (dx, dy)
+            for dx in range(-fp_cells, fp_cells + 1)
+            for dy in range(-fp_cells, fp_cells + 1)
+            if dx * dx + dy * dy <= r2
+        )
+        _FOOTPRINT_DISKS[fp_cells] = disk
+    return disk
+
+
 def run_lengths(cells: Iterable[int]) -> List[int]:
     """``[value, count, value, count, ...]``"""
     rle: List[int] = []
@@ -119,6 +136,7 @@ class OccupancyMap2D:
         self.min_gy: int = 0
         self.max_gy: int = 0
         self._has_bounds: bool = False
+        self._batch_rebuild: bool = False
 
     def clear(self) -> None:
         self.log_odds.clear()
@@ -248,36 +266,130 @@ class OccupancyMap2D:
         self._wide_field_version = self._occ_version
         return wf
 
+    def begin_batch_rebuild(self) -> None:
+        """Defer neighbor likelihood-field updates while re-integrating hundreds of scans into an empty grid."""
+        self._batch_rebuild = True
+
+    def end_batch_rebuild(self) -> None:
+        """Finalize occ/free sets, 1-cell scan_field halo, and grid bounds in one clean pass after batch rebuild."""
+        if not self._batch_rebuild:
+            return
+        self._batch_rebuild = False
+        occ = self.occ_cells
+        free = self.free_cells
+        near = self._near_occ_count
+        sf = self.scan_field
+        occ.clear()
+        free.clear()
+        near.clear()
+        sf.clear()
+        self._wide_added.clear()
+        self._wide_removed.clear()
+        self._occ_version += 1
+        self._wide_field_version = -1
+
+        if not self.log_odds:
+            self.min_gx = self.max_gx = self.min_gy = self.max_gy = 0
+            self._has_bounds = False
+            return
+
+        min_x = min_y = 10**9
+        max_x = max_y = -(10**9)
+        for key, lo in self.log_odds.items():
+            gx, gy = key
+            if gx < min_x:
+                min_x = gx
+            if gx > max_x:
+                max_x = gx
+            if gy < min_y:
+                min_y = gy
+            if gy > max_y:
+                max_y = gy
+            if lo >= LO_OCC_THRESH:
+                occ.add(key)
+            elif lo <= LO_FREE_THRESH:
+                free.add(key)
+
+        self.min_gx, self.max_gx, self.min_gy, self.max_gy = min_x, max_x, min_y, max_y
+        self._has_bounds = True
+
+        for gx, gy in occ:
+            sf[(gx, gy)] = 1.0
+            for ox, oy in _NEIGHBORS_8:
+                nb = (gx + ox, gy + oy)
+                near[nb] = near.get(nb, 0) + 1
+        for nb in near:
+            if nb not in occ:
+                sf[nb] = 0.52
+        for key in free:
+            if key not in near:
+                sf[key] = -0.45
+
     def update_cell(self, gx: int, gy: int, delta_lo: float) -> None:
         key = (gx, gy)
-        prev = self.log_odds.get(key)
+        lo_map = self.log_odds
+        prev = lo_map.get(key)
         if prev is None:
-            old_st = CELL_UNKNOWN
             cur = delta_lo
-        else:
-            if prev >= LO_OCC_THRESH:
-                old_st = CELL_OCCUPIED
-            elif prev <= LO_FREE_THRESH:
-                old_st = CELL_FREE
-            else:
-                old_st = CELL_UNKNOWN
-            cur = prev + delta_lo
+            if cur < LO_MIN:
+                cur = LO_MIN
+            elif cur > LO_MAX:
+                cur = LO_MAX
+            lo_map[key] = cur
+            if self._batch_rebuild:
+                if cur <= LO_FREE_THRESH:
+                    self.occ_hits.pop(key, None)
+                return
+            if cur >= LO_OCC_THRESH:
+                self._apply_state_transition(gx, gy, CELL_UNKNOWN, CELL_OCCUPIED)
+            elif cur <= LO_FREE_THRESH:
+                self._apply_state_transition(gx, gy, CELL_UNKNOWN, CELL_FREE)
+            self._touch_bounds(gx, gy)
+            return
 
+        cur = prev + delta_lo
         if cur < LO_MIN:
             cur = LO_MIN
         elif cur > LO_MAX:
             cur = LO_MAX
-        self.log_odds[key] = cur
+        lo_map[key] = cur
 
-        if cur >= LO_OCC_THRESH:
-            new_st = CELL_OCCUPIED
-        elif cur <= LO_FREE_THRESH:
-            new_st = CELL_FREE
+        if self._batch_rebuild:
+            if prev >= LO_OCC_THRESH and cur < LO_OCC_THRESH:
+                self._see_through.pop(key, None)
+            if cur <= LO_FREE_THRESH and prev > LO_FREE_THRESH:
+                self.occ_hits.pop(key, None)
+            return
+
+        if not self._has_bounds:
+            self.min_gx = self.max_gx = gx
+            self.min_gy = self.max_gy = gy
+            self._has_bounds = True
         else:
-            new_st = CELL_UNKNOWN
-        if new_st != old_st:
-            self._apply_state_transition(gx, gy, old_st, new_st)
-        self._touch_bounds(gx, gy)
+            if gx < self.min_gx:
+                self.min_gx = gx
+            elif gx > self.max_gx:
+                self.max_gx = gx
+            if gy < self.min_gy:
+                self.min_gy = gy
+            elif gy > self.max_gy:
+                self.max_gy = gy
+
+        if prev >= LO_OCC_THRESH:
+            if cur >= LO_OCC_THRESH:
+                return
+            old_st = CELL_OCCUPIED
+        elif prev <= LO_FREE_THRESH:
+            if cur <= LO_FREE_THRESH:
+                return
+            old_st = CELL_FREE
+        else:
+            if LO_FREE_THRESH < cur < LO_OCC_THRESH:
+                return
+            old_st = CELL_UNKNOWN
+
+        new_st = CELL_OCCUPIED if cur >= LO_OCC_THRESH else (CELL_FREE if cur <= LO_FREE_THRESH else CELL_UNKNOWN)
+        self._apply_state_transition(gx, gy, old_st, new_st)
 
     def get_state(self, gx: int, gy: int) -> int:
         lo = self.log_odds.get((gx, gy))
@@ -314,17 +426,23 @@ class OccupancyMap2D:
         stamping a solid white wall while keeping hit/miss ratio favorable (>0.62 vs -0.32) so real
         walls survive pose jitter instead of eroding!
         """
-        cx_rob, cy_rob = self.world_to_grid(pose.x, pose.y)
+        px, py = pose.x, pose.y
+        c = math.cos(pose.theta)
+        s = math.sin(pose.theta)
+        inv = self.inv_res
+        flr = math.floor
+        cx_rob = int(flr(px * inv))
+        cy_rob = int(flr(py * inv))
+        upd = self.update_cell
         # Mark robot's own footprint as free
-        fp_cells = max(1, int(robot_footprint_clear_m * self.inv_res))
-        for dx in range(-fp_cells, fp_cells + 1):
-            for dy in range(-fp_cells, fp_cells + 1):
-                if dx * dx + dy * dy <= fp_cells * fp_cells:
-                    self.update_cell(cx_rob + dx, cy_rob + dy, LO_FREE * 1.2)
+        fp_cells = max(1, int(robot_footprint_clear_m * inv))
+        fp_lo = LO_FREE * 1.2
+        for dx, dy in _footprint_disk(fp_cells):
+            upd(cx_rob + dx, cy_rob + dy, fp_lo)
 
         if sensor_offset_m > 1e-4:
-            sx, sy = pose.transform_point_2d(sensor_offset_m, 0.0)
-            rx, ry = self.world_to_grid(sx, sy)
+            rx = int(flr((px + c * sensor_offset_m) * inv))
+            ry = int(flr((py + s * sensor_offset_m) * inv))
         else:
             rx, ry = cx_rob, cy_rob
 
@@ -334,22 +452,20 @@ class OccupancyMap2D:
         free_miss_cells: Set[Tuple[int, int]] = set()
 
         for lx, ly in obstacles_local:
-            wx, wy = pose.transform_point_2d(lx, ly)
-            gx, gy = self.world_to_grid(wx, wy)
+            gx = int(flr((px + c * lx - s * ly) * inv))
+            gy = int(flr((py + s * lx + c * ly) * inv))
             hit_cells.add((gx, gy))
             hit_guard.add((gx, gy))
             for ox, oy in _NEIGHBORS_8:
                 hit_guard.add((gx + ox, gy + oy))
             ray = bresenham_2d(rx, ry, gx, gy)
-            for cx, cy in ray[:-1]:
-                obs_miss_cells.add((cx, cy))
+            if len(ray) > 1:
+                obs_miss_cells.update(ray[:-1])
 
         for lx, ly in free_rays_local:
-            wx, wy = pose.transform_point_2d(lx, ly)
-            gx, gy = self.world_to_grid(wx, wy)
-            ray = bresenham_2d(rx, ry, gx, gy)
-            for cx, cy in ray:
-                free_miss_cells.add((cx, cy))
+            gx = int(flr((px + c * lx - s * ly) * inv))
+            gy = int(flr((py + s * lx + c * ly) * inv))
+            free_miss_cells.update(bresenham_2d(rx, ry, gx, gy))
 
         # Deduplicated free-space misses: skip hit endpoints & immediate 1-cell halo around hits,
         # and preserve strongly confirmed walls (>= 1.8) from BOTH obstacle-ray and free-ray grazing!

@@ -182,6 +182,30 @@ void test_deadman_and_preempt() {
     check(std::isfinite(s.ds_m) && !c.drive(std::nan(""), 0.0), "NaN is harmless");
 }
 
+void test_cliff_escape_not_repreempted() {
+    FaultyRobot hw;
+    std::atomic<int> calls{0};
+    SpatialMotionController c(hw, [&](const std::string&) { ++calls; });
+    check(c.acquire(30), "cliff escape acquire");
+    c.drive(0.22, 0.0, 1000);
+    check(c.should_preempt_on_cliff(), "forward drive preempts on cliff");
+    c.preempt("edge_cliff", true);
+    check(calls.load() == 1 && !c.is_active(), "cliff preempted forward motion");
+
+    // Re-acquire right after cliff pause: stationary hold (v == 0) must not immediately re-preempt
+    check(c.acquire(30), "re-acquire after cliff");
+    check(!c.should_preempt_on_cliff(), "stationary post-cliff grace does not re-preempt before reverse command");
+
+    // Active reverse escape (v < 0) away from front cliff must never be preempted by front cliff
+    check(c.drive(-0.16, 0.0, 1000), "reverse escape drive");
+    check(!c.should_preempt_on_cliff(), "reverse escape is not preempted by front cliff");
+
+    // Any renewed forward drive (v > 0) must immediately preempt on cliff again!
+    check(c.drive(0.15, 0.0, 1000), "forward drive after reverse");
+    check(c.should_preempt_on_cliff(), "forward drive immediately re-arms cliff preemption");
+    c.release();
+}
+
 void test_foreign_motion() {
     FaultyRobot hw;
     SpatialMotionController c(hw);
@@ -392,6 +416,7 @@ int main() {
     test_turn_and_yaw_faults();
     test_distance_survives_lost_replies();
     test_deadman_and_preempt();
+    test_cliff_escape_not_repreempted();
     test_foreign_motion();
     test_interlocks();
     test_carpet_breakaway_and_waist_retry();

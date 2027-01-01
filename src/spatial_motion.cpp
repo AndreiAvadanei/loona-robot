@@ -291,7 +291,10 @@ void SpatialMotionController::preempt(const std::string& reason, bool mark_cliff
             turn_done_ = true;
             turn_end_ms_ = now_ms();
         }
-        if (mark_cliff) cliff_active_ = true;
+        if (mark_cliff) {
+            cliff_active_ = true;
+            if (was) last_cliff_preempt_ms_ = now_ms();
+        }
         if (was) {
             preempt_reason_ = reason;
             fire_cb = true;
@@ -307,6 +310,30 @@ void SpatialMotionController::preempt(const std::string& reason, bool mark_cliff
         LOONA_LOGW("hald.spatial", "Safety/event preemption: reason=%s", reason.c_str());
         if (on_preempt_) on_preempt_(reason);
     }
+}
+
+bool SpatialMotionController::should_preempt_on_cliff() const {
+    if (!active_.load(std::memory_order_acquire)) return false;
+    const int64_t t_now = now_ms();
+    std::lock_guard<std::mutex> lk(mtx_);
+    if (!active_.load(std::memory_order_acquire)) return false;
+    const bool in_cliff_escape_window =
+        (last_cliff_preempt_ms_ > 0 && (t_now - last_cliff_preempt_ms_) <= 4500);
+    // An in-place turn right after backing away from a cliff has zero forward translation and rotates heading
+    // away from the edge; do not cut that escape turn short while the edge is still leaving the 45-deg ToF cone.
+    if (turn_active_) {
+        return !in_cliff_escape_window;
+    }
+    // Backing away (v < 0, no forward velocity) from a front-facing ToF cliff is the escape maneuver itself.
+    if (t_now <= drive_deadline_ms_ && cmd_v_mps_ < -0.01) {
+        return false;
+    }
+    // Right after re-acquiring from a cliff pause, alg 101 still sees the same edge while v == 0 before the
+    // reverse drive packet arrives; do not re-preempt stationary hold, only forward commands.
+    if (cmd_v_mps_ <= 0.0 && last_cliff_preempt_ms_ > 0 && (t_now - last_cliff_preempt_ms_) <= 2500) {
+        return false;
+    }
+    return true;
 }
 
 void SpatialMotionController::stop() {

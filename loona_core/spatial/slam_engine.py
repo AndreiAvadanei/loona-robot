@@ -2022,27 +2022,31 @@ class HomeSLAMEngine:
             self.voxels_3d.clear()
         else:
             self._move_voxels(old_kf_poses)
-        for kf in self.keyframes:
-            self.grid_2d.integrate_scan(
-                kf.pose,
-                kf.scan_2d,
-                kf.free_rays_2d,
-                occ_lo=self._occ_lo,
-                min_hits=self._min_hits,
-                sensor_offset_m=self._sensor_offset_m,
-            )
-            if old_kf_poses is None:
-                self.voxels_3d.integrate_points(kf.pose, kf.points_3d)
-            for (rx, ry, rth), s2d, fr2d in kf.sub_scans:
-                sp = kf.pose.compose(Pose2D(rx, ry, rth))
+        self.grid_2d.begin_batch_rebuild()
+        try:
+            for kf in self.keyframes:
                 self.grid_2d.integrate_scan(
-                    sp,
-                    s2d,
-                    fr2d,
+                    kf.pose,
+                    kf.scan_2d,
+                    kf.free_rays_2d,
                     occ_lo=self._occ_lo,
                     min_hits=self._min_hits,
                     sensor_offset_m=self._sensor_offset_m,
                 )
+                if old_kf_poses is None:
+                    self.voxels_3d.integrate_points(kf.pose, kf.points_3d)
+                for (rx, ry, rth), s2d, fr2d in kf.sub_scans:
+                    sp = kf.pose.compose(Pose2D(rx, ry, rth))
+                    self.grid_2d.integrate_scan(
+                        sp,
+                        s2d,
+                        fr2d,
+                        occ_lo=self._occ_lo,
+                        min_hits=self._min_hits,
+                        sensor_offset_m=self._sensor_offset_m,
+                    )
+        finally:
+            self.grid_2d.end_batch_rebuild()
 
     def _should_create_keyframe(self) -> bool:
         if self._last_kf_id is None or not self.keyframes:
