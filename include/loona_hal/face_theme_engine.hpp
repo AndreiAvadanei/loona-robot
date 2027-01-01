@@ -197,6 +197,11 @@ private:
     void process_yuv420p_core(int frame_h, int safe_y0, const EffectiveState& eff, double now_s);
     void snapshot_preview_from_work(int frame_h, int safe_y0);
 
+    struct EyeRunCtx;
+    template <FacePack Pack>
+    void process_eye_pixels(const EyeBlob& eye, bool is_right, float morph,
+                            const EffectiveState& eff, const EyeRunCtx& rc);
+
     mutable std::mutex cfg_mtx_;
     FaceThemeConfig cfg_;
     FaceRuntimeContext rt_ctx_;
@@ -243,9 +248,11 @@ private:
     float sdf_super_kitty_[kSdfN * kSdfN];
     float sdf_spider_[kSdfN * kSdfN];
 
-    // Palette LUT: 16 vertical bands x 256 luminance levels
+    // Palette LUT (SoA for cache-friendly L1 access): 16 vertical bands x 256 luminance levels
     static constexpr int kBands = 16;
-    YuvTriplet pal_lut_[kBands][256];
+    uint8_t pal_y_[kBands][256];
+    uint8_t pal_u_[kBands][256];
+    uint8_t pal_v_[kBands][256];
     FacePalette lut_built_pal_ = FacePalette::Original;
     float lut_built_gain_ = -1.0f;
     double lut_built_rainbow_t_ = -10.0;
