@@ -167,10 +167,22 @@ public:
         return t;
     }
 
+    // True when current local time falls inside the configured Do Not Disturb window (start != end)
+    bool in_not_disturb_time() const;
+
     // True when dock auto-drive-out is enabled, outside DND, and battery_pct meets the threshold
     bool should_wake_for_dock_full(int battery_pct) const {
         return low_batt_cfg_.is_auto_drive_out &&
                battery_pct >= low_batt_cfg_.auto_exit_charge_max_battery &&
+               !in_not_disturb_time();
+    }
+
+    // True when TH1520 voice wake during CHARGE_FG is allowed to leave the dock
+    // (requires dock charging, hello-drive-out enabled, battery >= threshold, and outside DND)
+    bool should_wake_for_charge_voice(int charge_type, int battery_pct) const {
+        return charge_type == 2 &&
+               low_batt_cfg_.is_hello_auto_drive_out &&
+               battery_pct >= low_batt_cfg_.hello_exit_charge_max_battery &&
                !in_not_disturb_time();
     }
 
@@ -237,7 +249,6 @@ private:
                                     const std::vector<uint8_t>& param,
                                     int64_t now_ms,
                                     bool is_old_mode);
-    bool in_not_disturb_time() const;
     bool try_charge_fg_auto_drive_out(int64_t now_ms);
     bool is_fishing_timing_open(int64_t now_ms) const;
     bool enter_role_mode(uint32_t mode_id, const std::vector<uint8_t>& param, int64_t now_ms);

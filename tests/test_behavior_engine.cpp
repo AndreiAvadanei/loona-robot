@@ -843,11 +843,20 @@ void test_real_material_db_and_lifecycle(const std::string& db_path) {
           "VC_AROUSAL blocked at 50% (<70% hello_exit_charge_max_battery)");
     // Regression W5: Do-Not-Disturb window (21:00..09:00) blocks VC_AROUSAL hello drive-out at 22:30!
     eng.set_local_sec_of_day(22 * 3600 + 30 * 60);
+    check(eng.in_not_disturb_time() &&
+              !eng.should_wake_for_charge_voice(2, 85) &&
+              !eng.should_wake_for_charge_voice(1, 85),
+          "should_wake_for_charge_voice suppresses TH1520 wake during DND (22:30) and on USB");
     check(eng.handle_inner_event(EventCode::INNER_BATTERY_CHANGED, {85, 0}, t + 10500) &&
               !eng.handle_response_event(EventCode::VC_AROUSAL, {}, t + 10550) &&
               eng.snapshot().mode_id == ModeId::CHARGE_FG,
           "CHARGE_FG Do-Not-Disturb (22:30) blocks VC_AROUSAL auto-drive-out (W5)");
     eng.set_local_sec_of_day(12 * 3600); // noon -> allowed!
+    check(!eng.in_not_disturb_time() &&
+              eng.should_wake_for_charge_voice(2, 85) &&
+              !eng.should_wake_for_charge_voice(2, 50) &&
+              !eng.should_wake_for_charge_voice(1, 85),
+          "should_wake_for_charge_voice allows dock voice wake at noon >= threshold, blocks USB/low batt");
     check(eng.handle_response_event(EventCode::VC_AROUSAL, {}, t + 10600) &&
               eng.snapshot().mode_id == ModeId::GROUND,
           "INNER_BATTERY_CHANGED (85%) at noon enables VC_AROUSAL hello auto-drive-out -> Ground (H1+W5)");

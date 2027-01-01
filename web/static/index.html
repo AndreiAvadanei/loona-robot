@@ -2119,9 +2119,17 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
             <div><div class="set-label">Leaves the dock when full</div><div class="set-hint">Drives off the charger on her own</div></div>
             <label class="switch"><input id="autoDriveOutToggle" type="checkbox" aria-label="Leaves the dock when the battery is full" onchange="saveBatteryCfg()"><span class="switch-sl"></span></label>
           </div>
-          <div class="grid-2" style="padding:4px 0 14px">
+          <div class="grid-2" style="padding:4px 0 12px">
             <label><div class="field-l">“Hello” limit (%)</div><input id="helloExitBattPct" type="number" inputmode="numeric" min="1" max="100" value="30" class="w-full"></label>
             <label><div class="field-l">Full limit (%)</div><input id="autoExitBattPct" type="number" inputmode="numeric" min="20" max="100" value="95" class="w-full"></label>
+          </div>
+          <div class="set-row" style="border-top:1px solid var(--line)">
+            <div><div class="set-label">Do not disturb</div><div class="set-hint">Stays on the charger at night</div></div>
+            <label class="switch"><input id="dndToggle" type="checkbox" aria-label="Do not disturb" onchange="toggleDndInputs();saveBatteryCfg()"><span class="switch-sl"></span></label>
+          </div>
+          <div id="dndTimesRow" class="grid-2" style="padding:4px 0 14px">
+            <label><div class="field-l">From</div><input id="dndStart" type="time" value="21:00" class="w-full"></label>
+            <label><div class="field-l">Until</div><input id="dndEnd" type="time" value="09:00" class="w-full"></label>
           </div>
           <button class="btn primary w-full" onclick="saveBatteryCfg()">Save</button>
         </div>
@@ -2677,6 +2685,10 @@ const RO = {
 "Leaves the dock when the battery is full": "Coboară când bateria e plină",
 "“Hello” limit (%)": "Prag „Hello” (%)",
 "Full limit (%)": "Prag plină (%)",
+"Do not disturb": "Nu deranja",
+"Stays on the charger at night": "Rămâne pe încărcător noaptea",
+"From": "De la",
+"Until": "Până la",
 "Advanced and diagnostics": "Avansat și diagnostic",
 "AI engine": "Motor AI",
 "Chat through": "Chat prin",
@@ -4121,7 +4133,7 @@ function renderState(st) {
   }
   const lbcWrap = h.low_battery_config;
   const lbc = (lbcWrap && lbcWrap.config) ? lbcWrap.config : lbcWrap;
-  if (lbc && typeof lbc === 'object' && !['chgBattPct', 'chgMins', 'helloExitBattPct', 'autoExitBattPct'].some(isMine)) {
+  if (lbc && typeof lbc === 'object' && !['chgBattPct', 'chgMins', 'helloExitBattPct', 'autoExitBattPct', 'dndStart', 'dndEnd'].some(isMine)) {
     if (lbc.is_auto_recharge != null) setChk('autoChgToggle', lbc.is_auto_recharge);
     if (lbc.recharge_battery != null) document.getElementById('chgBattPct').value = lbc.recharge_battery;
     if (lbc.recharge_minutes != null) document.getElementById('chgMins').value = lbc.recharge_minutes;
@@ -4129,6 +4141,17 @@ function renderState(st) {
     if (lbc.is_auto_drive_out != null) setChk('autoDriveOutToggle', lbc.is_auto_drive_out);
     if (lbc.hello_exit_charge_max_battery != null) document.getElementById('helloExitBattPct').value = lbc.hello_exit_charge_max_battery;
     if (lbc.auto_exit_charge_max_battery != null) document.getElementById('autoExitBattPct').value = lbc.auto_exit_charge_max_battery;
+    if (lbc.not_disturb_start_time != null && lbc.not_disturb_end_time != null) {
+      const dndS = Number(lbc.not_disturb_start_time) || 0;
+      const dndE = Number(lbc.not_disturb_end_time) || 0;
+      const dndOn = dndS !== dndE;
+      setChk('dndToggle', dndOn);
+      if (dndOn) {
+        document.getElementById('dndStart').value = secToHHMM(dndS);
+        document.getElementById('dndEnd').value = secToHHMM(dndE);
+      }
+      toggleDndInputs();
+    }
   }
 
   // Live-Switchable TTS (ElevenLabs Cloud vs Supertonic 3 Local)
@@ -5895,9 +5918,36 @@ async function doDelFace(idx) {
   await apiPost('/api/faces/delete', { uid: String(f.index) }, T('Profile deleted'));
   loadFaces();
 }
+function secToHHMM(sec) {
+  const s = Math.max(0, Math.min(86399, Math.floor(Number(sec) || 0)));
+  const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+function hhmmToSec(val, fallback) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(val || '').trim());
+  if (!m) return fallback;
+  const h = Math.max(0, Math.min(23, +m[1]));
+  const mi = Math.max(0, Math.min(59, +m[2]));
+  return h * 3600 + mi * 60;
+}
+function toggleDndInputs() {
+  const elT = document.getElementById('dndToggle');
+  const on = !!(elT && elT.checked);
+  const row = document.getElementById('dndTimesRow');
+  if (row) row.style.opacity = on ? '1' : '0.45';
+  ['dndStart', 'dndEnd'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !on; });
+}
 async function saveBatteryCfg() {
   const helloPct = Math.max(1, Math.min(100, +document.getElementById('helloExitBattPct').value || 1));
   const autoPct = Math.max(1, Math.min(100, +document.getElementById('autoExitBattPct').value || 95));
+  const dndOn = !!document.getElementById('dndToggle').checked;
+  let dndStart = 0, dndEnd = 0;
+  if (dndOn) {
+    dndStart = hhmmToSec(document.getElementById('dndStart').value, 75600);
+    dndEnd = hhmmToSec(document.getElementById('dndEnd').value, 32400);
+    if (dndStart === dndEnd) dndEnd = (dndStart + 3600) % 86400;
+  }
   await apiPost('/api/settings', {
     low_battery_config: {
       is_auto_recharge: document.getElementById('autoChgToggle').checked,
@@ -5907,6 +5957,8 @@ async function saveBatteryCfg() {
       hello_exit_charge_max_battery: helloPct,
       is_auto_drive_out: document.getElementById('autoDriveOutToggle').checked,
       auto_exit_charge_max_battery: autoPct,
+      not_disturb_start_time: dndStart,
+      not_disturb_end_time: dndEnd,
     }
   }, T('Battery settings saved'));
   refreshState();

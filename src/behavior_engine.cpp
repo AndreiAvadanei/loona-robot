@@ -1502,10 +1502,7 @@ bool BehaviorEngine::handle_response_event_once(int32_t event_code,
         }
         if (event_code == EventCode::VC_AROUSAL &&
             charge_fg_is_base_ &&
-            charge_type_ == 2 &&
-            low_batt_cfg_.is_hello_auto_drive_out &&
-            battery_pct_ >= low_batt_cfg_.hello_exit_charge_max_battery &&
-            !in_not_disturb_time()) {
+            should_wake_for_charge_voice(charge_type_, battery_pct_)) {
             ++events_handled_;
             auto s6 = db_.get_states_by_type(ModeId::GROUND, 6);
             return switch_mode(ModeId::GROUND, s6.empty() ? std::vector<uint8_t>{} : make_u32_le(s6[0]), now_ms);

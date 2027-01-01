@@ -922,6 +922,7 @@ bool RealHardwareBackend::set_pick_fall_detection(bool enable) {
 bool RealHardwareBackend::unlock_waist_motor() { return mcu_.unlock_waist_motor(15); }
 
 bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
+    std::lock_guard<std::mutex> op_lk(th1520_op_mtx_);
     std::vector<Th1520WakePhrase> active_phrases;
     {
         std::lock_guard<std::mutex> lk(state_mtx_);
@@ -937,9 +938,38 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
     if (!th1520_asr_inited_.load(std::memory_order_acquire)) {
         asr_ok = th1520_.set_asr(250);
     }
-    bool ok = fullspeed ? th1520_.set_fullspeed(250) : th1520_.set_oneway(250);
+    bool ok = false;
+    bool wp_ok = false;
     size_t applied_phrases = 0;
-    bool wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 250);
+
+    if (fullspeed) {
+        // Waking from oneway or Suspend-to-RAM: retry fullspeed briefly so DSP settles, then push SetWorkParam.
+        for (int attempt = 0; attempt < 3; ++attempt) {
+            if (th1520_.set_fullspeed(300)) { ok = true; break; }
+            std::this_thread::sleep_for(std::chrono::milliseconds(60));
+        }
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            if (th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300)) {
+                wp_ok = true;
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        }
+    } else {
+        // TH1520 stops answering SetWorkParam (0x0134) once inside low-power oneway mode!
+        // Apply the stricter sleep/charge threshold BEFORE entering oneway; if already in oneway,
+        // briefly wake to fullspeed so SetWorkParam takes effect, then re-enter oneway.
+        wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300);
+        if (!wp_ok) {
+            (void)th1520_.set_fullspeed(300);
+            std::this_thread::sleep_for(std::chrono::milliseconds(40));
+            wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300);
+        }
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            if (th1520_.set_oneway(300)) { ok = true; break; }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
+    }
     if (wp_ok) {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_kws_phrases = applied_phrases;
@@ -959,6 +989,7 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
 bool RealHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
                                                   float thresh,
                                                   size_t* out_applied) {
+    std::lock_guard<std::mutex> op_lk(th1520_op_mtx_);
     if (out_applied) *out_applied = 0;
     std::vector<Th1520WakePhrase> sanitized;
     sanitized.reserve(phrases.size());
@@ -968,10 +999,12 @@ bool RealHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePh
         }
     }
     float eff_thresh = kTh1520ThreshFullspeed;
+    bool want_fullspeed = true;
     std::vector<Th1520WakePhrase> active_phrases;
     {
         std::lock_guard<std::mutex> lk(state_mtx_);
         custom_wake_phrases_ = sanitized;
+        want_fullspeed = state_.th1520_fullspeed;
         if (thresh > 0.0f && std::isfinite(thresh)) {
             eff_thresh = std::max(0.35f, std::min(0.98f, thresh));
             state_.th1520_thresh = eff_thresh;
@@ -990,8 +1023,33 @@ bool RealHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePh
                    active_phrases.size());
         return false;
     }
+    bool pulsed_fullspeed = false;
+    if (!want_fullspeed) {
+        // TH1520 ignores SetWorkParam while in oneway mode: briefly switch to fullspeed, push phrases, then return.
+        if (th1520_.set_fullspeed(300)) {
+            pulsed_fullspeed = true;
+            std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        }
+    }
     size_t applied_phrases = 0;
-    const bool wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 250);
+    bool wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 300);
+    if (!wp_ok && want_fullspeed) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 300);
+    }
+    if (!want_fullspeed || pulsed_fullspeed) {
+        bool still_oneway = false;
+        {
+            std::lock_guard<std::mutex> lk(state_mtx_);
+            still_oneway = !state_.th1520_fullspeed;
+        }
+        if (still_oneway) {
+            for (int attempt = 0; attempt < 2; ++attempt) {
+                if (th1520_.set_oneway(300)) break;
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+        }
+    }
     if (wp_ok) {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_kws_phrases = applied_phrases;

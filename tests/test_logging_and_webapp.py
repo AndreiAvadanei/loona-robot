@@ -827,6 +827,8 @@ def test_webapp_e2e() -> None:
                             "hello_exit_charge_max_battery": 35,
                             "is_auto_drive_out": True,
                             "auto_exit_charge_max_battery": 95,
+                            "not_disturb_start_time": 75600,
+                            "not_disturb_end_time": 32400,
                         }
                     },
                 )
@@ -848,8 +850,10 @@ def test_webapp_e2e() -> None:
                     and lbc_after.get("hello_exit_charge_max_battery") == 35
                     and lbc_after.get("is_auto_drive_out") == 1
                     and lbc_after.get("auto_exit_charge_max_battery") == 95
-                    and all(k in html_b for k in (b"tts-local-f1", b"btnTtsBench", b"helloDriveOutToggle", b"autoDriveOutToggle")),
-                    "Live-switchable Supertonic 3 TTS (/api/tts/*) & charger dock-exit settings round-trip work end-to-end",
+                    and lbc_after.get("not_disturb_start_time") == 75600
+                    and lbc_after.get("not_disturb_end_time") == 32400
+                    and all(k in html_b for k in (b"tts-local-f1", b"btnTtsBench", b"helloDriveOutToggle", b"autoDriveOutToggle", b"dndToggle", b"dndStart", b"dndEnd")),
+                    "Live-switchable Supertonic 3 TTS (/api/tts/*) & charger dock-exit / DND settings round-trip work end-to-end",
                 )
             finally:
                 webapp.stop()

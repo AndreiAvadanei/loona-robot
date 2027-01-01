@@ -353,6 +353,7 @@ private:
     std::thread tts_feeder_thread_;
 
     std::mutex play_lifecycle_mtx_; // serializes stop_playback / play_material_async (no thread overwrite!)
+    std::mutex th1520_op_mtx_;      // serializes multi-step fullspeed/oneway + SetWorkParam sequences
     std::mutex play_mtx_;
     StopSignal play_stop_sig_;
     std::atomic<bool> play_stop_{false};
