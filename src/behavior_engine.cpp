@@ -1456,6 +1456,10 @@ bool BehaviorEngine::handle_response_event_once(int32_t event_code,
             return switch_mode(ModeId::WAKEUP, {3}, now_ms);
         }
         if (event_code == EventCode::VC_AROUSAL) {
+            if (in_not_disturb_time()) {
+                ++events_dropped_;
+                return false;
+            }
             ++events_handled_;
             return switch_mode(ModeId::WAKEUP, {4}, now_ms);
         }

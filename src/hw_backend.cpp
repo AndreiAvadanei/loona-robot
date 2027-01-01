@@ -904,6 +904,7 @@ void RealHardwareBackend::restore_after_deep_sleep(bool keep_low_power) {
         set_cpu_governor("ondemand");
         set_bpu_power(true);
         low_power_mode_.store(false, std::memory_order_release);
+        th1520_asr_inited_.store(false, std::memory_order_release);
         if (cfg_.enable_display) {
             set_panel_standby(false);
         }
@@ -924,52 +925,81 @@ bool RealHardwareBackend::unlock_waist_motor() { return mcu_.unlock_waist_motor(
 bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
     std::lock_guard<std::mutex> op_lk(th1520_op_mtx_);
     std::vector<Th1520WakePhrase> active_phrases;
+    const float eff_thresh = fullspeed ? thresh : std::max(thresh, kTh1520ThreshOneway);
     {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_fullspeed = fullspeed;
-        state_.th1520_thresh = thresh;
+        state_.th1520_thresh = eff_thresh;
         active_phrases = custom_wake_phrases_;
     }
     if (active_phrases.empty()) {
         active_phrases = th1520_default_wake_phrases();
     }
-    if (!th1520_.is_open()) return false;
-    bool asr_ok = true;
-    if (!th1520_asr_inited_.load(std::memory_order_acquire)) {
-        asr_ok = th1520_.set_asr(250);
+    // In low-power oneway sleep/charge mode, never let negative per-phrase offsets weaken the 0.85 floor.
+    if (!fullspeed) {
+        for (auto& p : active_phrases) {
+            if (p.thresh_offset < 0.0f) p.thresh_offset = 0.0f;
+        }
     }
+    if (!th1520_.is_open()) return false;
+
+    auto apply_once = [&](bool& out_asr, bool& out_mode, bool& out_wp, size_t& out_phrases) {
+        out_asr = true;
+        if (!th1520_asr_inited_.load(std::memory_order_acquire)) {
+            out_asr = th1520_.set_asr(250);
+        }
+        out_mode = false;
+        out_wp = false;
+        out_phrases = 0;
+        if (fullspeed) {
+            for (int attempt = 0; attempt < 2; ++attempt) {
+                if (th1520_.set_fullspeed(300)) { out_mode = true; break; }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+            for (int attempt = 0; attempt < 2; ++attempt) {
+                if (th1520_.set_work_param_phrases(eff_thresh, active_phrases, &out_phrases, 300)) {
+                    out_wp = true;
+                    break;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(40));
+            }
+        } else {
+            // TH1520 stops answering SetWorkParam (0x0134) once inside low-power oneway mode!
+            // Program the strict sleep/charge threshold BEFORE entering oneway; if already in oneway,
+            // briefly wake to fullspeed so SetWorkParam takes effect, then re-enter oneway.
+            out_wp = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &out_phrases, 300);
+            if (!out_wp) {
+                (void)th1520_.set_fullspeed(300);
+                std::this_thread::sleep_for(std::chrono::milliseconds(40));
+                out_wp = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &out_phrases, 300);
+            }
+            for (int attempt = 0; attempt < 2; ++attempt) {
+                if (th1520_.set_oneway(300)) { out_mode = true; break; }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+        }
+    };
+
+    bool asr_ok = true;
     bool ok = false;
     bool wp_ok = false;
     size_t applied_phrases = 0;
+    apply_once(asr_ok, ok, wp_ok, applied_phrases);
 
-    if (fullspeed) {
-        // Waking from oneway or Suspend-to-RAM: retry fullspeed briefly so DSP settles, then push SetWorkParam.
-        for (int attempt = 0; attempt < 3; ++attempt) {
-            if (th1520_.set_fullspeed(300)) { ok = true; break; }
-            std::this_thread::sleep_for(std::chrono::milliseconds(60));
-        }
-        for (int attempt = 0; attempt < 2; ++attempt) {
-            if (th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300)) {
-                wp_ok = true;
-                break;
-            }
-            std::this_thread::sleep_for(std::chrono::milliseconds(40));
-        }
-    } else {
-        // TH1520 stops answering SetWorkParam (0x0134) once inside low-power oneway mode!
-        // Apply the stricter sleep/charge threshold BEFORE entering oneway; if already in oneway,
-        // briefly wake to fullspeed so SetWorkParam takes effect, then re-enter oneway.
-        wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300);
-        if (!wp_ok) {
-            (void)th1520_.set_fullspeed(300);
-            std::this_thread::sleep_for(std::chrono::milliseconds(40));
-            wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 300);
-        }
-        for (int attempt = 0; attempt < 2; ++attempt) {
-            if (th1520_.set_oneway(300)) { ok = true; break; }
-            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    // After kernel Suspend-to-RAM (rtcwake -m mem), X3M /dev/ttyS3 can go unresponsive until reopened!
+    if (!ok && !wp_ok && cfg_.enable_th1520 && !cfg_.th1520_dev.empty()) {
+        LOONA_LOGW("hald.th1520", "TH1520 unresponsive on %s; reopening UART after suspend/mode change",
+                   cfg_.th1520_dev.c_str());
+        th1520_.close();
+        th1520_asr_inited_.store(false, std::memory_order_release);
+        std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        if (th1520_.open(cfg_.th1520_dev, 115200)) {
+            (void)start_th1520_rx();
+            (void)th1520_.connect(250);
+            apply_once(asr_ok, ok, wp_ok, applied_phrases);
         }
     }
+
     if (wp_ok) {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_kws_phrases = applied_phrases;
@@ -977,10 +1007,10 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
     if (asr_ok && ok && wp_ok) {
         th1520_asr_inited_.store(true, std::memory_order_release);
         LOONA_LOGI("hald.th1520", "set_th1520_mode(%s, %.2f) ok (phrases=%zu)",
-                   fullspeed ? "full" : "oneway", static_cast<double>(thresh), applied_phrases);
+                   fullspeed ? "full" : "oneway", static_cast<double>(eff_thresh), applied_phrases);
     } else {
         LOONA_LOGW("hald.th1520", "set_th1520_mode(%s, %.2f) partial failure: asr=%d mode=%d wp=%d phrases=%zu",
-                   fullspeed ? "full" : "oneway", static_cast<double>(thresh),
+                   fullspeed ? "full" : "oneway", static_cast<double>(eff_thresh),
                    asr_ok ? 1 : 0, ok ? 1 : 0, wp_ok ? 1 : 0, applied_phrases);
     }
     return asr_ok && ok && wp_ok;
@@ -1018,36 +1048,59 @@ bool RealHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePh
     if (active_phrases.empty()) {
         active_phrases = th1520_default_wake_phrases();
     }
+    if (!want_fullspeed) {
+        eff_thresh = std::max(eff_thresh, kTh1520ThreshOneway);
+        for (auto& p : active_phrases) {
+            if (p.thresh_offset < 0.0f) p.thresh_offset = 0.0f;
+        }
+    }
     if (!th1520_.is_open()) {
         LOONA_LOGW("hald.th1520", "set_th1520_wake_phrases stored %zu phrases while UART closed",
                    active_phrases.size());
         return false;
     }
-    bool pulsed_fullspeed = false;
-    if (!want_fullspeed) {
-        // TH1520 ignores SetWorkParam while in oneway mode: briefly switch to fullspeed, push phrases, then return.
-        if (th1520_.set_fullspeed(300)) {
-            pulsed_fullspeed = true;
-            std::this_thread::sleep_for(std::chrono::milliseconds(40));
-        }
-    }
-    size_t applied_phrases = 0;
-    bool wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 300);
-    if (!wp_ok && want_fullspeed) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(40));
-        wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 300);
-    }
-    if (!want_fullspeed || pulsed_fullspeed) {
-        bool still_oneway = false;
-        {
-            std::lock_guard<std::mutex> lk(state_mtx_);
-            still_oneway = !state_.th1520_fullspeed;
-        }
-        if (still_oneway) {
-            for (int attempt = 0; attempt < 2; ++attempt) {
-                if (th1520_.set_oneway(300)) break;
-                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    auto push_phrases = [&](size_t& out_count) -> bool {
+        bool pulsed_full = false;
+        if (!want_fullspeed) {
+            if (th1520_.set_fullspeed(300)) {
+                pulsed_full = true;
+                std::this_thread::sleep_for(std::chrono::milliseconds(40));
             }
+        }
+        bool ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &out_count, 300);
+        if (!ok && want_fullspeed) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(40));
+            ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &out_count, 300);
+        }
+        if (!want_fullspeed || pulsed_full) {
+            bool still_oneway = false;
+            {
+                std::lock_guard<std::mutex> lk(state_mtx_);
+                still_oneway = !state_.th1520_fullspeed;
+            }
+            if (still_oneway) {
+                for (int attempt = 0; attempt < 2; ++attempt) {
+                    if (th1520_.set_oneway(300)) break;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+                }
+            }
+        }
+        return ok;
+    };
+
+    size_t applied_phrases = 0;
+    bool wp_ok = push_phrases(applied_phrases);
+    if (!wp_ok && cfg_.enable_th1520 && !cfg_.th1520_dev.empty()) {
+        LOONA_LOGW("hald.th1520", "set_th1520_wake_phrases unresponsive on %s; reopening UART",
+                   cfg_.th1520_dev.c_str());
+        th1520_.close();
+        th1520_asr_inited_.store(false, std::memory_order_release);
+        std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        if (th1520_.open(cfg_.th1520_dev, 115200)) {
+            (void)start_th1520_rx();
+            (void)th1520_.connect(250);
+            (void)th1520_.set_asr(300);
+            wp_ok = push_phrases(applied_phrases);
         }
     }
     if (wp_ok) {

@@ -46,7 +46,7 @@ enum class Th1520Cmd : uint16_t {
 
 constexpr const char* kDefaultKwsPhonemes = "hh ah l ow l uw n ah"; // "Hello Loona" (stock single phrase)
 constexpr float kTh1520ThreshFullspeed    = 0.60f;
-constexpr float kTh1520ThreshOneway       = 0.78f;
+constexpr float kTh1520ThreshOneway       = 0.85f;
 constexpr float kTh1520ThreshRecord       = 0.945f;
 
 struct Th1520WakePhrase {

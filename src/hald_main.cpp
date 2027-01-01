@@ -1511,6 +1511,7 @@ int main(int argc, char** argv) {
                         std::function<bool()> is_session_busy_fn,
                         std::function<bool(int)> should_wake_dock_full_fn,
                         std::function<bool(int, int)> should_wake_charge_voice_fn,
+                        std::function<bool()> in_not_disturb_fn,
                         std::function<void(int32_t, bool, std::vector<uint8_t>)> inject_ev_fn)
             : hw_(hw),
               ipc_(ipc),
@@ -1523,6 +1524,7 @@ int main(int argc, char** argv) {
               is_session_busy_fn_(std::move(is_session_busy_fn)),
               should_wake_dock_full_fn_(std::move(should_wake_dock_full_fn)),
               should_wake_charge_voice_fn_(std::move(should_wake_charge_voice_fn)),
+              in_not_disturb_fn_(std::move(in_not_disturb_fn)),
               inject_ev_fn_(std::move(inject_ev_fn)),
               thr_(&DeepSleepWorker::loop, this) {}
         ~DeepSleepWorker() { stop(); }
@@ -1817,29 +1819,37 @@ int main(int argc, char** argv) {
                         hw_.set_sensor_poll_paused(true);
                         continue;
                     }
-                    if (wsrc == 4 && in_charge) {
-                        // TH1520 KWS wake while charging: only wake display/MCU/camera/perception if
-                        // dock voice-exit is actually allowed right now (outside DND, dock-charged,
-                        // hello-drive-out enabled, and battery >= threshold). Otherwise stay dark and sleep.
-                        int cur_ct = 0;
-                        int cur_batt = -1;
-                        if (hw_.is_mock()) {
-                            const auto ss = hw_.sensor_state();
-                            cur_ct = ss.charge_type;
-                            cur_batt = ss.battery_calibrated_pct;
-                        } else {
-                            const auto snap = read_sysfs_snapshot();
-                            cur_ct = snap.charge_type;
-                            cur_batt = snap.battery_calibrated_pct;
-                        }
-                        if (cur_ct == 0) {
-                            final_wake_src = 7; // unplugged during suspend -> END_LINE
-                            break;
-                        }
-                        if (!should_wake_charge_voice_fn_(cur_ct, cur_batt)) {
+                    if (wsrc == 4) {
+                        if (in_charge) {
+                            // TH1520 KWS wake while charging: only wake display/MCU/camera/perception if
+                            // dock voice-exit is actually allowed right now (outside DND, dock-charged,
+                            // hello-drive-out enabled, and battery >= threshold). Otherwise stay dark and sleep.
+                            int cur_ct = 0;
+                            int cur_batt = -1;
+                            if (hw_.is_mock()) {
+                                const auto ss = hw_.sensor_state();
+                                cur_ct = ss.charge_type;
+                                cur_batt = ss.battery_calibrated_pct;
+                            } else {
+                                const auto snap = read_sysfs_snapshot();
+                                cur_ct = snap.charge_type;
+                                cur_batt = snap.battery_calibrated_pct;
+                            }
+                            if (cur_ct == 0) {
+                                final_wake_src = 7; // unplugged during suspend -> END_LINE
+                                break;
+                            }
+                            if (!should_wake_charge_voice_fn_(cur_ct, cur_batt)) {
+                                LOONA_LOGI("hald.sleep",
+                                           "CHARGE_FG TH1520 wake suppressed (DND/config; ct=%d batt=%d%%) -> re-entering Suspend-to-RAM",
+                                           cur_ct, cur_batt);
+                                continue;
+                            }
+                        } else if (in_not_disturb_fn_()) {
+                            // SLEEP mode during Do Not Disturb: suppress TH1520 KWS wake completely
+                            // (physical PowerKey, Touch, USB/Dock, and WebApp/SSH still wake normally).
                             LOONA_LOGI("hald.sleep",
-                                       "CHARGE_FG TH1520 wake suppressed (DND/config; ct=%d batt=%d%%) -> re-entering Suspend-to-RAM",
-                                       cur_ct, cur_batt);
+                                       "SLEEP TH1520 wake suppressed (Do Not Disturb) -> re-entering Suspend-to-RAM");
                             continue;
                         }
                     }
@@ -1958,6 +1968,7 @@ int main(int argc, char** argv) {
         std::function<bool()> is_session_busy_fn_;
         std::function<bool(int)> should_wake_dock_full_fn_;
         std::function<bool(int, int)> should_wake_charge_voice_fn_;
+        std::function<bool()> in_not_disturb_fn_;
         std::function<void(int32_t, bool, std::vector<uint8_t>)> inject_ev_fn_;
         std::mutex mtx_;
         std::condition_variable cv_;
@@ -1985,6 +1996,10 @@ int main(int argc, char** argv) {
         [&](int charge_type, int batt_pct) -> bool {
             std::lock_guard<std::mutex> lk(eng_mtx);
             return engine.should_wake_for_charge_voice(charge_type, batt_pct);
+        },
+        [&]() -> bool {
+            std::lock_guard<std::mutex> lk(eng_mtx);
+            return engine.in_not_disturb_time();
         },
         [&](int32_t code, bool is_inner, std::vector<uint8_t> param) {
             QueuedEvent qe;

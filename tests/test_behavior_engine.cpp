@@ -878,6 +878,12 @@ void test_real_material_db_and_lifecycle(const std::string& db_path) {
     eng.handle_response_event(EventCode::END_LINE, {}, t + 10700);
     check(eng.snapshot().charge_type == 0, "Unplug dock in Ground clears charge_type_ to 0");
     check(eng.switch_mode(ModeId::SLEEP, {}, t + 10800), "Enter Sleep cleanly after END_LINE");
+    // SLEEP during Do-Not-Disturb (23:30) drops VC_AROUSAL (voice wake), while PowerKey still wakes!
+    eng.set_local_sec_of_day(23 * 3600 + 30 * 60);
+    check(!eng.handle_response_event(EventCode::VC_AROUSAL, {}, t + 10850) &&
+              eng.snapshot().mode_id == ModeId::SLEEP,
+          "SLEEP Do-Not-Disturb (23:30) suppresses VC_AROUSAL voice wake");
+    eng.set_local_sec_of_day(12 * 3600);
     saw_th1520_full = false;
     check(eng.handle_response_event(EventCode::KEY_POWER_TRIGGER, {0, 0, 0, 0}, t + 11000) &&
               eng.snapshot().mode_id == ModeId::GROUND && saw_th1520_full,
