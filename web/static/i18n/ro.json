@@ -1398,5 +1398,20 @@
   "M4 — Male, dynamic": "M4 — Masculină, dinamică",
   "M5 — Male, storyteller": "M5 — Masculină, povestitor",
   "Normal": "Normal",
-  "Text": "Text"
+  "Text": "Text",
+  "Parrot mode": "Mod papagal",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona te ascultă și repetă ce spui cu o voce amuzantă, pițigăiată. Funcționează și offline.",
+  "Start parrot mode": "Pornește modul papagal",
+  "Stop parrot mode": "Oprește modul papagal",
+  "Parrot voice options": "Opțiuni voce papagal",
+  "Funny voice": "Voce amuzantă",
+  "Squeaky, high-pitched": "Pițigăiată, subțire",
+  "Helium, super high": "Heliu, foarte subțire",
+  "Cartoon, playful": "Desene animate, jucăușă",
+  "Cheeky parrot": "Papagal năzdrăvan",
+  "Repeating": "Repetă",
+  "Say something and Loona will repeat it!": "Spune ceva și Loona va repeta după tine!",
+  "Parrot mode is on!": "Modul papagal a pornit!",
+  "Parrot mode is off": "Modul papagal s-a oprit",
+  "Repeated: {n}": "Repetate: {n}"
 }

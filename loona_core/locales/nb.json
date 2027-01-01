@@ -1513,7 +1513,9 @@
     "photo_word": "\\b(bilde|foto)\\b",
     "see_word": "\\b(ser|se|kikk|beskriv)\\b",
     "live_start": "\\b(start live|live modus|live samtale|la oss snakke live)\\b",
-    "live_stop": "\\b(stopp live|avslutt live|lukk live)\\b"
+    "live_stop": "\\b(stopp live|avslutt live|lukk live)\\b",
+    "parrot_start": "^(?:papegoye)$|\\b(?:(?:start|sla pa) papegoyemodus|papegoyemodus|vaer en papegoye|herm etter meg|gjenta etter meg)\\b",
+    "parrot_stop": "\\b(?:(?:stopp|sla av|avslutt) papegoyemodus|slutt a herme)\\b"
   },
   "wmo": {
     "Clear": "klart vær",
@@ -1593,7 +1595,9 @@
     "charging_state": "lader",
     "battery_state": "på batteri",
     "unknown_room": "et ukjent område",
-    "time_full": "Klokka er {hhmm}, {weekday} {day}. {month}."
+    "time_full": "Klokka er {hhmm}, {weekday} {day}. {month}.",
+    "parrot_started": "Papegøyemodus er på! Si noe, så hermer jeg etter deg!",
+    "parrot_stopped": "Papegøyemodus er av!"
   },
   "spatial": {
     "room_aliases": {

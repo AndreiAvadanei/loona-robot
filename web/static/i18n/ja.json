@@ -1373,5 +1373,20 @@
   "M4 — Male, dynamic": "M4 — 男性・ダイナミック",
   "M5 — Male, storyteller": "M5 — 男性・語り部",
   "Normal": "ふつう",
-  "Text": "テキスト"
+  "Text": "テキスト",
+  "Parrot mode": "オウムモード",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "話しかけると、Loonaがかわいい高い声でマネして返事します。オフラインでも使えます。",
+  "Start parrot mode": "オウムモードを開始",
+  "Stop parrot mode": "オウムモードを終了",
+  "Parrot voice options": "オウム音声の設定",
+  "Funny voice": "おもしろボイス",
+  "Squeaky, high-pitched": "甲高いキュート声",
+  "Helium, super high": "ヘリウム・超高音",
+  "Cartoon, playful": "アニメ風・元気",
+  "Cheeky parrot": "おしゃべりオウム",
+  "Repeating": "マネしています",
+  "Say something and Loona will repeat it!": "何か話しかけるとLoonaがマネするよ！",
+  "Parrot mode is on!": "オウムモードをオンにしました！",
+  "Parrot mode is off": "オウムモードをオフにしました",
+  "Repeated: {n}": "マネした回数：{n}"
 }

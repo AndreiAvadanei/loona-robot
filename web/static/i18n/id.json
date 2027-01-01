@@ -1373,5 +1373,20 @@
   "M4 — Male, dynamic": "M4 — Laki-laki, dinamis",
   "M5 — Male, storyteller": "M5 — Laki-laki, pendongeng",
   "Normal": "Normal",
-  "Text": "Teks"
+  "Text": "Teks",
+  "Parrot mode": "Mode beo",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona mendengarkan dan mengulangi ucapanmu dengan suara cempreng yang lucu. Bisa juga offline.",
+  "Start parrot mode": "Mulai mode beo",
+  "Stop parrot mode": "Hentikan mode beo",
+  "Parrot voice options": "Opsi suara beo",
+  "Funny voice": "Suara lucu",
+  "Squeaky, high-pitched": "Cempreng, melengking",
+  "Helium, super high": "Helium, super tinggi",
+  "Cartoon, playful": "Kartun, ceria",
+  "Cheeky parrot": "Beo usil",
+  "Repeating": "Mengulangi",
+  "Say something and Loona will repeat it!": "Ucapkan sesuatu dan Loona akan mengulanginya!",
+  "Parrot mode is on!": "Mode beo aktif!",
+  "Parrot mode is off": "Mode beo mati",
+  "Repeated: {n}": "Diulangi: {n}"
 }

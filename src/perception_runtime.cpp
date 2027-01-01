@@ -3096,9 +3096,14 @@ bool RealPerceptionBackend::prepare_suspend(bool suspend, bool keep_camera_sleep
     std::lock_guard<std::mutex> op_lk(impl_->alg_op_mtx);
     if (!impl_->running.load(std::memory_order_acquire)) return false;
     if (suspend == impl_->suspended) {
-        if (!suspend && !keep_camera_sleep && impl_->camera_hw_off) {
-            impl_->camera_sleeping.store(false, std::memory_order_release);
-            power_up_camera_locked();
+        if (!suspend && !keep_camera_sleep) {
+            if (impl_->camera_hw_off || impl_->camera_sleeping.load(std::memory_order_acquire)) {
+                impl_->camera_sleeping.store(false, std::memory_order_release);
+                power_up_camera_locked();
+            }
+            if (impl_->nav_ready && impl_->tof_sleeping.exchange(false, std::memory_order_acq_rel) && impl_->nav_wake_tof) {
+                try { impl_->nav_wake_tof(impl_->nav_storage); } catch (...) {}
+            }
         }
         return true;
     }

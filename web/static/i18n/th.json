@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — ชาย กระฉับกระเฉง",
   "M5 — Male, storyteller": "M5 — ชาย นักเล่านิทาน",
   "Normal": "ปกติ",
-  "Text": "ข้อความ"
+  "Text": "ข้อความ",
+  "Parrot mode": "โหมดนกแก้ว",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona จะฟังและพูดตามด้วยเสียงแหลมตลกๆ สำหรับเด็ก ใช้งานแบบออฟไลน์ได้ด้วย",
+  "Start parrot mode": "เริ่มโหมดนกแก้ว",
+  "Stop parrot mode": "หยุดโหมดนกแก้ว",
+  "Parrot voice options": "ตัวเลือกเสียงนกแก้ว",
+  "Funny voice": "เสียงตลก",
+  "Squeaky, high-pitched": "เสียงแหลมจี๊ด",
+  "Helium, super high": "ฮีเลียม สูงพิเศษ",
+  "Cartoon, playful": "การ์ตูน สดใส",
+  "Cheeky parrot": "นกแก้วจอมซน",
+  "Repeating": "กำลังพูดตาม",
+  "Say something and Loona will repeat it!": "พูดอะไรก็ได้ แล้ว Loona จะพูดตาม!",
+  "Parrot mode is on!": "เปิดโหมดนกแก้วแล้ว!",
+  "Parrot mode is off": "ปิดโหมดนกแก้วแล้ว",
+  "Repeated: {n}": "พูดตามแล้ว: {n}"
 }

@@ -1437,5 +1437,20 @@
   "M4 — Male, dynamic": "M4 — ذكوري، ديناميكي",
   "M5 — Male, storyteller": "M5 — ذكوري، راوي قصص",
   "Normal": "عادي",
-  "Text": "نص"
+  "Text": "نص",
+  "Parrot mode": "وضع الببغاء",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "تستمع Loona وتكرر ما تقوله بصوت مضحك ورفيع للأطفال. يعمل دون إنترنت أيضاً.",
+  "Start parrot mode": "تشغيل وضع الببغاء",
+  "Stop parrot mode": "إيقاف وضع الببغاء",
+  "Parrot voice options": "خيارات صوت الببغاء",
+  "Funny voice": "صوت مضحك",
+  "Squeaky, high-pitched": "رفيع وحاد",
+  "Helium, super high": "هيليوم، عالٍ جداً",
+  "Cartoon, playful": "كرتوني مرح",
+  "Cheeky parrot": "ببغاء مشاغب",
+  "Repeating": "يكرر الآن",
+  "Say something and Loona will repeat it!": "قل شيئاً وستكرره Loona وراءك!",
+  "Parrot mode is on!": "تم تشغيل وضع الببغاء!",
+  "Parrot mode is off": "تم إيقاف وضع الببغاء",
+  "Repeated: {n}": "مرات التكرار: {n}"
 }

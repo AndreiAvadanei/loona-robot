@@ -38,7 +38,11 @@ UNIVERSAL_WAKE_PHRASES: List[Dict[str, Any]] = [
 LANGUAGE_WAKE_PHRASES: Dict[str, List[Dict[str, Any]]] = {
     "ro": [
         {"label": "Bună Loona", "phonemes": "b uw n ah l uw n ah", "thresh_offset": -0.05, "major": 1},
+        {"label": "Bună Luna (RO)", "phonemes": "b uw n ah l uw n aa", "thresh_offset": -0.05, "major": 1},
+        {"label": "Buna Luna (open)", "phonemes": "b uw n aa l uw n aa", "thresh_offset": -0.05, "major": 1},
+        {"label": "Bună Luna (short)", "phonemes": "b uh n ah l uw n aa", "thresh_offset": -0.05, "major": 1},
         {"label": "Salut Loona", "phonemes": "s aa l uw t l uw n ah", "thresh_offset": -0.05, "major": 1},
+        {"label": "Salut Luna (RO)", "phonemes": "s aa l uw t l uw n aa", "thresh_offset": -0.05, "major": 1},
         {"label": "Salut Loona (soft)", "phonemes": "s ah l uw t l uw n ah", "thresh_offset": -0.05, "major": 1},
     ],
     "en": [

@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Férfi, dinamikus",
   "M5 — Male, storyteller": "M5 — Férfi, mesemondó",
   "Normal": "Normál",
-  "Text": "Szöveg"
+  "Text": "Szöveg",
+  "Parrot mode": "Papagáj mód",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona figyel és vicces, vékony hangon megismétli, amit mondasz. Offline is működik.",
+  "Start parrot mode": "Papagáj mód indítása",
+  "Stop parrot mode": "Papagáj mód leállítása",
+  "Parrot voice options": "Papagáj hang beállításai",
+  "Funny voice": "Vicces hang",
+  "Squeaky, high-pitched": "Vékony, magas",
+  "Helium, super high": "Hélium, szuper magas",
+  "Cartoon, playful": "Rajzfilm, játékos",
+  "Cheeky parrot": "Pajkos papagáj",
+  "Repeating": "Ismétel",
+  "Say something and Loona will repeat it!": "Mondj valamit és Loona megismétli!",
+  "Parrot mode is on!": "Papagáj mód bekapcsolva!",
+  "Parrot mode is off": "Papagáj mód kikapcsolva",
+  "Repeated: {n}": "Megismételve: {n}"
 }

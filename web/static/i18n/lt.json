@@ -1411,5 +1411,20 @@
   "M4 — Male, dynamic": "M4 — Vyriškas, dinamiškas",
   "M5 — Male, storyteller": "M5 — Vyriškas, pasakotojo",
   "Normal": "Įprastas",
-  "Text": "Tekstas"
+  "Text": "Tekstas",
+  "Parrot mode": "Papūgos režimas",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona klausosi ir kartoja tavo žodžius juokingu plonu balsu. Veikia ir be interneto.",
+  "Start parrot mode": "Įjungti papūgos režimą",
+  "Stop parrot mode": "Išjungti papūgos režimą",
+  "Parrot voice options": "Papūgos balso parinktys",
+  "Funny voice": "Juokingas balsas",
+  "Squeaky, high-pitched": "Plonas, aukštas",
+  "Helium, super high": "Helis, labai aukštas",
+  "Cartoon, playful": "Animacinis, žaismingas",
+  "Cheeky parrot": "Išdykusi papūga",
+  "Repeating": "Kartoja",
+  "Say something and Loona will repeat it!": "Pasakyk ką nors ir Loona pakartos!",
+  "Parrot mode is on!": "Papūgos režimas įjungtas!",
+  "Parrot mode is off": "Papūgos režimas išjungtas",
+  "Repeated: {n}": "Pakartota: {n}"
 }

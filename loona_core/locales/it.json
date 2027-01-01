@@ -1538,7 +1538,9 @@
     "photo_word": "\\b(foto|fotografia)\\b",
     "see_word": "\\b(vedi|guarda|descrivi)\\b",
     "live_start": "\\b(avvia la modalita live|avvia modalita live|entra in modalita live|modalita live|conversazione live|parliamo dal vivo|chat vocale live)\\b",
-    "live_stop": "\\b(ferma la modalita live|ferma modalita live|esci dalla modalita live|chiudi la modalita live|fine live)\\b"
+    "live_stop": "\\b(ferma la modalita live|ferma modalita live|esci dalla modalita live|chiudi la modalita live|fine live)\\b",
+    "parrot_start": "^(?:pappagallo)$|\\b(?:(?:attiva|avvia|accendi) (?:la )?modalita pappagallo|modalita pappagallo|fai il pappagallo|ripeti dopo di me|imitami)\\b",
+    "parrot_stop": "\\b(?:(?:ferma|disattiva|spegni|esci dalla) modalita pappagallo|basta pappagallo|smetti di ripetere)\\b"
   },
   "wmo": {
     "Clear": "sereno",
@@ -1618,7 +1620,9 @@
     "charging_state": "in carica",
     "battery_state": "a batteria",
     "unknown_room": "una zona sconosciuta",
-    "time_full": "Sono le {hhmm}, {weekday} {day} {month}."
+    "time_full": "Sono le {hhmm}, {weekday} {day} {month}.",
+    "parrot_started": "Modalità pappagallo attiva! Di' qualcosa e lo ripeterò!",
+    "parrot_stopped": "Modalità pappagallo spenta!"
   },
   "spatial": {
     "room_aliases": {

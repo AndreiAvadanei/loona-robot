@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Nam, sôi nổi",
   "M5 — Male, storyteller": "M5 — Nam, kể chuyện",
   "Normal": "Bình thường",
-  "Text": "Văn bản"
+  "Text": "Văn bản",
+  "Parrot mode": "Chế độ vẹt",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona lắng nghe và nhại lại lời bạn bằng giọng cao vui nhộn. Dùng được cả khi ngoại tuyến.",
+  "Start parrot mode": "Bật chế độ vẹt",
+  "Stop parrot mode": "Tắt chế độ vẹt",
+  "Parrot voice options": "Tùy chọn giọng vẹt",
+  "Funny voice": "Giọng vui nhộn",
+  "Squeaky, high-pitched": "Cao, líu lo",
+  "Helium, super high": "Heli, siêu cao",
+  "Cartoon, playful": "Hoạt hình, tinh nghịch",
+  "Cheeky parrot": "Chú vẹt láu lỉnh",
+  "Repeating": "Đang nhại lại",
+  "Say something and Loona will repeat it!": "Hãy nói gì đó để Loona nhại lại nhé!",
+  "Parrot mode is on!": "Chế độ vẹt đã bật!",
+  "Parrot mode is off": "Chế độ vẹt đã tắt",
+  "Repeated: {n}": "Đã lặp lại: {n}"
 }

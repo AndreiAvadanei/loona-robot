@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Mann, dynamisk",
   "M5 — Male, storyteller": "M5 — Mann, historieforteller",
   "Normal": "Normal",
-  "Text": "Tekst"
+  "Text": "Tekst",
+  "Parrot mode": "Papegøyemodus",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona lytter og hermer etter det du sier med en morsom, pipete stemme. Fungerer også uten nett.",
+  "Start parrot mode": "Start papegøyemodus",
+  "Stop parrot mode": "Stopp papegøyemodus",
+  "Parrot voice options": "Valg for papegøyestemme",
+  "Funny voice": "Morsom stemme",
+  "Squeaky, high-pitched": "Pipete, lys",
+  "Helium, super high": "Helium, superlys",
+  "Cartoon, playful": "Tegnefilm, leken",
+  "Cheeky parrot": "Frekk papegøye",
+  "Repeating": "Hermer",
+  "Say something and Loona will repeat it!": "Si noe, så hermer Loona etter deg!",
+  "Parrot mode is on!": "Papegøyemodus er på!",
+  "Parrot mode is off": "Papegøyemodus er av",
+  "Repeated: {n}": "Gjentatt: {n}"
 }

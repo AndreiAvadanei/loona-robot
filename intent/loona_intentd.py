@@ -14,6 +14,7 @@ import argparse
 import base64
 import contextlib
 import datetime
+import io
 import json
 import math
 import os
@@ -26,6 +27,7 @@ import struct
 import sys
 import threading
 import time
+import wave
 import xml.sax.saxutils as xml_sax
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
@@ -64,6 +66,7 @@ from intent.intent_mapper import (  # noqa: E402
     fold_ro,
 )
 from intent.native_live_voice import NativeLiveVoiceService, build_chime_pcm16  # noqa: E402
+from intent.parrot_mode import NativeParrotService, transform_squeaky_voice  # noqa: E402
 from intent.stt_tinyasr import TinyASRLocalSTT, TinyASRModelManager, TinyLIDDetector  # noqa: E402
 from intent.native_music_dance import NativeMusicDanceController  # noqa: E402
 from intent.proactive_loop import (  # noqa: E402
@@ -168,6 +171,9 @@ _OFFLINE_OFF_RE = re.compile(
 )
 _MACRO_STOP_RE = re.compile(
     r"\b(?:opreste|stop|anuleaza|cancel)\s+(?:coregrafia|sceneta|macro(?:ul)?|rutina|choreography|routine)\b"
+)
+_PARROT_DIRECT_STOP_RE = re.compile(
+    r"^(?:gata|stop|opreste|opreste\s+te|ajunge|destul|inchide|iesi|pa|bye|done|enough|quit|exit)(?:\s+loona)?$"
 )
 
 
@@ -832,6 +838,19 @@ class LoonaIntentDaemon:
             log_cb=self._on_sub_log,
         )
 
+        # Native 100%-Local Parrot / Papagal Mode (squeaky high-pitched kids' repeat voice)
+        self._parrot = NativeParrotService(
+            cfg=self._cfg,
+            hald=self._hald,
+            mock_mode=self.mock_providers,
+            on_start_preempt=self._on_parrot_start_preempt,
+            stop_phrase_checker=self._check_parrot_stop_phrase,
+            on_voice_stop=self._on_parrot_voice_stop,
+            log_cb=self._on_sub_log,
+            rms_thresh=(450 if self.mock_providers else max(650, self.capture_rms_thresh)),
+            echo_tail_ms=(0 if self.mock_providers else 480),
+        )
+
         # Native Full-Stack 2D/3D SLAM & Autonomous Room Navigation (single owner!)
         sp_dir = (
             pathlib.Path(spatial_state_dir)
@@ -976,10 +995,71 @@ class LoonaIntentDaemon:
                 self._live_voice.stop(reason=f"spatial:{reason}", play_chime=False)
         except Exception:
             pass
+        try:
+            if self._parrot.is_active:
+                self._parrot.stop(reason=f"spatial:{reason}", play_chime=False)
+        except Exception:
+            pass
+
+    def _on_parrot_start_preempt(self, reason: str) -> None:
+        """Stop exclusive audio/motion modes before Parrot Mode claims the mic & speaker."""
+        try:
+            if self._macro_runner.is_running:
+                self._macro_runner.stop(reason=reason)
+        except Exception:
+            pass
+        try:
+            self._stop_spatial_if_active(release_control=True, reason=reason)
+        except Exception:
+            pass
+        try:
+            if self._music.is_active():
+                self._music.stop(reason=reason)
+        except Exception:
+            pass
+        try:
+            if self._live_voice.is_active:
+                self._live_voice.stop(reason=reason, play_chime=False)
+        except Exception:
+            pass
+
+    def _check_parrot_stop_phrase(self, pcm16: bytes, sr: int) -> bool:
+        """Hands-free offline stop-word check during Parrot Mode (runs ONLY if TinyASR is already loaded)."""
+        loc = self._local_stt
+        if loc is None or not loc.status().get("loaded"):
+            return False
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(max(8000, int(sr)))
+            wf.writeframes(pcm16)
+        txt, _ = loc.transcribe("audio/wav", buf.getvalue())
+        folded = fold_ro(txt or "")
+        if not folded:
+            return False
+        if _PARROT_DIRECT_STOP_RE.match(folded):
+            self._logger.info("intentd.parrot", f"Matched direct stop word: {txt!r}")
+            return True
+        if self._mapper.map_intent(txt, "").kind == "local_parrot_stop":
+            self._logger.info("intentd.parrot", f"Matched parrot_stop phrase: {txt!r}")
+            return True
+        return False
+
+    def _on_parrot_voice_stop(self) -> None:
+        msg = self._tmsg(
+            "parrot_stopped",
+            ro="Am oprit modul papagal!",
+            en="Parrot mode is off!",
+        )
+        try:
+            self.speak_text(msg, allow_barge_in=True)
+        except Exception:
+            pass
 
     def _spatial_may_resume(self) -> bool:
         """After a short interruption mapping goes on by itself, unless the robot is talking."""
-        return not (self._session_active or self._live_voice.is_active)
+        return not (self._session_active or self._live_voice.is_active or self._parrot.is_active)
 
     def _stop_spatial_if_active(self, *, release_control: bool = False, reason: str = "") -> None:
         try:
@@ -2268,7 +2348,7 @@ class LoonaIntentDaemon:
     # ── Mode 700 (EAR_ABNORMAL) Vocal Guidance & IPC Visual Gestures ─────────
 
     def _speak_ear_hint_async(self, inner_code: int = 0, payload: str = "") -> None:
-        if self._live_voice.is_active:
+        if self._live_voice.is_active or self._parrot.is_active:
             return
         now = time.monotonic()
         if (now - self._ear_hint_last_ts) < 10.0:
@@ -2422,6 +2502,11 @@ class LoonaIntentDaemon:
         except Exception:
             pass
         try:
+            if self._parrot.is_active:
+                self._parrot.stop(reason="daemon_stop", play_chime=False)
+        except Exception:
+            pass
+        try:
             self._music.stop(reason="daemon_stop")
             self._set_gesture_pin(False)
         except Exception:
@@ -2507,6 +2592,12 @@ class LoonaIntentDaemon:
             if self._live_voice.is_active:
                 self._logger.info("intentd.voice", "Ignoring classic KWS while Native Live Voice is active")
                 return
+            if self._parrot.is_active:
+                self._logger.info("intentd.voice", "Stopping Parrot Mode on KWS wakeup to listen for voice command")
+                try:
+                    self._parrot.stop(reason="kws_wakeup", play_chime=False)
+                except Exception:
+                    pass
             if self._music.is_active():
                 self._music.duck_for_voice(12.0, reason="kws_wakeup")
             with self._session_lock:
@@ -2551,6 +2642,14 @@ class LoonaIntentDaemon:
             if new_mode == MODE_VOICE:
                 if self._live_voice.is_active:
                     return
+                if self._parrot.is_active:
+                    with self._session_lock:
+                        if now < self._internal_voice_jump_until:
+                            return
+                    try:
+                        self._parrot.stop(reason="mode_voice", play_chime=False)
+                    except Exception:
+                        pass
                 if self._music.is_active():
                     self._music.duck_for_voice(12.0, reason="mode_voice")
                 with self._session_lock:
@@ -2561,13 +2660,20 @@ class LoonaIntentDaemon:
                     self._last_wake_mono = now
                 self._spawn_voice_session(trigger="mode_voice")
             elif new_mode in _PREEMPT_MODES:
-                if new_mode == MODE_LAN_CONTROL and self._macro_runner.is_running:
-                    return  # a choreography holds her still between its steps
+                if new_mode == MODE_LAN_CONTROL and (self._macro_runner.is_running or self._parrot.is_starting_or_active):
+                    return  # choreography or parrot mode holds her quietly in LAN_CONTROL
                 if self._macro_runner.is_running:
                     threading.Thread(
                         target=self._macro_runner.stop,
                         kwargs={"reason": f"preempt_mode_{new_mode}"},
                         name="intent-macro-preempt",
+                        daemon=True,
+                    ).start()
+                if self._parrot.is_active:
+                    threading.Thread(
+                        target=self._parrot.stop,
+                        kwargs={"reason": f"preempt_mode_{new_mode}", "play_chime": False},
+                        name="intent-parrot-preempt",
                         daemon=True,
                     ).start()
                 # Abort any active voice/GPT/object session on genuine preemption/safety/sleep/charge modes!
@@ -2588,6 +2694,13 @@ class LoonaIntentDaemon:
             if gkey is not None and self._handle_music_visual_gesture(gkey):
                 return
             if code in _BARGE_IN_SENSOR_CODES:
+                if code != EV_PAT_HEAD and self._parrot.is_active:
+                    threading.Thread(
+                        target=self._parrot.stop,
+                        kwargs={"reason": f"sensor_{code}", "play_chime": False},
+                        name="intent-parrot-sensor-stop",
+                        daemon=True,
+                    ).start()
                 if self._macro_runner.is_running:
                     threading.Thread(
                         target=self._macro_runner.stop,
@@ -3759,6 +3872,8 @@ class LoonaIntentDaemon:
                 result = {"ok": False, "action_kind": "local_live_start", "err": "offline_mode_active", "reply": msg, "stay_in_gpt": False}
             else:
                 try:
+                    if self._parrot.is_active:
+                        self._parrot.stop(reason="live_start", play_chime=False)
                     self.unload_idle_models(reason="live_voice_start")
                     lv = self._live_voice.start()
                     result = {"ok": True, "action_kind": "local_live_start", "intent": "LiveStart", "live": lv.get("live"), "stay_in_gpt": False}
@@ -3770,6 +3885,73 @@ class LoonaIntentDaemon:
         elif action.kind == "local_live_stop":
             lv = self._live_voice.stop(reason="voice")
             result = {"ok": True, "action_kind": "local_live_stop", "intent": "LiveStop", "live": lv.get("live"), "stay_in_gpt": False}
+        elif action.kind == "local_parrot_start":
+            self._exit_voice_or_gpt_cleanly(in_gpt=in_gpt_mode)
+            req_style = action.params.get("style")
+            eff_style = str(req_style or self._parrot.style or "squeaky")
+            msg = self._tmsg(
+                "parrot_started",
+                ro="Mod papagal activat! Spune ceva și repet! Când vrei să mă opresc, spune gata sau oprește papagalul.",
+                en="Parrot mode is on! Say something and I'll repeat it! Say stop whenever you're done.",
+            )
+            intro_pcm: Optional[bytes] = None
+            if speak_confirm:
+                try:
+                    clean_intro, _ = clean_for_speech(msg)
+                    raw_pcm, _meta = self._synthesize(clean_intro)
+                    if raw_pcm:
+                        intro_pcm = transform_squeaky_voice(raw_pcm, sample_rate=16000, style=eff_style) or None
+                except Exception:
+                    intro_pcm = None
+            try:
+                pr = self._parrot.start(style=req_style, play_chime=(intro_pcm is None), intro_pcm=intro_pcm)
+                with self._stats_lock:
+                    self._stats["local_shortcuts_exec"] += 1
+                    self._stats["last_reply"] = msg
+                result = {
+                    "ok": True,
+                    "action_kind": "local_parrot_start",
+                    "intent": "ParrotStart",
+                    "reply": msg,
+                    "parrot": pr.get("parrot"),
+                    "stay_in_gpt": False,
+                }
+            except Exception as exc:
+                err_msg = self._tx(
+                    f"Nu am putut porni modul papagal: {exc}",
+                    f"I couldn't start parrot mode: {exc}",
+                )
+                if speak_confirm:
+                    self.speak_text(err_msg, allow_barge_in=True)
+                result = {
+                    "ok": False,
+                    "action_kind": "local_parrot_start",
+                    "intent": "ParrotStart",
+                    "err": str(exc),
+                    "reply": err_msg,
+                    "stay_in_gpt": False,
+                }
+        elif action.kind == "local_parrot_stop":
+            pr = self._parrot.stop(reason="voice", play_chime=False)
+            msg = self._tmsg(
+                "parrot_stopped",
+                ro="Am oprit modul papagal!",
+                en="Parrot mode is off!",
+            )
+            tts_res = self.speak_text(msg, allow_barge_in=True) if speak_confirm else None
+            self._exit_voice_or_gpt_cleanly(in_gpt=in_gpt_mode)
+            with self._stats_lock:
+                self._stats["local_shortcuts_exec"] += 1
+                self._stats["last_reply"] = msg
+            result = {
+                "ok": True,
+                "action_kind": "local_parrot_stop",
+                "intent": "ParrotStop",
+                "reply": msg,
+                "parrot": pr.get("parrot"),
+                "tts": tts_res,
+                "stay_in_gpt": False,
+            }
         elif action.kind.startswith("local_"):
             result = self._handle_local_shortcut(action, speak_confirm=speak_confirm)
         elif action.kind == "native_voice_event":
@@ -3911,6 +4093,7 @@ class LoonaIntentDaemon:
             if (
                 self._session_active
                 or self._live_voice.is_active
+                or self._parrot.is_active
                 or self._music.is_active()
                 or self._macro_runner.is_running
                 or self._spatial.mode != "idle"
@@ -4238,6 +4421,7 @@ class LoonaIntentDaemon:
             busy = bool(
                 self._session_active
                 or self._live_voice.is_active
+                or self._parrot.is_active
                 or self._music.is_active()
                 or self._spatial.mode != "idle"
             )
@@ -4281,6 +4465,7 @@ class LoonaIntentDaemon:
             still_busy = bool(
                 self._session_active
                 or self._live_voice.is_active
+                or self._parrot.is_active
                 or self._music.is_active()
                 or self._spatial.mode != "idle"
             )
@@ -4340,7 +4525,7 @@ class LoonaIntentDaemon:
         while not self._stop_ev.wait(timeout=tick):
             try:
                 cur_m = bool(self._music.is_active())
-                cur_l = bool(self._live_voice.is_active)
+                cur_l = bool(self._live_voice.is_active or self._parrot.is_active)
                 reconnects = self._hald.state_snapshot().reconnects  # a restarted loona-hald has forgotten both
                 if cur_m != last_theme_music or cur_l != last_theme_live or reconnects != last_reconnects:
                     try:
@@ -4510,6 +4695,7 @@ class LoonaIntentDaemon:
                     "tts": self.get_tts_status(),
                     "music": self._music.status(),
                     "live": self._live_voice.status(),
+                    "parrot": self._parrot.status(),
                     "macros": self._macro_runner.status(),
                     "spatial": self._spatial_compact_status(),
                     "stats": st_copy,
@@ -4683,6 +4869,8 @@ class LoonaIntentDaemon:
                 self._pending_rewake = False
                 self._session_cancel.set()
                 self._hald.wake_waiters()
+                if self._parrot.is_active:
+                    self._parrot.stop(reason="cancel", play_chime=False)
                 self._macro_runner.stop(reason="cancel", stay=bool(req.get("stay", False)))
                 self._stop_spatial_if_active(release_control=False, reason="cancel")
                 try:
@@ -4760,6 +4948,55 @@ class LoonaIntentDaemon:
                 mid = str(req.get("model_id") or "").strip()
                 if not mid:
                     return {"id": req_id, "ok": False, "err": "missing_model_id"}
+                want_async = bool(req.get("async", False))
+                mgr = (
+                    getattr(self._local_stt, "manager", None)
+                    if self._local_stt is not None
+                    else None
+                ) or self._stt_model_mgr
+                if want_async and mgr is not None:
+                    try:
+                        entry = mgr._catalog_entry(mid)
+                        if entry.get("bundled") and not entry.get("url"):
+                            return {"id": req_id, "ok": False, "err": f"Bundled model {mid!r} does not need download"}
+                    except Exception as exc:
+                        return {"id": req_id, "ok": False, "err": str(exc)}
+                    # Already installed? Refresh active language and return immediately
+                    existing = mgr.find_installed(mid)
+                    if existing is not None and existing.is_file():
+                        if self._local_stt is not None and hasattr(self._local_stt, "set_language"):
+                            try:
+                                self._local_stt.set_language(self._lang_store.default_language, auto_unload=True)
+                            except Exception:
+                                pass
+                        return {
+                            "id": req_id,
+                            "ok": True,
+                            "model_id": mid,
+                            "installed": True,
+                            "downloading": False,
+                            "models": self._stt_models_summary(),
+                            "tinylid": self._tinylid_status(),
+                        }
+                    def _bg_dl(target_mid: str = mid) -> None:
+                        try:
+                            if self._local_stt is not None and hasattr(self._local_stt, "download_model"):
+                                self._local_stt.download_model(target_mid)
+                            else:
+                                mgr.download_model(target_mid)
+                        except Exception as exc:
+                            self._logger.warn("intentd.stt", f"Async TinyASR download failed ({target_mid}): {exc}")
+
+                    threading.Thread(target=_bg_dl, name=f"tinyasr-dl-{mid}", daemon=True).start()
+                    time.sleep(0.05)  # allow manager lock to flip downloading=True before returning snapshot
+                    return {
+                        "id": req_id,
+                        "ok": True,
+                        "model_id": mid,
+                        "downloading": True,
+                        "models": self._stt_models_summary(),
+                        "tinylid": self._tinylid_status(),
+                    }
                 try:
                     if self._local_stt is not None and hasattr(self._local_stt, "download_model"):
                         dl_res = self._local_stt.download_model(mid)
@@ -4907,6 +5144,8 @@ class LoonaIntentDaemon:
                         self._music.stop(reason="macros_run")
                     if self._live_voice.is_active:
                         self._live_voice.stop(reason="macros_run", play_chime=False)
+                    if self._parrot.is_active:
+                        self._parrot.stop(reason="macros_run", play_chime=False)
                 except Exception:
                     pass
                 try:
@@ -4946,6 +5185,8 @@ class LoonaIntentDaemon:
                 return {"id": req_id, "ok": True, "results": res}
             if cmd in ("music_play", "music_play_id", "radio_play", "live_start"):
                 self._macro_runner.stop(reason=cmd)
+                if self._parrot.is_active:
+                    self._parrot.stop(reason=cmd, play_chime=False)
                 # Music goes on while she maps, navigates or is driven by hand. A conversation does not: then she goes
                 # back to her normal behavior, not left standing still in remote-control mode once it is over
                 if cmd == "live_start":
@@ -5082,6 +5323,36 @@ class LoonaIntentDaemon:
                     silence_ms=req.get("silence_ms"),
                 )
                 return {"id": req_id, "ok": True, "live": st}
+
+            # ── Native Parrot / Papagal Mode (100% Local Squeaky Kids' Repeat) ──
+            if cmd == "parrot_status":
+                return {"id": req_id, "ok": True, "parrot": self._parrot.status()}
+            if cmd == "parrot_start":
+                with self._session_lock:
+                    self._pending_rewake = False
+                    if self._session_active:
+                        self._session_cancel.set()
+                self._hald.wake_waiters()
+                res = self._parrot.start(
+                    style=req.get("style"),
+                    pitch=req.get("pitch"),
+                    play_chime=bool(req.get("play_chime", True)),
+                )
+                res["id"] = req_id
+                return res
+            if cmd == "parrot_stop":
+                res = self._parrot.stop(
+                    reason=str(req.get("reason") or "web"),
+                    play_chime=bool(req.get("play_chime", True)),
+                )
+                res["id"] = req_id
+                return res
+            if cmd == "parrot_config":
+                st = self._parrot.update_config(
+                    style=req.get("style"),
+                    pitch=req.get("pitch"),
+                )
+                return {"id": req_id, "ok": True, "parrot": st}
 
             # ── Camera Vision ("Ce vezi?") & Gallery ──
             if cmd == "vision_look":

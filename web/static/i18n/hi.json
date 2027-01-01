@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — पुरुष, जीवंत",
   "M5 — Male, storyteller": "M5 — पुरुष, कहानीकार",
   "Normal": "सामान्य",
-  "Text": "टेक्स्ट"
+  "Text": "टेक्स्ट",
+  "Parrot mode": "तोता मोड",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona आपकी बात सुनती है और मज़ेदार तीखी आवाज़ में दोहराती है। ऑफ़लाइन भी चलता है।",
+  "Start parrot mode": "तोता मोड शुरू करें",
+  "Stop parrot mode": "तोता मोड बंद करें",
+  "Parrot voice options": "तोता आवाज़ विकल्प",
+  "Funny voice": "मज़ेदार आवाज़",
+  "Squeaky, high-pitched": "तीखी, पतली",
+  "Helium, super high": "हीलियम, बहुत पतली",
+  "Cartoon, playful": "कार्टून, चुलबुली",
+  "Cheeky parrot": "नटखट तोता",
+  "Repeating": "दोहरा रही है",
+  "Say something and Loona will repeat it!": "कुछ बोलें और Loona दोहराएगी!",
+  "Parrot mode is on!": "तोता मोड चालू है!",
+  "Parrot mode is off": "तोता मोड बंद है",
+  "Repeated: {n}": "दोहराया गया: {n}"
 }

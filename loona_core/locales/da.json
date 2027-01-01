@@ -1510,7 +1510,9 @@
     "photo_word": "\\b(billede|foto)\\b",
     "see_word": "\\b(ser|se|kig|beskriv)\\b",
     "live_start": "\\b(start live|live tilstand|live samtale|lad os snakke live)\\b",
-    "live_stop": "\\b(stop live|afslut live|luk live)\\b"
+    "live_stop": "\\b(stop live|afslut live|luk live)\\b",
+    "parrot_start": "^(?:papegoeje)$|\\b(?:(?:start|sla) papegoejetilstand(?: til)?|papegoejetilstand|vaer en papegoeje|gentag efter mig|efterlign mig)\\b",
+    "parrot_stop": "\\b(?:(?:stop|sla) papegoejetilstand(?: fra)?|stop med at gentage)\\b"
   },
   "wmo": {
     "Clear": "klart vejr",
@@ -1590,7 +1592,9 @@
     "charging_state": "lader op",
     "battery_state": "på batteri",
     "unknown_room": "et ukendt område",
-    "time_full": "Klokken er {hhmm}, {weekday} den {day}. {month}."
+    "time_full": "Klokken er {hhmm}, {weekday} den {day}. {month}.",
+    "parrot_started": "Papegøjetilstand er slået til! Sig noget, så gentager jeg!",
+    "parrot_stopped": "Papegøjetilstand er slået fra!"
   },
   "spatial": {
     "room_aliases": {

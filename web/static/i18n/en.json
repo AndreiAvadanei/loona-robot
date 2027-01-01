@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Male, dynamic",
   "M5 — Male, storyteller": "M5 — Male, storyteller",
   "Normal": "Normal",
-  "Text": "Text"
+  "Text": "Text",
+  "Parrot mode": "Parrot mode",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.",
+  "Start parrot mode": "Start parrot mode",
+  "Stop parrot mode": "Stop parrot mode",
+  "Parrot voice options": "Parrot voice options",
+  "Funny voice": "Funny voice",
+  "Squeaky, high-pitched": "Squeaky, high-pitched",
+  "Helium, super high": "Helium, super high",
+  "Cartoon, playful": "Cartoon, playful",
+  "Cheeky parrot": "Cheeky parrot",
+  "Repeating": "Repeating",
+  "Say something and Loona will repeat it!": "Say something and Loona will repeat it!",
+  "Parrot mode is on!": "Parrot mode is on!",
+  "Parrot mode is off": "Parrot mode is off",
+  "Repeated: {n}": "Repeated: {n}"
 }

@@ -120,6 +120,28 @@ _LIVE_START_RE = re.compile(
 _LIVE_STOP_RE = re.compile(
     r"\b(opreste modul live|iesi din modul live|inchide modul live|stop live mode|end live)\b"
 )
+_PARROT_START_RE = re.compile(
+    r"^(?:papagal|papagalul|parrot)$"
+    r"|\b("
+    r"(?:porneste|activeaza|intra\s+in|incepe|treci\s+(?:pe|in))\s+(?:mod(?:ul)?\s+)?papagal\w*"
+    r"|mod(?:ul)?\s+papagal\w*"
+    r"|fii\s+(?:un\s+)?papagal|fa\s+ca\s+(?:un\s+)?papagal|joc(?:ul)?\s+(?:de\s+a\s+|cu\s+)?papagal\w*|de\s+a\s+papagal\w*"
+    r"|repeta\s+dupa\s+mine|imita\s+ma|voce\s+(?:amuzanta|pitigaiata|subtire|de\s+papagal)"
+    r"|(?:start|turn\s+on|enable|activate|enter)\s+parrot(?:\s+mode)?"
+    r"|parrot\s+mode|be\s+a\s+parrot|act\s+like\s+a\s+parrot|play\s+parrot"
+    r"|repeat\s+after\s+me|copy\s+me|mimic\s+me|(?:funny|squeaky|high\s+pitched?)\s+voice\s+mode"
+    r")\b"
+)
+_PARROT_STOP_RE = re.compile(
+    r"\b("
+    r"(?:opreste|dezactiveaza|iesi\s+din|inchide|gata\s+cu)\s+(?:mod(?:ul)?\s+)?papagal\w*"
+    r"|nu\s+mai\s+fi\s+papagal|nu\s+mai\s+repeta(?:\s+dupa\s+mine)?|opreste\s+repetarea"
+    r"|(?:stop|turn\s+off|disable|exit|end|close|quit)\s+parrot(?:\s+mode)?"
+    r"|no\s+more\s+parrot|stop\s+(?:copying|mimicking|repeating(?:\s+after)?)\s+me|don\s*t\s+(?:copy|mimic|repeat\s+after)\s+me"
+    r")\b"
+)
+_PARROT_HELIUM_RE = re.compile(r"\b(heliu|helium)\b")
+_PARROT_CARTOON_RE = re.compile(r"\b(desene|cartoon|talking\s+tom)\b")
 
 # Intents that should enter/stay in conversational Mode 200 (GPT)
 CHAT_ROUTED_INTENTS = {
@@ -407,6 +429,17 @@ class IntentMapper:
             return IntentAction(kind="local_live_stop", intent_name="LiveStop", confidence=0.98)
         if not neg and wc <= 8 and self._sc_search(_LIVE_START_RE, "live_start", folded):
             return IntentAction(kind="local_live_start", intent_name="LiveStart", confidence=0.98)
+
+        # 7b. Parrot / Papagal Mode (100% offline squeaky/high-pitched repeat mode)
+        if wc <= 10 and self._sc_search(_PARROT_STOP_RE, "parrot_stop", folded):
+            return IntentAction(kind="local_parrot_stop", intent_name="ParrotStop", confidence=0.99)
+        if not neg and wc <= 10 and self._sc_search(_PARROT_START_RE, "parrot_start", folded):
+            p_params: Dict[str, Any] = {}
+            if _PARROT_HELIUM_RE.search(folded):
+                p_params["style"] = "helium"
+            elif _PARROT_CARTOON_RE.search(folded):
+                p_params["style"] = "cartoon"
+            return IntentAction(kind="local_parrot_start", intent_name="ParrotStart", confidence=0.99, params=p_params)
 
         # 8. Charge / Sleep (strictly blocked when negated!)
         if not neg and wc <= 6 and (intent_name == "GoToCharge" or self._sc_search(_CHARGE_CMD_RE, "charge", folded)):

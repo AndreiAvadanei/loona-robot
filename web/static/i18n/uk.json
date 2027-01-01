@@ -1411,5 +1411,20 @@
   "M4 — Male, dynamic": "M4 — Чоловічий, динамічний",
   "M5 — Male, storyteller": "M5 — Чоловічий, оповідач",
   "Normal": "Звичайна",
-  "Text": "Текст"
+  "Text": "Текст",
+  "Parrot mode": "Режим папуги",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona слухає і повторює те, що ти кажеш, кумедним писклявим голосом. Працює й офлайн.",
+  "Start parrot mode": "Увімкнути режим папуги",
+  "Stop parrot mode": "Вимкнути режим папуги",
+  "Parrot voice options": "Налаштування голосу папуги",
+  "Funny voice": "Кумедний голос",
+  "Squeaky, high-pitched": "Писклявий, високий",
+  "Helium, super high": "Гелій, дуже високий",
+  "Cartoon, playful": "Мультяшний, грайливий",
+  "Cheeky parrot": "Бешкетний папуга",
+  "Repeating": "Повторює",
+  "Say something and Loona will repeat it!": "Скажи щось, і Loona повторить!",
+  "Parrot mode is on!": "Режим папуги увімкнено!",
+  "Parrot mode is off": "Режим папуги вимкнено",
+  "Repeated: {n}": "Повторено: {n}"
 }

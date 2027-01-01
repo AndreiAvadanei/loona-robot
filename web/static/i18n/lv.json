@@ -1398,5 +1398,20 @@
   "M4 — Male, dynamic": "M4 — Vīriešu, dinamiska",
   "M5 — Male, storyteller": "M5 — Vīriešu, stāstnieka",
   "Normal": "Parasts",
-  "Text": "Teksts"
+  "Text": "Teksts",
+  "Parrot mode": "Papagaiļa režīms",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona klausās un atkārto tavu teikto smieklīgā, spalgā balsī. Darbojas arī bezsaistē.",
+  "Start parrot mode": "Ieslēgt papagaiļa režīmu",
+  "Stop parrot mode": "Apturēt papagaiļa režīmu",
+  "Parrot voice options": "Papagaiļa balss opcijas",
+  "Funny voice": "Smieklīga balss",
+  "Squeaky, high-pitched": "Spalga, augsta",
+  "Helium, super high": "Hēlijs, ļoti augsta",
+  "Cartoon, playful": "Multfilma, rotaļīga",
+  "Cheeky parrot": "Nerātns papagailis",
+  "Repeating": "Atkārto",
+  "Say something and Loona will repeat it!": "Pasaki kaut ko un Loona atkārtos!",
+  "Parrot mode is on!": "Papagaiļa režīms ieslēgts!",
+  "Parrot mode is off": "Papagaiļa režīms izslēgts",
+  "Repeated: {n}": "Atkārtots: {n}"
 }

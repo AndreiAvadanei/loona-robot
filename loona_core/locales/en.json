@@ -758,7 +758,9 @@
     "photo_word": "\\b(photo|picture)\\b",
     "see_word": "\\b(see|look|describe)\\b",
     "live_start": "\\b(start live mode|live voice|live chat)\\b",
-    "live_stop": "\\b(stop live mode|end live)\\b"
+    "live_stop": "\\b(stop live mode|end live)\\b",
+    "parrot_start": "^(?:parrot)$|\\b(?:(?:start|turn on|enable|activate|enter) parrot(?: mode)?|parrot mode|be a parrot|act like a parrot|play parrot|repeat after me|copy me|mimic me|(?:funny|squeaky|high pitched?) voice mode)\\b",
+    "parrot_stop": "\\b(?:(?:stop|turn off|disable|exit|end|close|quit) parrot(?: mode)?|no more parrot|stop (?:copying|mimicking|repeating(?: after)?) me|don t (?:copy|mimic|repeat after) me)\\b"
   },
   "wmo": {},
   "weekdays": [
@@ -809,7 +811,9 @@
     "charging_state": "charging",
     "battery_state": "on battery",
     "unknown_room": "an unknown area",
-    "time_full": "It's {hhmm}, {weekday}, {day} {month}."
+    "time_full": "It's {hhmm}, {weekday}, {day} {month}.",
+    "parrot_started": "Parrot mode is on! Say something and I'll repeat it! Say stop whenever you're done.",
+    "parrot_stopped": "Parrot mode is off!"
   },
   "spatial": {
     "room_aliases": {

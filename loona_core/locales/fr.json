@@ -1560,7 +1560,9 @@
     "photo_word": "\\b(photo|photographie|cliche)\\b",
     "see_word": "\\b(vois|regarde|decris)\\b",
     "live_start": "\\b(lance le mode live|active le mode live|mode live|conversation en direct|discussion en direct|parlons en direct)\\b",
-    "live_stop": "\\b(arrete le mode live|quitte le mode live|ferme le mode live|termine le mode live)\\b"
+    "live_stop": "\\b(arrete le mode live|quitte le mode live|ferme le mode live|termine le mode live)\\b",
+    "parrot_start": "^(?:perroquet)$|\\b(?:(?:lance|active|demarre) le mode perroquet|mode perroquet|fais le perroquet|sois un perroquet|repete apres moi|imite moi)\\b",
+    "parrot_stop": "\\b(?:(?:arrete|desactive|quitte|ferme) le mode perroquet|arrete le perroquet|arrete de repeter|ne repete plus)\\b"
   },
   "wmo": {
     "Clear": "ciel dégagé",
@@ -1640,7 +1642,9 @@
     "charging_state": "en charge",
     "battery_state": "sur batterie",
     "unknown_room": "une zone inconnue",
-    "time_full": "Il est {hhmm}, nous sommes {weekday} {day} {month}."
+    "time_full": "Il est {hhmm}, nous sommes {weekday} {day} {month}.",
+    "parrot_started": "Mode perroquet activé ! Dis quelque chose et je le répète !",
+    "parrot_stopped": "Mode perroquet arrêté !"
   },
   "spatial": {
     "room_aliases": {

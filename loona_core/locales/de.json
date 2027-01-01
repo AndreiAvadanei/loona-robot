@@ -1580,7 +1580,9 @@
     "photo_word": "\\b(foto|bild|schnappschuss)\\b",
     "see_word": "\\b(siehst|schau|guck|beschreib\\w*)\\b",
     "live_start": "\\b(starte live modus|live modus starten|live modus an|live gesprach|live chat|lass uns live reden)\\b",
-    "live_stop": "\\b(stoppe live modus|beende live modus|live modus aus|live modus beenden|live gesprach beenden)\\b"
+    "live_stop": "\\b(stoppe live modus|beende live modus|live modus aus|live modus beenden|live gesprach beenden)\\b",
+    "parrot_start": "^(?:papagei)$|\\b(?:(?:starte|aktiviere|schalte) papageien?(?:modus)?(?: ein)?|papageien?\\s*modus|sei ein papagei|sprich mir nach|plapper\\w* nach)\\b",
+    "parrot_stop": "\\b(?:(?:stoppe|beende|deaktiviere|schalte) papageien?(?:modus)?(?: aus)?|kein papagei mehr|hor auf nachzusprechen)\\b"
   },
   "wmo": {
     "Clear": "klar",
@@ -1660,7 +1662,9 @@
     "charging_state": "lädt",
     "battery_state": "im Akkubetrieb",
     "unknown_room": "einem unbekannten Bereich",
-    "time_full": "Es ist {hhmm} Uhr, {weekday}, der {day}. {month}."
+    "time_full": "Es ist {hhmm} Uhr, {weekday}, der {day}. {month}.",
+    "parrot_started": "Papageienmodus ist an! Sag etwas und ich spreche es nach!",
+    "parrot_stopped": "Papageienmodus ist aus!"
   },
   "spatial": {
     "room_aliases": {

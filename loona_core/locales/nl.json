@@ -1459,7 +1459,9 @@
     "photo_word": "\\b(foto|fotootje)\\b",
     "see_word": "\\b(zie|kijk|beschrijf)\\b",
     "live_start": "\\b(start live modus|live gesprek|live spraak|praat live)\\b",
-    "live_stop": "\\b(stop live modus|sluit live|einde live)\\b"
+    "live_stop": "\\b(stop live modus|sluit live|einde live)\\b",
+    "parrot_start": "^(?:papegaai)$|\\b(?:(?:start|zet) papegaai(?:modus)?(?: aan)?|papegaai(?:modus| stand)|doe een papegaai na|praat me na|herhaal mij)\\b",
+    "parrot_stop": "\\b(?:(?:stop|zet) papegaai(?:modus)?(?: uit)?|geen papegaai meer|stop met napraten)\\b"
   },
   "wmo": {
     "Clear": "helder",
@@ -1539,7 +1541,9 @@
     "charging_state": "aan het opladen",
     "battery_state": "op batterij",
     "unknown_room": "een onbekend gebied",
-    "time_full": "Het is {hhmm}, {weekday} {day} {month}."
+    "time_full": "Het is {hhmm}, {weekday} {day} {month}.",
+    "parrot_started": "Papegaaimodus staat aan! Zeg iets en ik praat je na!",
+    "parrot_stopped": "Papegaaimodus staat uit!"
   },
   "spatial": {
     "room_aliases": {

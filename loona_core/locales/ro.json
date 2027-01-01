@@ -1420,7 +1420,9 @@
     "photo_word": "\\b(poza|fotografie)\\b",
     "see_word": "\\b(vezi|descrie)\\b",
     "live_start": "\\b(porneste modul live|intra in modul live|modul live|conversatie live|hai sa vorbim live|vorbim live)\\b",
-    "live_stop": "\\b(opreste modul live|iesi din modul live|inchide modul live)\\b"
+    "live_stop": "\\b(opreste modul live|iesi din modul live|inchide modul live)\\b",
+    "parrot_start": "^(?:papagal|papagalul)$|\\b(?:(?:porneste|activeaza|intra in|incepe|treci (?:pe|in)) (?:mod(?:ul)? )?papagal\\w*|mod(?:ul)? papagal\\w*|fii (?:un )?papagal|fa ca (?:un )?papagal|joc(?:ul)? (?:de a |cu )?papagal\\w*|de a papagal\\w*|repeta dupa mine|imita ma|voce (?:amuzanta|pitigaiata|subtire|de papagal))\\b",
+    "parrot_stop": "\\b(?:(?:opreste|dezactiveaza|iesi din|inchide|gata cu) (?:mod(?:ul)? )?papagal\\w*|nu mai fi papagal|nu mai repeta(?: dupa mine)?|opreste repetarea)\\b"
   },
   "wmo": {
     "Clear": "senin",
@@ -1500,7 +1502,9 @@
     "charging_state": "la încărcat",
     "battery_state": "pe baterie",
     "unknown_room": "zonă necunoscută",
-    "time_full": "Este ora {hhmm}, {weekday}, {day} {month}."
+    "time_full": "Este ora {hhmm}, {weekday}, {day} {month}.",
+    "parrot_started": "Mod papagal activat! Spune ceva și repet! Când vrei să mă opresc, spune gata sau oprește papagalul.",
+    "parrot_stopped": "Am oprit modul papagal!"
   },
   "spatial": {
     "room_aliases": {

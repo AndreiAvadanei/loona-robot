@@ -519,10 +519,10 @@ details.more[open] > summary::after { transform: rotate(225deg) translate(-3px, 
 .note { background: var(--primary-soft); color: var(--on-primary-soft); border-radius: var(--r-sm); padding: 12px 14px; font-size: 14px; margin-top: 10px; }
 
 /* ---- Multilingual Language, TinyASR Models & Wake Words ---- */
-.lang-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px 0; overscroll-behavior: contain; }
+.lang-list { max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 6px; padding: 2px 0; overscroll-behavior: contain; }
 .lang-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; min-height: 48px; padding: 8px 12px; border-radius: var(--r-sm);
+  flex: none; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: var(--r-sm);
   background: var(--soft); text-align: left; transition: background-color .15s;
 }
 .lang-row.active { background: var(--primary-soft); color: var(--on-primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
@@ -534,8 +534,8 @@ details.more[open] > summary::after { transform: rotate(225deg) translate(-3px, 
 .lang-badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: var(--surface); color: var(--muted); white-space: nowrap; }
 .lang-badge.ok { background: var(--primary-soft); color: var(--on-primary-soft); }
 .lang-row.active .lang-badge.ok { background: var(--primary); color: var(--on-primary); }
-.stt-model-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; overscroll-behavior: contain; }
-.stt-model-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--soft); }
+.stt-model-list { max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; overscroll-behavior: contain; }
+.stt-model-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; padding: 10px 12px; border-radius: var(--r-sm); background: var(--soft); }
 .stt-model-row.active { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
 .wake-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .wake-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.25; max-width: 100%; }
@@ -923,7 +923,7 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
         <button id="hp-stay" class="hero-pill" onclick="stayPut()"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Stay</span></button>
         <button id="hp-listen" class="hero-pill" onclick="apiPost('/api/control/wakeup',{},T('Loona is listening!'))"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span>Listen</span></button>
         <button id="hp-charge" class="hero-pill" onclick="apiPost('/api/action/intent',{intent:'GoToCharge'},T('Heading to the charger'))"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span>Charge</span></button>
-        <button id="hp-sleep" class="hero-pill" onclick="apiPost('/api/action/mode',{mode_id:16000},T('Good night, Loona!'))"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Sleep</span></button>
+        <button id="hp-sleep" class="hero-pill" onclick="toggleSleep()"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Sleep</span></button>
       </div>
     </div>
 
@@ -973,6 +973,33 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
               <input id="liveTextInput" class="grow" placeholder="Type into the chat" aria-label="Type into the live conversation" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendLiveText()">
               <button class="btn icon primary" onclick="sendLiveText()" aria-label="Send"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
             </div>
+          </div>
+        </div>
+
+        <!-- Parrot Mode (Funny Squeaky Voice Repeat) -->
+        <div id="parrotCard" class="card live-card">
+          <div class="card-h">
+            <h2 class="card-title">Parrot mode</h2>
+            <span id="parrotBadge" class="live-badge">Off</span>
+          </div>
+          <div class="card-sub" id="parrotIntro" style="margin-bottom:14px">Loona listens and repeats what you say in a funny squeaky voice. Works offline too.</div>
+          <div class="row">
+            <button id="parrotToggleBtn" class="btn primary grow" onclick="toggleParrotMode()"><span aria-hidden="true">🦜</span><span>Start parrot mode</span></button>
+            <button class="btn icon" onclick="toggleEl('parrotOpts')" title="Parrot voice options" aria-label="Parrot voice options"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+          </div>
+          <div id="parrotOpts" style="display:none;margin-top:14px">
+            <label><div class="field-l">Funny voice</div>
+              <select id="parrotStyle" class="w-full" onchange="updateParrotCfg()">
+                <option value="squeaky">Squeaky, high-pitched</option>
+                <option value="helium">Helium, super high</option>
+                <option value="cartoon">Cartoon, playful</option>
+                <option value="parrot">Cheeky parrot</option>
+              </select>
+            </label>
+          </div>
+          <div id="parrotActiveBox" style="display:none;margin-top:14px">
+            <div class="mic-meter"><div id="parrotMicBar" class="mic-meter-fill"></div></div>
+            <div id="parrotStatusTxt" class="card-sub" style="text-align:center">Say something and Loona will repeat it!</div>
           </div>
         </div>
 
@@ -1800,20 +1827,24 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
             <span id="langActiveBadge" class="live-badge on" data-no-i18n="1">--</span>
           </div>
           <div class="card-sub" style="margin-bottom:10px">Choose the language Loona listens, speaks and replies in by default. Remembered across restarts.</div>
-          <div id="langQuickPills" class="row-wrap" style="margin-bottom:10px" data-no-i18n="1">
-            <button class="chip tight" data-lang="en" lang="en" onclick="selectRobotLanguage('en')">English</button>
+          <div id="langQuickPills" class="chip-scroll" style="margin-bottom:10px" data-no-i18n="1">
             <button class="chip tight" data-lang="ro" lang="ro" onclick="selectRobotLanguage('ro')">Română</button>
+            <button class="chip tight" data-lang="en" lang="en" onclick="selectRobotLanguage('en')">English</button>
+            <button class="chip tight" data-lang="de" lang="de" onclick="selectRobotLanguage('de')">Deutsch</button>
+            <button class="chip tight" data-lang="fr" lang="fr" onclick="selectRobotLanguage('fr')">Français</button>
+            <button class="chip tight" data-lang="es" lang="es" onclick="selectRobotLanguage('es')">Español</button>
+            <button class="chip tight" data-lang="it" lang="it" onclick="selectRobotLanguage('it')">Italiano</button>
             <button class="chip tight" data-lang="pl" lang="pl" onclick="selectRobotLanguage('pl')">Polski</button>
           </div>
           <div class="set-row" style="padding:4px 0 10px">
             <div><div class="set-label">Also change page language</div></div>
             <label class="switch"><input id="langSyncPage" type="checkbox" checked aria-label="Also change page language"><span class="switch-sl"></span></label>
           </div>
-          <input id="langSearch" type="search" class="w-full" placeholder="Search language…" aria-label="Search language…" oninput="renderLanguagePicker()" style="margin-bottom:8px">
+          <input id="langSearch" type="search" class="w-full" placeholder="Search language…" aria-label="Search language…" oninput="renderLanguagePicker(true)" style="margin-bottom:8px">
           <div id="langFullList" class="lang-list"></div>
           <div id="langOfflineTtsNote" class="note" style="display:none">Offline TTS unavailable for this language — using cloud voice when online</div>
           <details class="more" id="langMoreDetails" style="margin-top:6px">
-            <summary>All languages</summary>
+            <summary><span><span>All languages</span> <span id="langExtraCount" class="card-sub" data-no-i18n="1"></span></span></summary>
             <div id="langExtraList" class="lang-list" style="padding-top:6px"></div>
           </details>
           <details class="more" id="langSecDetails" style="margin-top:4px">
@@ -1848,13 +1879,13 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
         <div class="card">
           <h2 class="card-title" style="margin-bottom:12px">When you call her</h2>
           <div class="slider-row">
-            <div class="slider-head" style="margin-bottom:8px"><span>Wake-word sensitivity</span><span id="valKwsThr" class="slider-val">0.80</span></div>
+            <div class="slider-head" style="margin-bottom:8px"><span>Wake-word sensitivity</span><span id="valKwsThr" class="slider-val">0.76</span></div>
             <div class="grid-3">
-              <button id="kws-hi" class="btn sm" onclick="setKwsPreset(0.74)">Sensitive</button>
-              <button id="kws-mid" class="btn sm selected" onclick="setKwsPreset(0.80)">Balanced</button>
-              <button id="kws-lo" class="btn sm" onclick="setKwsPreset(0.88)">Strict</button>
+              <button id="kws-hi" class="btn sm" onclick="setKwsPreset(0.70)">Sensitive</button>
+              <button id="kws-mid" class="btn sm selected" onclick="setKwsPreset(0.76)">Balanced</button>
+              <button id="kws-lo" class="btn sm" onclick="setKwsPreset(0.84)">Strict</button>
             </div>
-            <input id="slKwsThr" type="range" min="0.60" max="0.95" step="0.01" value="0.80" aria-label="Wake-word sensitivity"
+            <input id="slKwsThr" type="range" min="0.60" max="0.95" step="0.01" value="0.76" aria-label="Wake-word sensitivity"
                    oninput="syncKwsSlider(+this.value)"
                    onchange="apiPost('/api/settings',{kws_threshold:+this.value},T('Voice sensitivity saved'))">
             <div class="card-sub">Sensitive answers more easily. Strict wakes up by mistake less often.</div>
@@ -1923,6 +1954,10 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
                     <option value="F4">F4, female, lively</option>
                     <option value="F5">F5, female, radio style</option>
                     <option value="M1">M1, male, natural</option>
+                    <option value="M2">M2 — Male, deep</option>
+                    <option value="M3">M3 — Male, calm</option>
+                    <option value="M4">M4 — Male, dynamic</option>
+                    <option value="M5">M5 — Male, storyteller</option>
                   </select>
                 </label>
                 <label><div class="field-l">Quality</div>
@@ -3332,7 +3367,22 @@ const RO = {
 "M2 — Male, deep": "M2 — Masculină, gravă",
 "M3 — Male, calm": "M3 — Masculină, calmă",
 "M4 — Male, dynamic": "M4 — Masculină, dinamică",
-"M5 — Male, storyteller": "M5 — Masculină, povestitor"
+"M5 — Male, storyteller": "M5 — Masculină, povestitor",
+"Parrot mode": "Mod papagal",
+"Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona te ascultă și repetă ce spui cu o voce amuzantă, pițigăiată. Funcționează și offline.",
+"Start parrot mode": "Pornește modul papagal",
+"Stop parrot mode": "Oprește modul papagal",
+"Parrot voice options": "Opțiuni voce papagal",
+"Funny voice": "Voce amuzantă",
+"Squeaky, high-pitched": "Pițigăiată, subțire",
+"Helium, super high": "Heliu, foarte subțire",
+"Cartoon, playful": "Desene animate, jucăușă",
+"Cheeky parrot": "Papagal năzdrăvan",
+"Repeating": "Repetă",
+"Say something and Loona will repeat it!": "Spune ceva și Loona va repeta după tine!",
+"Parrot mode is on!": "Modul papagal a pornit!",
+"Parrot mode is off": "Modul papagal s-a oprit",
+"Repeated: {n}": "Repetate: {n}"
 };
 let DICT = LANG === 'ro' ? { ...RO } : {};
 if (LANG !== 'en') {
@@ -3454,6 +3504,7 @@ let logComp = 'all';
 let advOpen = false;
 let liveActive = false;
 let liveMuted = false;
+let parrotActive = false;
 let camStreaming = false;
 let faceCamStreaming = false;
 let curStory = null;
@@ -3633,8 +3684,9 @@ function goTab(id, sub) {
   if (lastState) {
     const mu = lastState.music || {};
     const lv = lastState.live || {};
+    const pr = lastState.parrot || {};
     const isPlaying = mu.state === 'playing' || mu.state === 'downloading' || mu.state === 'buffering';
-    updateFloatingBar(lv, mu, isPlaying);
+    updateFloatingBar(lv, mu, isPlaying, pr);
   }
 
   if (id === 'map') spStartLoop();
@@ -3820,6 +3872,16 @@ async function stayPut() {
   if (activeTab === 'map') spPollState();
   refreshSoon();
 }
+async function toggleSleep() {
+  endJoysticks();
+  const sleeping = document.getElementById('hp-sleep')?.classList.contains('active');
+  if (sleeping) {
+    await apiPost('/api/control/autonomous', {}, T('Loona is wandering on her own'));
+  } else {
+    await apiPost('/api/action/mode', { mode_id: 16000 }, T('Good night, Loona!'));
+  }
+  refreshSoon();
+}
 async function stopAll() {
   endJoysticks();
   spHaptic(30);
@@ -3879,6 +3941,7 @@ function renderState(st) {
   const lg = st.logs || {};
   const mu = st.music || {};
   const lv = st.live || {};
+  const pr = st.parrot || {};
   const scr = st.screen || {};
   const spCompact = st.spatial || (it.spatial) || null;
   if (spCompact) renderHomeSpatialCard(spCompact);
@@ -3891,8 +3954,9 @@ function renderState(st) {
   const bat = h.battery_pct != null ? h.battery_pct : '--';
   const isPlaying = mu.state === 'playing' || mu.state === 'downloading' || mu.state === 'buffering';
   const moodTxt = !online ? 'Offline' :
+    (pr.active ? T('Parrot mode') :
     (lv.active ? T('In a live conversation') :
-    (isPlaying ? (mu.is_radio ? T('Listening to live radio') : T('Listening to music')) : h.stay && m === 1000 && !h.spatial_active ? T('Staying put') : (FRIENDLY_MOODS[m] || T('Awake'))));
+    (isPlaying ? (mu.is_radio ? T('Listening to live radio') : T('Listening to music')) : h.stay && m === 1000 && !h.spatial_active ? T('Staying put') : (FRIENDLY_MOODS[m] || T('Awake')))));
 
   topMood = moodTxt; topOnline = online;
   syncTopStatus();
@@ -3907,7 +3971,7 @@ function renderState(st) {
 
   // Hero Visor & Active Quick Mode Pills
   const hero = document.getElementById('heroCard');
-  const moodCls = lv.active || m === 4 ? 'mood-voice' :
+  const moodCls = lv.active || pr.active || m === 4 ? 'mood-voice' :
     m === 200 ? 'mood-gpt' :
     (m === 6 || mu.state === 'playing') ? 'mood-dance' :
     m === 16000 ? 'mood-sleep' :
@@ -3921,6 +3985,7 @@ function renderState(st) {
   } else {
     tags.push(chg ? T('At the charger') : T('On battery'));
     if (h.posture === 1 || h.posture === 2) tags.push(T('Held in your arms'));
+    if (pr.active) tags.push('🦜 ' + T('Parrot mode'));
     if (ttsPlaying) tags.push(T('Speaking now'));
     if (mu.dance && mu.dance.active) tags.push(T('Dancing to the beat'));
     if (st.offline_mode) tags.push('✈️ 100% Offline');
@@ -3929,7 +3994,7 @@ function renderState(st) {
   document.getElementById('heroTags').innerHTML = tags.map(t => `<span class="hero-tag">${esc(t)}</span>`).join('');
   document.getElementById('hp-auto').classList.toggle('active', m === 1);
   document.getElementById('hp-stay').classList.toggle('active', !!h.stay);
-  document.getElementById('hp-listen').classList.toggle('active', m === 4 || lv.active);
+  document.getElementById('hp-listen').classList.toggle('active', m === 4 || lv.active || pr.active);
   document.getElementById('hp-charge').classList.toggle('active', m === 40 || m === 18000 || chg);
   document.getElementById('hp-sleep').classList.toggle('active', m === 16000);
   if (h.face_theme) syncFaceThemeUI(h.face_theme, false);
@@ -3985,8 +4050,9 @@ function renderState(st) {
       : (obj.scans_count ? T('Scans: {n}', { n: obj.scans_count }) + ms + ram : T('Ready to look around the house'));
   }
 
-  // Live Voice UI
+  // Live Voice & Parrot Mode UI
   renderLiveState(lv);
+  renderParrotState(pr);
 
   // Music UI, Live Progress Bar & Floating Bar
   musicPlaying = mu.state === 'playing';
@@ -4019,7 +4085,7 @@ function renderState(st) {
   if (mu.visual_stop_enabled != null) {
     setChk('visGestToggle', mu.visual_stop_enabled);
   }
-  updateFloatingBar(lv, mu, isPlaying);
+  updateFloatingBar(lv, mu, isPlaying, pr);
 
   // LCD preview sync if on Screen sub-tab
   if (activeTab === 'play' && playSub === 'screen') updateLcdPreviewState(scr);
@@ -4177,13 +4243,21 @@ function renderMusicProgress() {
   document.getElementById('musicTimeTot').textContent = fmtTime(musicDuration);
 }
 
-function updateFloatingBar(lv, mu, isPlaying) {
+function updateFloatingBar(lv, mu, isPlaying, pr) {
   const bar = document.getElementById('floatBar');
   const lead = document.getElementById('floatLead');
   const title = document.getElementById('floatTitle');
   const sub = document.getElementById('floatSub');
   const btns = document.getElementById('floatBtns');
-  if (lv.active && activeTab !== 'home') {
+  if (pr && pr.active && activeTab !== 'home') {
+    floatMode = 'parrot';
+    bar.className = 'float-bar show live';
+    document.body.classList.add('has-float');
+    lead.innerHTML = '<span style="font-size:20px" aria-hidden="true">🦜</span>';
+    title.textContent = T('Parrot mode');
+    sub.textContent = pr.state === 'speaking' || pr.state === 'processing' ? T('Repeating') : T('Listening');
+    btns.innerHTML = `<button class="fb stop" onclick="toggleParrotMode()" aria-label="${T('Stop parrot mode')}">${ic('stop','sm')}</button>`;
+  } else if (lv.active && activeTab !== 'home') {
     floatMode = 'live';
     bar.className = 'float-bar show live';
     document.body.classList.add('has-float');
@@ -4208,7 +4282,7 @@ function updateFloatingBar(lv, mu, isPlaying) {
   }
 }
 function onFloatTap() {
-  if (floatMode === 'live') goTab('home');
+  if (floatMode === 'live' || floatMode === 'parrot') goTab('home');
   else if (floatMode === 'music') goTab('music');
 }
 
@@ -4293,6 +4367,51 @@ async function sendLiveText() {
   inp.value = '';
   const d = await apiPost('/api/live/text', { text: txt });
   if (d.live) renderLiveState(d.live);
+}
+
+/* ---- Parrot / Papagal Mode ---- */
+function renderParrotState(pr) {
+  parrotActive = !!pr.active;
+  const card = document.getElementById('parrotCard');
+  if (!card) return;
+  card.classList.toggle('active', parrotActive);
+  const badge = document.getElementById('parrotBadge');
+  badge.textContent = parrotActive
+    ? ((pr.state === 'speaking' || pr.state === 'processing') ? T('Repeating') : T('Listening'))
+    : T('Off');
+  badge.className = 'live-badge' + (parrotActive ? ' on' : '');
+  const btn = document.getElementById('parrotToggleBtn');
+  btn.innerHTML = parrotActive
+    ? `${ic('stop','sm')}<span>${T('Stop parrot mode')}</span>`
+    : `<span aria-hidden="true">🦜</span><span>${T('Start parrot mode')}</span>`;
+  btn.className = 'btn grow ' + (parrotActive ? 'rose' : 'primary');
+  document.getElementById('parrotIntro').style.display = parrotActive ? 'none' : 'block';
+  document.getElementById('parrotActiveBox').style.display = parrotActive ? 'block' : 'none';
+  const sel = document.getElementById('parrotStyle');
+  if (pr.style && sel && document.activeElement !== sel && !isMine('parrotStyle')) sel.value = pr.style;
+  if (parrotActive) {
+    document.getElementById('parrotMicBar').style.width = Math.min(100, Math.round((pr.mic_rms || 0) * 100)) + '%';
+    const repCnt = Number(pr.repeats || 0);
+    document.getElementById('parrotStatusTxt').textContent = repCnt > 0
+      ? T('Say something and Loona will repeat it!') + ' · ' + T('Repeated: {n}', { n: repCnt })
+      : T('Say something and Loona will repeat it!');
+  }
+}
+async function toggleParrotMode() {
+  if (parrotActive) {
+    const d = await apiPost('/api/parrot/stop', {}, T('Parrot mode is off'));
+    if (d.parrot) renderParrotState(d.parrot);
+  } else {
+    const styleEl = document.getElementById('parrotStyle');
+    const d = await apiPost('/api/parrot/start', { style: styleEl ? styleEl.value : 'squeaky' }, T('Parrot mode is on!'));
+    if (d.parrot) renderParrotState(d.parrot);
+  }
+  refreshState();
+}
+async function updateParrotCfg() {
+  const styleEl = document.getElementById('parrotStyle');
+  const d = await apiPost('/api/parrot/config', { style: styleEl ? styleEl.value : 'squeaky' }, T('Preferences saved'));
+  if (d.parrot) renderParrotState(d.parrot);
 }
 
 /* ---- Chat, Quick Prompts, Typing Indicator & Walkie-Talkie ---- */
@@ -5545,9 +5664,9 @@ function syncKwsSlider(v) {
   const el = document.getElementById('slKwsThr');
   paintSlider(el);
   document.getElementById('valKwsThr').textContent = Number(v).toFixed(2);
-  document.getElementById('kws-hi').classList.toggle('selected', v <= 0.77);
-  document.getElementById('kws-mid').classList.toggle('selected', v > 0.77 && v < 0.84);
-  document.getElementById('kws-lo').classList.toggle('selected', v >= 0.84);
+  document.getElementById('kws-hi').classList.toggle('selected', v <= 0.73);
+  document.getElementById('kws-mid').classList.toggle('selected', v > 0.73 && v < 0.81);
+  document.getElementById('kws-lo').classList.toggle('selected', v >= 0.81);
 }
 function setKwsPreset(v) {
   const el = document.getElementById('slKwsThr');
@@ -5816,10 +5935,15 @@ let robotLang = '';
 let robotSecondaryLangs = [];
 let langCatalog = [];
 let langMap = {};
-let availUiLangs = new Set(['en', 'ro']);
+let availUiLangs = new Set([
+  'ro', 'en', 'pl', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'uk', 'ja', 'ko', 'zh', 'ru', 'tr', 'ar',
+  'sv', 'el', 'hr', 'sl', 'he', 'cs', 'sk', 'hu', 'bg', 'da', 'fi', 'nb', 'hi', 'id', 'vi', 'th',
+  'ms', 'et', 'lt', 'lv',
+]);
 let sttModelsCache = [];
 let sttTinylidCache = null;
 let sttModelPollTimer = null;
+let sttWatchingDls = new Set();
 let wakePhrasesCache = [];
 let customWakePhrasesCache = [];
 let wakePreviewTimer = null;
@@ -5873,7 +5997,7 @@ async function loadLanguageSettings(onBoot) {
     }
   }
 
-  renderLanguagePicker();
+  renderLanguagePicker(!!onBoot);
   if (Array.isArray(d.wake_phrases)) {
     wakePhrasesCache = d.wake_phrases;
     customWakePhrasesCache = Array.isArray(d.custom_wake_phrases) ? d.custom_wake_phrases : [];
@@ -5881,7 +6005,7 @@ async function loadLanguageSettings(onBoot) {
   }
 }
 
-function renderLanguagePicker() {
+function renderLanguagePicker(resetScroll) {
   const curCode = robotLang || LANG || 'ro';
   const curProf = langMap[curCode];
   const badge = document.getElementById('langActiveBadge');
@@ -5893,14 +6017,18 @@ function renderLanguagePicker() {
     ttsNote.style.display = (curProf && curProf.has_offline_tts === false) ? 'block' : 'none';
   }
 
-  // Quick pills: English, Română, Polski + active language (if different)
+  // Horizontal quick strip: active language first, followed by all 36 full UI+voice languages
   const quickEl = document.getElementById('langQuickPills');
   if (quickEl) {
-    const base = ['en', 'ro', 'pl'];
-    if (curCode && !base.includes(curCode)) base.push(curCode);
-    quickEl.innerHTML = base.map(code => {
+    const fullCodes = langCatalog.filter(p => p && p.has_full_pack).map(p => p.code);
+    const ordered = [];
+    if (curCode) ordered.push(curCode);
+    (fullCodes.length ? fullCodes : ['ro', 'en', 'de', 'fr', 'es', 'it', 'pl']).forEach(c => {
+      if (c && !ordered.includes(c)) ordered.push(c);
+    });
+    quickEl.innerHTML = ordered.map(code => {
       const p = langMap[code];
-      const lbl = p ? p.native_name : (code === 'ro' ? 'Română' : code === 'pl' ? 'Polski' : code === 'en' ? 'English' : code.toUpperCase());
+      const lbl = p ? p.native_name : code.toUpperCase();
       const act = code === curCode;
       return `<button class="chip tight${act ? ' active' : ''}" data-lang="${esc(code)}" lang="${esc(code)}" aria-pressed="${act}" onclick="selectRobotLanguage('${esc(code)}')">${esc(lbl)}</button>`;
     }).join('');
@@ -5913,8 +6041,16 @@ function renderLanguagePicker() {
       || (p.english_name || '').toLowerCase().includes(qRaw)
       || (p.native_name || '').toLowerCase().includes(qRaw);
   };
-  const fullList = langCatalog.filter(p => p.has_full_pack && matches(p));
+  let fullList = langCatalog.filter(p => p.has_full_pack && matches(p));
+  if (!qRaw && fullList.length > 1) {
+    fullList = [
+      ...fullList.filter(p => p.code === curCode),
+      ...fullList.filter(p => p.code !== curCode),
+    ];
+  }
   const extraList = langCatalog.filter(p => !p.has_full_pack && matches(p));
+  const extraCnt = document.getElementById('langExtraCount');
+  if (extraCnt) extraCnt.textContent = extraList.length ? `(+${extraList.length})` : '';
 
   const rowHtml = (p) => {
     const act = p.code === curCode;
@@ -5935,6 +6071,7 @@ function renderLanguagePicker() {
     fullBox.innerHTML = fullList.length
       ? fullList.map(rowHtml).join('')
       : `<div class="card-sub" style="padding:8px">${T('Nothing found.')}</div>`;
+    if (resetScroll) fullBox.scrollTop = 0;
   }
   const extraBox = document.getElementById('langExtraList');
   const moreDet = document.getElementById('langMoreDetails');
@@ -6021,9 +6158,18 @@ async function loadSttModels() {
   renderSttModels();
 
   const anyDl = sttModelsCache.some(m => m.downloading) || (sttTinylidCache && sttTinylidCache.downloading);
+  if (sttWatchingDls.size) {
+    for (const id of [...sttWatchingDls]) {
+      const m = id === 'tinylid' ? sttTinylidCache : sttModelsCache.find(x => x.id === id);
+      if (m && !m.downloading) {
+        sttWatchingDls.delete(id);
+        if (m.installed && !m.error) toast(T('Model downloaded'));
+      }
+    }
+  }
   clearTimeout(sttModelPollTimer);
   if (anyDl) {
-    sttModelPollTimer = setTimeout(loadSttModels, 1800);
+    sttModelPollTimer = setTimeout(loadSttModels, 1500);
   }
 }
 
@@ -6032,15 +6178,18 @@ function renderSttModels() {
   if (tlRow && sttTinylidCache) {
     const tl = sttTinylidCache;
     const sz = tl.size_mb != null ? `${tl.size_mb} MB` : (tl.size ? `${(tl.size / 1048576).toFixed(1)} MB` : '3.7 MB');
+    const tlPct = tl.progress ? ` ${Math.round(Number(tl.progress) * (Number(tl.progress) <= 1 ? 100 : 1))}%` : '';
     const actionBtn = tl.downloading
-      ? `<button class="btn xs" disabled>${T('Downloading…')}</button>`
+      ? `<button class="btn xs" disabled>${T('Downloading…')}${tlPct}</button>`
       : (tl.installed
           ? `<span class="lang-badge ok">${T('Installed')}</span>`
           : `<button class="btn xs primary" onclick="downloadSttModel('tinylid')">${T('Download')}</button>`);
+    const tlErr = tl.error ? `<div class="lang-sub" style="color:var(--rose)">${esc(tl.error)}</div>` : '';
     tlRow.innerHTML = `<div class="stt-model-row">
       <div class="lang-meta">
         <div class="lang-native">TinyLID · ${esc(sz)}</div>
         <div class="lang-sub">${esc(T('Auto-detect spoken language (TinyLID)'))}</div>
+        ${tlErr}
       </div>
       <div class="lang-badges">${actionBtn}</div>
     </div>`;
@@ -6106,9 +6255,10 @@ function renderSttModels() {
 
 async function downloadSttModel(modelId) {
   toast(T('Downloading…'));
-  const d = await apiPost('/api/stt/models/download', { model_id: modelId });
+  const d = await apiPost('/api/stt/models/download', { model_id: modelId, async: true });
   if (d && d.ok) {
-    if (!d.downloading) toast(T('Model downloaded'));
+    if (d.downloading) sttWatchingDls.add(modelId);
+    else toast(T('Model downloaded'));
     loadSttModels();
   }
 }
@@ -8134,14 +8284,14 @@ function macSayLangControl(s, i) {
   const quickCodes = [];
   const addQuick = (c) => { const sc = safeCode(c); if (sc && !quickCodes.includes(sc)) quickCodes.push(sc); };
   addQuick(robotLang);
+  robotSecondaryLangs.forEach(addQuick);
   addQuick('ro');
   addQuick('en');
-  addQuick('pl');
   if (s.lang) addQuick(s.lang);
   const labelFor = (c) => {
     const p = langMap[c];
     if (p) return p.native_name || p.english_name || c.toUpperCase();
-    return c === 'ro' ? 'Română' : c === 'en' ? 'English' : c === 'pl' ? 'Polski' : c.toUpperCase();
+    return c === 'ro' ? 'Română' : c === 'en' ? 'English' : c.toUpperCase();
   };
   const installedLangs = new Set();
   sttModelsCache.forEach(m => { if (m && m.installed && Array.isArray(m.languages)) m.languages.forEach(c => installedLangs.add(c)); });
@@ -8472,7 +8622,8 @@ setInterval(() => {
 }, 1400);
 setInterval(() => {
   if (liveActive && !document.hidden) apiGet('/api/live/status', 4000).then(d => { if (d.live) renderLiveState(d.live); }).catch(() => {});
-}, 900);
+  if (parrotActive && !document.hidden) apiGet('/api/parrot/status', 4000).then(d => { if (d.parrot) renderParrotState(d.parrot); }).catch(() => {});
+}, 750);
 setInterval(() => {
   if (!document.hidden && activeTab === 'settings' && advOpen && document.getElementById('logAuto').checked) loadLogs().catch(() => {});
 }, 4000);

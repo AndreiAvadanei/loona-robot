@@ -1515,7 +1515,9 @@
     "photo_word": "\\b(slika|sliku|fotografija|fotografiju|fotka|fotku)\\b",
     "see_word": "\\b(vidis|opisi|pogledaj)\\b",
     "live_start": "\\b(pokreni razgovor uzivo|ukljuci razgovor uzivo|razgovor uzivo|nacin uzivo|pricanje uzivo)\\b",
-    "live_stop": "\\b(zaustavi razgovor uzivo|iskljuci razgovor uzivo|izadi iz razgovora uzivo|zatvori razgovor uzivo)\\b"
+    "live_stop": "\\b(zaustavi razgovor uzivo|iskljuci razgovor uzivo|izadi iz razgovora uzivo|zatvori razgovor uzivo)\\b",
+    "parrot_start": "^(?:papiga)$|\\b(?:(?:ukljuci|pokreni) nacin papige|nacin papige|budi papiga|ponavljaj za mnom)\\b",
+    "parrot_stop": "\\b(?:(?:iskljuci|zaustavi) nacin papige|prestani ponavljati|dosta papige)\\b"
   },
   "wmo": {
     "Clear": "vedro",
@@ -1595,7 +1597,9 @@
     "charging_state": "na punjaču",
     "battery_state": "na bateriji",
     "unknown_room": "nepoznato područje",
-    "time_full": "Sada je {hhmm}, {weekday}, {day}. {month}."
+    "time_full": "Sada je {hhmm}, {weekday}, {day}. {month}.",
+    "parrot_started": "Način papige je uključen! Reci nešto i ja ću ponoviti!",
+    "parrot_stopped": "Način papige je isključen!"
   },
   "spatial": {
     "room_aliases": {

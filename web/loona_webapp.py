@@ -1654,6 +1654,7 @@ class LoonaWebApp:
             threading.Thread(target=_ask, args=("spatial_learning_stop",), kwargs={"release_control": False}, daemon=True),
             threading.Thread(target=_ask, args=("music_stop",), kwargs={"reason": "webapp_stop"}, daemon=True),
             threading.Thread(target=_ask, args=("live_stop",), kwargs={"reason": "webapp_stop"}, daemon=True),
+            threading.Thread(target=_ask, args=("parrot_stop",), kwargs={"reason": "webapp_stop", "play_chime": False}, daemon=True),
             threading.Thread(target=_ask, args=("macros_stop",), kwargs={"reason": "webapp_stop", "stay": True}, daemon=True),
         ]
         for t in jobs:
@@ -1834,6 +1835,11 @@ class LoonaWebApp:
             "library_count": 0,
         }
         live_st = (intent_st.get("live") if isinstance(intent_st.get("live"), dict) else None) or {"active": False, "state": "idle"}
+        parrot_st = (intent_st.get("parrot") if isinstance(intent_st.get("parrot"), dict) else None) or {
+            "active": False,
+            "state": "idle",
+            "style": "squeaky",
+        }
         ai_st = (intent_st.get("ai") if isinstance(intent_st.get("ai"), dict) else None) or {"chat_backend": "gemini"}
         tts_st = (intent_st.get("tts") if isinstance(intent_st.get("tts"), dict) else None) or {"backend": "elevenlabs"}
         spatial_st = (intent_st.get("spatial") if isinstance(intent_st.get("spatial"), dict) else None) or {"mode": "idle"}
@@ -1863,6 +1869,7 @@ class LoonaWebApp:
             "intentd": intent_st,
             "music": music_st,
             "live": live_st,
+            "parrot": parrot_st,
             "ai": ai_st,
             "offline_mode": offline_mode,
             "tts": tts_st,
@@ -2284,6 +2291,17 @@ class LoonaWebApp:
                     if p == "/api/live/status":
                         rep = app._query_daemon_safe(app.intent_socket, {"id": 1, "cmd": "live_status"}, timeout=2.0)
                         self._send_json({"ok": bool(rep.get("ok")), "live": rep.get("live") or {"active": False, "state": "idle"}})
+                        return
+
+                    # ---- Native Parrot / Papagal Mode ----
+                    if p == "/api/parrot/status":
+                        rep = app._query_daemon_safe(app.intent_socket, {"id": 1, "cmd": "parrot_status"}, timeout=2.0)
+                        self._send_json(
+                            {
+                                "ok": bool(rep.get("ok")),
+                                "parrot": rep.get("parrot") or {"active": False, "state": "idle", "style": "squeaky"},
+                            }
+                        )
                         return
 
                     # ---- Native Camera Snapshot, Live MJPEG Stream & Gallery ----
@@ -3197,6 +3215,28 @@ class LoonaWebApp:
                         self._send_json(rep)
                         return
 
+                    # ---- Native Parrot / Papagal Mode ----
+                    if p == "/api/parrot/start":
+                        pr_req: Dict[str, Any] = {"id": 1, "cmd": "parrot_start"}
+                        for k in ("style", "pitch", "play_chime"):
+                            if k in body:
+                                pr_req[k] = body[k]
+                        rep = _unix_rpc(app.intent_socket, pr_req, timeout=10.0)
+                        self._send_json(rep, status=(200 if rep.get("ok") else 400))
+                        return
+                    if p == "/api/parrot/stop":
+                        rep = _unix_rpc(app.intent_socket, {"id": 1, "cmd": "parrot_stop", "reason": "webapp"}, timeout=6.0)
+                        self._send_json(rep)
+                        return
+                    if p == "/api/parrot/config":
+                        pr_cfg: Dict[str, Any] = {"id": 1, "cmd": "parrot_config"}
+                        for k in ("style", "pitch"):
+                            if k in body:
+                                pr_cfg[k] = body[k]
+                        rep = _unix_rpc(app.intent_socket, pr_cfg, timeout=4.0)
+                        self._send_json(rep)
+                        return
+
                     # ---- Camera Vision ("Ce vezi?") & Gallery ----
                     if p == "/api/camera/look":
                         rep = _unix_rpc(
@@ -3568,10 +3608,11 @@ class LoonaWebApp:
                         mid = str(body.get("model_id") or "").strip()
                         if not mid or not _MODEL_ID_RE.fullmatch(mid):
                             raise ApiError(400, "bad_model_id", "ID de model invalid", "Invalid model ID")
+                        want_async = bool(body.get("async", False))
                         rep = app._query_daemon_safe(
                             app.intent_socket,
-                            {"id": 1, "cmd": "stt_model_download", "model_id": mid},
-                            timeout=120.0,
+                            {"id": 1, "cmd": "stt_model_download", "model_id": mid, "async": want_async},
+                            timeout=(10.0 if want_async else 120.0),
                         )
                         if rep.get("ok"):
                             self._send_json(rep)

@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Мъжки, динамичен",
   "M5 — Male, storyteller": "M5 — Мъжки, разказвач",
   "Normal": "Нормална",
-  "Text": "Текст"
+  "Text": "Текст",
+  "Parrot mode": "Режим папагал",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona слуша и повтаря това, което казваш, със смешен писклив глас. Работи и офлайн.",
+  "Start parrot mode": "Пусни режим папагал",
+  "Stop parrot mode": "Спри режим папагал",
+  "Parrot voice options": "Настройки за глас папагал",
+  "Funny voice": "Смешен глас",
+  "Squeaky, high-pitched": "Писклив, висок",
+  "Helium, super high": "Хелий, много висок",
+  "Cartoon, playful": "Анимационен, игрив",
+  "Cheeky parrot": "Палав папагал",
+  "Repeating": "Повтаря",
+  "Say something and Loona will repeat it!": "Кажи нещо и Loona ще го повтори!",
+  "Parrot mode is on!": "Режим папагал е включен!",
+  "Parrot mode is off": "Режим папагал е изключен",
+  "Repeated: {n}": "Повторени: {n}"
 }

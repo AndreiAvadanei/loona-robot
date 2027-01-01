@@ -1367,7 +1367,9 @@
     "photo_word": "\\b(foto|gambar)\\b",
     "see_word": "\\b(nampak|lihat|tengok|terangkan)\\b",
     "live_start": "\\b(mulakan\\s+mod\\s+langsung|perbualan\\s+langsung|suara\\s+langsung|mod\\s+live)\\b",
-    "live_stop": "\\b(hentikan\\s+mod\\s+langsung|tamatkan\\s+live|tutup\\s+mod\\s+live)\\b"
+    "live_stop": "\\b(hentikan\\s+mod\\s+langsung|tamatkan\\s+live|tutup\\s+mod\\s+live)\\b",
+    "parrot_start": "^(?:kakaktua)$|\\b(?:(?:aktifkan|mulakan|buka) mod kakaktua|mod kakaktua|tiru saya|ulang selepas saya)\\b",
+    "parrot_stop": "\\b(?:(?:hentikan|tutup|matikan) mod kakaktua|berhenti meniru)\\b"
   },
   "wmo": {
     "Clear": "cerah",
@@ -1447,7 +1449,9 @@
     "charging_state": "sedang mengecas",
     "battery_state": "menggunakan bateri",
     "unknown_room": "kawasan tidak dikenali",
-    "time_full": "Sekarang pukul {hhmm}, hari {weekday}, {day} {month}."
+    "time_full": "Sekarang pukul {hhmm}, hari {weekday}, {day} {month}.",
+    "parrot_started": "Mod kakaktua diaktifkan! Sebut sesuatu dan saya akan ulang!",
+    "parrot_stopped": "Mod kakaktua dimatikan!"
   },
   "spatial": {
     "room_aliases": {

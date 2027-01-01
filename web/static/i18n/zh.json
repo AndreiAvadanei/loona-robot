@@ -1373,5 +1373,20 @@
   "M4 — Male, dynamic": "M4 — 男声，充满活力",
   "M5 — Male, storyteller": "M5 — 男声，故事讲述者",
   "Normal": "正常",
-  "Text": "文字"
+  "Text": "文字",
+  "Parrot mode": "鹦鹉模式",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona会认真倾听，并用搞笑的尖细童声学你说话。离线也能玩。",
+  "Start parrot mode": "开启鹦鹉模式",
+  "Stop parrot mode": "关闭鹦鹉模式",
+  "Parrot voice options": "鹦鹉声音选项",
+  "Funny voice": "搞笑声音",
+  "Squeaky, high-pitched": "尖细可爱",
+  "Helium, super high": "氦气超高音",
+  "Cartoon, playful": "卡通俏皮",
+  "Cheeky parrot": "调皮鹦鹉",
+  "Repeating": "正在学说",
+  "Say something and Loona will repeat it!": "说点什么，Loona会学你说话！",
+  "Parrot mode is on!": "鹦鹉模式已开启！",
+  "Parrot mode is off": "鹦鹉模式已关闭",
+  "Repeated: {n}": "已重复：{n}"
 }

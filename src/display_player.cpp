@@ -1218,21 +1218,28 @@ size_t JackAudioClient::pop_mixed_floats_rt(float* dst, size_t nframes) {
             anim_sq_sum += ap * ap;
         }
     }
-    // Require meaningful frame energy (peak + RMS) so tiny ticks/breaths don't keep own_audio_floor pinned
-    constexpr float kAnimAudiblePeak = 0.25f;
-    constexpr float kAnimAudibleRms  = 0.08f;
-    constexpr float kTtsAudiblePeak  = 0.18f;
-    constexpr float kTtsAudibleRms   = 0.05f;
+    // Require meaningful frame energy (peak + RMS) so tiny ticks/breaths don't keep own_audio_floor pinned,
+    // and separate moderate animation audio from genuinely loud squeak bursts (which risk KWS self-triggers).
+    constexpr float kAnimAudiblePeak = 0.32f;
+    constexpr float kAnimAudibleRms  = 0.10f;
+    constexpr float kAnimLoudPeak    = 0.72f;
+    constexpr float kAnimLoudRms     = 0.24f;
+    constexpr float kTtsAudiblePeak  = 0.20f;
+    constexpr float kTtsAudibleRms   = 0.06f;
     const float anim_rms = (anim_n > 0) ? std::sqrt(anim_sq_sum / static_cast<float>(anim_n)) : 0.0f;
     const float tts_rms  = (tts_n  > 0) ? std::sqrt(tts_sq_sum  / static_cast<float>(tts_n))  : 0.0f;
     const bool anim_audible = (anim_peak >= kAnimAudiblePeak && anim_rms >= kAnimAudibleRms);
+    const bool anim_loud    = (anim_peak >= kAnimLoudPeak    && anim_rms >= kAnimLoudRms);
     const bool tts_audible  = (tts_peak  >= kTtsAudiblePeak  && tts_rms  >= kTtsAudibleRms);
-    if (anim_audible || tts_audible) {
+    if (anim_audible || anim_loud || tts_audible) {
         const int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                                    std::chrono::steady_clock::now().time_since_epoch())
                                    .count();
         if (anim_audible) {
             last_anim_audio_ms_.store(now_ms, std::memory_order_release);
+        }
+        if (anim_loud) {
+            last_anim_loud_ms_.store(now_ms, std::memory_order_release);
         }
         if (tts_audible) {
             last_tts_audio_ms_.store(now_ms, std::memory_order_release);

@@ -1345,7 +1345,9 @@
     "photo_word": "\\b(?:fotograf|foto|resim)\\b",
     "see_word": "\\b(?:goruyorsun|bak|anlat|tarif)\\b",
     "live_start": "\\b(?:canli modu ac|canli sohbeti baslat|canli sohbet|canli konusma)\\b",
-    "live_stop": "\\b(?:canli modu kapat|canli sohbeti bitir|canli konusmayi bitir)\\b"
+    "live_stop": "\\b(?:canli modu kapat|canli sohbeti bitir|canli konusmayi bitir)\\b",
+    "parrot_start": "^(?:papagan)$|\\b(?:papagan modu(?:nu)?(?: ac| baslat)?|papagan ol|benden sonra tekrarla|beni taklit et)\\b",
+    "parrot_stop": "\\b(?:papagan modu(?:nu)?(?: kapat| durdur| bitir)|taklit etmeyi birak|tekrarlama)\\b"
   },
   "wmo": {
     "Clear": "açık",
@@ -1425,7 +1427,9 @@
     "charging_state": "şarj oluyor",
     "battery_state": "pille çalışıyor",
     "unknown_room": "bilinmeyen bir alan",
-    "time_full": "Saat {hhmm}, {day} {month} {weekday}."
+    "time_full": "Saat {hhmm}, {day} {month} {weekday}.",
+    "parrot_started": "Papağan modu açıldı! Bir şey söyle, tekrarlayayım!",
+    "parrot_stopped": "Papağan modu kapatıldı!"
   },
   "spatial": {
     "room_aliases": {

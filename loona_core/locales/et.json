@@ -1491,7 +1491,9 @@
     "photo_word": "\\b(pilt\\w*|foto\\w*|pildista\\w*)\\b",
     "see_word": "\\b(naed|vaata|kirjelda)\\b",
     "live_start": "\\b(alusta\\s+otsevestlust|kaivita\\s+otsevestlus|otsevestlus|vestlusreziim|live\\s+reziim|raagime\\s+otse)\\b",
-    "live_stop": "\\b(lopeta\\s+otsevestlus|sulge\\s+otsevestlus|peata\\s+otsevestlus|valju\\s+otsevestlusest|lopeta\\s+live)\\b"
+    "live_stop": "\\b(lopeta\\s+otsevestlus|sulge\\s+otsevestlus|peata\\s+otsevestlus|valju\\s+otsevestlusest|lopeta\\s+live)\\b",
+    "parrot_start": "^(?:papagoi)$|\\b(?:(?:lula|kaivita) papagoireziim|papagoireziim|ole papagoi|korda minu jarel)\\b",
+    "parrot_stop": "\\b(?:(?:lopeta|lulita valja) papagoireziim|ara korda)\\b"
   },
   "wmo": {
     "Clear": "selge",
@@ -1571,7 +1573,9 @@
     "charging_state": "laeb",
     "battery_state": "akutoitel",
     "unknown_room": "tundmatu ala",
-    "time_full": "Kell on {hhmm}, {weekday}, {day}. {month}."
+    "time_full": "Kell on {hhmm}, {weekday}, {day}. {month}.",
+    "parrot_started": "Papagoirežiim on sees! Ütle midagi ja ma kordan järele!",
+    "parrot_stopped": "Papagoirežiim on väljas!"
   },
   "spatial": {
     "room_aliases": {

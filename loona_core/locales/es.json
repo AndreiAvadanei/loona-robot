@@ -1557,7 +1557,9 @@
     "photo_word": "\\b(foto|fotografia)\\b",
     "see_word": "\\b(ves|mira|describe)\\b",
     "live_start": "\\b(inicia el modo en vivo|activa el modo en vivo|modo en vivo|conversacion en vivo|charla en vivo|hablar en vivo)\\b",
-    "live_stop": "\\b(para el modo en vivo|sal del modo en vivo|desactiva el modo en vivo|cierra el modo en vivo)\\b"
+    "live_stop": "\\b(para el modo en vivo|sal del modo en vivo|desactiva el modo en vivo|cierra el modo en vivo)\\b",
+    "parrot_start": "^(?:loro)$|\\b(?:(?:activa|inicia|pon|enciende) el modo loro|modo loro|se un loro|haz de loro|repite despues de mi|imitame)\\b",
+    "parrot_stop": "\\b(?:(?:deten|para|desactiva|apaga|sal del) modo loro|basta de loro|deja de repetir|no repitas mas)\\b"
   },
   "wmo": {
     "Clear": "despejado",
@@ -1637,7 +1639,9 @@
     "charging_state": "cargando",
     "battery_state": "con batería",
     "unknown_room": "una zona desconocida",
-    "time_full": "Son las {hhmm}, {weekday} {day} de {month}."
+    "time_full": "Son las {hhmm}, {weekday} {day} de {month}.",
+    "parrot_started": "¡Modo loro activado! ¡Di algo y lo repetiré!",
+    "parrot_stopped": "¡Modo loro desactivado!"
   },
   "spatial": {
     "room_aliases": {

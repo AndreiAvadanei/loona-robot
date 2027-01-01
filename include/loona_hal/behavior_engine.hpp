@@ -156,16 +156,22 @@ public:
     // Effective KWS threshold:
     // - kws_threshold_cap_ == 0.0: stock material.db wake_up_threshold (0.85..0.95, fallback 0.90).
     // - kws_threshold_cap_ > 0.0: user baseline threshold when quiet.
-    // - own_audio_floor > 0.0 (recent speaker output): preserves material.db's loud-clip threshold
-    //   and enforces at least own_audio_floor so Loona's own audio doesn't self-trigger KWS.
+    // - own_audio_floor > 0.0 (recent speaker output): enforces the caller's energy-aware floor
+    //   without unconditionally clamping moderate clips back up to 0.90..0.95.
     double effective_kws_threshold(double own_audio_floor = 0.0) const {
         const double rsp_t = has_rsp_ ? cur_rsp_.info.wake_up_threshold : 0.9;
         double t = (kws_threshold_cap_ > 0.0) ? kws_threshold_cap_ : rsp_t;
-        if (own_audio_floor > 0.0) {
-            if (rsp_t > t) t = rsp_t;
-            if (own_audio_floor > t) t = own_audio_floor;
+        if (own_audio_floor > 0.0 && own_audio_floor > t) {
+            t = own_audio_floor;
         }
         return t;
+    }
+
+    // True when dock auto-drive-out is enabled, outside DND, and battery_pct meets the threshold
+    bool should_wake_for_dock_full(int battery_pct) const {
+        return low_batt_cfg_.is_auto_drive_out &&
+               battery_pct >= low_batt_cfg_.auto_exit_charge_max_battery &&
+               !in_not_disturb_time();
     }
 
     // Optional override of local seconds-since-midnight [0..86399] for deterministic DND testing (-1 = wall clock)

@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Mees, dünaamiline",
   "M5 — Male, storyteller": "M5 — Mees, jutuvestja",
   "Normal": "Tavaline",
-  "Text": "Tekst"
+  "Text": "Tekst",
+  "Parrot mode": "Papagoirežiim",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona kuulab ja kordab sinu öeldut naljaka peenikese häälega. Töötab ka võrguühenduseta.",
+  "Start parrot mode": "Käivita papagoirežiim",
+  "Stop parrot mode": "Peata papagoirežiim",
+  "Parrot voice options": "Papagoihääle valikud",
+  "Funny voice": "Naljakas hääl",
+  "Squeaky, high-pitched": "Peenike, kime",
+  "Helium, super high": "Heelium, ülikõrge",
+  "Cartoon, playful": "Multikas, mänguline",
+  "Cheeky parrot": "Vallatu papagoi",
+  "Repeating": "Kordab",
+  "Say something and Loona will repeat it!": "Ütle midagi ja Loona kordab järele!",
+  "Parrot mode is on!": "Papagoirežiim on sees!",
+  "Parrot mode is off": "Papagoirežiim on väljas",
+  "Repeated: {n}": "Korratud: {n}"
 }

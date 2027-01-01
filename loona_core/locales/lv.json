@@ -1566,7 +1566,9 @@
     "photo_word": "\\b(foto|fotografij\\w*|bildi|nofotografe)\\b",
     "see_word": "\\b(redzi|paskaties|apraksti)\\b",
     "live_start": "\\b(iesledz dzivo sarunu|sac dzivo sarunu|dziva saruna|live rezims|runasim dzivaja)\\b",
-    "live_stop": "\\b(izsledz dzivo sarunu|beidz dzivo sarunu|izej no dzivas sarunas|apturi live)\\b"
+    "live_stop": "\\b(izsledz dzivo sarunu|beidz dzivo sarunu|izej no dzivas sarunas|apturi live)\\b",
+    "parrot_start": "^(?:papagailis)$|\\b(?:(?:iesledz|sak) papagaila rezimu|papagaila rezims|esi papagailis|atkartot pec manis|atkarto pec manis)\\b",
+    "parrot_stop": "\\b(?:(?:izsledz|apturi) papagaila rezimu|beidz atkartot)\\b"
   },
   "wmo": {
     "Clear": "skaidrs laiks",
@@ -1646,7 +1648,9 @@
     "charging_state": "lādējas",
     "battery_state": "no baterijas",
     "unknown_room": "nezināma zona",
-    "time_full": "Tagad ir {hhmm}, {weekday}, {day}. {month}."
+    "time_full": "Tagad ir {hhmm}, {weekday}, {day}. {month}.",
+    "parrot_started": "Papagaiļa režīms ieslēgts! Pasaki kaut ko un es atkārtošu!",
+    "parrot_stopped": "Papagaiļa režīms izslēgts!"
   },
   "spatial": {
     "room_aliases": {

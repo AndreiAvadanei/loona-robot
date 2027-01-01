@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Erkek, dinamik",
   "M5 — Male, storyteller": "M5 — Erkek, masal anlatıcı",
   "Normal": "Normal",
-  "Text": "Metin"
+  "Text": "Metin",
+  "Parrot mode": "Papağan modu",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona seni dinler ve söylediklerini komik, ince bir sesle tekrarlar. Çevrimdışı da çalışır.",
+  "Start parrot mode": "Papağan modunu başlat",
+  "Stop parrot mode": "Papağan modunu durdur",
+  "Parrot voice options": "Papağan ses seçenekleri",
+  "Funny voice": "Komik ses",
+  "Squeaky, high-pitched": "İnce, tiz",
+  "Helium, super high": "Helyum, çok tiz",
+  "Cartoon, playful": "Çizgi film, neşeli",
+  "Cheeky parrot": "Yaramaz papağan",
+  "Repeating": "Tekrarlıyor",
+  "Say something and Loona will repeat it!": "Bir şey söyle, Loona tekrarlasın!",
+  "Parrot mode is on!": "Papağan modu açıldı!",
+  "Parrot mode is off": "Papağan modu kapandı",
+  "Repeated: {n}": "Tekrarlanan: {n}"
 }

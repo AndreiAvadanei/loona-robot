@@ -1380,7 +1380,9 @@
     "photo_word": "\\b(foto|gambar|potret)\\b",
     "see_word": "\\b(lihat|tengok|jelaskan)\\b",
     "live_start": "\\b(mulai\\s+mode\\s+live|obrolan\\s+langsung|suara\\s+langsung|mode\\s+live)\\b",
-    "live_stop": "\\b(hentikan\\s+mode\\s+live|akhiri\\s+live|tutup\\s+mode\\s+live)\\b"
+    "live_stop": "\\b(hentikan\\s+mode\\s+live|akhiri\\s+live|tutup\\s+mode\\s+live)\\b",
+    "parrot_start": "^(?:beo)$|\\b(?:(?:aktifkan|mulai|nyalakan) mode beo|mode beo|tirukan aku|ulangi setelah aku)\\b",
+    "parrot_stop": "\\b(?:(?:matikan|hentikan|keluar dari) mode beo|berhenti menirukan)\\b"
   },
   "wmo": {
     "Clear": "cerah",
@@ -1460,7 +1462,9 @@
     "charging_state": "sedang mengisi daya",
     "battery_state": "memakai baterai",
     "unknown_room": "area tak dikenal",
-    "time_full": "Sekarang pukul {hhmm}, hari {weekday}, {day} {month}."
+    "time_full": "Sekarang pukul {hhmm}, hari {weekday}, {day} {month}.",
+    "parrot_started": "Mode beo aktif! Ucapkan sesuatu dan aku akan mengulanginya!",
+    "parrot_stopped": "Mode beo dimatikan!"
   },
   "spatial": {
     "room_aliases": {

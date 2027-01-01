@@ -1309,7 +1309,9 @@
     "photo_word": "\\b(foto\\w*|fenykep\\w*|kep\\w*)\\b",
     "see_word": "\\b(latsz|nezz|ird\\s+le)\\b",
     "live_start": "\\b(inditsd el az elo modot|kapcsold be az elo modot|elo mod|elo beszelgetes|beszelgessunk eloben)\\b",
-    "live_stop": "\\b(allitsd le az elo modot|kapcsold ki az elo modot|fejezd be az elo beszelgetest)\\b"
+    "live_stop": "\\b(allitsd le az elo modot|kapcsold ki az elo modot|fejezd be az elo beszelgetest)\\b",
+    "parrot_start": "^(?:papagaj)$|\\b(?:papagaj mod(?:ot)?(?: inditsd| kapcsold be)?|legyel papagaj|ismetelj utanam)\\b",
+    "parrot_stop": "\\b(?:papagaj mod(?:ot)?(?: allitsd le| kapcsold ki)|ne ismetelj|fejezd be a papagajt)\\b"
   },
   "wmo": {
     "Clear": "derült",
@@ -1389,7 +1391,9 @@
     "charging_state": "töltődik",
     "battery_state": "akkumulátorról",
     "unknown_room": "ismeretlen terület",
-    "time_full": "Most {hhmm} van, {weekday}, {month} {day}."
+    "time_full": "Most {hhmm} van, {weekday}, {month} {day}.",
+    "parrot_started": "A papagáj mód bekapcsolva! Mondj valamit és megismétlem!",
+    "parrot_stopped": "A papagáj mód kikapcsolva!"
   },
   "spatial": {
     "room_aliases": {

@@ -170,6 +170,7 @@ public:
     virtual bool is_tts_playing() const { return false; }
     virtual int tts_buffered_ms() const { return 0; }
     virtual int64_t last_anim_audio_ms() const { return 0; }
+    virtual int64_t last_anim_loud_ms() const { return 0; }
     virtual int64_t last_tts_audio_ms() const { return 0; }
     virtual bool has_mic_capture() const { return false; }
     virtual void set_mic_capture_enabled(bool enable) { (void)enable; }
@@ -297,6 +298,7 @@ public:
     bool is_tts_playing() const override;
     int tts_buffered_ms() const override;
     int64_t last_anim_audio_ms() const override { return jack_audio_.last_anim_audio_ms(); }
+    int64_t last_anim_loud_ms() const override { return jack_audio_.last_anim_loud_ms(); }
     int64_t last_tts_audio_ms() const override { return jack_audio_.last_tts_audio_ms(); }
     bool has_mic_capture() const override;
     void set_mic_capture_enabled(bool enable) override;

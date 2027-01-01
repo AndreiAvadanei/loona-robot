@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Ανδρική, δυναμική",
   "M5 — Male, storyteller": "M5 — Ανδρική, αφηγητής",
   "Normal": "Κανονική",
-  "Text": "Κείμενο"
+  "Text": "Κείμενο",
+  "Parrot mode": "Λειτουργία παπαγάλου",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Η Loona ακούει και επαναλαμβάνει ό,τι λες με αστεία ψιλή φωνή. Λειτουργεί και εκτός σύνδεσης.",
+  "Start parrot mode": "Έναρξη λειτουργίας παπαγάλου",
+  "Stop parrot mode": "Διακοπή λειτουργίας παπαγάλου",
+  "Parrot voice options": "Επιλογές φωνής παπαγάλου",
+  "Funny voice": "Αστεία φωνή",
+  "Squeaky, high-pitched": "Ψιλή, τσιριχτή",
+  "Helium, super high": "Ήλιο, πολύ ψιλή",
+  "Cartoon, playful": "Καρτούν, παιχνιδιάρικη",
+  "Cheeky parrot": "Ζωηρός παπαγάλος",
+  "Repeating": "Επαναλαμβάνει",
+  "Say something and Loona will repeat it!": "Πες κάτι και η Loona θα το επαναλάβει!",
+  "Parrot mode is on!": "Η λειτουργία παπαγάλου άνοιξε!",
+  "Parrot mode is off": "Η λειτουργία παπαγάλου έκλεισε",
+  "Repeated: {n}": "Επαναλήψεις: {n}"
 }

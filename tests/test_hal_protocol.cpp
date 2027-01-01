@@ -782,15 +782,21 @@ static void test_jack_ringbuffer() {
 
             // Soft single-sample click / faint idle breath must NOT pin own_audio=1
             std::vector<int16_t> click(256, 0);
-            click[10] = 6000; // peak ~0.29 boosted, but frame RMS ~0.018 (< 0.08) -> ignored
+            click[10] = 6000; // peak ~0.29 boosted, but frame RMS ~0.018 (< 0.10) -> ignored
             assert(monitor.push_s16(click.data(), click.size(), 1.0f) == click.size());
             assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == click.size());
-            assert(monitor.last_anim_audio_ms() == 0 && monitor.last_tts_audio_ms() == 0);
+            assert(monitor.last_anim_audio_ms() == 0 && monitor.last_anim_loud_ms() == 0 && monitor.last_tts_audio_ms() == 0);
 
-            std::vector<int16_t> loud(256, 16000); // ~0.49 raw * 1.6 -> soft-limited ~0.77 (peak & RMS audible)
+            // Moderate animation sound sets last_anim_audio_ms but NOT last_anim_loud_ms
+            std::vector<int16_t> mod(256, 7000); // ~0.21 raw * 1.6 = 0.34 (< 0.72 loud gate, >= 0.32/0.10 mod gate)
+            assert(monitor.push_s16(mod.data(), mod.size(), 1.0f) == mod.size());
+            assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == mod.size());
+            assert(monitor.last_anim_audio_ms() > 0 && monitor.last_anim_loud_ms() == 0 && monitor.last_tts_audio_ms() == 0);
+
+            std::vector<int16_t> loud(256, 16000); // ~0.49 raw * 1.6 -> soft-limited ~0.77 (trips loud burst gate too)
             assert(monitor.push_s16(loud.data(), loud.size(), 1.0f) == loud.size());
             assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == loud.size());
-            assert(monitor.last_anim_audio_ms() > 0 && monitor.last_tts_audio_ms() == 0);
+            assert(monitor.last_anim_audio_ms() > 0 && monitor.last_anim_loud_ms() > 0 && monitor.last_tts_audio_ms() == 0);
         }
 
         // Music from another program plays: her sounds are heard at half, loud ones too; her voice stays as it was

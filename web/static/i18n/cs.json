@@ -1411,5 +1411,20 @@
   "M4 — Male, dynamic": "M4 — Mužský, dynamický",
   "M5 — Male, storyteller": "M5 — Mužský, vypravěč",
   "Normal": "Normální",
-  "Text": "Text"
+  "Text": "Text",
+  "Parrot mode": "Režim papouška",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona poslouchá a opakuje, co řekneš, legračním pisklavým hlasem. Funguje i offline.",
+  "Start parrot mode": "Spustit režim papouška",
+  "Stop parrot mode": "Zastavit režim papouška",
+  "Parrot voice options": "Možnosti hlasu papouška",
+  "Funny voice": "Legrační hlas",
+  "Squeaky, high-pitched": "Pisklavý, vysoký",
+  "Helium, super high": "Helium, velmi vysoký",
+  "Cartoon, playful": "Pohádkový, hravý",
+  "Cheeky parrot": "Rošťácký papoušek",
+  "Repeating": "Opakuje",
+  "Say something and Loona will repeat it!": "Řekni něco a Loona to zopakuje!",
+  "Parrot mode is on!": "Režim papouška je zapnutý!",
+  "Parrot mode is off": "Režim papouška je vypnutý",
+  "Repeated: {n}": "Zopakováno: {n}"
 }

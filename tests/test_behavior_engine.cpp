@@ -419,22 +419,25 @@ void test_th1520_kws_doa() {
     check(wps == "words=hh ah l ow l uw n ah;thresh=0.600000;major=1;\n",
           "TH1520 SetWorkParam ASCII payload matches 0x1096300 verbatim");
 
-    // Multi-phrase EN + RO SetWorkParam payload (preserves RO phrases instead of overwriting with single EN word)
+    // Multi-phrase EN + RO SetWorkParam payload (preserves RO phrases + crisp RO 'a' variants instead of single EN word)
     auto ro_phrases = th1520_default_wake_phrases();
     auto mwp = th1520_build_multi_work_param_payload(0.60f, ro_phrases);
     std::string mwps(mwp.begin(), mwp.end());
-    check(ro_phrases.size() == 6 && mwp.size() < 480U &&
+    check(ro_phrases.size() == 9 && mwp.size() < 480U &&
               mwps.find("hh ah l ow l uw n ah") != std::string::npos &&
               mwps.find("hh eh l ow l uw n ah") != std::string::npos &&
               mwps.find("hh ey l uw n ah") != std::string::npos &&
               mwps.find("b uw n ah l uw n ah") != std::string::npos &&
+              mwps.find("b uw n ah l uw n aa") != std::string::npos &&
+              mwps.find("b uw n aa l uw n aa") != std::string::npos &&
+              mwps.find("b uh n ah l uw n aa") != std::string::npos &&
               mwps.find("s aa l uw t l uw n ah") != std::string::npos &&
-              mwps.find("s ah l uw t l uw n ah") != std::string::npos &&
-              mwps.find("thresh=0.600,0.600,0.550,0.550,0.550,0.550;major=1,1,1,1,1,1;\n") != std::string::npos,
-          "TH1520 multi-phrase EN+RO SetWorkParam payload packs all 6 phrases & thresholds under 480 B");
-    auto ro4_mwp = th1520_build_multi_work_param_payload(0.85f, th1520_ro4_wake_phrases());
+              mwps.find("s aa l uw t l uw n aa") != std::string::npos &&
+              mwps.find("thresh=0.600,0.600,0.550,0.550,0.550,0.550,0.550,0.550,0.550;major=1,1,1,1,1,1,1,1,1;\n") != std::string::npos,
+          "TH1520 multi-phrase EN+RO SetWorkParam payload packs all 9 phrases & thresholds under 480 B");
+    auto ro4_mwp = th1520_build_multi_work_param_payload(0.78f, th1520_ro4_wake_phrases());
     std::string ro4_s(ro4_mwp.begin(), ro4_mwp.end());
-    check(ro4_s.find("thresh=0.850,0.850,0.800,0.800;major=1,1,1,1;\n") != std::string::npos,
+    check(ro4_s.find("thresh=0.780,0.780,0.730,0.730;major=1,1,1,1;\n") != std::string::npos,
           "TH1520 RO4 fallback oneway payload applies -0.05 offset to non-xcheck phrases");
 
     // Unsolicited 0x0220 -> 0x0221 -> 0x0222 parsing & dispatch
@@ -758,8 +761,33 @@ void test_real_material_db_and_lifecycle(const std::string& db_path) {
         check(eng.handle_inner_event(EventCode::INNER_WAKEUP_CON, sc_human, t + 9200, false, 0, 0.968) &&
                   eng.snapshot().mode_id == ModeId::VOICE,
               "Own-audio KWS floor still accepts strong 0.990 human wakeup");
+        // Moderate own-audio floor (0.81) must NOT be overridden back up to 0.90+ by rsp_t
+        eng.set_kws_threshold_cap(0.76);
+        check(std::fabs(eng.effective_kws_threshold(0.81) - 0.81) < 1e-6,
+              "Moderate own-audio floor 0.81 is respected without clamping up to rsp_t");
         eng.set_kws_threshold_cap(0.0);
         eng.switch_mode(ModeId::GROUND, {}, t + 9300);
+
+        // Regression: CHARGE_FG 100% deep-sleep check respects is_auto_drive_out & DND (prevents 37s wake thrash!)
+        auto prev_lbc = eng.low_battery_config();
+        LowBatteryConfig lbc_no_exit = prev_lbc;
+        lbc_no_exit.is_auto_drive_out = false;
+        lbc_no_exit.auto_exit_charge_max_battery = 100;
+        eng.set_low_battery_config(lbc_no_exit);
+        check(!eng.should_wake_for_dock_full(100),
+              "CHARGE_FG deep sleep stays asleep at 100% when is_auto_drive_out=0");
+        lbc_no_exit.is_auto_drive_out = true;
+        lbc_no_exit.not_disturb_start_sec = 22 * 3600;
+        lbc_no_exit.not_disturb_end_sec = 8 * 3600;
+        eng.set_low_battery_config(lbc_no_exit);
+        eng.set_local_sec_of_day(23 * 3600);
+        check(!eng.should_wake_for_dock_full(100),
+              "CHARGE_FG deep sleep stays asleep at 100% inside DND window");
+        eng.set_local_sec_of_day(12 * 3600);
+        check(eng.should_wake_for_dock_full(100) && !eng.should_wake_for_dock_full(95),
+              "CHARGE_FG deep sleep wakes at >=auto_exit_charge_max_battery outside DND");
+        eng.set_local_sec_of_day(-1);
+        eng.set_low_battery_config(prev_lbc);
     }
 
     // Regression H5.4 + H1: BASE_CHARGE passes {0}, CHARGE_FG KEY_POWER_TRIGGER stays in-place while charging,

@@ -1419,7 +1419,9 @@
     "photo_word": "\\b(foto|bild|kort)\\b",
     "see_word": "\\b(se|ser|titta|beskriv)\\b",
     "live_start": "\\b(starta livelage|livelage|livechatt|rostchatt|prata live)\\b",
-    "live_stop": "\\b(stoppa livelage|avsluta livelage|stang livelage)\\b"
+    "live_stop": "\\b(stoppa livelage|avsluta livelage|stang livelage)\\b",
+    "parrot_start": "^(?:papegoja)$|\\b(?:(?:starta|sla pa) papegojlage|papegojlage|var en papegoja|harma mig|upprepa efter mig)\\b",
+    "parrot_stop": "\\b(?:(?:stoppa|stang av|avsluta) papegojlage|sluta harma mig)\\b"
   },
   "wmo": {
     "Clear": "klart",
@@ -1499,7 +1501,9 @@
     "charging_state": "laddar",
     "battery_state": "på batteri",
     "unknown_room": "ett okänt område",
-    "time_full": "Klockan är {hhmm}, {weekday} den {day} {month}."
+    "time_full": "Klockan är {hhmm}, {weekday} den {day} {month}.",
+    "parrot_started": "Papegojläget är på! Säg något så härmar jag dig!",
+    "parrot_stopped": "Papegojläget är av!"
   },
   "spatial": {
     "room_aliases": {

@@ -241,6 +241,7 @@ public:
     float tts_boost() const  { return tts_boost_.load(std::memory_order_acquire); }
     // Steady-clock ms of most recent genuinely audible speaker output (peak + RMS) on animation / TTS channels
     int64_t last_anim_audio_ms() const { return last_anim_audio_ms_.load(std::memory_order_acquire); }
+    int64_t last_anim_loud_ms() const  { return last_anim_loud_ms_.load(std::memory_order_acquire); }
     int64_t last_tts_audio_ms() const  { return last_tts_audio_ms_.load(std::memory_order_acquire); }
 
     // Direct RT-side helpers (called by jack_process_cb AND unit/TSan tests)
@@ -289,6 +290,7 @@ private:
     std::atomic<float> anim_boost_{1.0f};
     std::atomic<float> tts_boost_{1.0f};
     std::atomic<int64_t> last_anim_audio_ms_{0};
+    std::atomic<int64_t> last_anim_loud_ms_{0};
     std::atomic<int64_t> last_tts_audio_ms_{0};
     std::atomic<uint64_t> cap_overruns_{0};
 

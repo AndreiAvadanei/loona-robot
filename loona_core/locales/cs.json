@@ -1468,7 +1468,9 @@
     "photo_word": "\\b(fotka|fotku|fotografie)\\b",
     "see_word": "\\b(vidis|podivej|popis)\\b",
     "live_start": "\\b(spust zivy rezim|zivy rezim|zivy rozhovor|zivy hlas)\\b",
-    "live_stop": "\\b(ukonci zivy rezim|zastav zivy rezim|konec ziveho)\\b"
+    "live_stop": "\\b(ukonci zivy rezim|zastav zivy rezim|konec ziveho)\\b",
+    "parrot_start": "^(?:papousek)$|\\b(?:(?:zapni|spust) rezim papouska|rezim papouska|bud papousek|opakuj po mne)\\b",
+    "parrot_stop": "\\b(?:(?:vypni|zastav|ukonci) rezim papouska|prestan opakovat)\\b"
   },
   "wmo": {
     "Clear": "jasno",
@@ -1548,7 +1550,9 @@
     "charging_state": "nabíjí se",
     "battery_state": "na baterii",
     "unknown_room": "neznámá oblast",
-    "time_full": "Je {hhmm}, {weekday} {day}. {month}."
+    "time_full": "Je {hhmm}, {weekday} {day}. {month}.",
+    "parrot_started": "Režim papouška je zapnutý! Řekni něco a já to zopakuji!",
+    "parrot_stopped": "Režim papouška je vypnutý!"
   },
   "spatial": {
     "room_aliases": {

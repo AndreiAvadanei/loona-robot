@@ -1424,5 +1424,20 @@
   "M4 — Male, dynamic": "M4 — Moški, dinamičen",
   "M5 — Male, storyteller": "M5 — Moški, pripovedovalec",
   "Normal": "Običajna",
-  "Text": "Besedilo"
+  "Text": "Besedilo",
+  "Parrot mode": "Način papige",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona posluša in ponavlja, kar rečeš, s smešnim piskajočim glasom. Deluje tudi brez interneta.",
+  "Start parrot mode": "Zaženi način papige",
+  "Stop parrot mode": "Ustavi način papige",
+  "Parrot voice options": "Možnosti glasu papige",
+  "Funny voice": "Smešen glas",
+  "Squeaky, high-pitched": "Piskajoč, visok",
+  "Helium, super high": "Helij, zelo visok",
+  "Cartoon, playful": "Risanka, igriv",
+  "Cheeky parrot": "Nagajiva papiga",
+  "Repeating": "Ponavlja",
+  "Say something and Loona will repeat it!": "Reci nekaj in Loona bo ponovila!",
+  "Parrot mode is on!": "Način papige je vklopljen!",
+  "Parrot mode is off": "Način papige je izklopljen",
+  "Repeated: {n}": "Ponovljeno: {n}"
 }

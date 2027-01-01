@@ -1317,7 +1317,9 @@
     "photo_word": "(?:照片|拍照|照相)",
     "see_word": "(?:看到|看看|描述)",
     "live_start": "(?:开启|开始|进入)(?:实时|语音|自由)(?:对话|聊天|模式)",
-    "live_stop": "(?:停止|结束|退出|关闭)(?:实时|语音|自由)(?:对话|聊天|模式)"
+    "live_stop": "(?:停止|结束|退出|关闭)(?:实时|语音|自由)(?:对话|聊天|模式)",
+    "parrot_start": "(?:(?:开启|打开|启动)?鹦鹉模式|学我说话|复读机模式|跟我学说话)",
+    "parrot_stop": "(?:(?:关闭|停止|退出)鹦鹉模式|别学我说话|关闭复读机)"
   },
   "wmo": {
     "Clear": "晴朗",
@@ -1397,7 +1399,9 @@
     "charging_state": "充电中",
     "battery_state": "电池供电",
     "unknown_room": "未知区域",
-    "time_full": "现在是{month}{day}日{weekday}{hhmm}。"
+    "time_full": "现在是{month}{day}日{weekday}{hhmm}。",
+    "parrot_started": "鹦鹉模式已开启！说点什么，我来学你！",
+    "parrot_stopped": "鹦鹉模式已关闭！"
   },
   "spatial": {
     "room_aliases": {

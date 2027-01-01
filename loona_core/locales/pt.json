@@ -1675,7 +1675,9 @@
     "photo_word": "\\b(foto|fotografia)\\b",
     "see_word": "\\b(ves|ve|ver|descreve|descrever|olha|olhar)\\b",
     "live_start": "\\b(inicia o modo ao vivo|iniciar modo ao vivo|liga o modo ao vivo|modo ao vivo|conversa ao vivo|vamos falar ao vivo|modo live|conversa live)\\b",
-    "live_stop": "\\b(para o modo ao vivo|parar modo ao vivo|desliga o modo ao vivo|sai do modo ao vivo|sair do modo ao vivo|termina o modo ao vivo|fecha o modo ao vivo|parar modo live|sair do modo live)\\b"
+    "live_stop": "\\b(para o modo ao vivo|parar modo ao vivo|desliga o modo ao vivo|sai do modo ao vivo|sair do modo ao vivo|termina o modo ao vivo|fecha o modo ao vivo|parar modo live|sair do modo live)\\b",
+    "parrot_start": "^(?:papagaio)$|\\b(?:(?:ativa|inicia|liga) o modo papagaio|modo papagaio|seja um papagaio|imita me|repete depois de mim|repita comigo)\\b",
+    "parrot_stop": "\\b(?:(?:para|desativa|desliga|sai do) modo papagaio|chega de papagaio|para de repetir)\\b"
   },
   "wmo": {
     "Clear": "céu limpo",
@@ -1755,7 +1757,9 @@
     "charging_state": "carregando",
     "battery_state": "na bateria",
     "unknown_room": "uma área desconhecida",
-    "time_full": "São {hhmm}, {weekday}, {day} de {month}."
+    "time_full": "São {hhmm}, {weekday}, {day} de {month}.",
+    "parrot_started": "Modo papagaio ativado! Diz alguma coisa e eu repito!",
+    "parrot_stopped": "Modo papagaio desativado!"
   },
   "spatial": {
     "room_aliases": {

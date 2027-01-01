@@ -1411,5 +1411,20 @@
   "M4 — Male, dynamic": "M4 — זכר, דינמי",
   "M5 — Male, storyteller": "M5 — זכר, מספר סיפורים",
   "Normal": "רגיל",
-  "Text": "טקסט"
+  "Text": "טקסט",
+  "Parrot mode": "מצב תוכי",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona מקשיבה וחוזרת על מה שאומרים בקול מצחיק וגבוה. עובד גם בלי אינטרנט.",
+  "Start parrot mode": "הפעל מצב תוכי",
+  "Stop parrot mode": "עצור מצב תוכי",
+  "Parrot voice options": "אפשרויות קול תוכי",
+  "Funny voice": "קול מצחיק",
+  "Squeaky, high-pitched": "צייצני, גבוה",
+  "Helium, super high": "הליום, גבוה מאוד",
+  "Cartoon, playful": "מצויר, שובב",
+  "Cheeky parrot": "תוכי שובב",
+  "Repeating": "חוזרת אחריך",
+  "Say something and Loona will repeat it!": "תגידו משהו ו-Loona תחזור אחריכם!",
+  "Parrot mode is on!": "מצב תוכי פועל!",
+  "Parrot mode is off": "מצב תוכי כבוי",
+  "Repeated: {n}": "חזרות: {n}"
 }

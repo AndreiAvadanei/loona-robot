@@ -1369,7 +1369,9 @@
     "photo_word": "\\b(fotk\\w*|fotografi\\w*|snimk\\w*)\\b",
     "see_word": "\\b(vidis|pozri|popis)\\b",
     "live_start": "\\b(zapni zivy rezim|spusti zivy rezim|zivy rezim|zivy rozhovor|hovorme nazivo)\\b",
-    "live_stop": "\\b(vypni zivy rezim|ukonci zivy rezim|zastav zivy rezim|ukonci zivy rozhovor)\\b"
+    "live_stop": "\\b(vypni zivy rezim|ukonci zivy rezim|zastav zivy rezim|ukonci zivy rozhovor)\\b",
+    "parrot_start": "^(?:papagaj)$|\\b(?:(?:zapni|spusti) rezim papagaja|rezim papagaja|bud papagaj|opakuj po mne)\\b",
+    "parrot_stop": "\\b(?:(?:vypni|zastav|ukonci) rezim papagaja|prestan opakovat)\\b"
   },
   "wmo": {
     "Clear": "jasno",
@@ -1449,7 +1451,9 @@
     "charging_state": "nabíja sa",
     "battery_state": "na batériu",
     "unknown_room": "neznáma oblasť",
-    "time_full": "Je {hhmm}, {weekday}, {day}. {month}."
+    "time_full": "Je {hhmm}, {weekday}, {day}. {month}.",
+    "parrot_started": "Režim papagája je zapnutý! Povedz niečo a ja to zopakujem!",
+    "parrot_stopped": "Režim papagája je vypnutý!"
   },
   "spatial": {
     "room_aliases": {

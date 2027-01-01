@@ -1372,5 +1372,20 @@
   "M4 — Male, dynamic": "M4 — 남성, 역동적임",
   "M5 — Male, storyteller": "M5 — 남성, 동화 구연가풍",
   "Normal": "보통",
-  "Text": "텍스트"
+  "Text": "텍스트",
+  "Parrot mode": "앵무새 모드",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "말을 걸면 Loona가 재미있는 높은 목소리로 따라 말해요. 오프라인에서도 작동해요.",
+  "Start parrot mode": "앵무새 모드 시작",
+  "Stop parrot mode": "앵무새 모드 중지",
+  "Parrot voice options": "앵무새 음성 설정",
+  "Funny voice": "재미있는 목소리",
+  "Squeaky, high-pitched": "찍찍, 높은 목소리",
+  "Helium, super high": "헬륨, 초고음",
+  "Cartoon, playful": "만화, 장난꾸러기",
+  "Cheeky parrot": "장난꾸러기 앵무새",
+  "Repeating": "따라 말하는 중",
+  "Say something and Loona will repeat it!": "아무 말이나 하면 Loona가 따라 말해요!",
+  "Parrot mode is on!": "앵무새 모드가 켜졌어요!",
+  "Parrot mode is off": "앵무새 모드가 꺼졌어요",
+  "Repeated: {n}": "따라 말한 횟수: {n}"
 }

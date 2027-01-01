@@ -1537,7 +1537,9 @@
     "photo_word": "\\b(anh|hinh|chup\\s+anh|chup\\s+hinh)\\b",
     "see_word": "\\b(thay|nhin|mo\\s+ta)\\b",
     "live_start": "\\b(bat\\s+che\\s+do\\s+truc\\s+tiep|bat\\s+tro\\s+chuyen\\s+truc\\s+tiep|che\\s+do\\s+live|tro\\s+chuyen\\s+truc\\s+tiep|noi\\s+chuyen\\s+truc\\s+tiep)\\b",
-    "live_stop": "\\b(tat\\s+che\\s+do\\s+truc\\s+tiep|dung\\s+tro\\s+chuyen\\s+truc\\s+tiep|thoat\\s+che\\s+do\\s+live|tat\\s+che\\s+do\\s+live)\\b"
+    "live_stop": "\\b(tat\\s+che\\s+do\\s+truc\\s+tiep|dung\\s+tro\\s+chuyen\\s+truc\\s+tiep|thoat\\s+che\\s+do\\s+live|tat\\s+che\\s+do\\s+live)\\b",
+    "parrot_start": "^(?:vet)$|\\b(?:(?:bat|mo) che do vet|che do vet|nhai theo toi|lap lai theo toi)\\b",
+    "parrot_stop": "\\b(?:(?:tat|dung|thoat) che do vet|dung nhai theo)\\b"
   },
   "wmo": {
     "Clear": "quang đãng",
@@ -1617,7 +1619,9 @@
     "charging_state": "đang sạc",
     "battery_state": "đang dùng pin",
     "unknown_room": "khu vực chưa rõ",
-    "time_full": "Bây giờ là {hhmm}, {weekday}, ngày {day} {month}."
+    "time_full": "Bây giờ là {hhmm}, {weekday}, ngày {day} {month}.",
+    "parrot_started": "Chế độ vẹt đã bật! Hãy nói gì đó để mình nhại lại nhé!",
+    "parrot_stopped": "Chế độ vẹt đã tắt!"
   },
   "spatial": {
     "room_aliases": {

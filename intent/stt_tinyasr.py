@@ -1296,6 +1296,11 @@ class TinyASRLocalSTT:
         progress_cb: Optional[Callable[[int, int], None]] = None,
     ) -> Dict[str, Any]:
         dest = self.manager.download_model(model_id, target_dir=target_dir, progress_cb=progress_cb)
+        # If this newly downloaded model serves the active language (replacing a fallback), switch to it immediately
+        try:
+            self.set_language(self.language, auto_unload=True)
+        except Exception as exc:
+            self._log("WARN", f"Post-download language refresh failed: {exc}")
         size_bytes = int(dest.stat().st_size) if dest.is_file() else 0
         return {
             "ok": True,

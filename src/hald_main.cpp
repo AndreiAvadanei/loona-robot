@@ -630,7 +630,7 @@ int main(int argc, char** argv) {
     bool enable_deep_sleep = false;
     bool enable_charge_deep_sleep = true;
     int charge_sleep_delay_sec = 35; // idle delay in CHARGE_FG before Suspend-to-RAM (after boot/SSH/WebApp quiet)
-    double kws_threshold_cap = -1.0; // <0 => auto (0.80 real HW or persisted kws_threshold.json, 0.0 mock stock)
+    double kws_threshold_cap = -1.0; // <0 => auto (0.76 real HW or persisted kws_threshold.json, 0.0 mock stock)
     std::string perc_sock_path = "/tmp/loona_perceptiond.sock";
     std::string settings_ini_path = kDefaultSettingsIniPath;
     std::string config_dir = kDefaultMiiConfigDir;
@@ -793,32 +793,39 @@ int main(int argc, char** argv) {
             }
         }
     }
-    auto compute_own_audio_kws_floor = [&](int64_t now_ms, double rsp_t) -> double {
-        // Measured speaker-to-TH1520 KWS latency is ~150..550 ms. Holding 3500 ms bridged the
-        // ~3.5 s spacing between brief idle chirps (F_stare_at_1) and pinned own_audio=1 ~95% of
-        // the day. 900 ms catches 100% of speaker self-triggers while keeping idle gaps wide open.
-        constexpr int64_t kAnimAudioHoldMs = 900;
-        constexpr int64_t kTtsAudioHoldMs  = 900;
-        const int64_t anim_ms = hw->last_anim_audio_ms();
-        const bool recent_anim = (anim_ms > 0 && now_ms >= anim_ms && (now_ms - anim_ms) <= kAnimAudioHoldMs);
+    struct OwnAudioKws { double floor = 0.0; int level = 0; };
+    auto compute_own_audio_kws_floor = [&](int64_t now_ms, double rsp_t, double base_cap) -> OwnAudioKws {
+        // Measured speaker-to-TH1520 KWS latency is ~150..550 ms. Hold for 600 ms (anim) / 700 ms (TTS)
+        // and separate moderate animation audio from genuinely loud squeak bursts (peak>=0.72, rms>=0.24)
+        // so normal clips (e.g. gameball/water/stare) don't slam a 0.968 wall on human Romanian wake words.
+        constexpr int64_t kAnimAudioHoldMs = 600;
+        constexpr int64_t kTtsAudioHoldMs  = 700;
+        const int64_t anim_ms      = hw->last_anim_audio_ms();
+        const int64_t anim_loud_ms = hw->last_anim_loud_ms();
+        const bool recent_anim      = (anim_ms > 0 && now_ms >= anim_ms && (now_ms - anim_ms) <= kAnimAudioHoldMs);
+        const bool recent_anim_loud = (anim_loud_ms > 0 && now_ms >= anim_loud_ms && (now_ms - anim_loud_ms) <= kAnimAudioHoldMs);
         const int64_t tts_ms = hw->last_tts_audio_ms();
         const bool recent_tts = hw->is_tts_playing() ||
                                 (tts_ms > 0 && now_ms >= tts_ms && (now_ms - tts_ms) <= kTtsAudioHoldMs);
-        if (recent_anim) {
-            const double boost = static_cast<double>(hw->get_audio_boost());
-            const double extra = std::max(0.0, boost - 1.0);
-            // Honor material.db per-clip noise rating:
-            // - Quiet/idle clips (rsp_t <= 0.85, e.g. F_stare_at_1, walk_*, G_breath_1): modest floor (~0.89 at 1.6x)
-            // - Louder/self-triggering clips (rsp_t >= 0.90, e.g. F_find_owner_1, G_stand_1): strict floor (~0.968 at 1.6x)
+        const double eff_cap = (base_cap > 0.0) ? base_cap : rsp_t;
+        const double boost   = static_cast<double>(hw->get_audio_boost());
+        const double extra   = std::max(0.0, boost - 1.0);
+        if (recent_anim_loud) {
             if (rsp_t <= 0.855) {
-                return std::min(0.92, 0.86 + 0.05 * extra);
+                return {std::min(0.88, 0.82 + 0.04 * extra), 2};
             }
-            return std::min(0.97, std::max(0.92, rsp_t) + 0.08 * extra);
+            return {std::min(0.93, 0.88 + 0.05 * extra), 2};
         }
         if (recent_tts) {
-            return 0.92;
+            return {0.88, 1};
         }
-        return 0.0;
+        if (recent_anim) {
+            if (rsp_t <= 0.855) {
+                return {std::min(0.84, std::max(0.79, eff_cap + 0.03)), 1};
+            }
+            return {std::min(0.86, std::max(0.81, eff_cap + 0.05)), 1};
+        }
+        return {0.0, 0};
     };
     std::atomic<bool> theme_music_playing{false};
     std::atomic<bool> theme_live_active{false};
@@ -1502,6 +1509,7 @@ int main(int argc, char** argv) {
                         int64_t charge_idle_ms,
                         std::function<uint32_t()> get_mode_fn,
                         std::function<bool()> is_session_busy_fn,
+                        std::function<bool(int)> should_wake_dock_full_fn,
                         std::function<void(int32_t, bool, std::vector<uint8_t>)> inject_ev_fn)
             : hw_(hw),
               ipc_(ipc),
@@ -1512,6 +1520,7 @@ int main(int argc, char** argv) {
               charge_idle_ms_(charge_idle_ms),
               get_mode_fn_(std::move(get_mode_fn)),
               is_session_busy_fn_(std::move(is_session_busy_fn)),
+              should_wake_dock_full_fn_(std::move(should_wake_dock_full_fn)),
               inject_ev_fn_(std::move(inject_ev_fn)),
               thr_(&DeepSleepWorker::loop, this) {}
         ~DeepSleepWorker() { stop(); }
@@ -1659,6 +1668,7 @@ int main(int argc, char** argv) {
                 restoring_.store(true);
                 notify_perception_suspend(true);
                 bool perc_suspended = true;
+                bool perc_camera_asleep = true;
                 hw_.set_sensor_poll_paused(true);
 
                 const int64_t sleep_boot_start_ms = boottime_ms();
@@ -1685,6 +1695,7 @@ int main(int argc, char** argv) {
                         final_wake_src = -1;
                         break;
                     }
+                    bool rtc_session_busy = false;
                     if (wsrc == 0) {
                         // RTC 120 s chunk expired
                         const auto snap = read_sysfs_snapshot();
@@ -1703,26 +1714,33 @@ int main(int argc, char** argv) {
                                 final_wake_src = 0;
                                 break;
                             }
-                            continue; // next 120 s suspend chunk (zero display/camera/BPU churn)
-                        }
-                        // CHARGE_FG: NEVER auto-poweroff at 2h; check unplug, 100% dock auto-drive-out, or <2%
-                        if (snap.charge_type == 0) {
-                            final_wake_src = 7; // unplugged during suspend -> END_LINE
-                            break;
-                        }
-                        if ((snap.charge_type == 2 && snap.battery_calibrated_pct >= 100) ||
-                            (snap.battery_calibrated_pct >= 0 && snap.battery_calibrated_pct < 2)) {
-                            final_wake_src = 8; // let sensor poll + BehaviorEngine check full/critical battery
-                            break;
-                        }
-                        if (is_session_busy_fn_()) {
-                            // Rare race: TCP client connected right as RTC woke -> handle as Wi-Fi wake
-                            hw_.restore_after_deep_sleep(/*keep_low_power=*/true);
+                            if (is_session_busy_fn_()) {
+                                hw_.restore_after_deep_sleep(/*keep_low_power=*/true);
+                                rtc_session_busy = true;
+                            } else {
+                                continue; // next 120 s suspend chunk (zero display/camera/BPU churn)
+                            }
                         } else {
-                            continue; // next 120 s suspend chunk (keeps SoC at ~35-40 C)
+                            // CHARGE_FG: NEVER auto-poweroff at 2h; check unplug, dock auto-drive-out (only when enabled & outside DND!), or <2%
+                            if (snap.charge_type == 0) {
+                                final_wake_src = 7; // unplugged during suspend -> END_LINE
+                                break;
+                            }
+                            if ((snap.charge_type == 2 && should_wake_dock_full_fn_(snap.battery_calibrated_pct)) ||
+                                (snap.battery_calibrated_pct >= 0 && snap.battery_calibrated_pct < 2)) {
+                                final_wake_src = 8; // let sensor poll + BehaviorEngine check full/critical battery
+                                break;
+                            }
+                            if (is_session_busy_fn_()) {
+                                // Rare race: TCP client connected right as RTC woke -> handle as Wi-Fi wake
+                                hw_.restore_after_deep_sleep(/*keep_low_power=*/true);
+                                rtc_session_busy = true;
+                            } else {
+                                continue; // next 120 s suspend chunk (keeps SoC at ~35-40 C)
+                            }
                         }
                     }
-                    if (wsrc == 5 || (wsrc == 0 && in_charge)) {
+                    if (wsrc == 5 || rtc_session_busy) {
                         // Wi-Fi OOB wake (Web Studio :8095/:8443, SSH :2222, or WoL Magic Packet):
                         // clear perceptiond suspended flag (while keeping camera/ToF asleep) so an
                         // immediate Wake/Ground command from Web Studio never races against suspended=true,
@@ -1730,6 +1748,7 @@ int main(int argc, char** argv) {
                         if (perc_suspended) {
                             notify_perception_suspend(false, /*keep_camera_sleep=*/true);
                             perc_suspended = false;
+                            perc_camera_asleep = true;
                         }
                         hw_.set_sensor_poll_paused(false);
                         const int64_t wake_start_ms = steady_ms();
@@ -1792,6 +1811,7 @@ int main(int argc, char** argv) {
                                    "Wi-Fi wake idle timeout (no active SSH/WebApp) -> re-entering Suspend-to-RAM");
                         notify_perception_suspend(true);
                         perc_suspended = true;
+                        perc_camera_asleep = true;
                         hw_.set_sensor_poll_paused(true);
                         continue;
                     }
@@ -1824,9 +1844,10 @@ int main(int argc, char** argv) {
                 if (!stay_low_power) {
                     hw_.reset_low_power_cache();
                 }
-                if (perc_suspended) {
+                if (perc_suspended || (!stay_low_power && perc_camera_asleep)) {
                     notify_perception_suspend(false, /*keep_camera_sleep=*/stay_low_power);
                     perc_suspended = false;
+                    perc_camera_asleep = stay_low_power;
                 }
                 restored_ms_.store(steady_ms());
                 restoring_.store(false);
@@ -1907,6 +1928,7 @@ int main(int argc, char** argv) {
         int64_t charge_idle_ms_ = 35000;
         std::function<uint32_t()> get_mode_fn_;
         std::function<bool()> is_session_busy_fn_;
+        std::function<bool(int)> should_wake_dock_full_fn_;
         std::function<void(int32_t, bool, std::vector<uint8_t>)> inject_ev_fn_;
         std::mutex mtx_;
         std::condition_variable cv_;
@@ -1926,6 +1948,10 @@ int main(int argc, char** argv) {
             if (hw->is_tts_playing() || mic_stream_worker.is_streaming()) return true;
             if (hw->is_mock()) return false;
             return has_active_remote_tcp_session(wake_guard_ports.data(), wake_guard_ports.size());
+        },
+        [&](int batt_pct) -> bool {
+            std::lock_guard<std::mutex> lk(eng_mtx);
+            return engine.should_wake_for_dock_full(batt_pct);
         },
         [&](int32_t code, bool is_inner, std::vector<uint8_t> param) {
             QueuedEvent qe;
@@ -3129,7 +3155,7 @@ int main(int argc, char** argv) {
                 std::lock_guard<std::mutex> lk(eng_mtx);
                 const double rsp_t = engine.current_rsp_wake_up_threshold();
                 const double own_audio_floor = (static_cast<int32_t>(code) == EventCode::INNER_WAKEUP_CON)
-                                                   ? compute_own_audio_kws_floor(ev_now_ms, rsp_t)
+                                                   ? compute_own_audio_kws_floor(ev_now_ms, rsp_t, engine.kws_threshold_cap()).floor
                                                    : 0.0;
                 if (static_cast<int32_t>(code) == EventCode::INNER_WAKEUP_CON && (spatial_ctrl.is_active() || stays_here())) {
                     float sc_pre = 0.0f;
@@ -4121,7 +4147,7 @@ int main(int argc, char** argv) {
     });
 
     // 4. Boot BehaviorEngine BEFORE opening IPC socket so early clients never see mode_id == 0!
-    const double init_kws_cap = (kws_threshold_cap >= 0.0) ? kws_threshold_cap : (mock_hw ? 0.0 : 0.80);
+    const double init_kws_cap = (kws_threshold_cap >= 0.0) ? kws_threshold_cap : (mock_hw ? 0.0 : 0.76);
     BehaviorSnapshot snap0;
     {
         const auto hs0 = hw->sensor_state();
@@ -4176,9 +4202,10 @@ int main(int argc, char** argv) {
                         if (qe.hw_ev.is_inner) {
                             const int64_t ev_now_ms = steady_ms();
                             const double rsp_t = engine.current_rsp_wake_up_threshold();
-                            const double own_audio_floor = (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON)
-                                                               ? compute_own_audio_kws_floor(ev_now_ms, rsp_t)
-                                                               : 0.0;
+                            const OwnAudioKws own_audio = (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON)
+                                                               ? compute_own_audio_kws_floor(ev_now_ms, rsp_t, engine.kws_threshold_cap())
+                                                               : OwnAudioKws{};
+                            const double own_audio_floor = own_audio.floor;
                             if (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON && (spatial_ctrl.is_active() || stays_here())) {
                                 float sc_pre = 0.0f;
                                 if (qe.hw_ev.param.size() >= 4) std::memcpy(&sc_pre, qe.hw_ev.param.data(), 4);
@@ -4199,13 +4226,14 @@ int main(int argc, char** argv) {
                                 if (qe.hw_ev.param.size() >= 4) std::memcpy(&sc, qe.hw_ev.param.data(), 4);
                                 const auto snap = engine.snapshot();
                                 LOONA_LOGI("hald.kws", "wakeup score=%.3f thresh=%.3f rsp_t=%.2f own_audio=%d passed=%d has_doa=%d doa=%d mode=%u state=%u",
-                                           static_cast<double>(sc), kws_thr_before, rsp_t, (own_audio_floor > 0.0) ? 1 : 0,
+                                           static_cast<double>(sc), kws_thr_before, rsp_t, own_audio.level,
                                            ok ? 1 : 0, qe.hw_ev.has_doa ? 1 : 0,
                                            static_cast<int>(qe.hw_ev.doa_body_deg), snap.mode_id, snap.state_id);
                                 std::ostringstream kos;
                                 kos << "{\"event\":\"kws_wakeup\",\"score\":" << sc
                                     << ",\"threshold\":" << kws_thr_before
-                                    << ",\"own_audio\":" << ((own_audio_floor > 0.0) ? "true" : "false")
+                                    << ",\"own_audio\":" << ((own_audio.level > 0) ? "true" : "false")
+                                    << ",\"own_audio_level\":" << own_audio.level
                                     << ",\"passed\":" << (ok ? "true" : "false")
                                     << ",\"has_doa\":" << (qe.hw_ev.has_doa ? "true" : "false")
                                     << ",\"doa_deg\":" << qe.hw_ev.doa_body_deg

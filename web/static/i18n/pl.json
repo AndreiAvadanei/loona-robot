@@ -1411,5 +1411,20 @@
   "M4 — Male, dynamic": "M4 — Męski, dynamiczny",
   "M5 — Male, storyteller": "M5 — Męski, gawędziarz",
   "Normal": "Normalna",
-  "Text": "Tekst"
+  "Text": "Tekst",
+  "Parrot mode": "Tryb papugi",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona słucha i powtarza to, co mówisz, zabawnym piskliwym głosem. Działa też offline.",
+  "Start parrot mode": "Włącz tryb papugi",
+  "Stop parrot mode": "Wyłącz tryb papugi",
+  "Parrot voice options": "Opcje głosu papugi",
+  "Funny voice": "Zabawny głos",
+  "Squeaky, high-pitched": "Piskliwy, wysoki",
+  "Helium, super high": "Hel, bardzo wysoki",
+  "Cartoon, playful": "Kreskówkowy, wesoły",
+  "Cheeky parrot": "Psotna papuga",
+  "Repeating": "Powtarza",
+  "Say something and Loona will repeat it!": "Powiedz coś, a Loona powtórzy to po tobie!",
+  "Parrot mode is on!": "Tryb papugi włączony!",
+  "Parrot mode is off": "Tryb papugi wyłączony",
+  "Repeated: {n}": "Powtórzono: {n}"
 }

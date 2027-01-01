@@ -201,9 +201,12 @@ std::vector<Th1520WakePhrase> th1520_default_wake_phrases() {
         {"hh ah l ow l uw n ah",   0.00f, 1}, // "Hello Loona" (EN schwa)
         {"hh eh l ow l uw n ah",   0.00f, 1}, // "Hello Loona" (RO/EU clear 'e')
         {"hh ey l uw n ah",       -0.05f, 1}, // "Hey Loona" / "Hei Loona"
-        {"b uw n ah l uw n ah",   -0.05f, 1}, // "Bună Loona" (RO)
-        {"s aa l uw t l uw n ah", -0.05f, 1}, // "Salut Loona" (RO open 'a')
-        {"s ah l uw t l uw n ah", -0.05f, 1}, // "Salut Loona" (RO reduced 'a')
+        {"b uw n ah l uw n ah",   -0.05f, 1}, // "Bună Loona" (RO schwa final)
+        {"b uw n ah l uw n aa",   -0.05f, 1}, // "Bună Luna" (RO crisp open final 'a')
+        {"b uw n aa l uw n aa",   -0.05f, 1}, // "Buna Luna" (RO open 'a' casual)
+        {"b uh n ah l uw n aa",   -0.05f, 1}, // "Bună Luna" (RO short 'u' + open 'a')
+        {"s aa l uw t l uw n ah", -0.05f, 1}, // "Salut Loona" (RO)
+        {"s aa l uw t l uw n aa", -0.05f, 1}, // "Salut Luna" (RO crisp open final 'a')
     };
 }
 
@@ -745,7 +748,17 @@ bool Th1520Client::set_work_param_phrases(float base_thresh,
             return true;
         }
     }
-    // Graceful fallback 1: 4-phrase RO4 list (verified on 1.1.26.RO4.th1520)
+    // Graceful fallback 1: cap to 6 highest-priority phrases if DSP rejects larger lists
+    if (phrases.size() > 6U) {
+        std::vector<Th1520WakePhrase> top6(phrases.begin(), phrases.begin() + 6);
+        Th1520Frame rsp;
+        auto pl = th1520_build_multi_work_param_payload(base_thresh, top6);
+        if (!pl.empty() && send_and_wait(static_cast<uint16_t>(Th1520Cmd::SetWorkParam), 1, pl, rsp, timeout_ms)) {
+            if (out_applied_count) *out_applied_count = top6.size();
+            return true;
+        }
+    }
+    // Graceful fallback 2: 4-phrase RO4 list (verified on 1.1.26.RO4.th1520)
     if (phrases.size() > 4U) {
         auto ro4 = th1520_ro4_wake_phrases();
         Th1520Frame rsp;
@@ -755,7 +768,7 @@ bool Th1520Client::set_work_param_phrases(float base_thresh,
             return true;
         }
     }
-    // Graceful fallback 2: stock single-phrase "Hello Loona"
+    // Graceful fallback 3: stock single-phrase "Hello Loona"
     if (set_work_param(base_thresh, kDefaultKwsPhonemes, 1, timeout_ms)) {
         if (out_applied_count) *out_applied_count = 1;
         return true;

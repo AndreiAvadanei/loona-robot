@@ -650,14 +650,17 @@ class TestTH1520WakeAndFullStackHTTP(unittest.TestCase):
                 base = f"http://127.0.0.1:{port}"
 
                 # 3. /static/i18n/<lang>.json serving + path traversal protection
+                st_en, en_i18n = _http_json(f"{base}/static/i18n/en.json")
+                self.assertEqual(st_en, 200)
+                self.assertGreaterEqual(len(en_i18n), 1363)
                 st, pl_i18n = _http_json(f"{base}/static/i18n/pl.json")
                 self.assertEqual(st, 200)
-                self.assertEqual(len(pl_i18n), 1348)
+                self.assertEqual(len(pl_i18n), len(en_i18n))
                 self.assertIn("Normal", pl_i18n)
                 self.assertIn("Text", pl_i18n)
                 st_ar, ar_i18n = _http_json(f"{base}/static/i18n/ar.json")
                 self.assertEqual(st_ar, 200)
-                self.assertEqual(len(ar_i18n), 1348)
+                self.assertEqual(len(ar_i18n), len(en_i18n))
                 st_bad, _ = _http_json(f"{base}/static/i18n/..%2Findex.html")
                 self.assertIn(st_bad, (400, 404))
 
@@ -813,7 +816,7 @@ class TestTH1520WakeAndFullStackHTTP(unittest.TestCase):
                 try:
                     st_boot = hc2.get_state()
                     expected_ro_pl = LanguageSettingsStore(state_dir).get()["wake_phrases"]
-                    self.assertEqual(len(expected_ro_pl), 8)  # 3 EN + 3 RO + 1 custom + 1 PL
+                    self.assertEqual(len(expected_ro_pl), 12)  # 3 EN + 7 RO + 1 custom + 1 PL
                     self.assertEqual(st_boot.get("th1520_kws_phrases"), len(expected_ro_pl))
                 finally:
                     hc2.stop()

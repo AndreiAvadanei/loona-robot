@@ -1580,7 +1580,9 @@
     "photo_word": "\\b(nuotrauka|foto|nufotografuok)\\b",
     "see_word": "\\b(matai|paziurek|apibudink)\\b",
     "live_start": "\\b(ijunk gyva pokalbi|pradek gyva pokalbi|gyvas pokalbis|live rezimas|kalbekimes gyvai)\\b",
-    "live_stop": "\\b(isjunk gyva pokalbi|baik gyva pokalbi|iseik is gyvo pokalbio|sustabdyk live)\\b"
+    "live_stop": "\\b(isjunk gyva pokalbi|baik gyva pokalbi|iseik is gyvo pokalbio|sustabdyk live)\\b",
+    "parrot_start": "^(?:papuga)$|\\b(?:(?:ijunk|paleisk) papugos rezima|papugos rezimas|buk papuga|kartok po manes)\\b",
+    "parrot_stop": "\\b(?:(?:isjunk|sustabdyk) papugos rezima|nustok kartoti)\\b"
   },
   "wmo": {
     "Clear": "giedra",
@@ -1660,7 +1662,9 @@
     "charging_state": "kraunasi",
     "battery_state": "veikia iš baterijos",
     "unknown_room": "nežinoma zona",
-    "time_full": "Dabar yra {hhmm}, {weekday}, {month} {day} diena."
+    "time_full": "Dabar yra {hhmm}, {weekday}, {month} {day} diena.",
+    "parrot_started": "Papūgos režimas įjungtas! Pasakyk ką nors ir aš pakartosiu!",
+    "parrot_stopped": "Papūgos režimas išjungtas!"
   },
   "spatial": {
     "room_aliases": {

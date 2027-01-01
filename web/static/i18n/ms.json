@@ -1373,5 +1373,20 @@
   "M4 — Male, dynamic": "M4 — Lelaki, dinamik",
   "M5 — Male, storyteller": "M5 — Lelaki, pencerita",
   "Normal": "Biasa",
-  "Text": "Teks"
+  "Text": "Teks",
+  "Parrot mode": "Mod kakaktua",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona mendengar dan mengulang kata-kata anda dengan suara nyaring yang lucu. Berfungsi secara luar talian juga.",
+  "Start parrot mode": "Mula mod kakaktua",
+  "Stop parrot mode": "Henti mod kakaktua",
+  "Parrot voice options": "Pilihan suara kakaktua",
+  "Funny voice": "Suara lucu",
+  "Squeaky, high-pitched": "Nyaring, halus",
+  "Helium, super high": "Helium, sangat tinggi",
+  "Cartoon, playful": "Kartun, ceria",
+  "Cheeky parrot": "Kakaktua nakal",
+  "Repeating": "Mengulang",
+  "Say something and Loona will repeat it!": "Sebut sesuatu dan Loona akan mengulangnya!",
+  "Parrot mode is on!": "Mod kakaktua diaktifkan!",
+  "Parrot mode is off": "Mod kakaktua dimatikan",
+  "Repeated: {n}": "Diulang: {n}"
 }

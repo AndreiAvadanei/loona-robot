@@ -1599,7 +1599,9 @@
     "photo_word": "\\b(zdjecie|fotke|fotografie)\\b",
     "see_word": "\\b(widzisz|popatrz|opisz)\\b",
     "live_start": "\\b(wlacz tryb na zywo|tryb na zywo|rozmowa na zywo|porozmawiajmy na zywo|tryb live)\\b",
-    "live_stop": "\\b(wylacz tryb na zywo|zakoncz rozmowe na zywo|wylacz tryb live|koniec live)\\b"
+    "live_stop": "\\b(wylacz tryb na zywo|zakoncz rozmowe na zywo|wylacz tryb live|koniec live)\\b",
+    "parrot_start": "^(?:papuga)$|\\b(?:(?:wlacz|uruchom|aktywuj) (?:tryb )?papug\\w*|tryb papug\\w*|badz papug\\w*|powtarzaj po mnie|nasladuj mnie)\\b",
+    "parrot_stop": "\\b(?:(?:wylacz|zatrzymaj|zakoncz) (?:tryb )?papug\\w*|koniec papug\\w*|przestan (?:po mnie )?powtarzac)\\b"
   },
   "wmo": {
     "Clear": "bezchmurnie",
@@ -1679,7 +1681,9 @@
     "charging_state": "podczas ładowania",
     "battery_state": "na baterii",
     "unknown_room": "nieznany obszar",
-    "time_full": "Jest {hhmm}, {weekday}, {day} {month}."
+    "time_full": "Jest {hhmm}, {weekday}, {day} {month}.",
+    "parrot_started": "Tryb papugi włączony! Powiedz coś, a ja powtórzę!",
+    "parrot_stopped": "Tryb papugi wyłączony!"
   },
   "spatial": {
     "room_aliases": {

@@ -1385,5 +1385,20 @@
   "M4 — Male, dynamic": "M4 — Maschile, dinamica",
   "M5 — Male, storyteller": "M5 — Maschile, narratore",
   "Normal": "Normale",
-  "Text": "Testo"
+  "Text": "Testo",
+  "Parrot mode": "Modalità pappagallo",
+  "Loona listens and repeats what you say in a funny squeaky voice. Works offline too.": "Loona ascolta e ripete ciò che dici con una vocina buffa e squillante. Funziona anche offline.",
+  "Start parrot mode": "Avvia modalità pappagallo",
+  "Stop parrot mode": "Ferma modalità pappagallo",
+  "Parrot voice options": "Opzioni voce pappagallo",
+  "Funny voice": "Voce buffa",
+  "Squeaky, high-pitched": "Squillante, acuta",
+  "Helium, super high": "Elio, super acuta",
+  "Cartoon, playful": "Cartone animato, giocosa",
+  "Cheeky parrot": "Pappagallo birichino",
+  "Repeating": "Ripete",
+  "Say something and Loona will repeat it!": "Di' qualcosa e Loona lo ripeterà!",
+  "Parrot mode is on!": "Modalità pappagallo attiva!",
+  "Parrot mode is off": "Modalità pappagallo spenta",
+  "Repeated: {n}": "Ripetute: {n}"
 }

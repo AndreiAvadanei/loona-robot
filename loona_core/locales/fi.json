@@ -1397,7 +1397,9 @@
     "photo_word": "\\b(kuva|valokuva)\\b",
     "see_word": "\\b(nae|naet|katso|kuvaile)\\b",
     "live_start": "\\b(aloita livetila|livetila|livekeskustelu|aanichatti|puhu livena)\\b",
-    "live_stop": "\\b(lopeta livetila|sulje livetila|sammuta livetila)\\b"
+    "live_stop": "\\b(lopeta livetila|sulje livetila|sammuta livetila)\\b",
+    "parrot_start": "^(?:papukaija)$|\\b(?:(?:kaynnista|laita) papukaijatila(?: paalle)?|papukaijatila|ole papukaija|toista perassani|matki minua)\\b",
+    "parrot_stop": "\\b(?:(?:pysayta|sammuta|lopeta) papukaijatila|ala matki minua)\\b"
   },
   "wmo": {
     "Clear": "selkeää",
@@ -1477,7 +1479,9 @@
     "charging_state": "latautuu",
     "battery_state": "akkuvirralla",
     "unknown_room": "tuntematon alue",
-    "time_full": "Kello on {hhmm}, {weekday} {day}. {month}."
+    "time_full": "Kello on {hhmm}, {weekday} {day}. {month}.",
+    "parrot_started": "Papukaijatila on päällä! Sano jotain niin toistan sen!",
+    "parrot_stopped": "Papukaijatila on pois päältä!"
   },
   "spatial": {
     "room_aliases": {
