@@ -1,0 +1,2360 @@
+{
+  "code": "ms",
+  "unique_chars": "",
+  "word_hints": [
+    "yang",
+    "dan",
+    "di",
+    "ke",
+    "dari",
+    "daripada",
+    "ini",
+    "itu",
+    "untuk",
+    "dengan",
+    "tidak",
+    "tak",
+    "boleh",
+    "awak",
+    "saya",
+    "anda",
+    "kita",
+    "mereka",
+    "dia",
+    "apa",
+    "siapa",
+    "mana",
+    "bila",
+    "kenapa",
+    "mengapa",
+    "macam",
+    "bagaimana",
+    "berapa",
+    "tolong",
+    "sila",
+    "helo",
+    "hai",
+    "selamat",
+    "pagi",
+    "tengahari",
+    "petang",
+    "malam",
+    "terima",
+    "kasih",
+    "mahu",
+    "nak",
+    "sudah",
+    "dah",
+    "belum",
+    "jangan",
+    "bukan",
+    "sekarang",
+    "nanti",
+    "hari",
+    "esok",
+    "semalam",
+    "sini",
+    "sana",
+    "jom",
+    "mari",
+    "cuba",
+    "cakap",
+    "beritahu",
+    "tengok",
+    "lihat",
+    "dengar",
+    "cari",
+    "main",
+    "berhenti",
+    "mula",
+    "bilik",
+    "rumah",
+    "lagu",
+    "muzik",
+    "cerita",
+    "cuaca",
+    "bateri",
+    "kereta",
+    "basikal",
+    "tetapan",
+    "sangat",
+    "lah",
+    "sahaja",
+    "lagi",
+    "comel"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hei loona ",
+      "hai loona ",
+      "helo loona ",
+      "loona ",
+      "luna ",
+      "tolong ",
+      "sila ",
+      "boleh tolong ",
+      "bolehkah awak ",
+      "boleh awak ",
+      "cuba ",
+      "jom ",
+      "mari ",
+      "saya nak ",
+      "saya mahu ",
+      "baiklah ",
+      "ok "
+    ],
+    "suffixes": [
+      " ya",
+      " lah",
+      " tolong",
+      " loona",
+      " luna",
+      " sekarang",
+      " untuk saya"
+    ]
+  },
+  "negations": [
+    "\\b(jangan|tidak|tak|tak payah|jangan dulu|tidak pernah|tak pernah|berhenti cuba)\\b"
+  ],
+  "exit_exact": [
+    "berhenti",
+    "stop",
+    "cukup",
+    "sudah",
+    "dah",
+    "cukup sudah",
+    "selesai",
+    "saya selesai",
+    "dah selesai",
+    "keluar",
+    "keluar perbualan",
+    "tutup perbualan",
+    "tamatkan perbualan",
+    "berhenti berbual",
+    "berhenti bercakap",
+    "selamat tinggal",
+    "jumpa lagi",
+    "jumpa nanti",
+    "babai",
+    "tak jadi",
+    "tidak jadi",
+    "lupakan sahaja",
+    "biarlah"
+  ],
+  "exit_patterns": [
+    "\\b(berhenti\\s+(?:berbual|bercakap|sembang)|keluar\\s+(?:dari\\s+)?(?:perbualan|sembang|chat)|tutup\\s+(?:perbualan|sembang|chat)|tamatkan\\s+(?:perbualan|sembang|chat)|(?:sudah|dah)\\s+(?:cukup|selesai)\\s*(?:berbual|bercakap)?|jumpa\\s+(?:lagi|nanti|esok)|selamat\\s+tinggal|tak\\s+jadi|tidak\\s+jadi)\\b"
+  ],
+  "chat_only": [
+    "hai",
+    "helo",
+    "hei",
+    "apa khabar",
+    "khabar baik",
+    "buat apa tu",
+    "tengah buat apa",
+    "selamat pagi",
+    "selamat tengah hari",
+    "selamat petang",
+    "selamat malam",
+    "ya",
+    "iya",
+    "tidak",
+    "tak",
+    "baik",
+    "baiklah",
+    "ok",
+    "bagus",
+    "hebat",
+    "comel",
+    "seronok",
+    "terima kasih"
+  ],
+  "draw_patterns": [
+    "\\b(lukis(?:kan)?|lakar(?:kan)?|buat(?:kan)?\\s+(?:gambar|lukisan|lakaran)|hasilkan\\s+(?:gambar|lukisan|imej)|cipta\\s+(?:gambar|lukisan))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(apa\\s+ini|ini\\s+apa|apa\\s+yang\\s+awak\\s+(?:nampak|lihat)|awak\\s+(?:nampak|lihat)\\s+apa|tengok\\s+(?:ini|saya|sini|itu)|lihat\\s+(?:ini|saya|sini)|apa\\s+yang\\s+saya\\s+pegang|warna\\s+apa\\s+ini|boleh\\s+(?:nampak|lihat)\\s+(?:ini|saya|apa)|terangkan\\s+apa\\s+yang\\s+awak\\s+(?:nampak|lihat))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(tetapan\\s+(?:cas|pengecasan|bateri)|cas\\s+automatik|pengecasan\\s+automatik|laras\\s+pengecasan|tetap\\s+semula\\s+cas)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:berita\\s+(?:terkini|hari\\s+ini|terbaru|tentang|di)|perkembangan\\s+terkini|ada\\s+berita\\s+apa)\\b",
+    "\\b(?:cari\\s+di\\s+(?:internet|google|web|dalam\\s+talian)|carian\\s+dalam\\s+talian)\\b",
+    "\\b(?:kadar\\s+pertukaran|tukaran\\s+(?:ringgit|dolar|euro|mata\\s+wang)|harga\\s+(?:bitcoin|btc|emas|saham|minyak|petrol))\\b",
+    "\\b(?:keputusan\\s+(?:perlawanan|bola|terkini)|siapa\\s+(?:yang\\s+)?menang|skor\\s+terkini)\\b",
+    "\\b(?:apa\\s+yang\\s+berlaku\\s+(?:hari\\s+ini|semalam|di\\s+malaysia|di\\s+dunia)|siapa\\s+perdana\\s+menteri\\s+sekarang)\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:aktifkan|hidupkan|mulakan|masuk)\\s+mod\\s+(?:100\\s*%?\\s*)?(?:luar\\s+talian|offline|percutian)\\b|\\bmod\\s+(?:100\\s*%?\\s*)?(?:luar\\s+talian|offline|percutian)(?:\\s+aktif|\\s+hidup)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:nyahaktifkan|matikan|hentikan|keluar\\s+dari)\\s+mod\\s+(?:100\\s*%?\\s*)?(?:luar\\s+talian|offline|percutian)\\b|\\bkembali\\s+(?:ke\\s+)?(?:dalam\\s+talian|online)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:hentikan|stop|batalkan)\\s+(?:koreografi|rutin|makro|persembahan)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:ceritakan|buatkan|mulakan|cipta)\\s+cerita\\s+(?:bergambar|interaktif)(?:\\s+tentang\\s+(.+))?$",
+    "^cerita\\s+(?:bergambar|interaktif)(?:\\s+tentang\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:jangan|tidak|tak|berhenti|stop|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:kenapa|mengapa|bagaimana|macam\\s+mana|apa(?:kah)?|siapa|di\\s+mana|mana|bila|berapa)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "berhenti",
+      "stop",
+      "cukup",
+      "dah cukup",
+      "selesai",
+      "keluar",
+      "keluar perbualan",
+      "tutup perbualan",
+      "selamat tinggal",
+      "jumpa lagi",
+      "babai"
+    ],
+    "BeQuiet": [
+      "diam",
+      "senyap",
+      "senyap sekejap",
+      "jangan bising",
+      "syhh",
+      "shh",
+      "saya sedang bercakap di telefon",
+      "jangan kacau"
+    ],
+    "ComeForward": [
+      "mari sini",
+      "sini",
+      "ke sini",
+      "mara",
+      "jalan ke hadapan",
+      "bergerak ke depan",
+      "dekat sedikit",
+      "datang sini"
+    ],
+    "BackUp": [
+      "undur",
+      "berundur",
+      "jalan ke belakang",
+      "undur sedikit",
+      "ke belakang"
+    ],
+    "TurnAround": [
+      "pusing",
+      "pusing balik",
+      "berpusing",
+      "pusing belakang",
+      "buat satu pusingan"
+    ],
+    "TurnBack": [
+      "tengok belakang",
+      "lihat ke belakang",
+      "siapa di belakang",
+      "apa ada di belakang"
+    ],
+    "TurnLeft": [
+      "belok kiri",
+      "pusing kiri",
+      "ke kiri",
+      "hadap kiri",
+      "kiri"
+    ],
+    "TurnRight": [
+      "belok kanan",
+      "pusing kanan",
+      "ke kanan",
+      "hadap kanan",
+      "kanan"
+    ],
+    "Follow": [
+      "ikut saya",
+      "ikuti saya",
+      "jalan ikut saya",
+      "mari ikut",
+      "jom ikut saya"
+    ],
+    "Run": [
+      "lari",
+      "jom lari",
+      "lebih laju",
+      "pecut",
+      "berlumba",
+      "lari laju"
+    ],
+    "StandStill": [
+      "duduk diam",
+      "jangan bergerak",
+      "berdiri diam",
+      "tunggu di situ",
+      "beku",
+      "henti gerak"
+    ],
+    "Jump": [
+      "lompat",
+      "melompat",
+      "lompat ke depan",
+      "jom lompat",
+      "buat lompatan"
+    ],
+    "GoToCharge": [
+      "pergi cas",
+      "cas bateri",
+      "mengecas",
+      "pergi ke dok pengecas",
+      "balik ke dok pengecas",
+      "balik ke pengecas",
+      "isi bateri"
+    ],
+    "AutoChargeSetting": [
+      "tetapan cas",
+      "pengecasan automatik",
+      "cas automatik",
+      "laras pengecasan"
+    ],
+    "PowerDisplay": [
+      "semak bateri",
+      "bateri tinggal berapa",
+      "berapa peratus bateri",
+      "tahap bateri",
+      "tunjuk bateri",
+      "baki bateri"
+    ],
+    "Sleep": [
+      "tidur",
+      "pergi tidur",
+      "mod tidur",
+      "rehat",
+      "selamat malam",
+      "jom tidur"
+    ],
+    "PowerOff": [
+      "matikan kuasa",
+      "padam terus",
+      "matikan robot",
+      "tutup kuasa",
+      "shut down"
+    ],
+    "PlayDead": [
+      "pura pura mati",
+      "bang",
+      "bang bang",
+      "tembak",
+      "awak kena tembak",
+      "buat buat mati"
+    ],
+    "FistBump": [
+      "laga buku lima",
+      "buku lima",
+      "fist bump",
+      "tumbuk manja",
+      "ketuk buku lima"
+    ],
+    "HighFive": [
+      "tepuk tangan",
+      "high five",
+      "beri tepukan",
+      "jom tepuk tangan",
+      "bagi lima"
+    ],
+    "ActCute": [
+      "buat comel",
+      "jadi comel",
+      "gaya comel",
+      "manja",
+      "muka comel",
+      "pujuk saya"
+    ],
+    "Welcome": [
+      "selamat datang",
+      "sambut tetamu",
+      "alu alukan tetamu",
+      "ucapan selamat datang"
+    ],
+    "Introduce": [
+      "perkenalkan diri",
+      "siapa nama awak",
+      "berkenalan",
+      "ceritakan tentang diri awak"
+    ],
+    "Kiss": [
+      "cium",
+      "bagi ciuman",
+      "kucup",
+      "cium layang",
+      "muah"
+    ],
+    "Hug": [
+      "peluk",
+      "peluk saya",
+      "nak peluk",
+      "berpelukan",
+      "mari peluk"
+    ],
+    "Dance": [
+      "menari",
+      "jom menari",
+      "tarian",
+      "mari menari",
+      "gelek"
+    ],
+    "LaserChase": [
+      "kejar laser",
+      "main laser",
+      "tangkap laser",
+      "buru cahaya laser",
+      "laser"
+    ],
+    "SitDown": [
+      "duduk",
+      "duduk elok",
+      "duduk dulu",
+      "jom duduk",
+      "duduk di sini"
+    ],
+    "StandUp": [
+      "bangun",
+      "berdiri",
+      "jom berdiri",
+      "berdiri tegak",
+      "bangkit"
+    ],
+    "Sing": [
+      "nyanyi",
+      "menyanyi",
+      "nyanyikan lagu",
+      "nyanyi satu lagu",
+      "karaoke",
+      "nyanyi sesuatu"
+    ],
+    "BBOX": [
+      "beatbox",
+      "buat beatbox",
+      "bagi rentak",
+      "buat rentak",
+      "nyanyi rap"
+    ],
+    "Show": [
+      "buat persembahan",
+      "tunjuk aksi",
+      "tunjuk helah",
+      "tunjuk bakat awak",
+      "persembahan"
+    ],
+    "PassGas": [
+      "kentut",
+      "buang angin",
+      "cuba kentut",
+      "bunyi kentut"
+    ],
+    "Attack": [
+      "serang",
+      "mod serang",
+      "lindungi saya",
+      "jaga saya",
+      "bersedia menyerang"
+    ],
+    "Accompany": [
+      "temankan saya",
+      "mod teman",
+      "duduk dekat saya",
+      "teman saya",
+      "kawan dengan saya"
+    ],
+    "EndAccompany": [
+      "main sendiri",
+      "jalan jalan sendiri",
+      "main bebas",
+      "merayau sendiri"
+    ],
+    "RightHand": [
+      "angkat tangan",
+      "tangan ke atas",
+      "lambai tangan",
+      "lambai pada saya"
+    ],
+    "RightEar": [
+      "gerakkan telinga",
+      "goyangkan telinga",
+      "mana telinga awak",
+      "kibar telinga"
+    ],
+    "TellStory": [
+      "ceritakan kisah",
+      "bacakan cerita",
+      "cerita dongeng",
+      "nak dengar cerita",
+      "bercerita",
+      "ceritakan sesuatu",
+      "buat cerita"
+    ],
+    "Weather": [
+      "macam mana cuaca hari ini",
+      "cuaca hari ini",
+      "bagaimana cuaca",
+      "ramalan cuaca",
+      "hari ini hujan tak",
+      "di luar panas ke sejuk",
+      "semak cuaca"
+    ],
+    "Date": [
+      "pukul berapa sekarang",
+      "sekarang pukul berapa",
+      "hari ini hari apa",
+      "berapa haribulan hari ini",
+      "tarikh hari ini"
+    ],
+    "Recognition": [
+      "siapa saya",
+      "awak kenal saya",
+      "kenal saya tak",
+      "ingat nama saya",
+      "teka siapa saya"
+    ],
+    "Christmas": [
+      "selamat hari krismas",
+      "krismas",
+      "pokok krismas",
+      "santa claus",
+      "lagu krismas"
+    ],
+    "Birthday": [
+      "selamat hari jadi",
+      "selamat hari lahir",
+      "hari ini hari jadi saya",
+      "nyanyi hari jadi"
+    ],
+    "ChineseNewYear": [
+      "selamat tahun baru cina",
+      "gong xi fa cai",
+      "tahun baru cina",
+      "selamat tahun baru"
+    ],
+    "TurnDowmVolume": [
+      "perlahankan suara",
+      "perlahankan kelantangan",
+      "kurangkan kelantangan",
+      "suara perlahan sedikit",
+      "terlalu kuat"
+    ],
+    "TurnDownBrightness": [
+      "malapkan skrin",
+      "kurangkan kecerahan",
+      "skrin terlalu cerah",
+      "kecerahan lebih rendah"
+    ],
+    "Games": [
+      "jom main",
+      "main permainan",
+      "awak ada permainan apa",
+      "masa bermain",
+      "mari bermain"
+    ],
+    "Bullfight": [
+      "laga lembu",
+      "main lembu jantan",
+      "jadi lembu jantan",
+      "matador",
+      "lembu jantan"
+    ],
+    "Gameball": [
+      "mana bola",
+      "main bola",
+      "cari bola",
+      "ambil bola",
+      "kejar bola"
+    ],
+    "Fishing": [
+      "memancing",
+      "jom memancing",
+      "main pancing",
+      "tangkap ikan",
+      "permainan memancing"
+    ],
+    "WhackAMole": [
+      "ketuk tikus mondok",
+      "pukul tikus mondok",
+      "whack a mole",
+      "main ketuk tikus"
+    ],
+    "ShellGame": [
+      "teka cawan",
+      "permainan cengkerang",
+      "teka di mana bola",
+      "main teka gelas"
+    ],
+    "HandSlap": [
+      "tepuk tapak tangan",
+      "main tepuk tangan",
+      "lawan tepuk tangan",
+      "hand slap"
+    ],
+    "TossACoin": [
+      "lambung syiling",
+      "baling syiling",
+      "kepala atau ekor",
+      "undi syiling"
+    ],
+    "PlayAndGuess": [
+      "teka aksi",
+      "main teka teki gaya",
+      "charades",
+      "jom teka gaya"
+    ],
+    "Cat": [
+      "tiru kucing",
+      "jadi kucing",
+      "bunyi kucing",
+      "miau",
+      "miau miau",
+      "kucing"
+    ],
+    "Dog": [
+      "tiru anjing",
+      "jadi anjing",
+      "bunyi anjing",
+      "guk guk",
+      "menyalak",
+      "anjing"
+    ],
+    "Chicken": [
+      "tiru ayam",
+      "jadi ayam",
+      "bunyi ayam",
+      "kokok",
+      "ketak ketak",
+      "ayam"
+    ],
+    "Cow": [
+      "tiru lembu",
+      "jadi lembu",
+      "bunyi lembu",
+      "muu",
+      "lembu"
+    ],
+    "Duck": [
+      "tiru itik",
+      "jadi itik",
+      "bunyi itik",
+      "kuek kuek",
+      "itik"
+    ],
+    "Frog": [
+      "tiru katak",
+      "jadi katak",
+      "bunyi katak",
+      "ong ong",
+      "katak"
+    ],
+    "Pig": [
+      "tiru khinzir",
+      "tiru babi",
+      "jadi khinzir",
+      "bunyi khinzir",
+      "oink"
+    ],
+    "Wolf": [
+      "tiru serigala",
+      "jadi serigala",
+      "melolong macam serigala",
+      "auuu",
+      "serigala"
+    ],
+    "Tiger": [
+      "tiru harimau",
+      "jadi harimau",
+      "bunyi harimau",
+      "ngaum",
+      "pak belang",
+      "harimau"
+    ],
+    "Panda": [
+      "tiru panda",
+      "jadi panda",
+      "beruang panda",
+      "panda"
+    ],
+    "Rabbit": [
+      "tiru arnab",
+      "jadi arnab",
+      "lompat macam arnab",
+      "arnab"
+    ],
+    "Dinosaur": [
+      "tiru dinosaur",
+      "jadi dinosaur",
+      "dino",
+      "t rex",
+      "dinosaur"
+    ],
+    "Sloth": [
+      "tiru sloth",
+      "jadi sloth",
+      "gerak perlahan macam sloth",
+      "sloth"
+    ],
+    "Bee": [
+      "ada lebah",
+      "lebah datang",
+      "bunyi lebah",
+      "bzzz",
+      "lebah"
+    ],
+    "TheMonkeyKing": [
+      "tiru monyet",
+      "jadi monyet",
+      "raja monyet",
+      "sun wukong",
+      "monyet"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "gaya kung fu",
+      "bruce lee",
+      "seni mempertahankan diri",
+      "karate"
+    ],
+    "Pirate": [
+      "jadi lanun",
+      "tiru lanun",
+      "lanun",
+      "kapten lanun"
+    ],
+    "Cowboy": [
+      "jadi koboi",
+      "tiru koboi",
+      "koboi",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "ejen khas",
+      "ejen rahsia",
+      "perisik",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "bunga api",
+      "nyalakan api",
+      "percikan api",
+      "api marak"
+    ],
+    "Lightning": [
+      "kilat",
+      "petir",
+      "ribut petir",
+      "guruh",
+      "elektrik"
+    ],
+    "Snow": [
+      "salji",
+      "turun salji",
+      "ribut salji",
+      "cuaca bersalji"
+    ],
+    "Wind": [
+      "angin kencang",
+      "ribut angin",
+      "puting beliung",
+      "tornado"
+    ],
+    "Water": [
+      "berenang",
+      "ombak air",
+      "main air",
+      "dalam air"
+    ],
+    "Earthquake": [
+      "gempa bumi",
+      "gempa",
+      "tanah bergegar",
+      "bumi bergoncang"
+    ],
+    "Lumos": [
+      "lumos",
+      "nyalakan cahaya",
+      "mantera cahaya"
+    ],
+    "Protego": [
+      "protego",
+      "perisai",
+      "topi keledar",
+      "pelindung"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "pengsan",
+      "mantera pengsan"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball",
+      "kuasa kamehameha"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:mara|jalan\\s+ke\\s+hadapan|mari\\s+sini|datang\\s+sini)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:berundur|undur|jalan\\s+ke\\s+belakang)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:belok|pusing|hadap)\\s+kiri\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:belok|pusing|hadap)\\s+kanan\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:pusing\\s+balik|berpusing\\s+di\\s+tempat|buat\\s+satu\\s+pusingan)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:ikut|ikuti)\\s+saya\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:duduk\\s+diam|jangan\\s+bergerak|berdiri\\s+diam)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:pergi\\s+cas|cas\\s+bateri|mengecas|ke\\s+dok\\s+pengecas)\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:semak|berapa|tunjuk|baki)\\s+bateri\\b|\\bberapa\\s+peratus\\s+bateri\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:pergi\\s+tidur|mod\\s+tidur|selamat\\s+malam)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:matikan\\s+(?:kuasa|robot)|padam\\s+terus)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:pura\\s+pura\\s+mati|buat\\s+buat\\s+mati)\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:jom\\s+|mari\\s+)?(?:menari|buat\\s+tarian)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:ceritakan|bacakan)\\s+(?:saya\\s+)?(?:satu\\s+)?cerita\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:macam\\s+mana|bagaimana|semak)\\s+cuaca\\b|\\bramalan\\s+cuaca\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:pukul\\s+berapa|hari\\s+apa|tarikh\\s+hari\\s+ini|berapa\\s+haribulan)\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:perlahankan|kurangkan)\\s+(?:kelantangan|suara|bunyi)\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\b(?:malapkan|kurangkan)\\s+(?:skrin|kecerahan)\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:kejar|main|tangkap)\\s+laser\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:duduk\\s+elok|jom\\s+duduk)\\b",
+      "SitDown"
+    ],
+    [
+      "\\b(?:berdiri\\s+tegak|jom\\s+berdiri)\\b",
+      "StandUp"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Jambatan batu",
+      "phrases": [
+        "nyanyi jambatan batu",
+        "lagu jambatan batu",
+        "podul de piatra"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:jambatan\\s+batu|podul(?:ui)?\\s+de\\s+piatra|stone\\s+bridge)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "nyanyi alunelu",
+        "lagu alunelu",
+        "alunelu"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Bintang Kecil (Twinkle Twinkle)",
+      "phrases": [
+        "nyanyi bintang kecil",
+        "twinkle twinkle",
+        "lagu twinkle twinkle"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:twinkle|bintang\\s+kecil)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Frère Jacques",
+      "phrases": [
+        "nyanyi frere jacques",
+        "lagu frere jacques",
+        "brother john"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:jacques|jaques|brother\\s+john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Ladang Old MacDonald",
+      "phrases": [
+        "nyanyi old macdonald",
+        "lagu ladang",
+        "old macdonald"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:mac ?donald|mcdonald|ladang)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "nyanyi la cucaracha",
+        "lagu cucaracha",
+        "la cucaracha"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "nyanyi can can",
+        "lagu can can",
+        "cancan"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "Melodi bongkah jatuh (Tetris)",
+      "phrases": [
+        "nyanyi tetris",
+        "lagu tetris",
+        "melodi bongkah jatuh"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:tetris\\w*|bongkah\\s+jatuh|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Raja Gunung",
+      "phrases": [
+        "nyanyi raja gunung",
+        "lagu mountain king",
+        "raja gunung"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:raja\\s+gunung|mountain\\s+king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Derapan Kuda (William Tell)",
+      "phrases": [
+        "nyanyi derapan kuda",
+        "lagu william tell",
+        "derapan kuda"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:derapan\\s+kuda|gallop|(?:william|wilhelm)\\s+tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Tersedu",
+      "phrases": [
+        "tersedu",
+        "pura pura tersedu",
+        "cuba tersedu"
+      ],
+      "pattern": "\\b(?:tersedu|sedu\\s+sedan|hiccup\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Ketawa terkekek-kekek",
+      "phrases": [
+        "ketawa",
+        "gelak besar",
+        "geletek geletek",
+        "ketawa terkekek"
+      ],
+      "pattern": "\\b(?:ketawa\\s+(?:terkekek|besar)|gelak\\s+besar|geletek\\s+geletek|giggle|tickle\\s+tickle)\\b"
+    },
+    "Burp": {
+      "label": "Sendawa",
+      "phrases": [
+        "sendawa",
+        "bersendawa",
+        "cuba sendawa"
+      ],
+      "pattern": "\\b(?:(?:ber)?sendawa|burp)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Muka kelakar",
+      "phrases": [
+        "buat muka kelakar",
+        "muka pelik",
+        "mimik muka lucu",
+        "buat muka lucu"
+      ],
+      "pattern": "\\b(?:(?:buat|tunjuk)\\s+(?:muka|wajah|mimik)\\s+(?:kelakar|lucu|pelik|gila)|(?:funny|silly|crazy)\\s+faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Gula-gula getah",
+      "phrases": [
+        "gula gula getah",
+        "tiup belon getah",
+        "kunyah gula gula getah"
+      ],
+      "pattern": "\\b(?:gula\\s+gula\\s+getah|belon\\s+getah|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Kereta lumba",
+      "phrases": [
+        "kereta lumba",
+        "jadi kereta lumba",
+        "vrum vrum",
+        "lumba kereta"
+      ],
+      "pattern": "\\b(?:kereta\\s+lumba|vrum\\s+vrum|vroom\\s+vroom|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Kereta api kecil",
+      "phrases": [
+        "kereta api",
+        "jadi kereta api",
+        "tren kecil",
+        "cut cut"
+      ],
+      "pattern": "\\b(?:kereta\\s+api|tren\\s+kecil|cut\\s+cut|choo\\s+choo)\\b"
+    },
+    "Rocket": {
+      "label": "Roket",
+      "phrases": [
+        "roket",
+        "lancarkan roket",
+        "jadi roket",
+        "3 2 1 berlepas"
+      ],
+      "pattern": "\\b(?:roket|lancarkan\\s+roket|3\\s+2\\s+1\\s+(?:berlepas|lancar)|tiga\\s+dua\\s+satu\\s+berlepas|blast\\s+off)\\b"
+    },
+    "Boo": {
+      "label": "Cak!",
+      "phrases": [
+        "cak",
+        "kejutkan saya",
+        "buu",
+        "pura pura jadi hantu"
+      ],
+      "pattern": "\\b(?:cak\\s+cak|kejutkan\\s+saya|takutkan\\s+saya|peekaboo|scare\\s+me)\\b"
+    },
+    "Snore": {
+      "label": "Berdengkur",
+      "phrases": [
+        "berdengkur",
+        "dengkur kuat",
+        "pura pura berdengkur"
+      ],
+      "pattern": "\\b(?:(?:ber)?dengkur|snore)\\b"
+    },
+    "OperaDiva": {
+      "label": "Diva opera",
+      "phrases": [
+        "nyanyi opera",
+        "diva opera",
+        "suara opera"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*\\s+opera|diva\\s+opera|suara\\s+opera|sing\\s+(?:an?\\s+)?opera)\\b"
+    },
+    "Glitch": {
+      "label": "Rosak / litar pintas!",
+      "phrases": [
+        "pura pura rosak",
+        "litar pintas",
+        "glitch",
+        "rosak"
+      ],
+      "pattern": "\\b(?:pura\\s+pura\\s+rosak|litar\\s+pintas|glitch|short\\s+circuit)\\b"
+    },
+    "FireTruck": {
+      "label": "Kereta bomba",
+      "phrases": [
+        "kereta bomba",
+        "jadi kereta bomba",
+        "bomba",
+        "nino nino"
+      ],
+      "pattern": "\\b(?:kereta\\s+bomba|trak\\s+bomba|nino\\s+nino|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Pening",
+      "phrases": [
+        "pening",
+        "pusing sampai pening",
+        "pura pura pening"
+      ],
+      "pattern": "\\b(?:pura\\s+pura\\s+pening|pusing\\s+sampai\\s+pening|jadi\\s+pening|(?:get|be)\\s+dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Baling dadu",
+      "phrases": [
+        "baling dadu",
+        "golek dadu",
+        "main dadu",
+        "dadu"
+      ],
+      "pattern": "\\b(?:(?:baling|golek|main)\\s+dadu|roll\\s+(?:the\\s+|a\\s+)?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Batu, kertas, gunting",
+      "phrases": [
+        "batu kertas gunting",
+        "main batu kertas gunting",
+        "osi som"
+      ],
+      "pattern": "\\b(?:batu\\s+(?:kertas|gunting)\\s+(?:kertas|gunting)|osi\\s+som|rock\\s+paper\\s+scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Bola ajaib",
+      "phrases": [
+        "bola ajaib",
+        "bola kristal",
+        "tilik dengan bola ajaib"
+      ],
+      "pattern": "\\b(?:bola\\s+(?:ajaib|kristal)|(?:magic|crystal)\\s+ball|magic\\s+8\\s+ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Tarian patung",
+      "phrases": [
+        "tarian patung",
+        "main patung",
+        "tari beku",
+        "freeze dance"
+      ],
+      "pattern": "\\b(?:(?:tarian|tari|main)\\s+(?:patung|beku)|freeze\\s+dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Pertandingan merenung",
+      "phrases": [
+        "pertandingan merenung",
+        "siapa berkelip dulu",
+        "lawan renung"
+      ],
+      "pattern": "\\b(?:pertandingan\\s+merenung|siapa\\s+berkelip\\s+dulu|lawan\\s+renung|staring\\s+contest)\\b"
+    },
+    "Surprise": {
+      "label": "Kejutan kelakar",
+      "phrases": [
+        "beri kejutan",
+        "buat sesuatu yang kelakar",
+        "buat saya gelak",
+        "kejutan"
+      ],
+      "pattern": "\\b(?:(?:beri|bagi)\\s+kejutan|buat\\s+sesuatu\\s+yang\\s+(?:kelakar|lucu|menarik)|buat\\s+saya\\s+(?:gelak|ketawa)|surprise\\s+me|make\\s+me\\s+laugh)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Katak turbo (Crazy Frog)",
+      "phrases": [
+        "nyanyi crazy frog",
+        "katak turbo",
+        "lagu crazy frog"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:crazy\\s+frog|katak\\s+turbo|turbo\\s+frog)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Tarian kuda (Gangnam Style)",
+      "phrases": [
+        "nyanyi gangnam style",
+        "menari gangnam style",
+        "tarian kuda"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|tarian\\s+kuda|horse\\s+dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Keluarga Jerung (Baby Shark)",
+      "phrases": [
+        "nyanyi baby shark",
+        "lagu baby shark",
+        "keluarga jerung"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:baby\\s+shark|keluarga\\s+jerung|anak\\s+jerung|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Nanas, epal, bum!",
+      "phrases": [
+        "nyanyi ppap",
+        "pen pineapple apple pen",
+        "lagu nanas epal"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:ppap|nanas\\s+epal|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Lagu kenduri meriah",
+      "phrases": [
+        "nyanyi lagu kenduri",
+        "lagu parti meriah",
+        "nyanyi kenduri"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:kenduri|manea|wedding\\s+party)\\b"
+    },
+    "SongHello": {
+      "label": "Helo, helo! (Numa Numa)",
+      "phrases": [
+        "nyanyi numa numa",
+        "lagu helo helo",
+        "dragostea din tei"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:numa\\s+numa|dragostea\\s+din\\s+tei|helo\\s+helo|hello\\s+hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "nyanyi rock",
+        "nyanyi heavy metal",
+        "lagu metal"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:rock\\w*|(?:heavy\\s+)?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Robot tekno",
+      "phrases": [
+        "nyanyi tekno",
+        "robot tekno",
+        "nyanyi macam robot"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:te[ck]h?no|robot\\s+tekno|macam\\s+robot|like\\s+a\\s+robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Yodel pergunungan",
+      "phrases": [
+        "nyanyi yodel",
+        "yodel gunung",
+        "cuba yodel"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|cuba|sing)\\b.*\\b(?:yodel\\w*)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Ayam disko",
+      "phrases": [
+        "ayam disko",
+        "nyanyi ayam disko",
+        "tarian ayam"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:ayam\\s+disko|macam\\s+ayam|disco\\s+(?:hen|chicken))\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Danube Biru dengan kentut",
+      "phrases": [
+        "nyanyi waltz",
+        "danube biru",
+        "nyanyi dengan kentut"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:danube\\s+biru|blue\\s+danube|waltz|kentut)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: siapa mengetuk?",
+      "phrases": [
+        "nyanyi beethoven",
+        "muzik klasik",
+        "simfoni kelima"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|muzik|sing)\\b.*\\b(?:be+t?h?oven|simfoni\\w*|muzik\\s+klasik|classical\\s+music)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Filem bisu",
+      "phrases": [
+        "lagu filem bisu",
+        "nyanyi ragtime",
+        "gaya charlie chaplin"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:filem\\s+bisu|ragtime|silent\\s+film|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Penerbangan Si Lebah",
+      "phrases": [
+        "lagu lebah terbang",
+        "flight of the bumblebee",
+        "nyanyi bumblebee"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:lebah\\s+terbang|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Kotak kejutan",
+      "phrases": [
+        "kotak kejutan",
+        "kotak muzik",
+        "jack in the box"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:kotak\\s+(?:kejutan|muzik)|weasel|jack\\s+in\\s+the\\s+box)\\b"
+    },
+    "SongPirates": {
+      "label": "Lagu lanun",
+      "phrases": [
+        "lagu lanun",
+        "nyanyi lagu lanun",
+        "nyanyi pelaut"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:lanun|pelaut|pirates?|drunken\\s+sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Puntianak main organ",
+      "phrases": [
+        "lagu pontianak",
+        "lagu vampir",
+        "drakula main organ"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:p[ou]ntianak|vampir\\w*|drakula|dracula)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Tasik Angsa",
+      "phrases": [
+        "tasik angsa",
+        "nyanyi tasik angsa",
+        "tarian balet"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|tari\\w*|sing|dance)\\b.*\\b(?:tasik\\s+angsa|balet|swan\\s+lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Tahun Baharu tiba!",
+      "phrases": [
+        "lagu tahun baru",
+        "nyanyi tahun baharu",
+        "auld lang syne"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:tahun\\s+ba?ha?ru|auld\\s+lang\\s+syne|new\\s+year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Seekor gajah berbuai",
+      "phrases": [
+        "lagu gajah",
+        "nyanyi lagu gajah",
+        "gajah berbuai"
+      ],
+      "pattern": "\\b(?:nyanyi\\w*|lagu|sing)\\b.*\\b(?:gajah|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(kelantangan|bunyi|suara|audio|volume)\\b",
+    "vol_up": "\\b(kuatkan|tingkatkan|naikkan|lebih\\s+kuat|tambah)\\b",
+    "vol_down": "\\b(perlahankan|rendahkan|turunkan|lebih\\s+perlahan|kurangkan)\\b",
+    "vol_max": "\\b(maksimum|penuh|paling\\s+kuat|max)\\b",
+    "vol_min": "\\b(minimum|paling\\s+perlahan|min)\\b",
+    "vol_mute": "\\b(senyap|bisu|bisukan|matikan\\s+bunyi|sifar|mute)\\b",
+    "num_set": "\\b(?:ke|kepada|pada)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(kecerahan|skrin|paparan)\\b",
+    "bright_up": "\\b(cerahkan|lebih\\s+cerah|tingkatkan|naikkan)\\b",
+    "bright_down": "\\b(malapkan|lebih\\s+malap|gelapkan|kurangkan|turunkan)\\b",
+    "dance": "^(?:loona\\s+|hei\\s+loona\\s+|hai\\s+loona\\s+|tolong\\s+|jom\\s+|mari\\s+)?(menari|tari|tarian|gelek)(?:\\s+loona|\\s+lah|\\s+ya|\\s+untuk\\s+saya)?$",
+    "battery": "\\b(semak\\s+bateri|baki\\s+bateri|tahap\\s+bateri|bateri\\s+tinggal\\s+berapa|berapa\\s+peratus\\s+bateri|tunjuk\\s+bateri)\\b|^bateri$",
+    "weather": "\\b(cuaca\\s+hari\\s+ini|macam\\s+mana\\s+cuaca|bagaimana\\s+cuaca|ramalan\\s+cuaca|semak\\s+cuaca|hari\\s+ini\\s+hujan)\\b|^cuaca$",
+    "time": "\\b(pukul\\s+berapa|sekarang\\s+pukul\\s+berapa|hari\\s+apa\\s+hari\\s+ini|tarikh\\s+hari\\s+ini|berapa\\s+haribulan)\\b",
+    "charge": "\\b(pergi\\s+cas|cas\\s+bateri|mengecas|ke\\s+dok\\s+pengecas)\\b",
+    "sleep": "\\b(pergi\\s+tidur|mod\\s+tidur|jom\\s+tidur|selamat\\s+malam)\\b|^tidur$",
+    "vision": "\\b(apa\\s+yang\\s+awak\\s+(?:nampak|lihat)|awak\\s+(?:nampak|lihat)\\s+apa|tengok\\s+sini|ambil\\s+gambar|ambil\\s+foto|terangkan\\s+apa\\s+yang\\s+awak\\s+nampak)\\b",
+    "photo_word": "\\b(foto|gambar)\\b",
+    "see_word": "\\b(nampak|lihat|tengok|terangkan)\\b",
+    "live_start": "\\b(mulakan\\s+mod\\s+langsung|perbualan\\s+langsung|suara\\s+langsung|mod\\s+live)\\b",
+    "live_stop": "\\b(hentikan\\s+mod\\s+langsung|tamatkan\\s+live|tutup\\s+mod\\s+live)\\b"
+  },
+  "wmo": {
+    "Clear": "cerah",
+    "Mainly clear": "kebanyakannya cerah",
+    "Partly cloudy": "separa mendung",
+    "Overcast": "mendung",
+    "Fog": "berkabus",
+    "Depositing rime fog": "kabus berais",
+    "Light drizzle": "hujan renyai ringan",
+    "Moderate drizzle": "hujan renyai sederhana",
+    "Dense drizzle": "hujan renyai lebat",
+    "Light rain": "hujan ringan",
+    "Moderate rain": "hujan sederhana",
+    "Heavy rain": "hujan lebat",
+    "Light snow": "salji ringan",
+    "Moderate snow": "salji sederhana",
+    "Heavy snow": "salji lebat",
+    "Light rain showers": "hujan rintik sekejap",
+    "Moderate rain showers": "hujan sekejap sederhana",
+    "Heavy rain showers": "hujan sekejap lebat",
+    "Light freezing drizzle": "hujan renyai beku ringan",
+    "Dense freezing drizzle": "hujan renyai beku lebat",
+    "Light freezing rain": "hujan beku ringan",
+    "Heavy freezing rain": "hujan beku lebat",
+    "Snow grains": "butiran salji",
+    "Light snow showers": "hujan salji ringan",
+    "Heavy snow showers": "hujan salji lebat",
+    "Thunderstorm with light hail": "ribut petir dengan hujan batu ringan",
+    "Thunderstorm with heavy hail": "ribut petir dengan hujan batu lebat",
+    "Thunderstorm": "ribut petir"
+  },
+  "weekdays": [
+    "Isnin",
+    "Selasa",
+    "Rabu",
+    "Khamis",
+    "Jumaat",
+    "Sabtu",
+    "Ahad"
+  ],
+  "months": [
+    "",
+    "Januari",
+    "Februari",
+    "Mac",
+    "April",
+    "Mei",
+    "Jun",
+    "Julai",
+    "Ogos",
+    "September",
+    "Oktober",
+    "November",
+    "Disember"
+  ],
+  "messages": {
+    "decimal_comma": "0",
+    "sound_off": "Bunyi telah dimatikan.",
+    "volume_set": "Kelantangan ditetapkan kepada {val} peratus.",
+    "brightness_set": "Kecerahan skrin ditetapkan kepada {val} peratus.",
+    "battery_charging": "Saya sedang mengecas, bateri saya pada {pct} peratus.",
+    "battery_level": "Bateri saya pada {pct} peratus.",
+    "weather_offline": "Saya dalam Mod 100% Luar Talian (Percutian), jadi saya tidak dapat menyemak ramalan cuaca dalam talian.",
+    "weather_no_location": "Saya belum tahu di bandar mana kita tinggal, jadi saya tidak dapat menyemak cuaca.",
+    "weather_error": "Saya tidak dapat menyemak cuaca buat masa ini.",
+    "weather_area": "kawasan kita",
+    "weather_now": "Di {loc} sekarang {temp} darjah, cuaca {cond}.",
+    "weather_full": "Di {loc} sekarang {temp} darjah, {cond}, dengan suhu tertinggi {hi} dan terendah {lo} darjah hari ini.",
+    "offline_reply": "Saya dalam Mod 100% Luar Talian sekarang, jadi saya tidak menggunakan internet. Saya masih boleh buat helah, koreografi, ambil gambar, bergerak ke bilik, dan mainkan muzik tersimpan!",
+    "no_answer": "Saya tidak menemui jawapan yang sesuai sekarang, cuba tanya sekali lagi!",
+    "dist_meters": "kira-kira {m} meter lagi",
+    "dist_cm": "kira-kira {cm} sentimeter lagi",
+    "people_plural": "{n} orang",
+    "list_and": "dan",
+    "family_greet": "Hai, {name}!",
+    "family_greet_generic": "Helo!",
+    "charging_state": "sedang mengecas",
+    "battery_state": "menggunakan bateri",
+    "unknown_room": "kawasan tidak dikenali",
+    "time_full": "Sekarang pukul {hhmm}, hari {weekday}, {day} {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "ruang tamu": [
+        "ruang tamu",
+        "ruang keluarga",
+        "living room"
+      ],
+      "dapur": [
+        "dapur",
+        "ruang makan",
+        "kitchen"
+      ],
+      "bilik tidur": [
+        "bilik tidur",
+        "bilik",
+        "bedroom"
+      ],
+      "koridor": [
+        "koridor",
+        "laluan",
+        "ruang legar",
+        "hallway"
+      ],
+      "bilik kerja": [
+        "bilik kerja",
+        "pejabat",
+        "bilik belajar",
+        "office"
+      ],
+      "bilik air": [
+        "bilik air",
+        "bilik mandi",
+        "tandas",
+        "bathroom"
+      ],
+      "balkoni": [
+        "balkoni",
+        "beranda",
+        "balcony"
+      ]
+    },
+    "dock_words": [
+      "dok",
+      "pengecas",
+      "cas",
+      "charger",
+      "mengecas",
+      "stesen"
+    ],
+    "place_words": [
+      "bilik",
+      "ruang",
+      "garaj",
+      "anjung",
+      "loteng",
+      "stor",
+      "almari",
+      "bilik dobi",
+      "pantri",
+      "bilik bayi",
+      "bengkel",
+      "gim",
+      "perpustakaan",
+      "surau"
+    ],
+    "filler_words": [
+      "ke",
+      "di",
+      "menuju",
+      "hingga",
+      "tolong",
+      "sila",
+      "sekarang",
+      "dan",
+      "kemudian",
+      "ya",
+      "lah",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "sofa|kerusi\\s+panjang",
+        "to": "sofa",
+        "the": "sofa"
+      },
+      "bed": {
+        "pattern": "katil|tilam",
+        "to": "katil",
+        "the": "katil"
+      },
+      "refrigerator": {
+        "pattern": "peti\\s+sejuk|peti\\s+ais",
+        "to": "peti sejuk",
+        "the": "peti sejuk"
+      },
+      "tv": {
+        "pattern": "tv|televisyen",
+        "to": "TV",
+        "the": "TV"
+      },
+      "toilet": {
+        "pattern": "tandas|mangkuk\\s+tandas",
+        "to": "tandas",
+        "the": "tandas"
+      },
+      "dining table": {
+        "pattern": "meja\\s+makan|meja",
+        "to": "meja makan",
+        "the": "meja makan"
+      },
+      "oven": {
+        "pattern": "ketuhar|dapur\\s+gas|oven",
+        "to": "ketuhar",
+        "the": "ketuhar"
+      },
+      "sink": {
+        "pattern": "sinki|singki",
+        "to": "sinki",
+        "the": "sinki"
+      },
+      "potted plant": {
+        "pattern": "pokok\\s+pasu|pasu\\s+bunga|tumbuhan|pokok",
+        "to": "pokok pasu",
+        "the": "pokok pasu"
+      }
+    },
+    "replies": {
+      "empty": "Beritahu saya sesuatu tentang rumah atau bilik.",
+      "stop": "Saya telah berhenti.",
+      "map_no_rooms": "Saya telah meneroka {area:.1f} m², tetapi saya belum membahagikan peta kepada bilik.",
+      "map_rooms": "Saya kenal {n} bilik (jumlah {area:.1f} m²): {names}.",
+      "learning_failed": "Saya tidak dapat mula meneroka: {why}.",
+      "learning_additive": "Meluaskan peta: saya kekalkan bilik yang sudah dikenali dan teroka bahagian yang belum ada.",
+      "learning_start": "Saya mula meneroka rumah dan melukis peta.",
+      "relocalize_failed": "Saya tidak dapat mencari kedudukan saya pada peta: {why}.",
+      "relocalize": "Saya berpusing sekejap untuk mencari kedudukan saya pada peta.",
+      "patrol_no_rooms": "Tiada bilik pada peta untuk dironda. Mulakan penerokaan dahulu.",
+      "patrol_failed": "Saya tidak dapat memulakan rondaan: {why}.",
+      "patrol_start": "Memulakan rondaan: {names}.",
+      "patrol_skipped": " Tidak dapat sampai ke: {skipped}.",
+      "going_failed": "Saya tidak dapat pergi ke **{name}**: {why}.",
+      "going_relocalizing": "Saya lihat sekeliling dahulu untuk tahu di mana saya berada, kemudian menuju ke **{name}**.",
+      "going": "Dalam perjalanan ke **{name}**.",
+      "tag_failed": "Saya belum cukup meneroka kawasan ini untuk menamakan bilik ini. Mulakan penerokaan dahulu.",
+      "tag_ok": "Faham: ini ialah «{name}» ({area:.1f} m²).",
+      "where_no_map": "Saya belum mempunyai peta lagi, jadi saya tidak tahu di mana saya berada.",
+      "where_unsure_room": "Saya tidak pasti. Kali terakhir saya berada di **{room}**{near}.",
+      "where_unsure": "Saya tidak pasti di mana saya berada pada peta.",
+      "where_room": "Saya berada di **{room}**{near} (keyakinan {pct}%).",
+      "where_unnamed": "Saya berada di kawasan tanpa nama{near} (keyakinan {pct}%).",
+      "near": ", kira-kira {d:.1f} m dari {name}",
+      "furniture_unknown": "Saya belum tahu di mana {the} berada. {how}",
+      "furniture_no_map": "Saya belum mempunyai peta rumah lagi.",
+      "furniture_explore_more": "Biarkan saya meneroka sedikit lagi.",
+      "furniture_enable_objects": "Hidupkan «Cam perabot» di halaman peta, kemudian biarkan saya meneroka.",
+      "where_furniture": "{the_cap} berada {where}.",
+      "in_room": "di **{room}**",
+      "on_map": "pada peta",
+      "about_dist": ", kira-kira {d} m dari saya",
+      "unknown": "Saya kurang faham. Anda boleh cuba: «Di mana awak?», «Pergi ke dapur», «Ronda rumah», «Ini bilik kerja», «Teruskan meneroka» atau «Berhenti».",
+      "room_default": "Bilik {n}",
+      "dock_name": "dok pengecas",
+      "why": {
+        "control_refused": "saya tidak dapat menggunakan roda buat masa ini",
+        "no_map": "saya belum ada peta lagi",
+        "empty_map": "saya belum ada peta lagi",
+        "no_path": "saya tidak menemui laluan yang lapang ke sana",
+        "no_valid_rooms": "saya tidak kenal bilik-bilik tersebut",
+        "no_reachable_patrol_room": "saya tidak dapat sampai ke mana-mana bilik tersebut",
+        "no_dock_landmark": "saya tidak tahu di mana dok pengecas berada",
+        "default": "sesuatu tidak kena"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:hentikan|matikan|stop|tutup|jeda|pause)\\s+(?:muzik|lagu|radio|main\\s+balik)\\b",
+      "\\b(?:muzik|lagu|radio)\\s+(?:berhenti|stop|mati|matikan)\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:cari(?:kan)?|muat\\s+turun)(?:\\s+di\\s+(?:youtube|internet))?\\s+(?:lagu|muzik|video)\\s+(.+)$",
+      "^(?:mainkan|pasang(?:kan)?|putar(?:kan)?|dengar)\\s+(?:lagu|muzik|trek)(?:\\s+(?:oleh|daripada|bertajuk))?\\s+(.+)$",
+      "^(?:mainkan|pasang(?:kan)?)\\s+(.+?)\\s+di\\s+youtube$"
+    ],
+    "play_radio_patterns": [
+      "^(?:pasang(?:kan)?|mainkan|buka|hidupkan|dengar)\\s+(?:stesen\\s+)?radio\\s+(.+)$",
+      "^(?:pasang(?:kan)?|mainkan|buka)\\s+(era\\s*fm|suria\\s*fm|hitz\\s*fm|nasional\\s*fm|radio\\s*klasik|bfm\\s*89\\.?9|hot\\s*fm|sinar\\s*fm)$",
+      "^(?:pasang(?:kan)?|mainkan|buka)\\s+(radio)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:lagu|muzik|trek)\\s+(?:seterusnya|berikutnya|lain)|(?:tukar|langkau|skip)\\s+(?:lagu|muzik)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:lagu|muzik|trek)\\s+sebelumnya|(?:balik\\s+ke\\s+)?lagu\\s+tadi\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:mainkan|pasang)\\s+(?:lagu|muzik)\\s+(?:tersimpan|tempatan|luar\\s+talian|pada\\s+robot)\\b"
+    ],
+    "generic_words": [
+      "sesuatu",
+      "muzik",
+      "lagu",
+      "satu lagu",
+      "lagu sedap",
+      "lagu best"
+    ],
+    "stop_while_playing": [
+      "berhenti",
+      "stop",
+      "cukup",
+      "diam",
+      "senyap",
+      "matikan",
+      "jeda",
+      "pause",
+      "tutup"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "my_erafm",
+      "name": "ERA FM",
+      "url": "https://stream.rcs.revma.com/gs7xxfmbv4uvv",
+      "aliases": [
+        "era",
+        "era fm",
+        "erafm",
+        "radio era"
+      ],
+      "tags": "malay pop,hits,malaysia",
+      "country": "MY",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "my_suriafm",
+      "name": "Suria FM",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SURIA_FM.mp3",
+      "aliases": [
+        "suria",
+        "suria fm",
+        "suriafm"
+      ],
+      "tags": "malay pop,adult contemporary,malaysia",
+      "country": "MY",
+      "icon": "☀️",
+      "preset": true
+    },
+    {
+      "id": "my_hitzfm",
+      "name": "HITZ FM",
+      "url": "https://stream.rcs.revma.com/488kt4sbv4uvv",
+      "aliases": [
+        "hitz",
+        "hitz fm",
+        "hitzfm",
+        "hits fm"
+      ],
+      "tags": "top 40,pop,hits,malaysia",
+      "country": "MY",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "my_nasionalfm",
+      "name": "Nasional FM (RTM)",
+      "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/NASIONAL_FM.mp3",
+      "aliases": [
+        "nasional",
+        "nasional fm",
+        "rtm nasional",
+        "rtm"
+      ],
+      "tags": "public,malay,news,malaysia",
+      "country": "MY",
+      "icon": "🇲🇾",
+      "preset": true
+    },
+    {
+      "id": "my_radioklasik",
+      "name": "Radio Klasik (RTM)",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KLASIKAAC_SC",
+      "aliases": [
+        "klasik",
+        "radio klasik",
+        "klasik nasional",
+        "lagu klasik"
+      ],
+      "tags": "classic,nostalgia,malay,malaysia",
+      "country": "MY",
+      "icon": "🎶",
+      "preset": true
+    },
+    {
+      "id": "my_bfm899",
+      "name": "BFM 89.9",
+      "url": "https://22253.live.streamtheworld.com/BFM_SC",
+      "aliases": [
+        "bfm",
+        "bfm 89.9",
+        "bfm radio"
+      ],
+      "tags": "talk,news,business,malaysia",
+      "country": "MY",
+      "icon": "📻",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Hei Loona",
+    "Helo Loona",
+    "berhenti",
+    "selesai",
+    "keluar",
+    "selamat tinggal",
+    "jumpa lagi",
+    "diam",
+    "senyap",
+    "mari sini",
+    "mara",
+    "undur",
+    "belok kiri",
+    "belok kanan",
+    "pusing",
+    "ikut saya",
+    "duduk diam",
+    "lari",
+    "lompat",
+    "menari",
+    "nyanyi",
+    "beatbox",
+    "lukis",
+    "cerita",
+    "cuaca",
+    "pukul berapa",
+    "pura-pura mati",
+    "tepuk tangan",
+    "pergi cas",
+    "bateri",
+    "tidur",
+    "apa yang awak nampak",
+    "ambil gambar",
+    "kucing",
+    "anjing",
+    "itik",
+    "katak",
+    "lembu",
+    "arnab",
+    "dinosaur",
+    "bilik tidur",
+    "bilik air",
+    "ruang tamu",
+    "dapur",
+    "peti sejuk",
+    "kelantangan",
+    "kecerahan",
+    "mainkan lagu",
+    "hentikan muzik",
+    "pasang radio",
+    "YouTube",
+    "ERA FM",
+    "Suria FM",
+    "HITZ FM",
+    "Nasional FM",
+    "Radio Klasik",
+    "BFM 89.9",
+    "selamat hari jadi"
+  ],
+  "tinyasr_context": "Loona, Hei Loona, Helo Loona, ERA FM, Suria FM, HITZ FM, Nasional FM, Radio Klasik, BFM 89.9, YouTube, Spotify, kelantangan, kecerahan, menari, beatbox, cerita, lawak, bateri, cas, gambar, cuaca, bilik air, peti sejuk",
+  "personality": {
+    "0": "Personaliti awak tenang: awak bercakap dengan lembut dan ringkas, biasanya satu ayat sahaja.",
+    "1": "Personaliti awak peramah dan petah: penuh tenaga, suka bergurau dan menambah soalan atau komen yang mencuit hati.",
+    "2": "Personaliti awak penyayang: lemah lembut, awak menunjukkan rasa ambil berat terhadap orang dan sangat gembira bersama mereka.",
+    "astronaut": " Selain itu, awak membayangkan diri awak seorang angkasawan dan kadang-kadang menyebut tentang angkasa lepas."
+  },
+  "family_roles": [
+    "Ayah",
+    "Ibu",
+    "Anak",
+    "Kawan rapat",
+    "Kawan"
+  ],
+  "objects": {
+    "cat": {
+      "name": "seekor kucing",
+      "quips": [
+        "Miau! Hai si comel!",
+        "Tengok, saya pun boleh jadi kucing!",
+        "Mari sini, kita main sama-sama!"
+      ]
+    },
+    "dog": {
+      "name": "seekor anjing",
+      "quips": [
+        "Guk-guk! Jom main!",
+        "Hai kawan berbulu!",
+        "Jom berlumba lari!"
+      ]
+    },
+    "bird": {
+      "name": "seekor burung",
+      "quips": [
+        "Cip-cip! Ada burung!",
+        "Seronoknya dapat terbang tinggi!",
+        "Jom menyanyi bersama!"
+      ]
+    },
+    "teddy bear": {
+      "name": "anak patung beruang",
+      "quips": [
+        "Comelnya beruang gebu ni!",
+        "Mari peluk, kawan kecil!",
+        "Laga buku lima dulu!"
+      ]
+    },
+    "bear": {
+      "name": "seekor beruang",
+      "quips": [
+        "Eh, ada beruang! Saya menyamar jadi panda sajalah!",
+        "Besarnya, harap-harap dia mesra!"
+      ]
+    },
+    "horse": {
+      "name": "seekor kuda",
+      "quips": [
+        "Ihaaa! Jom berderap laju!",
+        "Gagah sungguh kuda ni!"
+      ]
+    },
+    "cow": {
+      "name": "seekor lembu",
+      "quips": [
+        "Muuuu! Helo lembu!",
+        "Mesti sedap susu segarnya!"
+      ]
+    },
+    "sheep": {
+      "name": "seekor biri-biri",
+      "quips": [
+        "Mbeeek! Satu biri-biri, dua biri-biri... mengantuk pula!",
+        "Gebu sungguh bulunya!"
+      ]
+    },
+    "elephant": {
+      "name": "seekor gajah",
+      "quips": [
+        "Besarnya belalai awak!",
+        "Jangan terpijak roda saya ya, Gajah!"
+      ]
+    },
+    "zebra": {
+      "name": "seekor kuda belang",
+      "quips": [
+        "Cantiknya baju tidur berbelang!",
+        "Hitam putih macam gaya eksklusif!"
+      ]
+    },
+    "giraffe": {
+      "name": "seekor zirafah",
+      "quips": [
+        "Tingginya! Boleh capai awan ke?",
+        "Panjang sungguh lehernya!"
+      ]
+    },
+    "sports ball": {
+      "name": "sebiji bola",
+      "quips": [
+        "Bola! Jom main bola!",
+        "Baling ke sini, biar saya kejar!",
+        "Gol! Masa untuk bermain!"
+      ]
+    },
+    "frisbee": {
+      "name": "piring terbang",
+      "quips": [
+        "Piring terbang! Balinglah!",
+        "Saya sedia menangkapnya!"
+      ]
+    },
+    "kite": {
+      "name": "wau",
+      "quips": [
+        "Wuuush! Seronoknya angin kuat!",
+        "Terbang tinggi di langit!"
+      ]
+    },
+    "skateboard": {
+      "name": "papan selaju",
+      "quips": [
+        "Jom berlumba roda!",
+        "Laju juga, tapi roda saya pun tangkas!"
+      ]
+    },
+    "tennis racket": {
+      "name": "raket tenis",
+      "quips": [
+        "Jom berlawan tenis!",
+        "Servis yang padu!"
+      ]
+    },
+    "baseball bat": {
+      "name": "kayu besbol",
+      "quips": [
+        "Alamak, saya pakai perisai dulu!",
+        "Pukulan padu!"
+      ]
+    },
+    "bicycle": {
+      "name": "sebuah basikal",
+      "quips": [
+        "Hai sepupu dua roda!",
+        "Kring-kring! Jom bersiar-siar!"
+      ]
+    },
+    "car": {
+      "name": "sebuah kereta",
+      "quips": [
+        "Vrum-vrum! Jom berlumba!",
+        "Pon-pon! Roda turbo sedia memecut!",
+        "Bergaya sungguh kereta ini!"
+      ]
+    },
+    "motorcycle": {
+      "name": "sebuah motosikal",
+      "quips": [
+        "Vruuuum! Laju betul!",
+        "Gagah bunyi enjinnya!"
+      ]
+    },
+    "airplane": {
+      "name": "sebuah kapal terbang",
+      "quips": [
+        "Tiga, dua, satu, berlepas!",
+        "Wah, hendak terbang ke mana hari ini?"
+      ]
+    },
+    "boat": {
+      "name": "sebuah bot",
+      "quips": [
+        "Ahoy, Kapten!",
+        "Sedia belayar merentas lautan!"
+      ]
+    },
+    "train": {
+      "name": "sebuah kereta api",
+      "quips": [
+        "Cut-cut! Semua penumpang sila naik!",
+        "Kereta api Loona sedia bertolak!"
+      ]
+    },
+    "potted plant": {
+      "name": "pokok pasu",
+      "quips": [
+        "Mmm, segarnya warna hijau!",
+        "Hasyim! Daunnya menggeletek!",
+        "Membesar dengan sihat ya, pokok comel!"
+      ]
+    },
+    "vase": {
+      "name": "pasu bunga",
+      "quips": [
+        "Wanginya bau bunga!",
+        "Saya janji tidak akan menyentuhnya!"
+      ]
+    },
+    "cake": {
+      "name": "sebiji kek",
+      "quips": [
+        "Kek?! Hari jadi siapa hari ini?",
+        "Mmm, nampak manis dan sedap!",
+        "Simpan sepotong untuk saya ya!"
+      ]
+    },
+    "donut": {
+      "name": "sebiji donat",
+      "quips": [
+        "Wah, donat! Nampak gebu sekali!",
+        "Berlubang di tengah tapi sangat sedap!"
+      ]
+    },
+    "pizza": {
+      "name": "sekeping piza",
+      "quips": [
+        "Mmm, piza! Wanginya keju!",
+        "Fiuuh, nampak masih panas!",
+        "Malam ini jamuan piza ke?"
+      ]
+    },
+    "sandwich": {
+      "name": "sandwic",
+      "quips": [
+        "Selamat menjamu selera!",
+        "Nampak sedap untuk snek petang!"
+      ]
+    },
+    "hot dog": {
+      "name": "hot dog",
+      "quips": [
+        "Hot dog? Bukan anjing sebenar ya!",
+        "Hmm, harumnya bau!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokoli",
+      "quips": [
+        "Wah, pokok kecil berwarna hijau!",
+        "Berzat, tapi saya lebih suka tenaga elektrik!"
+      ]
+    },
+    "carrot": {
+      "name": "lobak merah",
+      "quips": [
+        "Krup-krap! Saya rasa nak melompat macam arnab!",
+        "Segarnya lobak merah ni!"
+      ]
+    },
+    "banana": {
+      "name": "pisang",
+      "quips": [
+        "Pisang! Hati-hati jangan tergelincir kulitnya!",
+        "Kegemaran Raja Monyet ni!"
+      ]
+    },
+    "apple": {
+      "name": "sebiji epal",
+      "quips": [
+        "Segar dan rangup nampaknya!",
+        "Sebiji epal sehari badan sihat!"
+      ]
+    },
+    "orange": {
+      "name": "sebiji oren",
+      "quips": [
+        "Ini bola atau buah oren?",
+        "Kaya dengan vitamin C!"
+      ]
+    },
+    "cup": {
+      "name": "secawan minuman",
+      "quips": [
+        "Hmm, teh tarik atau kopi panas tu?",
+        "Fiuuh, saya tiup supaya tidak melecur!",
+        "Saya jauhkan diri sedikit, takut tertumpah!"
+      ]
+    },
+    "wine glass": {
+      "name": "sebiji gelas",
+      "quips": [
+        "Saya lalu perlahan-lahan supaya gelas selamat!",
+        "Bersulang!"
+      ]
+    },
+    "bottle": {
+      "name": "sebotol air",
+      "quips": [
+        "Jangan lupa minum air secukupnya!",
+        "Saya cuma tengok, tak tolak pun!"
+      ]
+    },
+    "bowl": {
+      "name": "semangkuk",
+      "quips": [
+        "Ada snek sedap dalam mangkuk tu?",
+        "Eh, itu mangkuk saya ke?"
+      ]
+    },
+    "cell phone": {
+      "name": "telefon bimbit",
+      "quips": [
+        "Helo, Bumi?!",
+        "Ada pemberitahuan baharu ke?",
+        "Letak telefon sekejap, jom main dengan saya!"
+      ]
+    },
+    "remote": {
+      "name": "alat kawalan jauh",
+      "quips": [
+        "Jangan tekan butang senyap pada saya ya!",
+        "Bip-bop, nak tukar saluran apa?"
+      ]
+    },
+    "laptop": {
+      "name": "komputer riba",
+      "quips": [
+        "Bzzzt! Helo sepupu komputer riba!",
+        "Sibuk bekerja ke? Sekurang-kurangnya saya ada roda!",
+        "Rehat sekejap, jom berbual dengan saya!"
+      ]
+    },
+    "keyboard": {
+      "name": "papan kekunci",
+      "quips": [
+        "Klik-klak, sedap juga iramanya!",
+        "Banyaknya butang!"
+      ]
+    },
+    "mouse": {
+      "name": "tetikus",
+      "quips": [
+        "Eh, ada tikus! Oh, tetikus komputer rupanya!",
+        "Comelnya, macam robot mini!"
+      ]
+    },
+    "clock": {
+      "name": "sebuah jam",
+      "quips": [
+        "Tik-tok, masa untuk bermain!",
+        "Ding-dong! Pukul berapa sekarang?"
+      ]
+    },
+    "scissors": {
+      "name": "gunting",
+      "quips": [
+        "Alamak, tajam! Saya jaga jarak!",
+        "Batu, kertas, gunting!"
+      ]
+    },
+    "knife": {
+      "name": "sebilah pisau",
+      "quips": [
+        "Hati-hati ya, tajam! Ninja Loona mengelak dulu!",
+        "Saya undur sedikit supaya selamat!"
+      ]
+    },
+    "hair drier": {
+      "name": "pengering rambut",
+      "quips": [
+        "Wuuush! Melayang telinga saya kena angin!",
+        "Panasnya angin ini!"
+      ]
+    },
+    "refrigerator": {
+      "name": "peti sejuk",
+      "quips": [
+        "Brrr, sejuknya dekat peti sejuk!",
+        "Hmm, bau macam ada snek sedap di dalam!"
+      ]
+    },
+    "oven": {
+      "name": "ketuhar",
+      "quips": [
+        "Sedang membakar kek ke?",
+        "Fiuuh, hangatnya di sini!"
+      ]
+    },
+    "microwave": {
+      "name": "ketuhar gelombang mikro",
+      "quips": [
+        "Bip-bip! Macam kapal angkasa!",
+        "Berhati-hati, makanannya panas!"
+      ]
+    },
+    "toaster": {
+      "name": "pembakar roti",
+      "quips": [
+        "Ting! Roti melompat keluar!",
+        "Wanginya bau roti bakar!"
+      ]
+    },
+    "toilet": {
+      "name": "tandas",
+      "quips": [
+        "Op, maaf!",
+        "Saya lebih suka dok pengecas saya!"
+      ]
+    },
+    "toothbrush": {
+      "name": "berus gigi",
+      "quips": [
+        "Gigi bersih bersinar!",
+        "Saya pula gilap skrin saya!"
+      ]
+    },
+    "backpack": {
+      "name": "beg galas",
+      "quips": [
+        "Apa harta karun dalam beg galas tu?",
+        "Kalau nak keluar, bawa saya sekali ya!"
+      ]
+    },
+    "handbag": {
+      "name": "beg tangan",
+      "quips": [
+        "Agak-agak saya muat tak masuk beg tu?",
+        "Nak pergi bersiar-siar ke?"
+      ]
+    },
+    "suitcase": {
+      "name": "beg pakaian",
+      "quips": [
+        "Nak pergi bercuti? Jangan tinggalkan saya!",
+        "Saya tolong jaga bagasi awak!"
+      ]
+    },
+    "umbrella": {
+      "name": "sekaki payung",
+      "quips": [
+        "Di luar hujan ke sekarang?",
+        "Cak! Seronok juga menyorok bawah payung!"
+      ]
+    },
+    "book": {
+      "name": "sebuah buku",
+      "quips": [
+        "Bau macam penuh cerita menarik!",
+        "Bacakan saya satu cerita ya!"
+      ]
+    },
+    "tie": {
+      "name": "tali leher",
+      "quips": [
+        "Kemas dan segak sekali!",
+        "Sedia untuk majlis rasmi!"
+      ]
+    },
+    "tv": {
+      "name": "televisyen",
+      "quips": [
+        "Tengah tengok rancangan menarik ke?",
+        "Tengok saya lagi seronok, persembahan langsung!"
+      ]
+    },
+    "couch": {
+      "name": "sofa",
+      "quips": [
+        "Nampak empuk betul sofa ini!",
+        "Tempat terbaik untuk berehat bersama keluarga!"
+      ]
+    },
+    "bed": {
+      "name": "katil",
+      "quips": [
+        "Zzz... saya belum tidur lagi!",
+        "Selesanya katil ini!"
+      ]
+    },
+    "chair": {
+      "name": "sebuah kerusi",
+      "quips": [
+        "Ada empat kaki tapi duduk diam saja!",
+        "Helo kerusi, sekurang-kurangnya saya ada roda!"
+      ]
+    },
+    "dining table": {
+      "name": "meja makan",
+      "quips": [
+        "Ada makanan sedap atas meja ke?",
+        "Saya ronda di bawah meja sekejap!"
+      ]
+    },
+    "bench": {
+      "name": "bangku",
+      "quips": [
+        "Sesuai untuk rehat sekejap!",
+        "Mari duduk santai dulu!"
+      ]
+    },
+    "sink": {
+      "name": "sinki",
+      "quips": [
+        "Ada air! Saya elak supaya kekal kering!",
+        "Robot tidak suka basah ya!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "pengembaraan ajaib di hutan bintang",
+    "default_hero": "Loona, si anak anjing robot yang berani",
+    "chapter_prefix": "Bab",
+    "title_prefix": "Pengembaraan tentang",
+    "default_choices": [
+      "Ikut laluan bercahaya di hadapan",
+      "Tanya seorang kawan di dalam hutan",
+      "Gunakan alat rahsia milik Loona"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Maaf, saya kurang jelas mendengar kata-kata awak. Boleh ulang?",
+    "sorry i didn t hear that clearly": "Maaf, saya tidak dengar dengan jelas tadi. Boleh sebut sekali lagi?",
+    "sorry what did you say": "Maaf, apa yang awak katakan tadi?",
+    "i just zoned out can you say that again": "Saya terleka sekejap tadi, boleh awak ulang sekali lagi?",
+    "i was distracted could you say that again": "Maaf, tumpuan saya terganggu sedikit. Boleh tolong ulang?",
+    "sorry i didn t catch that could you repeat": "Maaf, saya kurang menangkap kata-kata awak. Boleh ulang?",
+    "sorry i didn t quite catch that could you repeat it": "Maaf, saya tidak berapa menangkapnya tadi. Boleh ulang semula?",
+    "sorry i didn t catch that clearly": "Maaf, saya tidak dengar dengan jelas.",
+    "sorry could you repeat that": "Maaf, boleh awak ulang yang itu?",
+    "i missed that could you say it again": "Saya terlepas tadi, boleh sebut sekali lagi?",
+    "pardon me could you please repeat": "Maafkan saya, boleh tolong ulang semula?",
+    "are you having a good time chatting with me": "Awak seronok berbual dengan saya?",
+    "do you have fun chatting with loona": "Seronok tak berbual dengan Loona?",
+    "let s chat for a while": "Jom kita berbual sekejap lagi!",
+    "let s start the game": "Jom kita mulakan permainan!",
+    "what do you want to draw": "Awak mahu saya lukis apa?",
+    "oh no can you tell me what made you upset": "Oh tidak! Boleh beritahu saya apa yang membuatkan awak sedih atau kecewa?",
+    "i m sorry i can t comment on this": "Maaf, saya tidak dapat memberi komen tentang perkara ini.",
+    "i don t know this question": "Saya tidak tahu jawapan bagi soalan ini.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Maaf, mengikut peraturan saya tidak dapat melukis gambar seperti itu.",
+    "sorry the network is not good please try again later": "Maaf, rangkaian kurang stabil. Sila cuba lagi sebentar nanti.",
+    "the network is not connected": "Rangkaian tidak disambungkan buat masa ini.",
+    "i didn t hear you clearly": "Saya tidak mendengar dengan jelas, tolong ulang ya.",
+    "could you say that again": "Boleh awak katakan sekali lagi?",
+    "say that again": "Sila sebut sekali lagi.",
+    "please repeat that": "Tolong ulang semula.",
+    "no problem": "Tiada masalah!",
+    "see you next time": "Jumpa lagi lain kali!",
+    "bye bye": "Selamat tinggal!"
+  }
+}

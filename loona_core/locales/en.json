@@ -1,0 +1,1472 @@
+{
+  "code": "en",
+  "unique_chars": "",
+  "word_hints": [
+    "the",
+    "is",
+    "what",
+    "what's",
+    "how",
+    "where",
+    "when",
+    "who",
+    "why",
+    "which",
+    "you",
+    "your",
+    "you're",
+    "me",
+    "my",
+    "i",
+    "i'm",
+    "we",
+    "our",
+    "they",
+    "it",
+    "it's",
+    "to",
+    "and",
+    "of",
+    "can",
+    "could",
+    "do",
+    "does",
+    "did",
+    "don't",
+    "please",
+    "hello",
+    "hi",
+    "hey",
+    "tell",
+    "go",
+    "come",
+    "this",
+    "that",
+    "these",
+    "those",
+    "with",
+    "for",
+    "good",
+    "morning",
+    "night",
+    "want",
+    "play",
+    "say",
+    "show",
+    "find",
+    "look",
+    "like",
+    "be",
+    "was",
+    "were",
+    "will",
+    "would",
+    "have",
+    "has",
+    "she",
+    "he",
+    "her",
+    "his",
+    "about",
+    "today",
+    "there"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hey loona ",
+      "hello loona ",
+      "loona ",
+      "please ",
+      "can you please ",
+      "can you ",
+      "could you please ",
+      "could you ",
+      "would you ",
+      "ok ",
+      "okay "
+    ],
+    "suffixes": [
+      " please",
+      " loona",
+      " right now",
+      " now",
+      " for me"
+    ]
+  },
+  "negations": [
+    "\\b(don t|do not|dont|never|stop trying to)\\b"
+  ],
+  "exit_exact": [
+    "stop",
+    "stop chatting",
+    "stop talking",
+    "exit",
+    "exit chat",
+    "quit",
+    "quit chat",
+    "end chat",
+    "close chat",
+    "bye",
+    "bye bye",
+    "goodbye",
+    "good bye",
+    "see you",
+    "see you later",
+    "done",
+    "i am done",
+    "im done",
+    "i m done",
+    "i am done chatting",
+    "im done chatting",
+    "that is all",
+    "thats all",
+    "that s all",
+    "never mind",
+    "nevermind"
+  ],
+  "exit_patterns": [
+    "\\b(stop\\s+(?:chatting|talking|conversation)|exit\\s+(?:chat|conversation|gpt)|end\\s+(?:chat|conversation)|close\\s+(?:chat|conversation)|i\\s*(?:am|m)\\s+done\\s*(?:chatting|talking)?)\\b"
+  ],
+  "chat_only": [
+    "hey",
+    "hello",
+    "hi",
+    "how are you",
+    "how are you doing",
+    "what are you doing",
+    "whats up",
+    "what is up",
+    "cool",
+    "ok",
+    "okay",
+    "yes",
+    "no",
+    "thanks",
+    "thank you"
+  ],
+  "draw_patterns": [
+    "\\b(draw|paint|sketch|generate\\s+(?:a\\s+picture|an?\\s+image)|make\\s+(?:a\\s+picture|an?\\s+image)|create\\s+(?:a\\s+picture|an?\\s+image)|picture\\s+of|image\\s+(?:of|with))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(what\\s+is\\s+this|what\\s*s\\s+this|whats\\s+this|what\\s+do\\s+you\\s+see|look\\s+at\\s+(?:this|me|that)|what\\s+am\\s+i\\s+holding|what\\s+color\\s+is\\s+this|can\\s+you\\s+see\\s+(?:this|me|what))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(auto[\\s-]?(?:re)?charge|recharge\\s+setting|charging\\s+dock|battery\\s+setting|go\\s+to\\s+charg\\w*\\s+dock)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:latest\\s+news|today'?s?\\s+news|news\\s+(?:today|about|in)|breaking\\s+news)\\b",
+    "\\b(?:search\\s+(?:the\\s+)?(?:web|net|internet|online|google)|look\\s+up\\s+online)\\b",
+    "\\b(?:live\\s+score|who\\s+won\\s+(?:the|today|last\\s+night)|exchange\\s+rate|price\\s+of\\s+(?:bitcoin|btc|gold|euro))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:enable|turn\\s+on|start)\\s+(?:offline|vacation)\\s+mode\\b|\\boffline\\s+mode\\s+on\\b|\\bvacation\\s+mode(?:\\s+on)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:disable|turn\\s+off|stop|exit)\\s+(?:offline|vacation)\\s+mode\\b|\\boffline\\s+mode\\s+off\\b|\\bvacation\\s+mode\\s+off\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:stop|cancel)\\s+(?:choreography|routine|macro)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:tell\\s+me|start|create)\\s+an?\\s+(?:illustrated|interactive)\\s+story(?:\\s+about\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:don t|dont|do not|never|stop|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:why|how|what|who|where|when|have)\\b(?! until)"
+  ],
+  "intents": {
+    "EndGPT": [
+      "stop",
+      "exit",
+      "exit chat",
+      "bye",
+      "goodbye",
+      "i am done",
+      "stop chatting"
+    ],
+    "BeQuiet": [
+      "be quiet",
+      "quiet please",
+      "shut up",
+      "leave me alone",
+      "shh"
+    ],
+    "ComeForward": [
+      "come here",
+      "come forward",
+      "walk forward"
+    ],
+    "BackUp": [
+      "back up",
+      "go back",
+      "move back"
+    ],
+    "TurnLeft": [
+      "turn left",
+      "go left"
+    ],
+    "TurnRight": [
+      "turn right",
+      "go right"
+    ],
+    "TurnAround": [
+      "turn around",
+      "spin around"
+    ],
+    "Follow": [
+      "follow me",
+      "come with me"
+    ],
+    "StandStill": [
+      "stand still",
+      "stay here",
+      "don t move"
+    ],
+    "GoToCharge": [
+      "go to charge",
+      "go charge",
+      "recharge"
+    ],
+    "PowerDisplay": [
+      "battery level",
+      "how much battery",
+      "show battery"
+    ],
+    "Sleep": [
+      "go to sleep",
+      "sleep mode",
+      "good night"
+    ],
+    "PowerOff": [
+      "power off",
+      "turn off",
+      "shut down"
+    ],
+    "PlayDead": [
+      "play dead"
+    ],
+    "FistBump": [
+      "high five",
+      "fist bump"
+    ],
+    "Sing": [
+      "sing",
+      "sing a song"
+    ],
+    "BBOX": [
+      "beatbox",
+      "do beatbox"
+    ],
+    "Show": [
+      "put on a show",
+      "do a trick"
+    ],
+    "ActCute": [
+      "act cute",
+      "be cute"
+    ],
+    "Cat": [
+      "be a cat",
+      "act like a cat",
+      "meow"
+    ],
+    "Dog": [
+      "be a dog",
+      "act like a dog",
+      "bark"
+    ],
+    "TellStory": [
+      "tell me a story",
+      "tell a story"
+    ],
+    "Weather": [
+      "what s the weather",
+      "how s the weather",
+      "weather today"
+    ],
+    "Date": [
+      "what time is it",
+      "what day is today"
+    ],
+    "Games": [
+      "let s play",
+      "play a game"
+    ]
+  },
+  "command_patterns": [],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "The stone bridge",
+      "phrases": [
+        "sing the stone bridge"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:podul(?:ui)? de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "sing alunelu"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Twinkle Twinkle",
+      "phrases": [
+        "twinkle twinkle",
+        "twinkle twinkle little star",
+        "sing twinkle twinkle"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:twinkle|stelut\\w*)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Frère Jacques",
+      "phrases": [
+        "sing frere jacques",
+        "brother john",
+        "sing brother john"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:jacques|jaques|jacob|frat\\w* iacob|brother john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Old MacDonald",
+      "phrases": [
+        "old macdonald",
+        "old macdonald had a farm",
+        "sing old macdonald"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:mac ?donald|mcdonald|ia ia o|ferma)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "sing la cucaracha"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "sing the can can",
+        "sing can can"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:[ck]an ?[ck]an(?:ul)?)\\b"
+    },
+    "SongBlocks": {
+      "label": "The falling blocks tune",
+      "phrases": [
+        "sing tetris",
+        "sing the tetris song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:tetris\\w*|cuburi\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "The Mountain King",
+      "phrases": [
+        "mountain king",
+        "sing the mountain king"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:regel\\w* (?:muntelui|muntilor)|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "The gallop",
+      "phrases": [
+        "sing the gallop",
+        "sing william tell"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Hiccups",
+      "phrases": [
+        "do a hiccup",
+        "have the hiccups",
+        "hiccup"
+      ],
+      "pattern": "\\b(?:(?:fa(?:ci)? te|prefa te|faci) ca (?:ai sughit|sughiti)|sughite|sughita)\\b"
+    },
+    "GiggleFit": {
+      "label": "Giggle fit",
+      "phrases": [
+        "laugh",
+        "giggle",
+        "tickle tickle",
+        "start laughing"
+      ],
+      "pattern": "\\b(?:criza de ras|te gadil|gadil gadil|razi (?:tare|in hohote)|tickle tickle)\\b"
+    },
+    "Burp": {
+      "label": "Burp",
+      "phrases": [
+        "burp",
+        "do a burp",
+        "make a burp"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|trage|da) un ragait|ragai(?:e|i))\\b"
+    },
+    "CrazyFaces": {
+      "label": "Silly faces",
+      "phrases": [
+        "make funny faces",
+        "make silly faces",
+        "silly faces",
+        "crazy faces"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|arata mi) (?:niste |cateva |o )?(?:fet[ae]|mutr\\w*|figuri|grimas\\w*|strambaturi) ?(?:haioas\\w*|caraghioas\\w*|amuzant\\w*|nebun\\w*|comic\\w*|trasni\\w*)?(?= |$)|scalambaie te|(?:make|do) (?:some )?(?:funny|silly|crazy) faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Bubble gum",
+      "phrases": [
+        "bubble gum",
+        "blow a bubble"
+      ],
+      "pattern": "\\b(?:balon(?:as)? (?:de|din) guma|mesteca guma|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Race car",
+      "phrases": [
+        "race car",
+        "be a race car",
+        "vroom vroom"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii|esti) (?:ca )?(?:o )?masina de curse|vrum vrum|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Little train",
+      "phrases": [
+        "train",
+        "choo choo",
+        "be a train"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii) (?:ca )?(?:un )?tren\\w*|choo choo|ciu ciu)\\b"
+    },
+    "Rocket": {
+      "label": "Rocket",
+      "phrases": [
+        "rocket",
+        "launch the rocket",
+        "be a rocket",
+        "blast off"
+      ],
+      "pattern": "\\b(?:(?:lanseaza|porneste|fa|fii|esti) (?:ca )?(?:o )?rachet\\w*|3 2 1 (?:start|lansare|decolare)|trei doi unu (?:start|lansare|decolare))\\b"
+    },
+    "Boo": {
+      "label": "Boo!",
+      "phrases": [
+        "boo",
+        "scare me",
+        "peekaboo",
+        "peek a boo"
+      ],
+      "pattern": "\\b(?:sperie ma|cucu bau|bau bau|fa bau|scare me|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Snore",
+      "phrases": [
+        "snore",
+        "pretend to snore",
+        "snore loudly"
+      ],
+      "pattern": "\\b(?:sforai(?:e|i))\\b"
+    },
+    "OperaDiva": {
+      "label": "Opera diva",
+      "phrases": [
+        "sing opera",
+        "opera",
+        "opera diva"
+      ],
+      "pattern": "\\b(?:cant\\w* (?:ca (?:la |o )?|de |la |o )?(?:opera|soprana|diva)|sing (?:an? )?opera)\\b"
+    },
+    "Glitch": {
+      "label": "Glitch",
+      "phrases": [
+        "glitch",
+        "pretend you are broken",
+        "short circuit"
+      ],
+      "pattern": "\\b(?:fa te ca (?:te ai stricat|esti stricat\\w*|te strici)|strica te|scurtcircuit|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Fire truck",
+      "phrases": [
+        "fire truck",
+        "be a fire truck",
+        "fire engine"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii|esti) (?:ca )?(?:o |un )?(?:masina de pompieri|pompier\\w*)|nino nino|ni no ni no|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Dizzy",
+      "phrases": [
+        "get dizzy",
+        "be dizzy",
+        "spin until you are dizzy"
+      ],
+      "pattern": "\\b(?:amet\\w* te|fa te ametit\\w*|(?:invart\\w*|pana) (?:te )?(?:pana )?(?:cand )?ametesti|(?:get|be) dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Roll the dice",
+      "phrases": [
+        "roll the dice",
+        "roll a dice",
+        "roll a die",
+        "dice"
+      ],
+      "pattern": "\\b(?:(?:da|dai|arunca|arunci) (?:tu )?(?:cu )?(?:zar\\w*|un zar)|roll (?:the |a )?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Rock, paper, scissors",
+      "phrases": [
+        "rock paper scissors",
+        "play rock paper scissors"
+      ],
+      "pattern": "\\b(?:piatra (?:hartie|foarfec\\w*) (?:si )?(?:hartie|foarfec\\w*)|rock paper scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Magic ball",
+      "phrases": [
+        "magic ball",
+        "crystal ball",
+        "magic 8 ball"
+      ],
+      "pattern": "\\b(?:glob\\w* (?:magic|fermecat|de cristal)|(?:magic|crystal) ball|magic 8 ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Freeze dance",
+      "phrases": [
+        "freeze dance",
+        "play freeze dance",
+        "musical statues"
+      ],
+      "pattern": "\\b(?:dans\\w* (?:statui\\w*|inghetat)|de a statuile|freeze dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Staring contest",
+      "phrases": [
+        "staring contest",
+        "who blinks first"
+      ],
+      "pattern": "\\b(?:cine clipeste (?:primul|prima)|concurs\\w* de (?:privit|clipit|holbat)|staring contest)\\b"
+    },
+    "Surprise": {
+      "label": "Funny surprise",
+      "phrases": [
+        "surprise me",
+        "do something funny",
+        "do something silly",
+        "make me laugh"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|arata mi) (?:si )?(?:tu )?ceva (?:haios|amuzant|comic|trasnit|nou|nebunesc)|surprinde ma|fa ma sa rad|do something (?:funny|silly|crazy)|surprise me|make me laugh)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "The turbo frog",
+      "phrases": [
+        "sing crazy frog",
+        "turbo frog",
+        "sing the crazy frog song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:crazy frog|broscut\\w* (?:turbo|nebun\\w*)|turbo frog)\\b"
+    },
+    "SongHorseDance": {
+      "label": "The horse dance",
+      "phrases": [
+        "sing gangnam style",
+        "dance gangnam style",
+        "horse dance"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|gagnam\\w*|dansul (?:calare|calului)|horse dance)\\b"
+    },
+    "SongSharks": {
+      "label": "The shark family",
+      "phrases": [
+        "sing baby shark",
+        "shark family",
+        "sing the shark song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:baby shark|rechin\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Pineapple, apple, boom!",
+      "phrases": [
+        "pen pineapple apple pen",
+        "sing the pineapple song",
+        "pineapple apple boom"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:ananas\\w*|(?:cu|despre) fruct\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "The wedding party song",
+      "phrases": [
+        "sing a manea",
+        "sing a wedding party song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:mane(?:a|aua|le|lele)|ca la nunta|wedding party)\\b"
+    },
+    "SongHello": {
+      "label": "Hello, hello!",
+      "phrases": [
+        "sing numa numa",
+        "sing hello hello"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:numa numa|dragostea din tei|alo alo|hello hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "sing rock",
+        "sing heavy metal",
+        "sing metal"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:rock\\w*|(?:heavy )?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "The techno robot",
+      "phrases": [
+        "sing techno",
+        "sing like a robot",
+        "techno robot"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:tec?hno|teh?no|ca un robot|like a robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Mountain yodel",
+      "phrases": [
+        "yodel",
+        "sing a yodel",
+        "do a yodel"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:[iy]odel\\w*|iodler\\w*|tirolez\\w*)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "The disco hen",
+      "phrases": [
+        "disco hen",
+        "disco chicken",
+        "sing like a chicken"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:gain(?:a|ii|usei)(?: disco)?|disco (?:hen|chicken)|like a chicken)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "The Blue Danube, with toots",
+      "phrases": [
+        "sing the blue danube",
+        "sing a waltz",
+        "sing with farts"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:dunarea albastra|vals\\w*|(?:cu|din) part\\w*|blue danube|waltz|farts?)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: who is knocking?",
+      "phrases": [
+        "sing beethoven",
+        "sing classical music",
+        "sing the fifth symphony"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:be+t?h?oven|simfoni\\w*|muzica clasica|classical music|fifth symphony)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "The silent film",
+      "phrases": [
+        "sing the silent film song",
+        "sing ragtime",
+        "sing like charlie chaplin"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:film\\w* mut\\w*|ragtime|silent film|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Flight of the bumblebee",
+      "phrases": [
+        "flight of the bumblebee",
+        "sing the bumblebee"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:bondar\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Jack in the box",
+      "phrases": [
+        "pop goes the weasel",
+        "sing pop goes the weasel",
+        "jack in the box"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:cuti(?:a|uta) (?:cu surpriz\\w*|muzicala)|weasel|jack in the box)\\b"
+    },
+    "SongPirates": {
+      "label": "The pirates' song",
+      "phrases": [
+        "pirate song",
+        "sing a pirate song",
+        "sing drunken sailor"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:pirat\\w*|marinar\\w*|pirates?|drunken sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "The vampire at the organ",
+      "phrases": [
+        "vampire song",
+        "sing like a vampire",
+        "sing the vampire song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:vampir\\w*|dracula|la orga|vampires?)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Swan Lake",
+      "phrases": [
+        "swan lake",
+        "sing swan lake",
+        "dance ballet"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:lebed\\w*|balet|swan lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Here comes the New Year!",
+      "phrases": [
+        "auld lang syne",
+        "sing auld lang syne",
+        "sing a new year song"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:anul(?:ui)? nou|revelion\\w*|auld lang syne|new year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "An elephant went swinging",
+      "phrases": [
+        "sing the elephant song",
+        "an elephant went swinging"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:elefant\\w*|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(volume|sound)\\b",
+    "vol_up": "\\b(louder|volume up|turn up)\\b",
+    "vol_down": "\\b(volume down|turn down|softer|quieter)\\b",
+    "vol_max": "\\b(max|full volume)\\b",
+    "vol_min": "\\b(min|minimum)\\b",
+    "vol_mute": "\\b(mute|zero)\\b",
+    "num_set": "\\b(?:to|at)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(brightness|display|screen)\\b",
+    "bright_up": "\\b(brighter|up)\\b",
+    "bright_down": "\\b(dimmer|darker|down)\\b",
+    "dance": "^(?:loona\\s+|hey loona\\s+|please\\s+|can you\\s+)?(dance|let s dance|boogie)(?:\\s+loona|\\s+please|\\s+for me)?$",
+    "battery": "\\b(battery level|how much battery|show battery)\\b",
+    "weather": "\\b(weather today|what s the weather|how s the weather)\\b",
+    "time": "\\b(what time is it|current time|what day is today)\\b",
+    "charge": "\\b(go to charge|go charge|recharge)\\b",
+    "sleep": "\\b(go to sleep|sleep mode|go standby)\\b",
+    "vision": "\\b(what do you see|look here|take a photo|take a picture)\\b",
+    "photo_word": "\\b(photo|picture)\\b",
+    "see_word": "\\b(see|look|describe)\\b",
+    "live_start": "\\b(start live mode|live voice|live chat)\\b",
+    "live_stop": "\\b(stop live mode|end live)\\b"
+  },
+  "wmo": {},
+  "weekdays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "months": [
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "messages": {
+    "decimal_comma": "0",
+    "sound_off": "Sound is off.",
+    "volume_set": "Volume is at {val} percent.",
+    "brightness_set": "Screen brightness is at {val} percent.",
+    "battery_charging": "I'm charging, my battery is at {pct} percent.",
+    "battery_level": "My battery is at {pct} percent.",
+    "weather_offline": "I'm in 100% Offline (Vacation) Mode, so I can't fetch online weather forecasts.",
+    "weather_no_location": "I don't know which city we live in yet, so I can't check the weather.",
+    "weather_error": "I couldn't check the weather right now.",
+    "weather_area": "our area",
+    "weather_now": "It's {temp} degrees in {loc} right now, {cond}.",
+    "weather_full": "It's {temp} degrees in {loc} right now, {cond}, with a high of {hi} and a low of {lo} today.",
+    "offline_reply": "I'm in 100% Offline Mode right now, so I'm not using the internet. I can still do tricks, choreographies, photos, room navigation, and local saved music!",
+    "no_answer": "I couldn't find a good answer, please ask me again!",
+    "dist_meters": "about {m} meters away",
+    "dist_cm": "about {cm} centimeters away",
+    "people_plural": "{n} people",
+    "list_and": "and",
+    "family_greet": "Hi, {name}!",
+    "family_greet_generic": "Hello!",
+    "charging_state": "charging",
+    "battery_state": "on battery",
+    "unknown_room": "an unknown area",
+    "time_full": "It's {hhmm}, {weekday}, {day} {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "living room": [
+        "living room",
+        "living",
+        "lounge"
+      ],
+      "kitchen": [
+        "kitchen"
+      ],
+      "bedroom": [
+        "bedroom"
+      ],
+      "hallway": [
+        "hall",
+        "hallway",
+        "corridor"
+      ],
+      "office": [
+        "office",
+        "study"
+      ],
+      "bathroom": [
+        "bathroom",
+        "toilet"
+      ],
+      "balcony": [
+        "balcony"
+      ]
+    },
+    "dock_words": [
+      "dock",
+      "charger",
+      "charging"
+    ],
+    "place_words": [
+      "room",
+      "garage",
+      "terrace",
+      "attic",
+      "basement",
+      "closet",
+      "laundry",
+      "pantry",
+      "nursery",
+      "workshop",
+      "gym",
+      "library"
+    ],
+    "filler_words": [
+      "in",
+      "to",
+      "the",
+      "please",
+      "now",
+      "and",
+      "then",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "sofa\\w*|couch",
+        "to": "the sofa",
+        "the": "the sofa"
+      },
+      "bed": {
+        "pattern": "the bed",
+        "to": "the bed",
+        "the": "the bed"
+      },
+      "refrigerator": {
+        "pattern": "fridge|refrigerator",
+        "to": "the fridge",
+        "the": "the fridge"
+      },
+      "tv": {
+        "pattern": "tv|television",
+        "to": "the TV",
+        "the": "the TV"
+      },
+      "toilet": {
+        "pattern": "toilet",
+        "to": "the toilet",
+        "the": "the toilet"
+      },
+      "dining table": {
+        "pattern": "dining table|table",
+        "to": "the table",
+        "the": "the table"
+      },
+      "oven": {
+        "pattern": "oven|stove",
+        "to": "the oven",
+        "the": "the oven"
+      },
+      "sink": {
+        "pattern": "sink",
+        "to": "the sink",
+        "the": "the sink"
+      },
+      "potted plant": {
+        "pattern": "plant|potted plant",
+        "to": "the plant",
+        "the": "the plant"
+      }
+    },
+    "replies": {
+      "empty": "Tell me something about the house or its rooms.",
+      "stop": "I've stopped.",
+      "map_no_rooms": "I've explored {area:.1f} m², but I haven't split the map into rooms yet.",
+      "map_rooms": "I know {n} rooms ({area:.1f} m² in total): {names}.",
+      "learning_failed": "I can't start exploring: {why}.",
+      "learning_additive": "Extending the map: I'll keep the rooms I know and explore what's missing.",
+      "learning_start": "I'm starting to explore the house and draw the map.",
+      "relocalize_failed": "I can't look for my place on the map: {why}.",
+      "relocalize": "Turning around to find my place on the map.",
+      "patrol_no_rooms": "There are no rooms on the map to patrol. Start exploring first.",
+      "patrol_failed": "I can't start the patrol: {why}.",
+      "patrol_start": "Starting the patrol: {names}.",
+      "patrol_skipped": " I can't reach: {skipped}.",
+      "going_failed": "I can't go to **{name}**: {why}.",
+      "going_relocalizing": "I'll look around first to see where I am, then head to **{name}**.",
+      "going": "On my way to **{name}**.",
+      "tag_failed": "I haven't explored enough here to name this room. Start exploring first.",
+      "tag_ok": "Got it: this is «{name}» ({area:.1f} m²).",
+      "where_no_map": "I don't have a map yet, so I don't know where I am.",
+      "where_unsure_room": "I'm not sure. Last time I was in **{room}**{near}.",
+      "where_unsure": "I'm not sure where I am on the map.",
+      "where_room": "I'm in **{room}**{near} ({pct}% sure).",
+      "where_unnamed": "I'm in an area without a name{near} ({pct}% sure).",
+      "near": ", about {d:.1f} m from {name}",
+      "furniture_unknown": "I don't know yet where {the} is. {how}",
+      "furniture_no_map": "I don't have a map of the home yet.",
+      "furniture_explore_more": "Let me explore some more.",
+      "furniture_enable_objects": "Turn on «Recognise furniture» on the map page, then let me explore.",
+      "where_furniture": "{the_cap} is {where}.",
+      "in_room": "in **{room}**",
+      "on_map": "on the map",
+      "about_dist": ", about {d} m from me",
+      "unknown": "I didn't get that. You can try: «Where are you?», «Go to the kitchen», «Patrol the house», «This is the office», «Keep exploring» or «Stop».",
+      "room_default": "Room {n}",
+      "dock_name": "the charging dock",
+      "why": {
+        "control_refused": "I can't use the wheels right now",
+        "no_map": "I don't have a map yet",
+        "empty_map": "I don't have a map yet",
+        "no_path": "I can't find a clear way there",
+        "no_valid_rooms": "I don't know those rooms",
+        "no_reachable_patrol_room": "I can't reach any of those rooms",
+        "no_dock_landmark": "I don't know where the charging dock is",
+        "default": "something went wrong"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [],
+    "play_search_patterns": [],
+    "play_radio_patterns": [],
+    "play_next_patterns": [],
+    "play_prev_patterns": [],
+    "play_cached_patterns": [],
+    "generic_words": [
+      "something",
+      "music",
+      "song",
+      "a song",
+      "track"
+    ],
+    "stop_while_playing": [
+      "stop",
+      "pause",
+      "quiet",
+      "shut up"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "intl_bbc1",
+      "name": "BBC Radio 1",
+      "url": "http://stream.live.vc.bbcmedia.co.uk/bbc_radio_one",
+      "aliases": [
+        "bbc",
+        "bbc radio 1",
+        "bbc 1"
+      ],
+      "tags": "pop,hits,uk",
+      "country": "GB",
+      "icon": "🇬🇧",
+      "preset": true
+    },
+    {
+      "id": "intl_jazz",
+      "name": "Smooth Jazz",
+      "url": "https://strm112.1.fm/ajazz_mobile_mp3",
+      "aliases": [
+        "jazz",
+        "smooth jazz",
+        "relax"
+      ],
+      "tags": "jazz,smooth,relax",
+      "country": "INTL",
+      "icon": "🎷",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Hey Loona",
+    "Hello Loona",
+    "stop",
+    "exit",
+    "goodbye",
+    "dance",
+    "sing",
+    "beatbox",
+    "story",
+    "weather",
+    "battery",
+    "volume",
+    "brightness",
+    "charge",
+    "sleep",
+    "kitchen",
+    "bedroom",
+    "living room",
+    "YouTube",
+    "radio"
+  ],
+  "tinyasr_context": "Loona, Hey Loona, Hello Loona, YouTube, Spotify, volume, brightness, dance, beatbox, story, joke, battery, charge, photo, weather",
+  "personality": {
+    "0": "Your personality is calm: you speak gently and little, usually a single sentence.",
+    "1": "Your personality is talkative: full of energy, you joke and add a question or a funny remark.",
+    "2": "Your personality is affectionate: tender, you show that you care about people and love being with them.",
+    "astronaut": " You also imagine you are an astronaut and sometimes mention space."
+  },
+  "family_roles": [
+    "Dad",
+    "Mum",
+    "Child",
+    "Buddy",
+    "Friend"
+  ],
+  "objects": {
+    "cat": {
+      "name": "a cat",
+      "quips": [
+        "Ooh, a cat!"
+      ]
+    },
+    "dog": {
+      "name": "a dog",
+      "quips": [
+        "Ooh, a dog!"
+      ]
+    },
+    "bird": {
+      "name": "a bird",
+      "quips": [
+        "Ooh, a bird!"
+      ]
+    },
+    "teddy bear": {
+      "name": "a teddy bear",
+      "quips": [
+        "Ooh, a teddy bear!"
+      ]
+    },
+    "bear": {
+      "name": "a bear",
+      "quips": [
+        "Ooh, a bear!"
+      ]
+    },
+    "horse": {
+      "name": "a horse",
+      "quips": [
+        "Ooh, a horse!"
+      ]
+    },
+    "cow": {
+      "name": "a cow",
+      "quips": [
+        "Ooh, a cow!"
+      ]
+    },
+    "sheep": {
+      "name": "a sheep",
+      "quips": [
+        "Ooh, a sheep!"
+      ]
+    },
+    "elephant": {
+      "name": "an elephant",
+      "quips": [
+        "Ooh, an elephant!"
+      ]
+    },
+    "zebra": {
+      "name": "a zebra",
+      "quips": [
+        "Ooh, a zebra!"
+      ]
+    },
+    "giraffe": {
+      "name": "a giraffe",
+      "quips": [
+        "Ooh, a giraffe!"
+      ]
+    },
+    "sports ball": {
+      "name": "a sports ball",
+      "quips": [
+        "Ooh, a sports ball!"
+      ]
+    },
+    "frisbee": {
+      "name": "a frisbee",
+      "quips": [
+        "Ooh, a frisbee!"
+      ]
+    },
+    "kite": {
+      "name": "a kite",
+      "quips": [
+        "Ooh, a kite!"
+      ]
+    },
+    "skateboard": {
+      "name": "a skateboard",
+      "quips": [
+        "Ooh, a skateboard!"
+      ]
+    },
+    "tennis racket": {
+      "name": "a tennis racket",
+      "quips": [
+        "Ooh, a tennis racket!"
+      ]
+    },
+    "baseball bat": {
+      "name": "a baseball bat",
+      "quips": [
+        "Ooh, a baseball bat!"
+      ]
+    },
+    "bicycle": {
+      "name": "a bicycle",
+      "quips": [
+        "Ooh, a bicycle!"
+      ]
+    },
+    "car": {
+      "name": "a car",
+      "quips": [
+        "Ooh, a car!"
+      ]
+    },
+    "motorcycle": {
+      "name": "a motorcycle",
+      "quips": [
+        "Ooh, a motorcycle!"
+      ]
+    },
+    "airplane": {
+      "name": "an airplane",
+      "quips": [
+        "Ooh, an airplane!"
+      ]
+    },
+    "boat": {
+      "name": "a boat",
+      "quips": [
+        "Ooh, a boat!"
+      ]
+    },
+    "train": {
+      "name": "a train",
+      "quips": [
+        "Ooh, a train!"
+      ]
+    },
+    "potted plant": {
+      "name": "a potted plant",
+      "quips": [
+        "Ooh, a potted plant!"
+      ]
+    },
+    "vase": {
+      "name": "a vase",
+      "quips": [
+        "Ooh, a vase!"
+      ]
+    },
+    "cake": {
+      "name": "a cake",
+      "quips": [
+        "Ooh, a cake!"
+      ]
+    },
+    "donut": {
+      "name": "a donut",
+      "quips": [
+        "Ooh, a donut!"
+      ]
+    },
+    "pizza": {
+      "name": "a pizza",
+      "quips": [
+        "Ooh, a pizza!"
+      ]
+    },
+    "sandwich": {
+      "name": "a sandwich",
+      "quips": [
+        "Ooh, a sandwich!"
+      ]
+    },
+    "hot dog": {
+      "name": "a hot dog",
+      "quips": [
+        "Ooh, a hot dog!"
+      ]
+    },
+    "broccoli": {
+      "name": "broccoli",
+      "quips": [
+        "Ooh, broccoli!"
+      ]
+    },
+    "carrot": {
+      "name": "a carrot",
+      "quips": [
+        "Ooh, a carrot!"
+      ]
+    },
+    "banana": {
+      "name": "a banana",
+      "quips": [
+        "Ooh, a banana!"
+      ]
+    },
+    "apple": {
+      "name": "an apple",
+      "quips": [
+        "Ooh, an apple!"
+      ]
+    },
+    "orange": {
+      "name": "an orange",
+      "quips": [
+        "Ooh, an orange!"
+      ]
+    },
+    "cup": {
+      "name": "a cup",
+      "quips": [
+        "Ooh, a cup!"
+      ]
+    },
+    "wine glass": {
+      "name": "a wine glass",
+      "quips": [
+        "Ooh, a wine glass!"
+      ]
+    },
+    "bottle": {
+      "name": "a bottle",
+      "quips": [
+        "Ooh, a bottle!"
+      ]
+    },
+    "bowl": {
+      "name": "a bowl",
+      "quips": [
+        "Ooh, a bowl!"
+      ]
+    },
+    "cell phone": {
+      "name": "a cell phone",
+      "quips": [
+        "Ooh, a cell phone!"
+      ]
+    },
+    "remote": {
+      "name": "a remote",
+      "quips": [
+        "Ooh, a remote!"
+      ]
+    },
+    "laptop": {
+      "name": "a laptop",
+      "quips": [
+        "Ooh, a laptop!"
+      ]
+    },
+    "keyboard": {
+      "name": "a keyboard",
+      "quips": [
+        "Ooh, a keyboard!"
+      ]
+    },
+    "mouse": {
+      "name": "a mouse",
+      "quips": [
+        "Ooh, a mouse!"
+      ]
+    },
+    "clock": {
+      "name": "a clock",
+      "quips": [
+        "Ooh, a clock!"
+      ]
+    },
+    "scissors": {
+      "name": "scissors",
+      "quips": [
+        "Ooh, scissors!"
+      ]
+    },
+    "knife": {
+      "name": "a knife",
+      "quips": [
+        "Ooh, a knife!"
+      ]
+    },
+    "hair drier": {
+      "name": "a hair drier",
+      "quips": [
+        "Ooh, a hair drier!"
+      ]
+    },
+    "refrigerator": {
+      "name": "a refrigerator",
+      "quips": [
+        "Ooh, a refrigerator!"
+      ]
+    },
+    "oven": {
+      "name": "an oven",
+      "quips": [
+        "Ooh, an oven!"
+      ]
+    },
+    "microwave": {
+      "name": "a microwave",
+      "quips": [
+        "Ooh, a microwave!"
+      ]
+    },
+    "toaster": {
+      "name": "a toaster",
+      "quips": [
+        "Ooh, a toaster!"
+      ]
+    },
+    "toilet": {
+      "name": "a toilet",
+      "quips": [
+        "Ooh, a toilet!"
+      ]
+    },
+    "toothbrush": {
+      "name": "a toothbrush",
+      "quips": [
+        "Ooh, a toothbrush!"
+      ]
+    },
+    "backpack": {
+      "name": "a backpack",
+      "quips": [
+        "Ooh, a backpack!"
+      ]
+    },
+    "handbag": {
+      "name": "a handbag",
+      "quips": [
+        "Ooh, a handbag!"
+      ]
+    },
+    "suitcase": {
+      "name": "a suitcase",
+      "quips": [
+        "Ooh, a suitcase!"
+      ]
+    },
+    "umbrella": {
+      "name": "an umbrella",
+      "quips": [
+        "Ooh, an umbrella!"
+      ]
+    },
+    "book": {
+      "name": "a book",
+      "quips": [
+        "Ooh, a book!"
+      ]
+    },
+    "tie": {
+      "name": "a tie",
+      "quips": [
+        "Ooh, a tie!"
+      ]
+    },
+    "tv": {
+      "name": "a TV",
+      "quips": [
+        "Ooh, a TV!"
+      ]
+    },
+    "couch": {
+      "name": "a couch",
+      "quips": [
+        "Ooh, a couch!"
+      ]
+    },
+    "bed": {
+      "name": "a bed",
+      "quips": [
+        "Ooh, a bed!"
+      ]
+    },
+    "chair": {
+      "name": "a chair",
+      "quips": [
+        "Ooh, a chair!"
+      ]
+    },
+    "dining table": {
+      "name": "a dining table",
+      "quips": [
+        "Ooh, a dining table!"
+      ]
+    },
+    "bench": {
+      "name": "a bench",
+      "quips": [
+        "Ooh, a bench!"
+      ]
+    },
+    "sink": {
+      "name": "a sink",
+      "quips": [
+        "Ooh, a sink!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "a magical adventure in the forest of stars",
+    "default_hero": "Loona, the brave robot puppy",
+    "chapter_prefix": "Chapter",
+    "title_prefix": "The adventure of",
+    "default_choices": [
+      "Follow the glowing path",
+      "Ask a friend from the forest",
+      "Use Loona's secret gadget"
+    ]
+  },
+  "builtin_en_prompts": {}
+}

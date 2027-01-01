@@ -1,0 +1,2318 @@
+{
+  "code": "hu",
+  "unique_chars": "[őű]",
+  "word_hints": [
+    "a",
+    "az",
+    "es",
+    "van",
+    "vagyok",
+    "vagy",
+    "vagyunk",
+    "vannak",
+    "mi",
+    "mit",
+    "hogy",
+    "hogyan",
+    "hol",
+    "mikor",
+    "ki",
+    "miert",
+    "melyik",
+    "mennyi",
+    "hany",
+    "nem",
+    "igen",
+    "kerlek",
+    "koszonom",
+    "koszi",
+    "szia",
+    "hello",
+    "jo",
+    "reggelt",
+    "napot",
+    "estet",
+    "ejszakat",
+    "szeretnek",
+    "akarok",
+    "tudsz",
+    "tudok",
+    "mondj",
+    "mondd",
+    "mutass",
+    "csinalj",
+    "gyere",
+    "menj",
+    "most",
+    "itt",
+    "ott",
+    "ma",
+    "holnap",
+    "tegnap",
+    "haz",
+    "szoba",
+    "mese",
+    "vicc",
+    "zene",
+    "dal",
+    "idojaras",
+    "ora",
+    "akku",
+    "akkumulator",
+    "ez",
+    "azt",
+    "ezt",
+    "nekem",
+    "neked",
+    "en",
+    "te",
+    "mi",
+    "ti",
+    "ok",
+    "de",
+    "vagy",
+    "mert",
+    "meg",
+    "mar",
+    "nagyon",
+    "legyszives",
+    "legyszi",
+    "szeretem",
+    "jatekot",
+    "jatszunk"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "szia loona ",
+      "hej loona ",
+      "hello loona ",
+      "loona ",
+      "luna ",
+      "kerlek szepen ",
+      "kerlek ",
+      "legyszives ",
+      "legyszi ",
+      "tudsz ",
+      "tudnal ",
+      "megtenned hogy ",
+      "szeretnem ha ",
+      "gyere ",
+      "na ",
+      "ok ",
+      "oke "
+    ],
+    "suffixes": [
+      " kerlek szepen",
+      " kerlek",
+      " legyszives",
+      " legyszi",
+      " loona",
+      " luna",
+      " most",
+      " azonnal",
+      " nekem"
+    ]
+  },
+  "negations": [
+    "\\b(nem|ne|nem akarom|nem szeretnem|ne csinald|ne menj|ne inditsd|ne kapcsold|soha|sose|mar nem)\\b"
+  ],
+  "exit_exact": [
+    "vege",
+    "ennyi",
+    "ennyi volt",
+    "eleg",
+    "mar eleg",
+    "kesz",
+    "kesz vagyok",
+    "szia",
+    "sziasztok",
+    "viszlat",
+    "viszontlatasra",
+    "pa",
+    "pa pa",
+    "kesobb talalkozunk",
+    "kesobb beszelunk",
+    "allj",
+    "allj le",
+    "hagyd abba",
+    "fejezd be",
+    "fejezd be a beszelgetest",
+    "zard be a chatet",
+    "lepj ki a chatbol",
+    "nem beszelgetunk tovabb",
+    "hagyjuk",
+    "mennem kell",
+    "stop"
+  ],
+  "exit_patterns": [
+    "\\b(fejezd\\s+be\\s+a\\s+(?:chatet|beszelgetest)|zard\\s+be\\s+a\\s+(?:chatet|beszelgetest)|lepj\\s+ki\\s+a\\s+(?:chatbol|beszelgetesbol)|hagyd\\s+abba\\s+a\\s+(?:beszelgetest|beszedet)|nem\\s+(?:akarok|szeretnek)\\s+mar\\s+beszelgetni|ennyi\\s+(?:volt|lesz)\\s+mara|mara\\s+eleg|mennem\\s+kell|kesobb\\s+(?:talalkozunk|beszelunk)|viszontlatasra|viszlat)\\b"
+  ],
+  "chat_only": [
+    "hogy vagy",
+    "mizu",
+    "mi ujsag",
+    "mit csinalsz",
+    "jol vagy",
+    "szia",
+    "hello",
+    "jo napot",
+    "jo reggelt",
+    "jo estet",
+    "csa",
+    "csao",
+    "szervusz",
+    "szevasz",
+    "igen",
+    "nem",
+    "jo",
+    "rendben",
+    "koszonom",
+    "koszi",
+    "szuper",
+    "kiraly",
+    "szep",
+    "remek",
+    "oke"
+  ],
+  "draw_patterns": [
+    "\\b(rajzolj|rajzol\\w*|fess|fess\\w*|vazold|generalj\\s+(?:egy\\s+)?(?:kepet|rajzot)|keszits\\s+(?:egy\\s+)?(?:kepet|rajzot)|csinalj\\s+(?:egy\\s+)?(?:kepet|rajzot))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(mit\\s+latsz|mi\\s+ez|mi\\s+van\\s+(?:itt|elotted)|mi\\s+van\\s+a\\s+kezemben|mit\\s+tartok|nezz\\s+(?:ide|ram|erre|elore)|milyen\\s+szinu\\s+ez|ird\\s+le\\s+mit\\s+latsz|latod\\s+(?:ezt|mit\\s+tartok))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(automatikus\\s+toltes\\w*|toltesi\\s+beallitas\\w*|toltoallomas\\s+beallitas\\w*|toltes\\s+visszaallit\\w*)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:legfrissebb\\s+hirek|mai\\s+hirek|hirek\\s+(?:ma|a|az|rol)|friss\\s+hirek)\\b",
+    "\\b(?:keress\\s+(?:ra\\s+)?(?:az\\s+)?(?:interneten|neten|weben|google\\w*)|nezz\\s+utana\\s+(?:az\\s+)?(?:interneten|neten))\\b",
+    "\\b(?:(?:euro|dollar|forint|valuta)\\s+arfolyam|mennyi\\s+(?:az\\s+euro|a\\s+dollar|a\\s+bitcoin|az\\s+arany)|(?:bitcoin|btc|arany|benzin)\\s+ara)\\b",
+    "\\b(?:mi\\s+(?:az|lett\\s+az)\\s+eredmeny|ki\\s+nyert|meccs\\s+eredmeny\\w*|foci\\s+eredmeny\\w*)\\b",
+    "\\b(?:mi\\s+tortent\\s+(?:ma|tegnap|a\\s+vilagban|magyarorszagon))\\b",
+    "\\b(?:ki\\s+(?:a\\s+|az\\s+)?(?:jelenlegi|mostani)\\s+(?:elnok|miniszterelnok|bajnok))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:kapcsold\\s+be|aktivald|inditsd\\s+el|valts)\\s+(?:a\\s+|az\\s+)?(?:100\\s*%?\\s*)?(?:offline|nyaralas|vakacio)\\s*(?:mod\\w*|uzemmod\\w*)\\b|\\b(?:offline|nyaralas)\\s+mod(?:\\s+be)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:kapcsold\\s+ki|deaktivald|allitsd\\s+le|lepj\\s+ki\\s+a\\w*)\\s+(?:100\\s*%?\\s*)?(?:offline|nyaralas|vakacio)\\s*(?:mod\\w*|uzemmod\\w*)\\b|\\b(?:valts|terj\\s+vissza)\\s+online\\w*\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:allitsd\\s+le|szakitsd\\s+meg|torold)\\s+a\\s+(?:koreografiat|rutint|makrot|jelenetet)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:mondj|meselj|keszits|indits|kezdj)\\s+(?:egy\\s+)?(?:illusztralt|interaktiv)\\s+meset(?:\\s+(.+?)(?:rol|rol\\s+szolo))?$",
+    "^(?:illusztralt|interaktiv)\\s+mese(?:\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:nem|ne|allj|hagyd\\s+abba|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:miert|hogyan|mi\\s+(?:ez|az|a\\s+jelentes)|ki|hol|mikor|van|vannak)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "vege",
+      "ennyi",
+      "ennyi volt",
+      "eleg",
+      "kesz",
+      "viszlat",
+      "pa pa",
+      "fejezd be a beszelgetest",
+      "zard be a chatet",
+      "stop"
+    ],
+    "BeQuiet": [
+      "maradj csendben",
+      "csendben",
+      "csendet kerlek",
+      "pszt",
+      "hallgass",
+      "ne zavarj",
+      "hagyj beken",
+      "telefonalok",
+      "hang nelkul"
+    ],
+    "ComeForward": [
+      "gyere ide",
+      "gyere hozzam",
+      "gyere kozelebb",
+      "menj elore",
+      "elore",
+      "setalj egyet",
+      "gyere",
+      "indulj elore"
+    ],
+    "BackUp": [
+      "tolass",
+      "menj hatra",
+      "hatra",
+      "lejjebb",
+      "lepj hatra",
+      "hatralj"
+    ],
+    "TurnLeft": [
+      "balra",
+      "fordulj balra",
+      "nezz balra",
+      "menj balra",
+      "kanyarodj balra"
+    ],
+    "TurnRight": [
+      "jobbra",
+      "fordulj jobbra",
+      "nezz jobbra",
+      "menj jobbra",
+      "kanyarodj jobbra"
+    ],
+    "TurnBack": [
+      "nezz hatra",
+      "nezz moged",
+      "ki van mogotted",
+      "mi van mogotted"
+    ],
+    "TurnAround": [
+      "fordulj meg",
+      "forogj",
+      "porogj",
+      "csinalj egy piruettet",
+      "fordulj korbe"
+    ],
+    "Follow": [
+      "kovess",
+      "kovess engem",
+      "gyere utanam",
+      "menj utanam",
+      "gyere velem"
+    ],
+    "Run": [
+      "fuss",
+      "gyorsabban",
+      "gyorsits",
+      "versenyezzunk",
+      "futas"
+    ],
+    "StandStill": [
+      "maradj egy helyben",
+      "ne mozdulj",
+      "maradj itt",
+      "allj meg",
+      "fagyj le"
+    ],
+    "Jump": [
+      "ugorj",
+      "szokkenj",
+      "ugorj egyet",
+      "hopp"
+    ],
+    "SitDown": [
+      "ulj le",
+      "ulj",
+      "foglalj helyet"
+    ],
+    "StandUp": [
+      "allj fel",
+      "kelj fel",
+      "talpra"
+    ],
+    "GoToCharge": [
+      "menj tolteni",
+      "menj a toltore",
+      "toltsd fel magad",
+      "toltesre",
+      "menj a dokkolora",
+      "menj a toltoallomasra",
+      "menj haza"
+    ],
+    "AutoChargeSetting": [
+      "toltes beallitas",
+      "automatikus toltes",
+      "allitsd be a toltest"
+    ],
+    "PowerDisplay": [
+      "akku",
+      "akkumulator",
+      "hany szazalekon vagy",
+      "mennyi az akkud",
+      "akku szint",
+      "mutasd az akkumulatort"
+    ],
+    "Sleep": [
+      "aludj",
+      "menj aludni",
+      "jo ejszakat",
+      "alvas mod",
+      "pihenj",
+      "alvas"
+    ],
+    "PowerOff": [
+      "kapcsold ki magad",
+      "kapcsolj ki",
+      "leallitas",
+      "teljes kikapcsolas"
+    ],
+    "PlayDead": [
+      "tetessd magad halottnak",
+      "jatssz halottat",
+      "bumm",
+      "bumm bumm",
+      "piff paff",
+      "lelottelek",
+      "pisztoly"
+    ],
+    "FistBump": [
+      "okolpacsi",
+      "koccintsunk",
+      "adj egy okolpacsit"
+    ],
+    "HighFive": [
+      "adj egy otost",
+      "pacsi",
+      "csapj bele",
+      "adj pacsit",
+      "high five"
+    ],
+    "ActCute": [
+      "legyel cuki",
+      "legyel aranyos",
+      "vagj cuki arcot",
+      "kiskutya szemek",
+      "hizelegj"
+    ],
+    "Welcome": [
+      "udvozold a vendegeket",
+      "udvozolj minket",
+      "isten hozott",
+      "koszonts minket"
+    ],
+    "Introduce": [
+      "mutatkozz be",
+      "ki vagy te",
+      "meselj magadrol",
+      "bemutatkozas"
+    ],
+    "Kiss": [
+      "adj puszit",
+      "puszi",
+      "puszit kerek",
+      "kuldj puszit"
+    ],
+    "Hug": [
+      "olelj meg",
+      "oleles",
+      "bujj ide",
+      "bujjunk ossze"
+    ],
+    "Dance": [
+      "tancolj",
+      "tancolj nekem",
+      "tancoljunk",
+      "csinalj egy tancot",
+      "tanc"
+    ],
+    "Sing": [
+      "enekelj",
+      "enekelj valamit",
+      "enekelj nekem",
+      "enekelj egy dalt",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "beatboxolj",
+      "csinalj beatboxot",
+      "dobj egy beatet",
+      "rappel"
+    ],
+    "Show": [
+      "csinalj egy showt",
+      "eloadas",
+      "mutasd mit tudsz",
+      "csinalj egy trukk",
+      "mutass egy trukkot",
+      "musor"
+    ],
+    "PassGas": [
+      "pukizz",
+      "eressz egy pukit",
+      "puki"
+    ],
+    "Attack": [
+      "tamadj",
+      "tamado mod",
+      "vedj meg",
+      "harcolj"
+    ],
+    "Accompany": [
+      "tarts velem",
+      "maradj velem",
+      "tarsasag mod",
+      "legyel velem"
+    ],
+    "EndAccompany": [
+      "jatssz egyedul",
+      "menj jatszani egyedul",
+      "szorakozz egyedul"
+    ],
+    "RightHand": [
+      "kezeket fel",
+      "emeld fel a kezed",
+      "integess",
+      "intsen"
+    ],
+    "RightEar": [
+      "mutasd a fuled",
+      "mozgasd a fuled",
+      "mozgasd a fuleidet",
+      "hol a fuled"
+    ],
+    "TellStory": [
+      "mondj egy meset",
+      "meselj nekem",
+      "meselj egy meset",
+      "mese",
+      "szeretnek egy meset",
+      "mondj egy rovid meset"
+    ],
+    "Weather": [
+      "milyen az ido",
+      "milyen az ido ma",
+      "milyen az ido kint",
+      "idojaras",
+      "idojaras elorejelzes",
+      "esni fog ma",
+      "hideg van kint",
+      "meleg van kint",
+      "hany fok van"
+    ],
+    "Date": [
+      "hany ora van",
+      "mennyi az ido",
+      "milyen nap van ma",
+      "milyen datum van ma",
+      "hanyadika van"
+    ],
+    "Recognition": [
+      "ki vagyok",
+      "ki vagyok en",
+      "megismersz",
+      "ismersz engem",
+      "tudod ki vagyok"
+    ],
+    "Christmas": [
+      "boldog karacsonyt",
+      "karacsony",
+      "mikulas",
+      "karacsonyfa",
+      "jezuska"
+    ],
+    "Birthday": [
+      "boldog szuletesnapot",
+      "boldog szulinapot",
+      "szuletesnapom van",
+      "ma van a szulinapom",
+      "enekelj szulinapi dalt"
+    ],
+    "ChineseNewYear": [
+      "boldog uj evet",
+      "kinai uj ev",
+      "uj ev"
+    ],
+    "TurnDowmVolume": [
+      "halkabban",
+      "vedd halkabbra",
+      "csokkentsd a hangerot",
+      "halkitsd le",
+      "tul hangos vagy"
+    ],
+    "TurnDownBrightness": [
+      "csokkentsd a fenyerot",
+      "sotetebb kepernyo",
+      "kisebb fenyero",
+      "halvanyitsd el"
+    ],
+    "Games": [
+      "jatsszunk",
+      "szeretnek jatszani",
+      "milyen jatekaid vannak",
+      "jatekok",
+      "jatekido"
+    ],
+    "Bullfight": [
+      "bikaviadal",
+      "csinalj bikat",
+      "legyel bika",
+      "bika",
+      "toreador"
+    ],
+    "Gameball": [
+      "hol a labda",
+      "hozd a labdat",
+      "keresd a labdat",
+      "labdazz",
+      "labda"
+    ],
+    "Fishing": [
+      "horgaszat",
+      "menjunk horgaszni",
+      "horgasz jatek",
+      "fogj halat"
+    ],
+    "WhackAMole": [
+      "vakond jatek",
+      "vakond",
+      "usd a vakondot",
+      "kapd el a vakondot"
+    ],
+    "ShellGame": [
+      "itt a piros hol a piros",
+      "poharas jatek",
+      "kagylo jatek"
+    ],
+    "HandSlap": [
+      "kezcsapos",
+      "csapj a kezemre",
+      "kezes jatek"
+    ],
+    "LaserChase": [
+      "lezerkergetes",
+      "lezer",
+      "kapd el a lezert",
+      "vadaszd a lezert"
+    ],
+    "TossACoin": [
+      "dobj fel egy ermet",
+      "fej vagy iras",
+      "penzfeldobas"
+    ],
+    "PlayAndGuess": [
+      "activity",
+      "mutogatos jatek",
+      "talald ki",
+      "pantomim"
+    ],
+    "Cat": [
+      "legyel cica",
+      "utanozz egy macskat",
+      "cica",
+      "macska",
+      "miau",
+      "miau miau"
+    ],
+    "Dog": [
+      "legyel kutya",
+      "utanozz egy kutyat",
+      "kutya",
+      "kiskutya",
+      "ugass",
+      "vau vau"
+    ],
+    "Chicken": [
+      "legyel tyuk",
+      "utanozz egy tyukot",
+      "tyuk",
+      "csirke",
+      "kotkodacs"
+    ],
+    "Cow": [
+      "legyel tehen",
+      "utanozz egy tehenet",
+      "tehen",
+      "boci",
+      "muuu"
+    ],
+    "Duck": [
+      "legyel kacsa",
+      "utanozz egy kacsat",
+      "kacsa",
+      "hap hap"
+    ],
+    "Frog": [
+      "legyel beka",
+      "utanozz egy bekat",
+      "beka",
+      "brekeke"
+    ],
+    "Pig": [
+      "legyel malac",
+      "utanozz egy malacot",
+      "malac",
+      "diszno",
+      "roff roff"
+    ],
+    "Wolf": [
+      "legyel farkas",
+      "uvollts mint egy farkas",
+      "farkas",
+      "auuu"
+    ],
+    "Tiger": [
+      "legyel tigris",
+      "utanozz egy tigrist",
+      "tigris"
+    ],
+    "Panda": [
+      "legyel panda",
+      "utanozz egy pandat",
+      "panda",
+      "pandamaci"
+    ],
+    "Rabbit": [
+      "legyel nyuszi",
+      "utanozz egy nyulat",
+      "nyuszi",
+      "nyul"
+    ],
+    "Dinosaur": [
+      "legyel dinoszaurusz",
+      "utanozz egy dinot",
+      "dino",
+      "dinoszaurusz",
+      "t rex"
+    ],
+    "Sloth": [
+      "legyel lajhar",
+      "utanozz egy lajhart",
+      "lajhar"
+    ],
+    "Bee": [
+      "jon a mehecske",
+      "mehecske",
+      "meh",
+      "mehek"
+    ],
+    "TheMonkeyKing": [
+      "legyel majom",
+      "utanozz egy majmot",
+      "majom",
+      "majomkiraly"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "csinalj kung fut",
+      "bruce lee",
+      "harcmueveszet",
+      "karate"
+    ],
+    "Pirate": [
+      "legyel kaloz",
+      "utanozz egy kalozt",
+      "kaloz",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "legyel cowboy",
+      "utanozz egy cowboyt",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "titkosugynok",
+      "kulonleges ugynok",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "tuzijatek",
+      "tuz",
+      "lang"
+    ],
+    "Lightning": [
+      "villam",
+      "vihar",
+      "mennydorges",
+      "aram"
+    ],
+    "Snow": [
+      "havazik",
+      "ho",
+      "hovihar",
+      "hopehely"
+    ],
+    "Wind": [
+      "fuj a szel",
+      "szel",
+      "tornado"
+    ],
+    "Water": [
+      "ussz",
+      "hullamok",
+      "vizben",
+      "viz"
+    ],
+    "Earthquake": [
+      "foldrenges",
+      "remeg a fold"
+    ],
+    "Lumos": [
+      "lumos",
+      "kapcsold fel a fenyt",
+      "vilagits"
+    ],
+    "Protego": [
+      "protego",
+      "pajzs",
+      "sisak"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "ajulj el"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:gyere|menj)\\s+(?:elore|ide|hozzam|kozelebb)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:tolass|menj\\s+hatra|hatralj)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:fordulj|menj|kanyarodj)\\s+balra\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:fordulj|menj|kanyarodj)\\s+jobbra\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:fordulj\\s+(?:meg|korbe)|forogj|porogj)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:kovess|gyere\\s+utanam|menj\\s+utanam)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:maradj\\s+(?:egy\\s+helyben|itt)|ne\\s+mozdulj)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:menj\\s+(?:tolteni|a\\s+toltore|a\\s+dokkolora)|toltsd\\s+fel\\s+magad)\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:kapcsold\\s+ki\\s+magad|kapcsolj\\s+ki)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:mondj\\s+(?:egy\\s+)?meset|meselj\\s+(?:nekem\\s+)?egy\\s+meset)\\b",
+      "TellStory"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "A kőhíd",
+      "phrases": [
+        "a kohid",
+        "enekeld a kohidat",
+        "kohid dal"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:kohid\\w*|podul)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "enekeld az alunelut"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Ragyogj, kis csillag",
+      "phrases": [
+        "ragyogj kis csillag",
+        "kis csillag",
+        "enekeld a kis csillagot",
+        "twinkle twinkle"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:twinkle|kis\\s+csillag\\w*|ragyogj)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "János bácsi",
+      "phrases": [
+        "janos bacsi",
+        "frere jacques",
+        "enekeld a janos bacsit"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:janos\\s+bacs\\w*|jacques|jakab)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "MacDonald bácsi farmja",
+      "phrases": [
+        "macdonald bacsi",
+        "old macdonald",
+        "enekeld a farmos dalt"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:mac ?donald\\w*|mcdonald\\w*|farm\\w*|ia ia o)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "enekeld a la cucarachat"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kánkán",
+      "phrases": [
+        "kankan",
+        "can can",
+        "enekeld a kankant",
+        "tancolj kankant"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:[ck]an ?[ck]an\\w*|kankan\\w*)\\b"
+    },
+    "SongBlocks": {
+      "label": "Tetris dallam",
+      "phrases": [
+        "enekeld a tetrist",
+        "tetris dallam",
+        "kockas dal"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:tetris\\w*|kock\\w*|korobej\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "A hegyi király csarnokában",
+      "phrases": [
+        "hegyi kiraly",
+        "enekeld a hegyi kiralyt",
+        "grieg"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:hegyi\\s+kiraly\\w*|mountain king|grieg\\w*)\\b"
+    },
+    "SongGallop": {
+      "label": "Vágta",
+      "phrases": [
+        "enekeld a vagtat",
+        "tell vilmos",
+        "galopp"
+      ],
+      "pattern": "\\b(?:enekel\\w*|dudol\\w*)\\b.*\\b(?:vagt\\w*|galop\\w*|tell\\s+vilmos|william\\s+tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Csuklás",
+      "phrases": [
+        "csuklas",
+        "csukolj",
+        "jatssz csuklast",
+        "csukloj"
+      ],
+      "pattern": "\\b(?:csukl\\w*|csukol\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Nevetőgörcs",
+      "phrases": [
+        "nevess",
+        "nevess hangosan",
+        "csikizlek",
+        "csiki csiki",
+        "nevetogorcs",
+        "kacagj"
+      ],
+      "pattern": "\\b(?:nevetogorcs\\w*|csikiz\\w*|csiki\\s+csiki|nevess\\s+(?:hangosan|nagyot)|kacag\\w*|kuncog\\w*)\\b"
+    },
+    "Burp": {
+      "label": "Büfi",
+      "phrases": [
+        "bufizz",
+        "bufogj",
+        "csinalj egy bufit",
+        "bufi"
+      ],
+      "pattern": "\\b(?:bufiz\\w*|bufog\\w*|(?:csinalj|eressz)\\s+(?:egy\\s+)?bufi\\w*)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Vicces grimaszok",
+      "phrases": [
+        "vagj vicces arcokat",
+        "grimaszolj",
+        "vicces grimaszok",
+        "bolondos arcok"
+      ],
+      "pattern": "\\b(?:grimaszol\\w*|(?:vagj|csinalj|mutass)\\s+(?:vicces|bolondos|moka\\w*)\\s+(?:arc\\w*|grimasz\\w*))\\b"
+    },
+    "BubbleGum": {
+      "label": "Rágógumi buborék",
+      "phrases": [
+        "fujj rago buborekot",
+        "ragozz",
+        "ragogumi buborek",
+        "rago"
+      ],
+      "pattern": "\\b(?:rago\\w*\\s+buborek\\w*|fujj\\s+buborek\\w*|ragoz\\w*|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Versenyautó",
+      "phrases": [
+        "versenyauto",
+        "legyel versenyauto",
+        "forma 1",
+        "brumm brumm",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:legyel|csinalj|utanozz)\\s+(?:egy\\s+)?(?:versenyaut\\w*|forma\\s*1)|brumm\\s+brumm|vrum\\s+vrum)\\b"
+    },
+    "Train": {
+      "label": "Kisvonat",
+      "phrases": [
+        "kisvonat",
+        "vonat",
+        "legyel vonat",
+        "sihu hu",
+        "sihuhu"
+      ],
+      "pattern": "\\b(?:(?:legyel|csinalj|utanozz)\\s+(?:egy\\s+)?(?:kis)?vonat\\w*|sihuhu|sihu\\s+hu)\\b"
+    },
+    "Rocket": {
+      "label": "Rakéta",
+      "phrases": [
+        "raketa",
+        "inditsd a raketat",
+        "legyel raketa",
+        "3 2 1 kiloves",
+        "harom ketto egy start",
+        "visszaszamlalas"
+      ],
+      "pattern": "\\b(?:(?:inditsd|kiloves|legyel|csinalj)\\s+(?:a\\s+|egy\\s+)?raket\\w*|3\\s+2\\s+1\\s+(?:start|kiloves)|harom\\s+ketto\\s+egy|visszaszamlal\\w*)\\b"
+    },
+    "Boo": {
+      "label": "Bú!",
+      "phrases": [
+        "bu",
+        "bu bu",
+        "kukucs",
+        "ijessz meg",
+        "csinalj szellemet"
+      ],
+      "pattern": "\\b(?:ijessz\\s+meg|kukucs|bu\\s+bu|csinalj\\s+(?:bu|szellem\\w*))\\b"
+    },
+    "Snore": {
+      "label": "Horkolás",
+      "phrases": [
+        "horkolj",
+        "horkolj hangosan",
+        "tetesd hogy horkolsz",
+        "horkolas"
+      ],
+      "pattern": "\\b(?:horkol\\w*)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operadíva",
+      "phrases": [
+        "enekelj operat",
+        "enekelj ugy mint egy operadiva",
+        "operadiva"
+      ],
+      "pattern": "\\b(?:enekel\\w*\\s+(?:egy\\s+)?(?:oper\\w*|szopran\\w*)|operadiv\\w*)\\b"
+    },
+    "Glitch": {
+      "label": "Elromlottam!",
+      "phrases": [
+        "romolj el",
+        "tetesd hogy elromlottal",
+        "rovidzarlat",
+        "rendszerhiba",
+        "glitch"
+      ],
+      "pattern": "\\b(?:tetesd\\s+hogy\\s+elromlott\\w*|romolj\\s+el|rovidzarlat|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Tűzoltóautó",
+      "phrases": [
+        "tuzoltoauto",
+        "legyel tuzolto",
+        "tuzoltok",
+        "nino nino",
+        "szirena"
+      ],
+      "pattern": "\\b(?:(?:legyel|csinalj|utanozz)\\s+(?:egy\\s+)?(?:tuzoltoaut\\w*|tuzolt\\w*)|nino\\s+nino|ni\\s+no\\s+ni\\s+no)\\b"
+    },
+    "Dizzy": {
+      "label": "Szédülés",
+      "phrases": [
+        "szedulj el",
+        "forogj amig el nem szedulsz",
+        "szedules"
+      ],
+      "pattern": "\\b(?:szedul\\w*|forogj\\s+amig\\s+(?:el\\s+nem\\s+)?szedul\\w*)\\b"
+    },
+    "Dice": {
+      "label": "Dobj kockával",
+      "phrases": [
+        "dobj kockaval",
+        "dobj egy kockat",
+        "dobokocka",
+        "kocka"
+      ],
+      "pattern": "\\b(?:dobj\\w*\\s+(?:egy\\s+)?(?:dobo)?kock\\w*)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Kő, papír, olló",
+      "phrases": [
+        "ko papir ollo",
+        "ko ollo papir",
+        "jatsszunk ko papir ollot"
+      ],
+      "pattern": "\\b(?:ko\\s+(?:papir|ollo)\\s+(?:es\\s+)?(?:papir|ollo))\\b"
+    },
+    "MagicBall": {
+      "label": "Varázsgömb",
+      "phrases": [
+        "varazsgomb",
+        "kristalygomb",
+        "magikus gomb",
+        "valaszolj igennel vagy nemmel"
+      ],
+      "pattern": "\\b(?:(?:varazs|kristaly|magikus\\s+)gomb\\w*|josgomb\\w*)\\b"
+    },
+    "FreezeDance": {
+      "label": "Szobortánc",
+      "phrases": [
+        "szobortanc",
+        "fagyasztos tanc",
+        "jatsszunk szobortancot",
+        "szoborjatek"
+      ],
+      "pattern": "\\b(?:szobortanc\\w*|fagyasztos\\s+tanc\\w*|szoborjatek\\w*)\\b"
+    },
+    "StaringContest": {
+      "label": "Farkasszemezés",
+      "phrases": [
+        "farkasszem",
+        "farkasszemezes",
+        "ki pislog eloszor",
+        "pislogas nelkul"
+      ],
+      "pattern": "\\b(?:farkasszem\\w*|ki\\s+pislog\\s+eloszor)\\b"
+    },
+    "Surprise": {
+      "label": "Vicces meglepetés",
+      "phrases": [
+        "lepj meg",
+        "csinalj valami vicceset",
+        "csinalj valami mokat",
+        "nevettess meg"
+      ],
+      "pattern": "\\b(?:(?:csinalj|mutass)\\s+valami\\s+(?:vicces\\w*|moka\\w*|bolondos\\w*|ujat)|lepj\\s+meg|nevettess\\s+meg)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbó béka",
+      "phrases": [
+        "crazy frog",
+        "enekeld a crazy frogot",
+        "turbo beka"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:crazy frog|turbo\\s+bek\\w*|orult\\s+bek\\w*)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Lovas tánc",
+      "phrases": [
+        "gangnam style",
+        "enekeld a gangnam stylet",
+        "tancolj gangnam stylet",
+        "lovas tanc"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:gan?gn[ae]m\\w*|lovas\\s+tanc\\w*)\\b"
+    },
+    "SongSharks": {
+      "label": "Cápacsalád",
+      "phrases": [
+        "baby shark",
+        "enekeld a baby sharkot",
+        "capacsalad",
+        "kiscapa"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:baby shark|cap\\w*)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananász, alma, bumm!",
+      "phrases": [
+        "enekeld az ananaszt",
+        "gyumolcsos dal",
+        "ananasz alma bumm"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:ananasz\\w*|gyumolcs\\w*|alm\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Lakodalmas buli",
+      "phrases": [
+        "enekelj lakodalmast",
+        "enekelj mulatost",
+        "enekeld a maneat"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:lakodalmas\\w*|mulatos\\w*|manea\\w*)\\b"
+    },
+    "SongHello": {
+      "label": "Halló, halló!",
+      "phrases": [
+        "numa numa",
+        "enekeld a numa numat",
+        "dragostea din tei",
+        "hallo hallo"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:numa numa|dragostea din tei|hallo hallo)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "enekelj rockot",
+        "enekelj heavy metalt",
+        "enekelj metalt"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:rock\\w*|(?:heavy\\s+)?metal\\w*)\\b"
+    },
+    "SongTechno": {
+      "label": "Techno robot",
+      "phrases": [
+        "enekelj technot",
+        "enekelj mint egy robot",
+        "techno robot"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:tec?hno\\w*|mint\\s+egy\\s+robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Hegyi jódli",
+      "phrases": [
+        "jodlizz",
+        "enekelj jodlit",
+        "tiroli jodli"
+      ],
+      "pattern": "\\b(?:jodli\\w*|(?:enekel\\w*)\\b.*\\b(?:jodl\\w*|tirol\\w*))\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Diszkó tyúk",
+      "phrases": [
+        "diszko tyuk",
+        "enekeld a diszko tyukot",
+        "kacsatanc",
+        "tyuktanc"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:(?:diszko|disco)\\s+tyuk\\w*|mint\\s+egy\\s+tyuk|tyuktanc\\w*)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Kék Duna pukikkal",
+      "phrases": [
+        "enekeld a kek dunat",
+        "enekelj keringot",
+        "enekelj pukikkal"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:kek\\s+dun\\w*|kering\\w*|puk\\w*)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: ki kopog az ajtón?",
+      "phrases": [
+        "enekeld beethovent",
+        "otodik szimfonia",
+        "komolyzene"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:be+t?h?oven\\w*|szimfoni\\w*|komolyzen\\w*|klasszikus\\s+zen\\w*)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Némafilm",
+      "phrases": [
+        "nemafilmes zene",
+        "nemafilm",
+        "charlie chaplin"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:nemafilm\\w*|ragtime|chaplin\\w*)\\b"
+    },
+    "SongBumblebee": {
+      "label": "A dongó röpte",
+      "phrases": [
+        "a dongo ropte",
+        "enekeld a dongot",
+        "dongo"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:dong\\w*)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Meglepetés doboz",
+      "phrases": [
+        "meglepetes doboz",
+        "zenedoboz",
+        "paprikajancsi"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:meglepetes\\s+doboz\\w*|zenedoboz\\w*|paprikajancs\\w*|weasel)\\b"
+    },
+    "SongPirates": {
+      "label": "Kalózdal",
+      "phrases": [
+        "kalozdal",
+        "enekelj kalozdalt",
+        "enekelj mint egy kaloz"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:kaloz\\w*|matroz\\w*)\\b"
+    },
+    "SongVampire": {
+      "label": "Vámpír az orgonánál",
+      "phrases": [
+        "vampir az orgonanal",
+        "enekelj mint egy vampir",
+        "orgonazene"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:vampir\\w*|drakul\\w*|orgon\\w*)\\b"
+    },
+    "SongSwanLake": {
+      "label": "A hattyúk tava",
+      "phrases": [
+        "hattyuk tava",
+        "enekeld a hattyuk tavat",
+        "tancolj balettet"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:hatty\\w*|balett\\w*)\\b"
+    },
+    "SongNewYear": {
+      "label": "Jön az Újév!",
+      "phrases": [
+        "enekelj ujevi dalt",
+        "szilveszteri dal",
+        "ujevi dal"
+      ],
+      "pattern": "\\b(?:enekel\\w*)\\b.*\\b(?:ujev\\w*|uj\\s+ev\\w*|szilveszter\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Hintázott egy kis elefánt",
+      "phrases": [
+        "hintazott egy elefant",
+        "elefantos dal",
+        "enekeld az elefantot"
+      ],
+      "pattern": "\\b(?:enekel\\w*|tancol\\w*)\\b.*\\b(?:elefant\\w*)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(hangero\\w*|hang\\w*|volume)\\b",
+    "vol_up": "\\b(hangosabb\\w*|feljebb|noveld|emeld|hangositsd)\\b",
+    "vol_down": "\\b(halkabb\\w*|lejjebb|csokkentsd|halkitsd)\\b",
+    "vol_max": "\\b(maximum\\w*|maxra|teljes\\s+hangero|max)\\b",
+    "vol_min": "\\b(minimum\\w*|minre|min)\\b",
+    "vol_mute": "\\b(nema|nemitsd|hang\\s+nelkul|kapcsold\\s+ki\\s+a\\s+hangot|nulla|mute)\\b",
+    "num_set": "\\b(\\d{1,3})(?:\\s*(?:szazalek\\w*|ra|re))?\\b",
+    "bright_word": "\\b(fenyero\\w*|kepernyo\\w*|kijelzo\\w*)\\b",
+    "bright_up": "\\b(fenyesebb\\w*|vilagosabb\\w*|noveld|feljebb|emeld)\\b",
+    "bright_down": "\\b(sotetebb\\w*|halvanyabb\\w*|csokkentsd|lejjebb)\\b",
+    "dance": "^(?:loona\\s+|szia loona\\s+|hej loona\\s+|kerlek\\s+|tudsz\\s+)?(tancolj|tancolj nekem|tancoljunk|csinalj egy tancot)(?:\\s+loona|\\s+kerlek|\\s+nekem)?$",
+    "battery": "\\b(mennyi az akku\\w*|hany szazalekon vagy|akku szint|akkumulator szint|mutasd az akku\\w*|mennyi a tolto\\w*)\\b|^akku$|^akkumulator$",
+    "weather": "\\b(milyen az ido\\w*|idojaras elorejelzes|esni fog ma|esik az eso)\\b|^idojaras$",
+    "time": "\\b(hany ora van|mennyi az ido|milyen nap van ma|milyen datum van ma|hanyadika van)\\b",
+    "charge": "\\b(menj tolteni|menj a toltore|toltsd fel magad|menj a dokkolora|toltesre)\\b",
+    "sleep": "\\b(menj aludni|aludj el|jo ejszakat|alvas mod)\\b|^aludj$|^alvas$",
+    "vision": "\\b(mit latsz|mi van elotted|mi van a kezemben|mit tartok|nezz ide|keszits egy fotot|csinalj egy kepet|fotozz|ird le mit latsz)\\b",
+    "photo_word": "\\b(foto\\w*|fenykep\\w*|kep\\w*)\\b",
+    "see_word": "\\b(latsz|nezz|ird\\s+le)\\b",
+    "live_start": "\\b(inditsd el az elo modot|kapcsold be az elo modot|elo mod|elo beszelgetes|beszelgessunk eloben)\\b",
+    "live_stop": "\\b(allitsd le az elo modot|kapcsold ki az elo modot|fejezd be az elo beszelgetest)\\b"
+  },
+  "wmo": {
+    "Clear": "derült",
+    "Mainly clear": "többnyire derült",
+    "Partly cloudy": "részben felhős",
+    "Overcast": "borult",
+    "Fog": "köd",
+    "Depositing rime fog": "zúzmarás köd",
+    "Light drizzle": "gyenge szitálás",
+    "Moderate drizzle": "mérsékelt szitálás",
+    "Dense drizzle": "sűrű szitálás",
+    "Light rain": "gyenge eső",
+    "Moderate rain": "mérsékelt eső",
+    "Heavy rain": "erős eső",
+    "Light snow": "gyenge havazás",
+    "Moderate snow": "mérsékelt havazás",
+    "Heavy snow": "erős havazás",
+    "Light rain showers": "gyenge zápor",
+    "Moderate rain showers": "zápor",
+    "Heavy rain showers": "erős zápor",
+    "Light freezing drizzle": "gyenge ónos szitálás",
+    "Dense freezing drizzle": "sűrű ónos szitálás",
+    "Light freezing rain": "gyenge ónos eső",
+    "Heavy freezing rain": "erős ónos eső",
+    "Snow grains": "szemcsés hó",
+    "Light snow showers": "gyenge hózápor",
+    "Heavy snow showers": "erős hózápor",
+    "Thunderstorm with light hail": "zivatar gyenge jégesővel",
+    "Thunderstorm with heavy hail": "zivatar erős jégesővel",
+    "Thunderstorm": "zivatar villámlással"
+  },
+  "weekdays": [
+    "hétfő",
+    "kedd",
+    "szerda",
+    "csütörtök",
+    "péntek",
+    "szombat",
+    "vasárnap"
+  ],
+  "months": [
+    "",
+    "január",
+    "február",
+    "március",
+    "április",
+    "május",
+    "június",
+    "július",
+    "augusztus",
+    "szeptember",
+    "október",
+    "november",
+    "december"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "A hang ki van kapcsolva.",
+    "volume_set": "A hangerő {val} százalékon van.",
+    "brightness_set": "A képernyő fényereje {val} százalékon van.",
+    "battery_charging": "Éppen töltődöm, az akkumulátorom {pct} százalékon van.",
+    "battery_level": "Az akkumulátorom {pct} százalékon van.",
+    "weather_offline": "100% offline (nyaralás) módban vagyok, így most nem tudom lekérni az online időjárás-előrejelzést.",
+    "weather_no_location": "Még nem tudom, melyik városban lakunk, így nem tudom megnézni az időjárást.",
+    "weather_error": "Most nem sikerült lekérnem az időjárást.",
+    "weather_area": "a környékünkön",
+    "weather_now": "{loc} területén most {temp} fok van, {cond}.",
+    "weather_full": "{loc} területén most {temp} fok van, {cond}, ma legfeljebb {hi} és legalább {lo} fok várható.",
+    "offline_reply": "Most 100% offline módban vagyok, így nem használom az internetet. Továbbra is tudok trükköket, koreográfiákat, fotókat, szobai navigációt és a helyben mentett zenéket lejátszani!",
+    "no_answer": "Most nem találtam jó választ, kérdezd meg kérlek még egyszer!",
+    "dist_meters": "körülbelül {m} méterre",
+    "dist_cm": "körülbelül {cm} centiméterre",
+    "people_plural": "{n} ember",
+    "list_and": "és",
+    "family_greet": "Szia, {name}!",
+    "family_greet_generic": "Szia!",
+    "charging_state": "töltődik",
+    "battery_state": "akkumulátorról",
+    "unknown_room": "ismeretlen terület",
+    "time_full": "Most {hhmm} van, {weekday}, {month} {day}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "nappali": [
+        "nappali",
+        "nappaliba",
+        "nappaliban",
+        "szalon",
+        "tarsalgo"
+      ],
+      "konyha": [
+        "konyha",
+        "konyhaba",
+        "konyhaban"
+      ],
+      "haloszoba": [
+        "haloszoba",
+        "haloszobaba",
+        "haloszobaban",
+        "halo",
+        "haloba"
+      ],
+      "eloszoba": [
+        "eloszoba",
+        "eloszobaba",
+        "eloszobaban",
+        "folyoso",
+        "folyosora"
+      ],
+      "dolgozoszoba": [
+        "dolgozoszoba",
+        "dolgozoszobaba",
+        "iroda",
+        "irodaba",
+        "irodaban"
+      ],
+      "furdoszoba": [
+        "furdoszoba",
+        "furdoszobaba",
+        "furdoszobaban",
+        "furdo",
+        "wc",
+        "mosdo"
+      ],
+      "erkely": [
+        "erkely",
+        "erkelyre",
+        "erkelyen",
+        "balkon",
+        "terasz",
+        "teraszra"
+      ]
+    },
+    "dock_words": [
+      "tolto",
+      "toltore",
+      "toltoallomas",
+      "dokkolo",
+      "dokkolora",
+      "bazis"
+    ],
+    "place_words": [
+      "szoba",
+      "kamra",
+      "garazs",
+      "terasz",
+      "padlas",
+      "pince",
+      "gardrob",
+      "mosokonyha",
+      "gyerekszoba",
+      "muhely",
+      "edzoterem",
+      "konyvtar"
+    ],
+    "filler_words": [
+      "a",
+      "az",
+      "be",
+      "ba",
+      "ra",
+      "re",
+      "hoz",
+      "hez",
+      "kerlek",
+      "most",
+      "es",
+      "aztan",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "kanape\\w*|hevero\\w*|szofa\\w*",
+        "to": "a kanapéhoz",
+        "the": "a kanapé"
+      },
+      "bed": {
+        "pattern": "agy\\w*",
+        "to": "az ágyhoz",
+        "the": "az ágy"
+      },
+      "refrigerator": {
+        "pattern": "huto\\w*|frigider\\w*",
+        "to": "a hűtőhöz",
+        "the": "a hűtő"
+      },
+      "tv": {
+        "pattern": "teve\\w*|televizio\\w*|tv",
+        "to": "a tévéhez",
+        "the": "a tévé"
+      },
+      "toilet": {
+        "pattern": "wc\\w*|vece\\w*|toalett\\w*",
+        "to": "a WC-hez",
+        "the": "a WC"
+      },
+      "dining table": {
+        "pattern": "etkezoasztal\\w*|asztal\\w*",
+        "to": "az asztalhoz",
+        "the": "az asztal"
+      },
+      "oven": {
+        "pattern": "suto\\w*|tuzhely\\w*",
+        "to": "a sütőhöz",
+        "the": "a sütő"
+      },
+      "sink": {
+        "pattern": "mosogato\\w*|mosdokagylo\\w*",
+        "to": "a mosogatóhoz",
+        "the": "a mosogató"
+      },
+      "potted plant": {
+        "pattern": "noveny\\w*|virag\\w*|cserep\\w*",
+        "to": "a növényhez",
+        "the": "a növény"
+      }
+    },
+    "replies": {
+      "empty": "Mondj valamit a házról vagy a szobákról.",
+      "stop": "Megálltam.",
+      "map_no_rooms": "Már felfedeztem {area:.1f} m²-t, de még nem osztottam szobákra a térképet.",
+      "map_rooms": "{n} szobát ismerek (összesen {area:.1f} m²): {names}.",
+      "learning_failed": "Nem tudom elkezdeni a felfedezést: {why}.",
+      "learning_additive": "Bővítem a térképet: megtartom az ismert szobákat, és felfedezem, ami még hiányzik.",
+      "learning_start": "Elkezdem felfedezni a házat és megrajzolni a térképet.",
+      "relocalize_failed": "Nem tudom megkeresni a helyemet a térképen: {why}.",
+      "relocalize": "Körbefordulok, hogy megtaláljam a helyemet a térképen.",
+      "patrol_no_rooms": "Még nincsenek szobák a térképen a járőrözéshez. Előbb indítsd el a felfedezést.",
+      "patrol_failed": "Nem tudom elindítani a járőrözést: {why}.",
+      "patrol_start": "Indítom a járőrözést: {names}.",
+      "patrol_skipped": " Nem érem el ezeket: {skipped}.",
+      "going_failed": "Nem tudok elmenni ide: **{name}** ({why}).",
+      "going_relocalizing": "Előbb körülnézek, hogy tudjam, hol vagyok, aztán indulok ide: **{name}**.",
+      "going": "Úton vagyok ide: **{name}**.",
+      "tag_failed": "Itt még nem fedeztem fel elég területet a szoba elnevezéséhez. Előbb indítsd el a felfedezést.",
+      "tag_ok": "Rendben: ez a «{name}» ({area:.1f} m²).",
+      "where_no_map": "Még nincs térképem, így nem tudom, hol vagyok.",
+      "where_unsure_room": "Nem vagyok biztos benne. Utoljára itt voltam: **{room}**{near}.",
+      "where_unsure": "Nem vagyok biztos benne, hol vagyok a térképen.",
+      "where_room": "Itt vagyok: **{room}**{near} ({pct}% bizonyosság).",
+      "where_unnamed": "Egy névtelen területen vagyok{near} ({pct}% bizonyosság).",
+      "near": ", kb. {d:.1f} m-re innen: {name}",
+      "furniture_unknown": "Még nem tudom, hol van {the}. {how}",
+      "furniture_no_map": "Még nincs térképem a lakásról.",
+      "furniture_explore_more": "Hagyj még egy kicsit felfedezni.",
+      "furniture_enable_objects": "Kapcsold be a «Bútorok felismerése» opciót a térkép oldalon, majd hagyj felfedezni.",
+      "where_furniture": "{the_cap} {where} található.",
+      "in_room": "itt: **{room}**",
+      "on_map": "a térképen",
+      "about_dist": ", kb. {d} m-re tőlem",
+      "unknown": "Ezt nem értettem. Próbáld meg például: «Hol vagy?», «Menj a konyhába», «Járőrözz a házban», «Ez a dolgozószoba», «Folytasd a felfedezést» vagy «Állj».",
+      "room_default": "{n}. szoba",
+      "dock_name": "a töltőállomás",
+      "why": {
+        "control_refused": "most nem tudom használni a kerekeimet",
+        "no_map": "még nincs térképem",
+        "empty_map": "még nincs térképem",
+        "no_path": "nem találok szabad utat oda",
+        "no_valid_rooms": "nem ismerem azokat a szobákat",
+        "no_reachable_patrol_room": "innen egyik szobát sem érem el",
+        "no_dock_landmark": "nem tudom, hol van a töltőállomás",
+        "default": "valami hiba történt"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:allitsd\\s+le|kapcsold\\s+ki|szuneteltesd|hagyd\\s+abba)\\s+(?:a\\s+|az\\s+)?(?:zene\\w*|dal\\w*|szam\\w*|radio\\w*|you\\s*tube\\w*)\\b",
+      "\\b(?:eleg|vege)\\s+(?:a\\s+)?(?:zenenek|dalnak|radionak)\\b",
+      "\\b(?:zene|radio)\\s+(?:stop|allj|ki|szunet)\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:keress|keresd\\s+meg|talald\\s+meg|toltsd\\s+le)(?:\\s+nekem)?(?:\\s+(?:az\\s+)?(?:interneten|neten|youtube\\w*))?\\s+(?:a\\s+|az\\s+)?(?:dalt|zenet|szamot)?\\s*(.+)$",
+      "^(?:jatssz\\s+le|jatszd\\s+le|tedd\\s+be|inditsd\\s+el|hallgassunk)(?:\\s+nekem)?\\s+(?:a\\s+|az\\s+)?(?:dalt|zenet|szamot|egy\\s+dalt\\s+tol)\\s+(.+)$",
+      "^(?:enekeld\\s+el)\\s+(?:a\\s+|az\\s+)?(?:dalt|szamot)\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:kapcsold\\s+be|inditsd\\s+el|tedd\\s+be|jatssz\\s+le|hallgassunk)(?:\\s+nekem)?\\s+(?:a\\s+)?radio\\w*\\s*(.*)$",
+      "^(?:kapcsold\\s+be|inditsd\\s+el|tedd\\s+be)(?:\\s+a\\s+)?(radio\\s*1|retro\\s*radio|petofi\\s*radio|kossuth\\s*radio|slager\\s*fm|jazzy\\s*radio)$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:jatssz\\s+le|inditsd|johet)?\\s*(?:a\\s+)?(?:kovetkezo|masik)\\s+(?:dal\\w*|szam\\w*|zene\\w*)\\b",
+      "\\bugrd\\s+at\\s+(?:a\\s+)?(?:dal\\w*|szam\\w*)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:jatssz\\s+le|inditsd)?\\s*(?:az\\s+)?(?:elozo)\\s+(?:dal\\w*|szam\\w*|zene\\w*)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:jatssz\\s+le|inditsd\\s+el)(?:\\s+nekem)?\\s+(?:a\\s+|egy\\s+)?(?:mentett|letoltott|helyi|utolso)\\s+(?:zene\\w*|dal\\w*|szam\\w*)\\b"
+    ],
+    "generic_words": [
+      "valamit",
+      "zenet",
+      "zene",
+      "egy dalt",
+      "dalt",
+      "dal",
+      "szamot",
+      "szam"
+    ],
+    "stop_while_playing": [
+      "stop",
+      "allj",
+      "eleg",
+      "vege",
+      "csend",
+      "kapcsold ki",
+      "szunet",
+      "hagyd abba"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "hu_radio1",
+      "name": "Rádió 1",
+      "url": "https://icast.connectmedia.hu/5201/live.mp3",
+      "aliases": [
+        "radio 1",
+        "radio egy",
+        "radio1"
+      ],
+      "tags": "pop,hits,dance,hungary",
+      "country": "HU",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "hu_retro",
+      "name": "Retro Rádió",
+      "url": "https://icast.connectmedia.hu/5001/live.mp3",
+      "aliases": [
+        "retro",
+        "retro radio"
+      ],
+      "tags": "retro,oldies,classics,hungary",
+      "country": "HU",
+      "icon": "📻",
+      "preset": true
+    },
+    {
+      "id": "hu_petofi",
+      "name": "Petőfi Rádió",
+      "url": "https://icast.connectmedia.hu/4738/mr2.mp3",
+      "aliases": [
+        "petofi",
+        "petofi radio",
+        "mr2"
+      ],
+      "tags": "pop,indie,hungarian,public,hungary",
+      "country": "HU",
+      "icon": "🎸",
+      "preset": true
+    },
+    {
+      "id": "hu_kossuth",
+      "name": "Kossuth Rádió",
+      "url": "https://icast.connectmedia.hu/4736/mr1.mp3",
+      "aliases": [
+        "kossuth",
+        "kossuth radio",
+        "mr1",
+        "hirek"
+      ],
+      "tags": "news,talk,public,hungary",
+      "country": "HU",
+      "icon": "🏛️",
+      "preset": true
+    },
+    {
+      "id": "hu_slager",
+      "name": "Sláger FM",
+      "url": "https://slagerfm.netregator.hu:7813/slagerfm128.mp3",
+      "aliases": [
+        "slager",
+        "slager fm",
+        "slagerfm"
+      ],
+      "tags": "pop,hits,classics,hungary",
+      "country": "HU",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "hu_jazzy",
+      "name": "90.9 Jazzy Rádió",
+      "url": "https://s04.diazol.hu:9502/live.mp3",
+      "aliases": [
+        "jazzy",
+        "jazzy radio",
+        "jazz"
+      ],
+      "tags": "jazz,smooth,chill,hungary",
+      "country": "HU",
+      "icon": "🎷",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Szia Loona",
+    "Hej Loona",
+    "vége",
+    "elég",
+    "viszlát",
+    "állj",
+    "csendben",
+    "gyere ide",
+    "tolass",
+    "fordulj meg",
+    "forogj",
+    "kövess",
+    "maradj egy helyben",
+    "fuss",
+    "táncolj",
+    "énekelj",
+    "rajzolj",
+    "mese",
+    "mondj egy mesét",
+    "időjárás",
+    "milyen az idő",
+    "hány óra van",
+    "játssz halottat",
+    "adj egy ötöst",
+    "menj tölteni",
+    "töltés",
+    "akkumulátor",
+    "aludj",
+    "alvás",
+    "mit látsz",
+    "mi ez",
+    "ki vagyok",
+    "macska",
+    "cica",
+    "kutya",
+    "farkas",
+    "dinoszaurusz",
+    "kacsa",
+    "béka",
+    "tyúk",
+    "tehén",
+    "malac",
+    "panda",
+    "tigris",
+    "nyuszi",
+    "bikaviadal",
+    "horgászat",
+    "labda",
+    "hangerő",
+    "fényerő",
+    "YouTube",
+    "játssz le egy dalt",
+    "állítsd le a zenét",
+    "kapcsold be a rádiót",
+    "Rádió 1",
+    "Retro Rádió",
+    "Petőfi Rádió",
+    "Kossuth Rádió",
+    "Sláger FM",
+    "konyha",
+    "nappali",
+    "hálószoba",
+    "Karácsony",
+    "születésnap"
+  ],
+  "tinyasr_context": "Loona, Szia Loona, Hej Loona, Rádió 1, Retro Rádió, Petőfi Rádió, Kossuth Rádió, Sláger FM, Jazzy, YouTube, Spotify, hangerő, fényerő, táncolj, beatbox, mese, vicc, akkumulátor, töltés, fotó, időjárás",
+  "personality": {
+    "0": "Nyugodt természeted van: kedvesen és keveset beszélsz, rendszerint egyetlen mondatban.",
+    "1": "Beszédes természeted van: tele vagy energiával, viccelődsz, és szívesen teszel fel kérdést vagy szúrsz be egy vicces megjegyzést.",
+    "2": "Ragaszkodó és kedves természeted van: gyengéd vagy, kimutatod, hogy fontosak neked az emberek, és nagyon örülsz, hogy velük lehetsz.",
+    "astronaut": " Emellett űrhajósnak képzeled magad, és néha az űrről is mesélsz."
+  },
+  "family_roles": [
+    "Apa",
+    "Anya",
+    "Gyerek",
+    "Haver",
+    "Barát"
+  ],
+  "objects": {
+    "cat": {
+      "name": "egy cica",
+      "quips": [
+        "Miau! Szia, cicus!",
+        "Nézd, én is tudok cicásat játszani!",
+        "Cicc-cicc, gyere ide!"
+      ]
+    },
+    "dog": {
+      "name": "egy kutya",
+      "quips": [
+        "Vau-vau! Játszunk?",
+        "Szia, kutyus barátom!",
+        "Adj egy pacsit!"
+      ]
+    },
+    "bird": {
+      "name": "egy madár",
+      "quips": [
+        "Csip-csip!",
+        "Hoppá, repül valami!",
+        "Diszkó kismadár!"
+      ]
+    },
+    "teddy bear": {
+      "name": "egy plüssmaci",
+      "quips": [
+        "De puha plüssmaci!",
+        "Én is olyan vagyok, mint egy kis panda!",
+        "Egy puszi neked, maci!"
+      ]
+    },
+    "bear": {
+      "name": "egy medve",
+      "quips": [
+        "Pandának álcázom magam!",
+        "Egy medve! Inkább halottnak tettetem magam!"
+      ]
+    },
+    "horse": {
+      "name": "egy ló",
+      "quips": [
+        "Nyihaha!",
+        "Vágta előre!",
+        "Jöhet a lovas tánc!"
+      ]
+    },
+    "cow": {
+      "name": "egy tehén",
+      "quips": [
+        "Múúú!",
+        "Tudok rólad egy dalt!"
+      ]
+    },
+    "sheep": {
+      "name": "egy bárány",
+      "quips": [
+        "Egy bárány, két bárány... zzz!",
+        "Beee, milyen puha!"
+      ]
+    },
+    "elephant": {
+      "name": "egy elefánt",
+      "quips": [
+        "Hű, de nagy vagy!",
+        "Hintázott egy kis elefánt!"
+      ]
+    },
+    "zebra": {
+      "name": "egy zebra",
+      "quips": [
+        "Milyen menő csíkos pizsama!",
+        "Zebra a láthatáron!"
+      ]
+    },
+    "giraffe": {
+      "name": "egy zsiráf",
+      "quips": [
+        "De magas vagy!",
+        "Szia ott fent!"
+      ]
+    },
+    "sports ball": {
+      "name": "egy labda",
+      "quips": [
+        "Labda! Játszunk!",
+        "Kapd el a labdát!",
+        "Dobd el, kérlek!"
+      ]
+    },
+    "frisbee": {
+      "name": "egy frizbi",
+      "quips": [
+        "Repülő csészealj!",
+        "Dobd el, elkapom!"
+      ]
+    },
+    "kite": {
+      "name": "egy papírsárkány",
+      "quips": [
+        "Hűűű, fúj a szél!",
+        "Magasan a felhők között!"
+      ]
+    },
+    "skateboard": {
+      "name": "egy gördeszka",
+      "quips": [
+        "Versenyezzünk kerekeken?",
+        "Vigyázz, kész, rajt!"
+      ]
+    },
+    "tennis racket": {
+      "name": "egy teniszütő",
+      "quips": [
+        "Játszunk egy meccset?",
+        "Ász szerva!"
+      ]
+    },
+    "baseball bat": {
+      "name": "egy ütő",
+      "quips": [
+        "Hoppá, felkapom a pajzsom!",
+        "Micsoda ütés!"
+      ]
+    },
+    "bicycle": {
+      "name": "egy bicikli",
+      "quips": [
+        "Kétkerekű unokatestvér!",
+        "Csing-csing, menjünk túrázni!"
+      ]
+    },
+    "car": {
+      "name": "egy autó",
+      "quips": [
+        "Tütű! Turbó kerekek!",
+        "Brumm-brumm! Ki nyeri a versenyt?"
+      ]
+    },
+    "motorcycle": {
+      "name": "egy motor",
+      "quips": [
+        "Vrummm!",
+        "A turbó béka útnak indul!"
+      ]
+    },
+    "airplane": {
+      "name": "egy repülőgép",
+      "quips": [
+        "Felszállás!",
+        "Három, kettő, egy, start!"
+      ]
+    },
+    "boat": {
+      "name": "egy hajó",
+      "quips": [
+        "Ahoj, kapitány!",
+        "Mindenki a fedélzetre!"
+      ]
+    },
+    "train": {
+      "name": "egy kisvonat",
+      "quips": [
+        "Sihuhu!",
+        "Jegyeket, bérleteket kérem!"
+      ]
+    },
+    "potted plant": {
+      "name": "egy növény",
+      "quips": [
+        "Mmm, milyen jó zöld illata van!",
+        "Hapci! Csiklandozzák a levelek az orrom!",
+        "Nőj nagyra, növényke!"
+      ]
+    },
+    "vase": {
+      "name": "egy váza",
+      "quips": [
+        "Virágillat!",
+        "Ígérem, nem lököm fel!"
+      ]
+    },
+    "cake": {
+      "name": "egy torta",
+      "quips": [
+        "Torta?! Boldog születésnapot!",
+        "Mmm, de édes illata van!",
+        "Nekem is marad egy szelet?"
+      ]
+    },
+    "donut": {
+      "name": "egy fánk",
+      "quips": [
+        "Mmm, fánk!",
+        "De finomnak tűnik!"
+      ]
+    },
+    "pizza": {
+      "name": "egy pizza",
+      "quips": [
+        "Mmmm, pizzaaa!",
+        "Hagyj nekem is egy szeletet!",
+        "Fúúú, biztos forró!"
+      ]
+    },
+    "sandwich": {
+      "name": "egy szendvics",
+      "quips": [
+        "Jó étvágyat!",
+        "Nagyon gusztusos!"
+      ]
+    },
+    "hot dog": {
+      "name": "egy hot-dog",
+      "quips": [
+        "Hot-dog?! Ez nem is kiskutya!",
+        "Fúúú, forró!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokkoli",
+      "quips": [
+        "Fúj, brokkoli!",
+        "Ne brokkolit! Elájulok!"
+      ]
+    },
+    "carrot": {
+      "name": "egy répa",
+      "quips": [
+        "Hopp-hopp, nyuszi vagyok!",
+        "Ropogós répa!"
+      ]
+    },
+    "banana": {
+      "name": "egy banán",
+      "quips": [
+        "Banán! A majomkirály kedvence!",
+        "Csak el ne csússzak a héján!"
+      ]
+    },
+    "apple": {
+      "name": "egy alma",
+      "quips": [
+        "Friss almaillat!",
+        "Van egy almám!"
+      ]
+    },
+    "orange": {
+      "name": "egy narancs",
+      "quips": [
+        "Ez labda vagy narancs?",
+        "C-vitamin!"
+      ]
+    },
+    "cup": {
+      "name": "egy bögre",
+      "quips": [
+        "Hmm, kávé vagy tea van benne?",
+        "Fúúú, fújom, nehogy megégesse a nyelved!",
+        "Inkább távol maradok a folyadéktól!"
+      ]
+    },
+    "wine glass": {
+      "name": "egy pohár",
+      "quips": [
+        "Lábujjhegyen kerülöm ki a poharat!",
+        "Csing-csing, egészségünkre!"
+      ]
+    },
+    "bottle": {
+      "name": "egy palack",
+      "quips": [
+        "Fontos a sok folyadék!",
+        "Kincses térkép van benne?"
+      ]
+    },
+    "bowl": {
+      "name": "egy tál",
+      "quips": [
+        "Van valami finom a tálban?",
+        "Ez az én tálkám?!"
+      ]
+    },
+    "cell phone": {
+      "name": "egy telefon",
+      "quips": [
+        "Halló, Föld?!",
+        "Tedd le a telefont, gyere játszani!",
+        "Készíts rólam egy fotót!"
+      ]
+    },
+    "remote": {
+      "name": "egy távirányító",
+      "quips": [
+        "Csak ne némíts le!",
+        "Bip-bop, csatornát váltok!"
+      ]
+    },
+    "laptop": {
+      "name": "egy laptop",
+      "quips": [
+        "Bzzzt! Szia, laptop unokatestvér!",
+        "Nekem legalább kerekeim vannak!",
+        "Ideje egy kis szünetnek!"
+      ]
+    },
+    "keyboard": {
+      "name": "egy billentyűzet",
+      "quips": [
+        "Klakk-klakk, billentyűzet ritmus!",
+        "Mennyi gomb!"
+      ]
+    },
+    "mouse": {
+      "name": "egy egér",
+      "quips": [
+        "Egérke! Miau!",
+        "Ja, ez csak egy számítógépes egér!"
+      ]
+    },
+    "clock": {
+      "name": "egy óra",
+      "quips": [
+        "Tik-tak, megállítom az időt!",
+        "Csing-ling, ébresztő!"
+      ]
+    },
+    "scissors": {
+      "name": "egy olló",
+      "quips": [
+        "Hoppá, olló! Pajzsot fel!",
+        "Kő, papír, olló!"
+      ]
+    },
+    "knife": {
+      "name": "egy kés",
+      "quips": [
+        "Hoppá, inkább távol maradok!",
+        "Nindzsa Loona kitér!"
+      ]
+    },
+    "hair drier": {
+      "name": "egy hajszárító",
+      "quips": [
+        "Hűűű, elfújja a füleimet!",
+        "Túl meleg!"
+      ]
+    },
+    "refrigerator": {
+      "name": "a hűtő",
+      "quips": [
+        "Brrr, de hideg van itt!",
+        "Finom falatok illata jön innen!"
+      ]
+    },
+    "oven": {
+      "name": "a sütő",
+      "quips": [
+        "Sül valami finomság?",
+        "Hű, de meleg van itt!"
+      ]
+    },
+    "microwave": {
+      "name": "a mikró",
+      "quips": [
+        "Bip-bip, űrhajó!",
+        "Vigyázat, forró!"
+      ]
+    },
+    "toaster": {
+      "name": "a kenyérpirító",
+      "quips": [
+        "Hopp, kiugrott a pirítós!",
+        "Finom pirítós illat!"
+      ]
+    },
+    "toilet": {
+      "name": "a WC",
+      "quips": [
+        "Hoppá, elnézést!",
+        "Én jobban szeretem a töltőmet!"
+      ]
+    },
+    "toothbrush": {
+      "name": "egy fogkefe",
+      "quips": [
+        "Csillogó fogacskák!",
+        "Én inkább a képernyőmet fényesítem ki!"
+      ]
+    },
+    "backpack": {
+      "name": "egy hátizsák",
+      "quips": [
+        "Mit rejtesz a hátizsákban?",
+        "Ha elutazol, vigyél engem is!"
+      ]
+    },
+    "handbag": {
+      "name": "egy táska",
+      "quips": [
+        "Beleférek én is abba a táskába?",
+        "Megyünk sétálni?"
+      ]
+    },
+    "suitcase": {
+      "name": "egy bőrönd",
+      "quips": [
+        "Nyaralni mész nélkülem?!",
+        "Őrzöm a csomagot!"
+      ]
+    },
+    "umbrella": {
+      "name": "egy esernyő",
+      "quips": [
+        "Esik kint az eső?",
+        "Bú! Találd ki, ki van az esernyő alatt!"
+      ]
+    },
+    "book": {
+      "name": "egy könyv",
+      "quips": [
+        "Meseillata van!",
+        "Lumos! Varázskönyv!",
+        "Annyi oldal... mindjárt elalszom!"
+      ]
+    },
+    "tie": {
+      "name": "egy nyakkendő",
+      "quips": [
+        "Milyen elegáns!",
+        "Ünnepségre készülsz?"
+      ]
+    },
+    "tv": {
+      "name": "a tévé",
+      "quips": [
+        "Milyen jó film megy ma?",
+        "A legjobb műsort én adom!"
+      ]
+    },
+    "couch": {
+      "name": "a kanapé",
+      "quips": [
+        "Milyen kényelmesnek tűnik ez a kanapé...",
+        "Tökéletes hely a lustálkodásra!"
+      ]
+    },
+    "bed": {
+      "name": "az ágy",
+      "quips": [
+        "Zzz... még nem alszom!",
+        "Hork... én már el is aludtam!"
+      ]
+    },
+    "chair": {
+      "name": "egy szék",
+      "quips": [
+        "Négy lába van, mégis egy helyben áll!",
+        "Szia, szék! Nekem kerekeim vannak!"
+      ]
+    },
+    "dining table": {
+      "name": "az asztal",
+      "quips": [
+        "Maradt valami finom az asztalon?",
+        "Körülnézek az asztal körül!"
+      ]
+    },
+    "bench": {
+      "name": "egy pad",
+      "quips": [
+        "Egy kis pihenő!",
+        "Üljünk le egy percre!"
+      ]
+    },
+    "sink": {
+      "name": "a mosogató",
+      "quips": [
+        "Víz! Én inkább szárazon maradok!",
+        "Csak semmi fröcskölés!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "egy varázslatos kaland a csillagok erdejében",
+    "default_hero": "Loona, a bátor robotkiskutya",
+    "chapter_prefix": "Fejezet",
+    "title_prefix": "Kalandja:",
+    "default_choices": [
+      "Kövesd a fénylő ösvényt",
+      "Kérdezz meg egy erdei barátot",
+      "Használd Loona titkos kütyüjét"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Bocsánat, nem hallottalak tisztán. Megismételnéd?",
+    "sorry i didn t hear that clearly": "Bocsánat, ezt nem hallottam jól. Elmondanád még egyszer?",
+    "sorry what did you say": "Bocsánat, mit mondtál?",
+    "i just zoned out can you say that again": "Egy pillanatra elkalandoztam, megismételnéd?",
+    "i was distracted could you say that again": "Kicsit elterelődött a figyelmem, elmondanád kérlek még egyszer?",
+    "sorry i didn t catch that could you repeat": "Bocsánat, ezt nem csíptem el. Megismételnéd?",
+    "sorry i didn t quite catch that could you repeat it": "Bocsánat, nem teljesen értettem. Megismételnéd?",
+    "sorry i didn t catch that clearly": "Bocsánat, nem értettem tisztán.",
+    "sorry could you repeat that": "Bocsánat, megismételnéd ezt?",
+    "i missed that could you say it again": "Erről lemaradtam, elmondanád még egyszer?",
+    "pardon me could you please repeat": "Elnézést, megismételnéd kérlek?",
+    "are you having a good time chatting with me": "Jól érzed magad, miközben velem beszélgetsz?",
+    "do you have fun chatting with loona": "Szeretsz Loonával beszélgetni?",
+    "let s chat for a while": "Beszélgessünk még egy kicsit!",
+    "let s start the game": "Kezdjük el a játékot!",
+    "what do you want to draw": "Mit szeretnél, mit rajzoljak?",
+    "oh no can you tell me what made you upset": "Ó, ne! Elmondod, mi szomorított el?",
+    "i m sorry i can t comment on this": "Sajnálom, ehhez nem tudok hozzászólni.",
+    "i don t know this question": "Erre a kérdésre nem tudom a választ.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Sajnálom, de ilyen képet nem tudok rajzolni.",
+    "sorry the network is not good please try again later": "Bocsánat, most akadozik a kapcsolat. Próbáld meg újra kicsit később.",
+    "the network is not connected": "Most nem vagyok csatlakozva a hálózathoz.",
+    "i didn t hear you clearly": "Nem hallottalak tisztán, mondd el kérlek még egyszer.",
+    "could you say that again": "Elmondanád még egyszer?",
+    "say that again": "Mondd még egyszer, kérlek.",
+    "please repeat that": "Kérlek, ismételd meg.",
+    "no problem": "Semmi gond!",
+    "see you next time": "Legközelebb találkozunk!",
+    "bye bye": "Szia-szia!"
+  }
+}

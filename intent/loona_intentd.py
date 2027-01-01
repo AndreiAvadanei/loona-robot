@@ -64,7 +64,7 @@ from intent.intent_mapper import (  # noqa: E402
     fold_ro,
 )
 from intent.native_live_voice import NativeLiveVoiceService, build_chime_pcm16  # noqa: E402
-from intent.stt_tinyasr import TinyASRLocalSTT  # noqa: E402
+from intent.stt_tinyasr import TinyASRLocalSTT, TinyASRModelManager, TinyLIDDetector  # noqa: E402
 from intent.native_music_dance import NativeMusicDanceController  # noqa: E402
 from intent.proactive_loop import (  # noqa: E402
     EV_EDGE_CLIFF,
@@ -92,7 +92,23 @@ from loona_core.config import CONFIG_FILE, SECRETS_FILE, load_config  # noqa: E4
 from loona_core.family_store import FamilyDirectory  # noqa: E402
 from loona_core.intent_engine import LocalIntentEngine  # noqa: E402
 from loona_core.json_store import save_json  # noqa: E402
+from loona_core.languages import (  # noqa: E402
+    LanguageSettingsStore,
+    get_language,
+    list_languages,
+    resolve_lang_code,
+)
+from loona_core.locale_loader import (  # noqa: E402
+    get_locale_pack,
+    language_prompt_label,
+    loaded_packs_for_languages,
+)
 from loona_core.memory_store import ConversationMemory  # noqa: E402
+from loona_core.wake_phonemes import (  # noqa: E402
+    compose_wake_phrases,
+    text_to_th1520_phonemes,
+    validate_phonemes,
+)
 from loona_core.providers.chat_gemini import GeminiChatProvider  # noqa: E402
 from loona_core.providers.chat_ollama import OllamaChatProvider  # noqa: E402
 from loona_core.providers.image_gemini import ImageProvider  # noqa: E402
@@ -662,6 +678,13 @@ class LoonaIntentDaemon:
             d.mkdir(parents=True, exist_ok=True)
         self._gallery_dir = pathlib.Path(self._cfg.gallery_dir)
 
+        # Persisted multilingual preference store (defaults cleanly to config.language.default -> "ro")
+        self._lang_store = LanguageSettingsStore(
+            self._cfg.state_dir,
+            config_default=str((self._cfg.language or {}).get("default") or "ro"),
+        )
+        self._sync_cfg_language(self._lang_store.default_language)
+
         # Load persisted native AI & classic-STT settings (never affects Gemini Live Voice)
         self._ai_lock = threading.Lock()
         self._ai_settings_path = pathlib.Path(self._cfg.state_dir) / "intent_settings.json"
@@ -698,9 +721,17 @@ class LoonaIntentDaemon:
             self._cfg.music["gesture_arm_delay_seconds"] = 0.0
             self._cfg.music["play_chimes"] = False
 
+        enabled_langs = self._lang_store.enabled_languages()
+        default_lang = self._lang_store.default_language
+
         self._intent_engine = LocalIntentEngine(self._cfg)
+        self._intent_engine.reload_languages(enabled_langs)
         self._intent_engine.offline_mode = bool(self._offline_mode)
-        self._mapper = IntentMapper(self._cfg.intent_db_path.parent / "voice_intents.json", log_cb=self._on_sub_log)
+        self._mapper = IntentMapper(
+            self._cfg.intent_db_path.parent / "voice_intents.json",
+            log_cb=self._on_sub_log,
+            languages=enabled_langs,
+        )
 
         mem_file = (
             pathlib.Path(memory_path)
@@ -712,20 +743,38 @@ class LoonaIntentDaemon:
         if self.mock_providers:
             self._stt: Any = MockSTTProvider(mock_stt_text)
             self._local_stt: Optional[TinyASRLocalSTT] = None
+            self._stt_model_mgr = TinyASRModelManager(log_cb=self._on_sub_log)
+            self._lid: Optional[TinyLIDDetector] = None
             self._tts: Any = MockTTSProvider()
+            st_lang_m = get_language(default_lang).supertonic_lang
+            if st_lang_m:
+                self._tts.update_config(supertonic_lang=st_lang_m)
             self._chat: Any = MockChatProvider()
             self._weather: Any = MockWeatherProvider()
         else:
             self._stt = STTProvider(self._cfg)
+            if hasattr(self._stt, "set_language"):
+                try:
+                    self._stt.set_language(default_lang)
+                except Exception:
+                    pass
             self._local_stt = TinyASRLocalSTT(
-                language="ro",
+                language=default_lang,
                 threads=self._stt_threads,
                 beam=self._stt_beam,
                 pad_ms=260,
                 use_context=False,
                 log_cb=self._on_sub_log,
             )
+            self._stt_model_mgr = self._local_stt.manager
+            self._lid = TinyLIDDetector(threads=2, log_cb=self._on_sub_log)
             self._tts = TTSProvider(self._cfg)
+            st_lang = get_language(default_lang).supertonic_lang
+            if st_lang and hasattr(self._tts, "update_config"):
+                try:
+                    self._tts.update_config(supertonic_lang=st_lang)
+                except Exception:
+                    pass
             self._chat = self._build_chat_provider()
             self._weather = WeatherProvider(self._cfg)
         self._image = ImageProvider(self._cfg)
@@ -744,6 +793,7 @@ class LoonaIntentDaemon:
                 log_cb=self._on_sub_log,
             ),
         )
+        self._music.set_languages(enabled_langs)
         self._music.set_track_change_callback(self._on_music_track_change)
         # Route MusicService.speak_text & notices natively through loona-hald JACK TTS ringbuffer!
         self._music.speak_text = self._native_music_speak_text  # type: ignore[method-assign]
@@ -763,6 +813,7 @@ class LoonaIntentDaemon:
             gallery_saver=self.save_gallery_image,
             audit_cb=self._on_story_audit,
         )
+        self._story.set_languages(enabled_langs)
         self._story.set_screen_provider(lambda: self._story_screen)
         self._story.images_allowed = lambda: not self._offline_mode
 
@@ -994,32 +1045,38 @@ class LoonaIntentDaemon:
                 return self._spatial.chat_try_handle(clean_text, lang=self._utterance_lang(norm))
 
             # Furniture ("du-te la canapea", "unde e patul"). "Vino la masă" is about a table only if she knows one.
-            wanted = furniture_asked(norm)
+            eff_lang = self._utterance_lang(norm)
+            wanted = furniture_asked(norm, lang=eff_lang)
             if wanted and (self._spatial.furniture(wanted[1]) or not re.search(r"\b(vino|come)\b", norm)):
-                return self._spatial.chat_try_handle(clean_text, lang=self._utterance_lang(norm))
+                return self._spatial.chat_try_handle(clean_text, lang=eff_lang)
 
             # Room / Landmark navigation commands when matching a mapped room or landmark
-            if re.search(r"\b(du te|mergi|vino|navigheaza|verifica|go to|come to|navigate|move to)\b", norm):
+            if re.search(r"\b(du te|mergi|vino|navigheaza|verifica|go to|come to|navigate|move to)\b", norm) or (
+                eff_lang not in ("ro", "en") and len(norm.split()) <= 6
+            ):
                 summary = self._spatial.get_summary()
                 rooms = summary.get("rooms") or []
                 landmarks = summary.get("landmarks") or []
-                if _match_room_names_in_text(norm, rooms):
-                    return self._spatial.chat_try_handle(clean_text, lang=self._utterance_lang(norm))
-                lm = _match_landmark_in_text(norm, landmarks)
+                if _match_room_names_in_text(norm, rooms, lang=eff_lang):
+                    return self._spatial.chat_try_handle(clean_text, lang=eff_lang)
+                lm = _match_landmark_in_text(norm, landmarks, lang=eff_lang)
                 if lm is not None and (lm.get("kind") != "dock" or int((summary.get("slam") or {}).get("keyframes", 0)) > 0):
-                    return self._spatial.chat_try_handle(clean_text, lang=self._utterance_lang(norm))
+                    return self._spatial.chat_try_handle(clean_text, lang=eff_lang)
         except Exception as exc:
             self._logger.warn("intentd.spatial", f"Spatial voice routing failed: {exc}")
         return None
 
     def _utterance_lang(self, norm: str) -> str:
-        """Answer an English command in English; the robot's own language is Romanian."""
-        if self._reply_lang() == "en":
-            return "en"
+        """Pick the reply language for spatial commands (preserving exact RO/EN behavior by default)."""
+        cur = self._reply_lang()
+        if cur != "ro":
+            return cur
         english = r"\b(where are you|this is|tag|list rooms|map status|start mapping|learning mode|relocalize|patrol|" \
                   r"go to|come to|navigate to|move to|where is|where s|the|stop|cancel)\b"
         romanian = r"\b(du te|mergi|vino|la|in|te|harta|camera|casa|opreste|stai)\b"
-        return "en" if re.search(english, norm) and not re.search(romanian, norm) else "ro"
+        if re.search(english, norm) and not re.search(romanian, norm):
+            return "en"
+        return "ro"
 
     def _run_proactive_roam(self) -> Dict[str, Any]:
         """Use native SLAM room navigation during proactive roam when enabled & map has rooms; else GROUND."""
@@ -1206,7 +1263,8 @@ class LoonaIntentDaemon:
 
         if cmd == "spatial_chat":
             msg = str(req.get("message") if "message" in req else req.get("text", ""))
-            return self._spatial.chat_send(msg, lang="en" if str(req.get("lang") or "ro").lower().startswith("en") else "ro")
+            sp_lang = resolve_lang_code(req.get("lang") or self._lang_store.default_language, default=self._lang_store.default_language)
+            return self._spatial.chat_send(msg, lang=sp_lang)
 
         if cmd == "spatial_bridge":
             btype = str(req.get("type") or req.get("bridge") or "live_loona")
@@ -1440,6 +1498,13 @@ class LoonaIntentDaemon:
                         unloaded.append("tinyasr")
                 except Exception as exc:
                     self._logger.warn("intentd.oom", f"TinyASR unload failed ({reason}): {exc}")
+            if self._lid is not None:
+                try:
+                    if self._lid.status().get("loaded"):
+                        self._lid.unload()
+                        unloaded.append("tinylid")
+                except Exception as exc:
+                    self._logger.warn("intentd.oom", f"TinyLID unload failed ({reason}): {exc}")
             if hasattr(self._tts, "unload_local"):
                 try:
                     st_tts = self.get_tts_status()
@@ -1770,6 +1835,132 @@ class LoonaIntentDaemon:
         )
         return cfg
 
+    # ── Multilingual Configuration, Wake Phrases & TinyASR Model Helpers ────
+
+    def _sync_cfg_language(self, lang: str) -> None:
+        code = resolve_lang_code(lang, default="ro")
+        prof = get_language(code)
+        lcfg = self._cfg.language
+        if lcfg is None:
+            self._cfg.language = {}
+            lcfg = self._cfg.language
+        # Keep untouched RO defaults 100% identical when default_language == "ro"
+        if code == "ro" and str(lcfg.get("default") or "ro").lower() == "ro":
+            lcfg.setdefault("default", "ro")
+            lcfg.setdefault("name", "Romanian")
+            lcfg.setdefault("stt_language_code", "ron")
+            lcfg.setdefault("tts_language_code", "ro")
+            return
+        lcfg["default"] = prof.code
+        lcfg["name"] = prof.english_name
+        lcfg["stt_language_code"] = prof.iso639_3
+        lcfg["tts_language_code"] = prof.code
+        lcfg["bcp47"] = prof.bcp47
+
+    def _push_wake_phrases_to_hald(
+        self,
+        phrases: List[Dict[str, Any]],
+        thresh: Optional[float] = None,
+    ) -> int:
+        if not phrases or not hasattr(self._hald, "set_wake_phrases"):
+            return 0
+        try:
+            rep = self._hald.set_wake_phrases(phrases, thresh=thresh)
+            if isinstance(rep, dict) and rep.get("ok"):
+                return int(rep.get("applied") or len(phrases))
+        except Exception as exc:
+            self._logger.warn("intentd.lang", f"hald.set_wake_phrases skipped ({exc})")
+        return 0
+
+    def _apply_language_settings(self, updated: Dict[str, Any]) -> int:
+        default_lang = str(updated.get("default_language") or "ro")
+        enabled = self._lang_store.enabled_languages()
+        prof = get_language(default_lang)
+        self._sync_cfg_language(default_lang)
+        self._intent_engine.reload_languages(enabled)
+        self._mapper.set_languages(enabled)
+        if hasattr(self._music, "set_languages"):
+            self._music.set_languages(enabled)
+        if hasattr(self._story, "set_languages"):
+            self._story.set_languages(enabled)
+        if self._local_stt is not None and hasattr(self._local_stt, "set_language"):
+            try:
+                self._local_stt.set_language(default_lang)
+            except Exception as exc:
+                self._logger.warn("intentd.lang", f"local_stt.set_language({default_lang}) failed: {exc}")
+        if hasattr(self._stt, "set_language"):
+            try:
+                self._stt.set_language(default_lang)
+            except Exception as exc:
+                self._logger.warn("intentd.lang", f"stt.set_language({default_lang}) failed: {exc}")
+        if prof.supertonic_lang and hasattr(self._tts, "update_config"):
+            try:
+                self._tts.update_config(supertonic_lang=prof.supertonic_lang)
+            except Exception as exc:
+                self._logger.warn("intentd.lang", f"tts.update_config(supertonic_lang={prof.supertonic_lang}) failed: {exc}")
+        applied = self._push_wake_phrases_to_hald(list(updated.get("wake_phrases") or []))
+        self._logger.info(
+            "intentd.lang",
+            f"Active language -> {default_lang} (enabled={enabled}, wake_applied={applied})",
+        )
+        return applied
+
+    def _stt_models_summary(self) -> List[Dict[str, Any]]:
+        if self._local_stt is not None and hasattr(self._local_stt, "list_catalog_models"):
+            try:
+                return self._local_stt.list_catalog_models()
+            except Exception:
+                pass
+        if self._stt_model_mgr is not None:
+            try:
+                return self._stt_model_mgr.list_catalog_models()
+            except Exception:
+                pass
+        return []
+
+    def _tinylid_status(self) -> Dict[str, Any]:
+        out: Dict[str, Any] = {
+            "id": "tinylid",
+            "available": False,
+            "loaded": False,
+            "installed": False,
+            "downloading": False,
+            "progress": 0.0,
+            "error": "",
+        }
+        mgr = (
+            getattr(self._local_stt, "manager", None)
+            if self._local_stt is not None
+            else None
+        ) or self._stt_model_mgr
+        if mgr is not None and hasattr(mgr, "tinylid_status"):
+            try:
+                out.update(mgr.tinylid_status())
+            except Exception:
+                pass
+        if self._lid is not None:
+            try:
+                lid_st = self._lid.status()
+                out["available"] = bool(lid_st.get("available", False))
+                out["loaded"] = bool(lid_st.get("loaded", False))
+                out["has_vad"] = bool(lid_st.get("has_vad", False))
+                if lid_st.get("last_error"):
+                    out["last_error"] = lid_st["last_error"]
+                if lid_st.get("model") and not out.get("filename"):
+                    out["filename"] = lid_st["model"]
+            except Exception:
+                pass
+        return out
+
+    def _match_locale_patterns(self, attr: str, folded_u: str) -> bool:
+        for pack in loaded_packs_for_languages(self._lang_store.enabled_languages()):
+            if pack.code in ("ro", "en"):
+                continue
+            for pat in getattr(pack, attr, ()) or ():
+                if pat.search(folded_u):
+                    return True
+        return False
+
     def _transcribe_wav(self, wav_bytes: bytes) -> Tuple[str, Dict[str, str]]:
         self._last_stt_mono = time.monotonic()
         if self.mock_providers:
@@ -1779,22 +1970,54 @@ class LoonaIntentDaemon:
             allow_fb = self._stt_fallback_cloud and (not self._offline_mode)
             offline = bool(self._offline_mode)
             loc = self._local_stt
+
+        detected_lang = ""
+        detected_conf = 0.0
+        lang_state = self._lang_store.get()
+        if bool(lang_state.get("auto_detect_speech")) and self._lid is not None and self._lid.is_available():
+            try:
+                det_l, det_c = self._lid.detect(wav_bytes, self._lang_store.enabled_languages())
+                if det_l and det_c >= 0.45:
+                    detected_lang = det_l
+                    detected_conf = det_c
+                    if loc is not None and loc.language != det_l and hasattr(loc, "set_language"):
+                        loc.set_language(det_l)
+            except Exception as exc:
+                self._logger.warn("intentd.stt", f"TinyLID detection failed: {exc}")
+
         if offline:
             if loc is not None and loc.is_available():
-                return loc.transcribe("audio/wav", wav_bytes)
+                txt, meta = loc.transcribe("audio/wav", wav_bytes)
+                if detected_lang:
+                    meta = dict(meta or {})
+                    meta["detected_lang"] = detected_lang
+                    meta["detected_conf"] = f"{detected_conf:.2f}"
+                return txt, meta
             raise _OfflineModeError("offline_mode_tinyasr_unavailable")
         if backend == "tinyasr" and loc is not None:
             try:
-                return loc.transcribe("audio/wav", wav_bytes)
+                txt, meta = loc.transcribe("audio/wav", wav_bytes)
+                if detected_lang:
+                    meta = dict(meta or {})
+                    meta["detected_lang"] = detected_lang
+                    meta["detected_conf"] = f"{detected_conf:.2f}"
+                return txt, meta
             except Exception as exc:
                 self._logger.warn("intentd.stt", f"TinyASR local failed ({exc}); fallback_cloud={allow_fb}")
                 if allow_fb:
                     txt, meta = self._stt.transcribe("audio/wav", wav_bytes)
                     meta = dict(meta or {})
                     meta["fallback_from"] = "tinyasr_local"
+                    if detected_lang:
+                        meta["detected_lang"] = detected_lang
                     return txt, meta
                 raise
-        return self._stt.transcribe("audio/wav", wav_bytes)
+        txt, meta = self._stt.transcribe("audio/wav", wav_bytes)
+        if detected_lang:
+            meta = dict(meta or {})
+            meta["detected_lang"] = detected_lang
+            meta["detected_conf"] = f"{detected_conf:.2f}"
+        return txt, meta
 
     def _complete_chat_with_fallback(self, req_json: Dict[str, Any]) -> Dict[str, Any]:
         with self._ai_lock:
@@ -1916,21 +2139,34 @@ class LoonaIntentDaemon:
             }
 
         b64 = base64.b64encode(jpg).decode("ascii")
-        q_text = str(prompt or "").strip() or self._tx(
-            "Descrie scurt, cald și natural în limba română (1-3 propoziții) ce vezi în imaginea din fața ta.",
-            "Describe what you see in front of you, warmly and briefly (1-3 sentences).",
-        )
+        vlang = self._reply_lang()
+        if vlang == "ro":
+            default_q = "Descrie scurt, cald și natural în limba română (1-3 propoziții) ce vezi în imaginea din fața ta."
+            vision_sys = (
+                "Ești Loona, un roboțel simpatic care se uită prin camera sa frontală. "
+                "Descrie natural, clar și prietenos în limba română (1-3 propoziții fără markdown/emoji) ce vezi în imagine. "
+                "Începe cu un tag de emoție precum {curiosity} sau {joy}."
+            )
+        elif vlang == "en":
+            default_q = "Describe what you see in front of you, warmly and briefly (1-3 sentences)."
+            vision_sys = (
+                "You are Loona, a lovable little robot looking through her front camera. "
+                "Say in natural, clear and friendly English (1-3 sentences, no markdown or emoji) what you see in the picture. "
+                "Start with an emotion tag such as {curiosity} or {joy}."
+            )
+        else:
+            vll = language_prompt_label(vlang)
+            default_q = f"Describe what you see in front of you warmly and briefly (1-3 sentences) strictly in {vll}."
+            vision_sys = (
+                f"You are Loona, a lovable little robot looking through her front camera. "
+                f"Describe what you see in the picture strictly in natural, clear, friendly {vll} "
+                f"(1-3 sentences, no markdown or emoji). Start with an English emotion tag such as {{curiosity}} or {{joy}}."
+            )
+        q_text = str(prompt or "").strip() or default_q
         msgs = [
             {
                 "role": "system",
-                "content": self._tx(
-                    "Ești Loona, un roboțel simpatic care se uită prin camera sa frontală. "
-                    "Descrie natural, clar și prietenos în limba română (1-3 propoziții fără markdown/emoji) ce vezi în imagine. "
-                    "Începe cu un tag de emoție precum {curiosity} sau {joy}.",
-                    "You are Loona, a lovable little robot looking through her front camera. "
-                    "Say in natural, clear and friendly English (1-3 sentences, no markdown or emoji) what you see in the picture. "
-                    "Start with an emotion tag such as {curiosity} or {joy}.",
-                ),
+                "content": vision_sys,
             },
             {
                 "role": "user",
@@ -1945,9 +2181,10 @@ class LoonaIntentDaemon:
             raw = str(((comp.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
             reply, emotion = clean_for_speech(raw, max_chars=420)
         except _OfflineModeError:
-            reply = self._describe_locally(snap_path, tof_snap) or self._tx(
-                "Am făcut poza și am salvat-o în galerie! Descrierea AI prin internet este oprită în modul 100% Offline.",
-                "I took the picture and saved it in the gallery! Cloud AI image description is disabled in 100% Offline Mode.",
+            reply = self._describe_locally(snap_path, tof_snap) or self._tmsg(
+                "vision_offline",
+                ro="Am făcut poza și am salvat-o în galerie! Descrierea AI prin internet este oprită în modul 100% Offline.",
+                en="I took the picture and saved it in the gallery! Cloud AI image description is disabled in 100% Offline Mode.",
             )
             emotion = "joy"
         except Exception as exc:
@@ -1955,11 +2192,19 @@ class LoonaIntentDaemon:
             reply = self._describe_locally(snap_path, tof_snap)
             emotion = "curiosity"
             if not reply:
-                reply = self._tx("Am salvat poza, dar nu am putut analiza imaginea acum.", "I saved the picture, but I can't make sense of it right now.")
+                reply = self._tmsg(
+                    "vision_error",
+                    ro="Am salvat poza, dar nu am putut analiza imaginea acum.",
+                    en="I saved the picture, but I can't make sense of it right now.",
+                )
                 emotion = "confusion"
 
         if not reply:
-            reply = self._tx("Văd ceva interesant în fața mea!", "I see something interesting in front of me!")
+            reply = self._tmsg(
+                "vision_interesting",
+                ro="Văd ceva interesant în fața mea!",
+                en="I see something interesting in front of me!",
+            )
         self._memory.add_turn("user", q_text, channel="vision")
         self._memory.add_turn("assistant", reply, channel="vision", meta={"image_file": img_file, "emotion": emotion})
         tts_res = self.speak_text(reply, allow_barge_in=True) if speak else None
@@ -1989,13 +2234,13 @@ class LoonaIntentDaemon:
         if not res.get("ok"):
             return ""
         if res.get("dark"):
-            return self._tx("E prea întuneric aici, nu văd mai nimic.", "It's too dark here, I can hardly see a thing.")
+            return self._tmsg("camera_dark", ro="E prea întuneric aici, nu văd mai nimic.", en="It's too dark here, I can hardly see a thing.")
         if res.get("blur"):
-            return self._tx("Imaginea a ieșit mișcată. Mai întreabă-mă o dată!", "The picture came out blurry. Ask me once more!")
+            return self._tmsg("camera_blur", ro="Imaginea a ieșit mișcată. Mai întreabă-mă o dată!", en="The picture came out blurry. Ask me once more!")
         seen = describe_detections(enrich_detections(res.get("detections") or [], tof_snap), self._reply_lang(), min_conf)
         if not seen:
-            return self._tx("Nu recunosc niciun obiect în fața mea.", "I don't recognize anything in front of me.")
-        return self._tx(f"Văd {seen}.", f"I see {seen}.")
+            return self._tmsg("camera_nothing", ro="Nu recunosc niciun obiect în fața mea.", en="I don't recognize anything in front of me.")
+        return self._tmsg("camera_see", ro="Văd {seen}.", en="I see {seen}.", seen=seen)
 
     def _scan_camera(self) -> Optional[Dict[str, Any]]:
         """One picture through YOLO, or None when the camera gives none."""
@@ -2031,11 +2276,23 @@ class LoonaIntentDaemon:
         self._ear_hint_last_ts = now
         p_low = str(payload or "").lower()
         if "left" in p_low or "l_" in p_low:
-            hint = "Urechea mea stângă s-a rotit prea mult. Te rog învârte-o ușor înapoi până revine la normal."
+            hint = self._tmsg(
+                "ear_hint_left",
+                ro="Urechea mea stângă s-a rotit prea mult. Te rog învârte-o ușor înapoi până revine la normal.",
+                en="My left ear twisted too far. Please gently turn it back into place.",
+            )
         elif "right" in p_low or "r_" in p_low:
-            hint = "Urechea mea dreaptă s-a rotit prea mult. Te rog învârte-o ușor înapoi până revine la normal."
+            hint = self._tmsg(
+                "ear_hint_right",
+                ro="Urechea mea dreaptă s-a rotit prea mult. Te rog învârte-o ușor înapoi până revine la normal.",
+                en="My right ear twisted too far. Please gently turn it back into place.",
+            )
         else:
-            hint = "Una dintre urechile mele s-a răsucit prea mult. Te rog rotește-o ușor înapoi până se așază la loc."
+            hint = self._tmsg(
+                "ear_hint_generic",
+                ro="Una dintre urechile mele s-a răsucit prea mult. Te rog rotește-o ușor înapoi până se așază la loc.",
+                en="One of my ears twisted too far. Please gently turn it back into place.",
+            )
         self._logger.info("intentd.ear", f"Mode 700 ear hint (code={inner_code} payload={payload!r})")
         threading.Thread(
             target=lambda: self.speak_text(hint, allow_barge_in=True),
@@ -2108,6 +2365,9 @@ class LoonaIntentDaemon:
                 try:
                     self._hald.get_state()
                     self._hald.audio_status()
+                    lst = self._lang_store.get()
+                    if lst.get("default_language") != "ro" or lst.get("secondary_languages") or lst.get("custom_wake_phrases"):
+                        self._push_wake_phrases_to_hald(list(lst.get("wake_phrases") or []))
                 except Exception as exc:
                     self._logger.warn("intentd.boot", f"Initial hald sync failed: {exc}")
                 break
@@ -2175,6 +2435,11 @@ class LoonaIntentDaemon:
         if self._local_stt is not None:
             try:
                 self._local_stt.close()
+            except Exception:
+                pass
+        if self._lid is not None:
+            try:
+                self._lid.close()
             except Exception:
                 pass
         if hasattr(self._tts, "close"):
@@ -2465,37 +2730,58 @@ class LoonaIntentDaemon:
         return clean, meta_base
 
     # ── Reply language ───────────────────────────────────────────────────────
-    # Loona speaks Romanian. A request typed on the page may ask for English; that holds
-    # only for the thread answering it, so her own remarks never switch by accident.
+    # Loona defaults to the persisted default_language ("ro" on fresh/legacy state).
+    # A request typed on the page may ask for another language; that holds only for
+    # the thread answering it, so her own remarks never switch by accident.
 
     @contextlib.contextmanager
     def _replying_in(self, lang: str) -> Iterator[None]:
-        before = getattr(self._reply, "lang", "ro")
-        self._reply.lang = lang
+        before = getattr(self._reply, "lang", None)
+        self._reply.lang = resolve_lang_code(lang, default=self._lang_store.default_language)
         try:
             yield
         finally:
             self._reply.lang = before
 
-    @staticmethod
-    def _asked_lang(req: Dict[str, Any], text: Any) -> str:
-        """Without ``lang`` (voice, older clients) the answer is Romanian, as always."""
+    def _asked_lang(self, req: Dict[str, Any], text: Any) -> str:
+        """Without ``lang`` (voice, older clients) use default_language (or auto-detect if enabled)."""
         if not req.get("lang"):
-            return "ro"
-        return text_lang(str(text or ""), default=str(req["lang"]))
+            if bool(self._lang_store.get().get("auto_detect_speech")) and str(text or "").strip():
+                return text_lang(
+                    str(text or ""),
+                    default=self._lang_store.default_language,
+                    allowed=self._lang_store.enabled_languages(),
+                )
+            return self._lang_store.default_language
+        return text_lang(
+            str(text or ""),
+            default=str(req["lang"]),
+            allowed=self._lang_store.enabled_languages(),
+        )
 
     def _reply_lang(self) -> str:
-        return str(getattr(self._reply, "lang", "ro"))
+        return str(getattr(self._reply, "lang", None) or self._lang_store.default_language)
 
     def _tx(self, ro: str, en: str) -> str:
-        return en if self._reply_lang() == "en" else ro
+        return ro if self._reply_lang() == "ro" else en
+
+    def _tmsg(self, key: str, ro: str = "", en: str = "", **kwargs: Any) -> str:
+        lang = self._reply_lang()
+        if lang == "ro" and ro:
+            return ro.format(**kwargs) if kwargs else ro
+        if lang == "en" and en:
+            return en.format(**kwargs) if kwargs else en
+        fb = (en.format(**kwargs) if (en and kwargs) else en)
+        return get_locale_pack(lang).msg(key, default=fb, **kwargs)
 
     def _synthesize(self, clean_txt: str, lang: Optional[str] = None) -> Tuple[bytes, Dict[str, str]]:
         self._last_tts_mono = time.monotonic()
-        lang = lang or self._reply_lang()
-        if lang == "ro":
-            return self._tts.synthesize_ssml(make_ssml_ro(clean_txt))
-        return self._tts.synthesize_ssml(make_ssml_ro(clean_txt, "en-US"), asked_lang=lang)
+        eff = resolve_lang_code(lang or self._reply_lang(), default=self._lang_store.default_language)
+        bcp47 = get_language(eff).bcp47
+        ssml = make_ssml_ro(clean_txt, bcp47)
+        if eff == "ro" and self._lang_store.default_language == "ro":
+            return self._tts.synthesize_ssml(ssml)
+        return self._tts.synthesize_ssml(ssml, asked_lang=eff)
 
     def speak_text(self, text: str, *, allow_barge_in: bool = True, lang: Optional[str] = None) -> Dict[str, Any]:
         """Synthesize speech with the configured voice and play it natively over JACK."""
@@ -2607,38 +2893,69 @@ class LoonaIntentDaemon:
             self._logger.warn("intentd.voice", f"Clean exit from voice/GPT failed: {exc}")
 
     def _weather_sentence(self) -> str:
+        lang = self._reply_lang()
         if self._offline_mode:
-            return self._tx(
-                "Sunt în modul 100% Offline (Vacanță), așa că nu pot verifica prognoza meteo pe internet.",
-                "I'm in 100% Offline (Vacation) Mode, so I can't fetch online weather forecasts.",
+            return self._tmsg(
+                "weather_offline",
+                ro="Sunt în modul 100% Offline (Vacanță), așa că nu pot verifica prognoza meteo pe internet.",
+                en="I'm in 100% Offline (Vacation) Mode, so I can't fetch online weather forecasts.",
             )
         try:
             w = self._weather.current_and_forecast(include_forecast=True)
         except LocationNotSet:
-            return self._tx(
-                "Nu știu încă în ce oraș locuim, așa că nu pot afla vremea.",
-                "I don't know which city we live in yet, so I can't check the weather.",
+            return self._tmsg(
+                "weather_no_location",
+                ro="Nu știu încă în ce oraș locuim, așa că nu pot afla vremea.",
+                en="I don't know which city we live in yet, so I can't check the weather.",
             )
         except Exception as exc:
             self._record_error("local_weather", exc)
-            return self._tx("Nu am putut afla vremea acum.", "I couldn't check the weather right now.")
-        loc = str((w.get("location") or {}).get("name") or "") or self._tx("zona noastră", "our area")
+            return self._tmsg(
+                "weather_error",
+                ro="Nu am putut afla vremea acum.",
+                en="I couldn't check the weather right now.",
+            )
+        loc = str((w.get("location") or {}).get("name") or "") or self._tmsg("weather_area", ro="zona noastră", en="our area")
         cur = w.get("current") or {}
         temp = round(float(cur["temp_c"]))
         cond_en = str((cur.get("condition") or {}).get("text") or "Partly cloudy")
         cond_ro = _RO_WMO_MAP.get(cond_en, cond_en.lower())
         days = (w.get("forecast") or {}).get("forecastday") or []
+        if lang == "ro":
+            if not days:
+                return f"În {loc} sunt acum {temp} grade și cer {cond_ro}."
+            today = days[0].get("day") or {}
+            hi = round(float(today.get("maxtemp_c", temp + 2)))
+            lo = round(float(today.get("mintemp_c", temp - 3)))
+            return f"În {loc} sunt acum {temp} grade, {cond_ro}, cu maximă de {hi} și minimă de {lo} grade azi."
+        if lang == "en":
+            if not days:
+                return f"It's {temp} degrees in {loc} right now, {cond_en.lower()}."
+            today = days[0].get("day") or {}
+            hi = round(float(today.get("maxtemp_c", temp + 2)))
+            lo = round(float(today.get("mintemp_c", temp - 3)))
+            return f"It's {temp} degrees in {loc} right now, {cond_en.lower()}, with a high of {hi} and a low of {lo} today."
+        pack = get_locale_pack(lang)
+        cond_loc = pack.wmo_text(cond_en)
         if not days:
-            return self._tx(
-                f"În {loc} sunt acum {temp} grade și cer {cond_ro}.",
-                f"It's {temp} degrees in {loc} right now, {cond_en.lower()}.",
+            return pack.msg(
+                "weather_now",
+                default=f"It's {temp} degrees in {loc} right now, {cond_loc}.",
+                temp=temp,
+                loc=loc,
+                cond=cond_loc,
             )
         today = days[0].get("day") or {}
         hi = round(float(today.get("maxtemp_c", temp + 2)))
         lo = round(float(today.get("mintemp_c", temp - 3)))
-        return self._tx(
-            f"În {loc} sunt acum {temp} grade, {cond_ro}, cu maximă de {hi} și minimă de {lo} grade azi.",
-            f"It's {temp} degrees in {loc} right now, {cond_en.lower()}, with a high of {hi} and a low of {lo} today.",
+        return pack.msg(
+            "weather_full",
+            default=f"It's {temp} degrees in {loc} right now, {cond_loc}, with a high of {hi} and a low of {lo} today.",
+            temp=temp,
+            loc=loc,
+            cond=cond_loc,
+            hi=hi,
+            lo=lo,
         )
 
     def _handle_local_shortcut(self, action: IntentAction, *, speak_confirm: bool = True) -> Dict[str, Any]:
@@ -2654,9 +2971,14 @@ class LoonaIntentDaemon:
                     new_vol = max(0, min(100, cur_vol + int(action.params.get("delta", 0))))
                 hal_res = self._hald.set_volume(new_vol)
                 confirm_text = (
-                    self._tx("Am oprit sonorul.", "Sound is off.")
+                    self._tmsg("sound_off", ro="Am oprit sonorul.", en="Sound is off.")
                     if new_vol == 0
-                    else self._tx(f"Am setat volumul la {new_vol} la sută.", f"Volume is at {new_vol} percent.")
+                    else self._tmsg(
+                        "volume_set",
+                        ro="Am setat volumul la {val} la sută.",
+                        en="Volume is at {val} percent.",
+                        val=new_vol,
+                    )
                 )
 
             elif action.kind == "local_brightness":
@@ -2666,8 +2988,11 @@ class LoonaIntentDaemon:
                 else:
                     new_br = max(10, min(100, cur_br + int(action.params.get("delta", 0))))
                 hal_res = self._hald.set_brightness(new_br)
-                confirm_text = self._tx(
-                    f"Am reglat luminozitatea ecranului la {new_br} la sută.", f"Screen brightness is at {new_br} percent."
+                confirm_text = self._tmsg(
+                    "brightness_set",
+                    ro="Am reglat luminozitatea ecranului la {val} la sută.",
+                    en="Screen brightness is at {val} percent.",
+                    val=new_br,
                 )
 
             elif action.kind == "local_battery":
@@ -2676,18 +3001,32 @@ class LoonaIntentDaemon:
                 chg = int(st.get("charge_type", 0))
                 hal_res = self._exec_native_voice_event(action.event_code)
                 if chg > 0:
-                    confirm_text = self._tx(
-                        f"Sunt la încărcat și am {pct} la sută baterie.", f"I'm charging, my battery is at {pct} percent."
+                    confirm_text = self._tmsg(
+                        "battery_charging",
+                        ro="Sunt la încărcat și am {pct} la sută baterie.",
+                        en="I'm charging, my battery is at {pct} percent.",
+                        pct=pct,
                     )
                 else:
-                    confirm_text = self._tx(f"Mai am {pct} la sută baterie.", f"My battery is at {pct} percent.")
+                    confirm_text = self._tmsg(
+                        "battery_level",
+                        ro="Mai am {pct} la sută baterie.",
+                        en="My battery is at {pct} percent.",
+                        pct=pct,
+                    )
 
             elif action.kind == "local_weather":
                 confirm_text = self._weather_sentence()
 
             elif action.kind == "local_time":
                 now = datetime.datetime.now()
-                confirm_text = self._tx(format_ro_time(now), f"It's {now:%H:%M}, {now:%A}, {now.day} {now:%B}.")
+                lang = self._reply_lang()
+                if lang == "ro":
+                    confirm_text = format_ro_time(now)
+                elif lang == "en":
+                    confirm_text = f"It's {now:%H:%M}, {now:%A}, {now.day} {now:%B}."
+                else:
+                    confirm_text = get_locale_pack(lang).format_time(now)
 
             elif action.kind == "local_dance":
                 # Jump directly to active dance state 631 (avoids 611 Da_waiting_1 infinite wait loop!)
@@ -2738,29 +3077,51 @@ class LoonaIntentDaemon:
         st = self._hald.state_snapshot()
         now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
         mem_ctx = self._memory.format_for_prompt(max_turns=12, max_chars=1600)
-        chg_str = "la încărcat" if st.charge_type > 0 else "pe baterie"
-        en = self._reply_lang() == "en"
-        sys_prompt = (
-            "You are Loona, a lovable, playful, warm and clever little robot. Answer in natural English. "
-            "Keep it short, expressive and friendly (1-3 clear sentences that sound good out loud, "
-            "no emoji, no markdown and no long lists, unless the person asks for a story). "
-            "Begin with one emotion tag in braces from this list: "
-            "{joy}, {excitement}, {amusement}, {curiosity}, {caring}, {approval}, {sadness}, {confusion}, {realization}. "
-            f"Your state: battery {st.battery_pct}% ({'charging' if st.charge_type > 0 else 'on battery'}), local time {now_str}. "
-            "The notes below may be in Romanian; your answer is still in English."
-        ) if en else (
-            "Ești Loona, un roboțel simpatic, jucăuș, cald și inteligent care vorbește natural în limba română. "
-            "Răspunde scurt, expresiv și prietenos (1-3 propoziții clare, perfecte pentru a fi rostite cu voce tare, "
-            "fără emoji, fără markdown și fără liste lungi, cu excepția cazului în care utilizatorul cere o poveste). "
-            "Începe răspunsul cu un tag de emoție în engleză între acolade din lista: "
-            "{joy}, {excitement}, {amusement}, {curiosity}, {caring}, {approval}, {sadness}, {confusion}, {realization}. "
-            f"Starea ta curentă: baterie {st.battery_pct}% ({chg_str}), ora locală {now_str}."
-        )
-        sys_prompt += "\n" + personality_prompt(self._robot_personality(), "en" if en else "ro")
+        lang = self._reply_lang()
+        ro = lang == "ro"
+        en = lang == "en"
+        if ro:
+            chg_str = "la încărcat" if st.charge_type > 0 else "pe baterie"
+            sys_prompt = (
+                "Ești Loona, un roboțel simpatic, jucăuș, cald și inteligent care vorbește natural în limba română. "
+                "Răspunde scurt, expresiv și prietenos (1-3 propoziții clare, perfecte pentru a fi rostite cu voce tare, "
+                "fără emoji, fără markdown și fără liste lungi, cu excepția cazului în care utilizatorul cere o poveste). "
+                "Începe răspunsul cu un tag de emoție în engleză între acolade din lista: "
+                "{joy}, {excitement}, {amusement}, {curiosity}, {caring}, {approval}, {sadness}, {confusion}, {realization}. "
+                f"Starea ta curentă: baterie {st.battery_pct}% ({chg_str}), ora locală {now_str}."
+            )
+        elif en:
+            sys_prompt = (
+                "You are Loona, a lovable, playful, warm and clever little robot. Answer in natural English. "
+                "Keep it short, expressive and friendly (1-3 clear sentences that sound good out loud, "
+                "no emoji, no markdown and no long lists, unless the person asks for a story). "
+                "Begin with one emotion tag in braces from this list: "
+                "{joy}, {excitement}, {amusement}, {curiosity}, {caring}, {approval}, {sadness}, {confusion}, {realization}. "
+                f"Your state: battery {st.battery_pct}% ({'charging' if st.charge_type > 0 else 'on battery'}), local time {now_str}. "
+                "The notes below may be in Romanian; your answer is still in English."
+            )
+        else:
+            pack = get_locale_pack(lang)
+            ll = language_prompt_label(lang)
+            chg_loc = (
+                pack.msg("charging_state", default="charging")
+                if st.charge_type > 0
+                else pack.msg("battery_state", default="on battery")
+            )
+            sys_prompt = (
+                f"You are Loona, a lovable, playful, warm and clever little robot. Answer strictly in natural {ll}. "
+                "Keep it short, expressive and friendly (1-3 clear sentences that sound good out loud, "
+                "no emoji, no markdown and no long lists, unless the person asks for a story). "
+                "Begin with one English emotion tag in braces from this list: "
+                "{joy}, {excitement}, {amusement}, {curiosity}, {caring}, {approval}, {sadness}, {confusion}, {realization}. "
+                f"Your state: battery {st.battery_pct}% ({chg_loc}), local time {now_str}. "
+                f"Even if some notes below are in another language, your reply MUST be in {ll}."
+            )
+        sys_prompt += "\n" + personality_prompt(self._robot_personality(), lang)
         if mem_ctx:
             sys_prompt += "\n\n" + mem_ctx
         try:
-            fam_ctx = self._family.format_for_prompt(lang=self._reply_lang())
+            fam_ctx = self._family.format_for_prompt(lang=lang)
             if fam_ctx:
                 sys_prompt += "\n\n" + fam_ctx
         except Exception:
@@ -2769,15 +3130,19 @@ class LoonaIntentDaemon:
             sp_ctx = self._spatial.chat.get_llm_context()
             if float(sp_ctx.get("explored_area_m2", 0.0)) > 0.2 or sp_ctx.get("rooms"):
                 rnames = ", ".join(str(r.get("name", "")) for r in (sp_ctx.get("rooms") or [])[:10] if r.get("name"))
-                sys_prompt += (
-                    f"\n\nThe house map '{sp_ctx.get('map_name', 'My Home')}' ({sp_ctx.get('explored_area_m2', 0.0):.1f} m²): "
-                    f"you are in {sp_ctx.get('current_room') or 'an unknown area'}"
-                    + (f"; rooms you know: {rnames}." if rnames else ".")
-                ) if en else (
-                    f"\n\nContext spațial casă (hartă '{sp_ctx.get('map_name', 'Casa Mea')}', "
-                    f"{sp_ctx.get('explored_area_m2', 0.0):.1f} m²): te afli în {sp_ctx.get('current_room', 'zonă necunoscută')}"
-                    + (f"; camere cunoscute: {rnames}." if rnames else ".")
-                )
+                if ro:
+                    sys_prompt += (
+                        f"\n\nContext spațial casă (hartă '{sp_ctx.get('map_name', 'Casa Mea')}', "
+                        f"{sp_ctx.get('explored_area_m2', 0.0):.1f} m²): te afli în {sp_ctx.get('current_room', 'zonă necunoscută')}"
+                        + (f"; camere cunoscute: {rnames}." if rnames else ".")
+                    )
+                else:
+                    unk = "an unknown area" if en else get_locale_pack(lang).msg("unknown_room", default="an unknown area")
+                    sys_prompt += (
+                        f"\n\nThe house map '{sp_ctx.get('map_name', 'My Home')}' ({sp_ctx.get('explored_area_m2', 0.0):.1f} m²): "
+                        f"you are in {sp_ctx.get('current_room') or unk}"
+                        + (f"; rooms you know: {rnames}." if rnames else ".")
+                    )
         except Exception:
             pass
 
@@ -2789,8 +3154,8 @@ class LoonaIntentDaemon:
 
     def _chat_request(self, msgs: List[Dict[str, Any]], *, temperature: float, max_tokens: int) -> Dict[str, Any]:
         req: Dict[str, Any] = {"messages": msgs, "temperature": temperature, "max_tokens": max_tokens}
-        if self._reply_lang() != "ro":
-            req["skip_language_override"] = True  # the provider would otherwise insist on Romanian
+        if self._reply_lang() != "ro" or self._lang_store.default_language != "ro":
+            req["skip_language_override"] = True  # the system prompt already sets the exact reply language
         return req
 
     def _ask_llm(self, user_text: str) -> Tuple[str, str]:
@@ -2800,19 +3165,26 @@ class LoonaIntentDaemon:
             comp = self._complete_chat_with_fallback(self._chat_request(msgs, temperature=0.7, max_tokens=280))
         except _OfflineModeError:
             return (
-                self._tx(
-                    "Sunt în modul 100% Offline, așa că nu folosesc internetul acum. "
-                    "Îți pot face trucuri, coregrafii, poze, navigație sau muzică salvată local!",
-                    "I'm in 100% Offline Mode right now, so I'm not using the internet. "
-                    "I can still do tricks, choreographies, photos, room navigation, and local saved music!",
+                self._tmsg(
+                    "offline_reply",
+                    ro=(
+                        "Sunt în modul 100% Offline, așa că nu folosesc internetul acum. "
+                        "Îți pot face trucuri, coregrafii, poze, navigație sau muzică salvată local!"
+                    ),
+                    en=(
+                        "I'm in 100% Offline Mode right now, so I'm not using the internet. "
+                        "I can still do tricks, choreographies, photos, room navigation, and local saved music!"
+                    ),
                 ),
                 "joy",
             )
         raw_reply = str(((comp.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
         clean_reply, emotion = clean_for_speech(raw_reply, max_chars=480)
         if not clean_reply:
-            clean_reply = self._tx(
-                "Nu am găsit un răspuns bun acum, mai spune-mi o dată!", "I couldn't find a good answer, please ask me again!"
+            clean_reply = self._tmsg(
+                "no_answer",
+                ro="Nu am găsit un răspuns bun acum, mai spune-mi o dată!",
+                en="I couldn't find a good answer, please ask me again!",
             )
         return clean_reply, emotion
 
@@ -2960,8 +3332,10 @@ class LoonaIntentDaemon:
         folded_u = fold_ro(clean_text)
 
         # 0a0. 100% Offline / Vacation Mode voice toggle (works offline & online!)
-        if _OFFLINE_OFF_RE.search(folded_u) or _OFFLINE_ON_RE.search(folded_u):
-            enable_off = not bool(_OFFLINE_OFF_RE.search(folded_u))
+        is_off_off = bool(_OFFLINE_OFF_RE.search(folded_u)) or self._match_locale_patterns("offline_off_patterns", folded_u)
+        is_off_on = bool(_OFFLINE_ON_RE.search(folded_u)) or self._match_locale_patterns("offline_on_patterns", folded_u)
+        if is_off_off or is_off_on:
+            enable_off = not is_off_off
             off_res = self.set_offline_mode(enable_off)
             msg_off = (
                 self._tx(
@@ -2999,7 +3373,9 @@ class LoonaIntentDaemon:
             return res_off
 
         # 0a1. Stop running choreography OR trigger custom choreography/macro by voice
-        if self._macro_runner.is_running and _MACRO_STOP_RE.search(folded_u):
+        if self._macro_runner.is_running and (
+            _MACRO_STOP_RE.search(folded_u) or self._match_locale_patterns("macro_stop_patterns", folded_u)
+        ):
             self._macro_runner.stop(reason="voice")
             msg_ms = self._tx("Am oprit coregrafia.", "I stopped the choreography.")
             tts_res = self.speak_text(msg_ms, allow_barge_in=True) if speak_confirm else None
@@ -3474,12 +3850,25 @@ class LoonaIntentDaemon:
                             in_gpt = False
                             break
 
-                        res = self.process_utterance(
-                            text,
-                            in_gpt_mode=in_gpt,
-                            multi_turn=True,
-                            speak_confirm=True,
-                        )
+                        det_lang = str(((cap_meta.get("stt_meta") or {}).get("detected_lang")) or "").strip()
+                        if det_lang:
+                            turn_lang = det_lang
+                        elif bool(self._lang_store.get().get("auto_detect_speech")):
+                            turn_lang = text_lang(
+                                text,
+                                default=self._lang_store.default_language,
+                                allowed=self._lang_store.enabled_languages(),
+                            )
+                        else:
+                            turn_lang = self._lang_store.default_language
+
+                        with self._replying_in(turn_lang):
+                            res = self.process_utterance(
+                                text,
+                                in_gpt_mode=in_gpt,
+                                multi_turn=True,
+                                speak_confirm=True,
+                            )
                         if not res.get("stay_in_gpt"):
                             in_gpt = False
                             break
@@ -3754,7 +4143,7 @@ class LoonaIntentDaemon:
                 try:
                     clean_txt, _ = clean_for_speech(dec.quip_ro)
                     if clean_txt and not self._session_cancel.is_set():
-                        pcm, _meta = self._tts.synthesize_ssml(make_ssml_ro(clean_txt))
+                        pcm, _meta = self._synthesize(clean_txt)
                         tts_box["pcm"] = pcm or b""
                 except Exception as exc:
                     self._logger.warn("intentd.objects", f"Background quip TTS failed: {exc}")
@@ -3901,6 +4290,7 @@ class LoonaIntentDaemon:
                 tof_snap=tof_snap,
                 allow_react=can_react,
                 force_react=bool(force and can_react),
+                lang=self._reply_lang(),
             )
             if dec is None:
                 return None
@@ -4115,6 +4505,7 @@ class LoonaIntentDaemon:
                     "family": self._family.snapshot(),
                     "objects": self._obj_curiosity.snapshot(self._yolo_worker.status()),
                     "ai": self.get_ai_config(),
+                    "language": self._lang_store.get(),
                     "offline_mode": bool(self._offline_mode),
                     "tts": self.get_tts_status(),
                     "music": self._music.status(),
@@ -4308,6 +4699,152 @@ class LoonaIntentDaemon:
                 self._stt.set_next_text(str(req.get("text", "")))
                 return {"id": req_id, "ok": True}
 
+            # ── Multilingual Language, TinyASR Model Manager & TH1520 Wake Phrases ──
+            if cmd == "get_language":
+                return {
+                    "id": req_id,
+                    "ok": True,
+                    "language": self._lang_store.get(),
+                    "languages": list_languages(),
+                    "stt_models": self._stt_models_summary(),
+                }
+            if cmd == "set_language":
+                try:
+                    upd_lang = self._lang_store.update(
+                        default_language=(
+                            req.get("default_language")
+                            if "default_language" in req
+                            else req.get("lang")
+                        ),
+                        secondary_languages=(
+                            req.get("secondary_languages") if "secondary_languages" in req else None
+                        ),
+                        ui_language=(req.get("ui_language") if "ui_language" in req else None),
+                        auto_detect_speech=(
+                            req.get("auto_detect_speech") if "auto_detect_speech" in req else None
+                        ),
+                        custom_wake_phrases=(
+                            req.get("custom_wake_phrases") if "custom_wake_phrases" in req else None
+                        ),
+                    )
+                except ValueError as exc:
+                    return {"id": req_id, "ok": False, "err": str(exc)}
+                applied = self._apply_language_settings(upd_lang)
+                return {
+                    "id": req_id,
+                    "ok": True,
+                    "language": upd_lang,
+                    "wake_applied": applied,
+                }
+            if cmd == "stt_models_status":
+                lang_snap = self._lang_store.get()
+                models_list = self._stt_models_summary()
+                active_mid = ""
+                for _m in models_list:
+                    if isinstance(_m, dict) and _m.get("active"):
+                        active_mid = str(_m.get("id") or "")
+                        break
+                return {
+                    "id": req_id,
+                    "ok": True,
+                    "language": self._lang_store.default_language,
+                    "default_language": self._lang_store.default_language,
+                    "auto_detect_speech": bool(lang_snap.get("auto_detect_speech", False)),
+                    "active_model": active_mid,
+                    "models": models_list,
+                    "tinylid": self._tinylid_status(),
+                }
+            if cmd == "stt_model_download":
+                if self._offline_mode:
+                    return {"id": req_id, "ok": False, "err": "offline_mode_active"}
+                mid = str(req.get("model_id") or "").strip()
+                if not mid:
+                    return {"id": req_id, "ok": False, "err": "missing_model_id"}
+                try:
+                    if self._local_stt is not None and hasattr(self._local_stt, "download_model"):
+                        dl_res = self._local_stt.download_model(mid)
+                    elif self._stt_model_mgr is not None:
+                        dest = self._stt_model_mgr.download_model(mid)
+                        dl_res = {"ok": True, "model_id": mid, "filename": dest.name, "path": str(dest), "installed": dest.is_file()}
+                    else:
+                        return {"id": req_id, "ok": False, "err": "stt_manager_unavailable"}
+                except Exception as exc:
+                    return {"id": req_id, "ok": False, "err": str(exc)}
+                dl_res["id"] = req_id
+                dl_res["models"] = self._stt_models_summary()
+                dl_res["tinylid"] = self._tinylid_status()
+                return dl_res
+            if cmd == "stt_model_delete":
+                mid = str(req.get("model_id") or "").strip()
+                if not mid:
+                    return {"id": req_id, "ok": False, "err": "missing_model_id"}
+                try:
+                    if self._local_stt is not None and hasattr(self._local_stt, "delete_model"):
+                        del_res = self._local_stt.delete_model(mid)
+                    elif self._stt_model_mgr is not None:
+                        removed = self._stt_model_mgr.delete_model(mid)
+                        del_res = {"ok": True, "model_id": mid, "deleted": bool(removed)}
+                    else:
+                        return {"id": req_id, "ok": False, "err": "stt_manager_unavailable"}
+                except Exception as exc:
+                    return {"id": req_id, "ok": False, "err": str(exc)}
+                del_res["id"] = req_id
+                del_res["models"] = self._stt_models_summary()
+                del_res["tinylid"] = self._tinylid_status()
+                return del_res
+            if cmd == "set_wake_phrases":
+                preview_txt = str(req.get("preview_text") or "").strip()
+                if preview_txt:
+                    ph = text_to_th1520_phonemes(preview_txt)
+                    ok_ph, norm_or_err = validate_phonemes(ph)
+                    return {
+                        "id": req_id,
+                        "ok": True,
+                        "preview_text": preview_txt,
+                        "phonemes": norm_or_err if ok_ph else ph,
+                        "valid": ok_ph,
+                        "error": "" if ok_ph else norm_or_err,
+                    }
+                raw_custom = (
+                    req.get("custom_wake_phrases")
+                    if "custom_wake_phrases" in req
+                    else req.get("phrases")
+                )
+                if raw_custom is None or not isinstance(raw_custom, list):
+                    return {"id": req_id, "ok": False, "err": "missing_custom_wake_phrases"}
+                validated: List[Dict[str, Any]] = []
+                for item in raw_custom[:6]:
+                    if not isinstance(item, dict):
+                        continue
+                    label = str(item.get("label") or "").strip()[:40]
+                    raw_ph = str(item.get("phonemes") or "").strip()
+                    if not raw_ph and label:
+                        raw_ph = text_to_th1520_phonemes(label)
+                    ok_ph, norm_or_err = validate_phonemes(raw_ph)
+                    if not ok_ph:
+                        return {"id": req_id, "ok": False, "err": f"invalid_wake_phrase ({label or raw_ph}): {norm_or_err}"}
+                    validated.append(
+                        {
+                            "label": label or norm_or_err,
+                            "phonemes": norm_or_err,
+                            "thresh_offset": max(-0.15, min(0.15, float(item.get("thresh_offset", -0.05) or -0.05))),
+                            "major": int(item.get("major", 1) or 1),
+                        }
+                    )
+                upd_lang = self._lang_store.update(custom_wake_phrases=validated)
+                wake_list = list(upd_lang.get("wake_phrases") or [])
+                thresh_val = float(req["thresh"]) if req.get("thresh") is not None else None
+                applied = self._push_wake_phrases_to_hald(wake_list, thresh=thresh_val)
+                return {
+                    "id": req_id,
+                    "ok": True,
+                    "language": upd_lang,
+                    "phrases": wake_list,
+                    "wake_phrases": wake_list,
+                    "custom_wake_phrases": list(upd_lang.get("custom_wake_phrases") or []),
+                    "applied": applied,
+                }
+
             # ── AI Backend (Gemini / Ollama) + Offline/Vacation Mode + OOM Unload ──
             if cmd == "get_ai_config":
                 return {"id": req_id, "ok": True, "ai": self.get_ai_config()}
@@ -4478,17 +5015,27 @@ class LoonaIntentDaemon:
                 out["music"] = self._music.status()
                 return out
             if cmd == "radio_presets":
-                return {"id": req_id, "ok": True, "presets": list_radio_presets()}
+                rl = resolve_lang_code(req.get("lang") or self._lang_store.default_language, default=self._lang_store.default_language)
+                return {"id": req_id, "ok": True, "presets": list_radio_presets(lang=rl)}
             if cmd == "radio_search":
                 if self._offline_mode:
                     return {"id": req_id, "ok": False, "err": "offline_mode_active", "stations": []}
                 q = str(req.get("query") or "").strip()
-                return {"id": req_id, "ok": True, "stations": search_radio_browser(q, limit=int(req.get("limit") or 12))}
+                rl = resolve_lang_code(req.get("lang") or self._lang_store.default_language, default=self._lang_store.default_language)
+                return {
+                    "id": req_id,
+                    "ok": True,
+                    "stations": search_radio_browser(q, country=get_language(rl).country, limit=int(req.get("limit") or 12)),
+                }
             if cmd == "radio_play":
                 if self._offline_mode:
                     return {"id": req_id, "ok": False, "err": "offline_mode_active", "music": self._music.status()}
-                q = str(req.get("station") or req.get("url") or "Radio ZU").strip()
-                st = self._music.play_radio(q, name=str(req.get("name") or ""), trigger="web")
+                raw_st = str(req.get("station") or req.get("url") or "").strip()
+                if not raw_st:
+                    rl_def = self._lang_store.default_language
+                    presets_def = list_radio_presets(lang=rl_def)
+                    raw_st = str(presets_def[0].get("name") or "Radio ZU") if presets_def else "Radio ZU"
+                st = self._music.play_radio(raw_st, name=str(req.get("name") or ""), trigger="web")
                 return {"id": req_id, "ok": True, "music": st}
 
             # ── Native Gemini Live Voice ──

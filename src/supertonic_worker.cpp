@@ -9,6 +9,7 @@
 //      supertonic_worker --model-dir <dir> --threads 2 --serve
 
 #include "onnxruntime_c_api.h"
+#include "supertonic_nfkd_table.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -25,7 +26,6 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #ifdef __APPLE__
@@ -276,58 +276,59 @@ static std::string base64_encode(const uint8_t* data, size_t len) {
 }
 
 // ============================================================================
-// Unicode NFKD + Supertonic-3 Text Preprocessing (full Romanian + European)
+// Full Unicode BMP NFKD + Hangul Jamo + Supertonic-3 Multilingual Preprocessing
 // ============================================================================
 
-static const std::unordered_map<uint32_t, std::vector<uint16_t>> LATIN_NFKD = {
-    // Romanian diacritics (comma-below + breve + circumflex; cedilla ş/ţ folded to comma-below ș/ț!)
-    {0x0102, {0x0041, 0x0306}}, // Ă -> A + combining breve
-    {0x0103, {0x0061, 0x0306}}, // ă -> a + combining breve
-    {0x0218, {0x0053, 0x0326}}, // Ș -> S + combining comma below
-    {0x0219, {0x0073, 0x0326}}, // ș -> s + combining comma below
-    {0x021A, {0x0054, 0x0326}}, // Ț -> T + combining comma below
-    {0x021B, {0x0074, 0x0326}}, // ț -> t + combining comma below
-    {0x015E, {0x0053, 0x0326}}, // Ş (legacy cedilla) -> S + comma below
-    {0x015F, {0x0073, 0x0326}}, // ş (legacy cedilla) -> s + comma below
-    {0x0162, {0x0054, 0x0326}}, // Ţ (legacy cedilla) -> T + comma below
-    {0x0163, {0x0074, 0x0326}}, // ţ (legacy cedilla) -> t + comma below
-    // Circumflex (Â, Î, Ê, Ô, Û)
-    {0x00C2, {0x0041, 0x0302}}, {0x00E2, {0x0061, 0x0302}},
-    {0x00CA, {0x0045, 0x0302}}, {0x00EA, {0x0065, 0x0302}},
-    {0x00CE, {0x0049, 0x0302}}, {0x00EE, {0x0069, 0x0302}},
-    {0x00D4, {0x004F, 0x0302}}, {0x00F4, {0x006F, 0x0302}},
-    {0x00DB, {0x0055, 0x0302}}, {0x00FB, {0x0075, 0x0302}},
-    // Acute
-    {0x00C1, {0x0041, 0x0301}}, {0x00E1, {0x0061, 0x0301}},
-    {0x00C9, {0x0045, 0x0301}}, {0x00E9, {0x0065, 0x0301}},
-    {0x00CD, {0x0049, 0x0301}}, {0x00ED, {0x0069, 0x0301}},
-    {0x00D3, {0x004F, 0x0301}}, {0x00F3, {0x006F, 0x0301}},
-    {0x00DA, {0x0055, 0x0301}}, {0x00FA, {0x0075, 0x0301}},
-    {0x00DD, {0x0059, 0x0301}}, {0x00FD, {0x0079, 0x0301}},
-    // Grave
-    {0x00C0, {0x0041, 0x0300}}, {0x00E0, {0x0061, 0x0300}},
-    {0x00C8, {0x0045, 0x0300}}, {0x00E8, {0x0065, 0x0300}},
-    {0x00CC, {0x0049, 0x0300}}, {0x00EC, {0x0069, 0x0300}},
-    {0x00D2, {0x004F, 0x0300}}, {0x00F2, {0x006F, 0x0300}},
-    {0x00D9, {0x0055, 0x0300}}, {0x00F9, {0x0075, 0x0300}},
-    // Diaeresis / Umlaut
-    {0x00C4, {0x0041, 0x0308}}, {0x00E4, {0x0061, 0x0308}},
-    {0x00CB, {0x0045, 0x0308}}, {0x00EB, {0x0065, 0x0308}},
-    {0x00CF, {0x0049, 0x0308}}, {0x00EF, {0x0069, 0x0308}},
-    {0x00D6, {0x004F, 0x0308}}, {0x00F6, {0x006F, 0x0308}},
-    {0x00DC, {0x0055, 0x0308}}, {0x00FC, {0x0075, 0x0308}},
-    // Tilde / Cedilla / Caron (Polish/Czech/French/Spanish)
-    {0x00C3, {0x0041, 0x0303}}, {0x00E3, {0x0061, 0x0303}},
-    {0x00D1, {0x004E, 0x0303}}, {0x00F1, {0x006E, 0x0303}},
-    {0x00D5, {0x004F, 0x0303}}, {0x00F5, {0x006F, 0x0303}},
-    {0x00C7, {0x0043, 0x0327}}, {0x00E7, {0x0063, 0x0327}},
-    {0x0160, {0x0053, 0x030C}}, {0x0161, {0x0073, 0x030C}},
-    {0x017D, {0x005A, 0x030C}}, {0x017E, {0x007A, 0x030C}},
-    {0x010C, {0x0043, 0x030C}}, {0x010D, {0x0063, 0x030C}},
-    // Typography NFKD equivalents
-    {0x2026, {0x002E, 0x002E, 0x002E}}, // … -> ...
-    {0x00A0, {0x0020}},                 // NBSP -> space
-};
+static size_t decode_utf8_at(const std::string& s, size_t i, uint32_t& cp) {
+    unsigned char c = static_cast<unsigned char>(s[i]);
+    if ((c & 0x80U) == 0) {
+        cp = c;
+        return 1;
+    }
+    if ((c & 0xE0U) == 0xC0U && i + 1 < s.size()) {
+        cp = ((c & 0x1FU) << 6) | (static_cast<unsigned char>(s[i + 1]) & 0x3FU);
+        return 2;
+    }
+    if ((c & 0xF0U) == 0xE0U && i + 2 < s.size()) {
+        cp = ((c & 0x0FU) << 12) | ((static_cast<unsigned char>(s[i + 1]) & 0x3FU) << 6) |
+             (static_cast<unsigned char>(s[i + 2]) & 0x3FU);
+        return 3;
+    }
+    if ((c & 0xF8U) == 0xF0U && i + 3 < s.size()) {
+        cp = ((c & 0x07U) << 18) | ((static_cast<unsigned char>(s[i + 1]) & 0x3FU) << 12) |
+             ((static_cast<unsigned char>(s[i + 2]) & 0x3FU) << 6) |
+             (static_cast<unsigned char>(s[i + 3]) & 0x3FU);
+        return 4;
+    }
+    cp = c;
+    return 1;
+}
+
+static uint32_t last_utf8_codepoint(const std::string& s) {
+    if (s.empty()) return 0;
+    size_t pos = s.size() - 1;
+    while (pos > 0 && (static_cast<unsigned char>(s[pos]) & 0xC0U) == 0x80U) {
+        --pos;
+    }
+    uint32_t cp = 0;
+    decode_utf8_at(s, pos, cp);
+    return cp;
+}
+
+static bool is_cjk_sentence_end(uint32_t cp) {
+    return cp == 0x3002U || cp == 0xFF01U || cp == 0xFF1FU || cp == 0x061FU || cp == 0x0964U;
+}
+
+static bool is_terminal_punct(uint32_t cp) {
+    if (cp == '.' || cp == '!' || cp == '?' || cp == ';' || cp == ':' ||
+        cp == ',' || cp == '\'' || cp == '"' || cp == ')') {
+        return true;
+    }
+    return is_cjk_sentence_end(cp) ||
+           cp == 0x3001U || cp == 0xFF0CU || cp == 0xFF1BU || cp == 0xFF1AU ||
+           cp == 0x2026U || cp == 0x060CU || cp == 0x061BU ||
+           cp == 0x300DU || cp == 0x300FU || cp == 0xFF09U || cp == 0x00BBU;
+}
 
 static void replace_all(std::string& s, const char* from, const char* to) {
     size_t flen = std::strlen(from);
@@ -345,23 +346,8 @@ static std::string preprocess_text(const std::string& raw, const std::string& la
     std::string clean;
     clean.reserve(s.size());
     for (size_t i = 0; i < s.size();) {
-        unsigned char c = static_cast<unsigned char>(s[i]);
         uint32_t cp = 0;
-        size_t adv = 1;
-        if ((c & 0x80) == 0) { cp = c; adv = 1; }
-        else if ((c & 0xE0) == 0xC0 && i + 1 < s.size()) {
-            cp = ((c & 0x1F) << 6) | (static_cast<unsigned char>(s[i + 1]) & 0x3F);
-            adv = 2;
-        } else if ((c & 0xF0) == 0xE0 && i + 2 < s.size()) {
-            cp = ((c & 0x0F) << 12) | ((static_cast<unsigned char>(s[i + 1]) & 0x3F) << 6) |
-                 (static_cast<unsigned char>(s[i + 2]) & 0x3F);
-            adv = 3;
-        } else if ((c & 0xF8) == 0xF0 && i + 3 < s.size()) {
-            cp = ((c & 0x07) << 18) | ((static_cast<unsigned char>(s[i + 1]) & 0x3F) << 12) |
-                 ((static_cast<unsigned char>(s[i + 2]) & 0x3F) << 6) |
-                 (static_cast<unsigned char>(s[i + 3]) & 0x3F);
-            adv = 4;
-        }
+        size_t adv = decode_utf8_at(s, i, cp);
         bool is_emoji = (cp >= 0x1F300 && cp <= 0x1FAFF) || (cp >= 0x2600 && cp <= 0x27BF) ||
                         (cp == 0xFE0F) || (cp == 0x200D) || (cp == 0x00A9);
         if (!is_emoji) {
@@ -370,6 +356,12 @@ static std::string preprocess_text(const std::string& raw, const std::string& la
         i += adv;
     }
     s = std::move(clean);
+
+    // Preserve Turkish S-cedilla (U+0327) while global NFKD table folds legacy Romanian ş/ţ -> U+0326.
+    if (lang == "tr") {
+        replace_all(s, "\xC5\x9E", "S\xCC\xA7");
+        replace_all(s, "\xC5\x9F", "s\xCC\xA7");
+    }
 
     // Symbol normalizations matching supertonic/core.py
     static const std::pair<const char*, const char*> repls[] = {
@@ -405,9 +397,7 @@ static std::string preprocess_text(const std::string& raw, const std::string& la
     }
 
     if (s.empty()) return "";
-    char last = s.back();
-    if (last != '.' && last != '!' && last != '?' && last != ';' && last != ':' &&
-        last != ',' && last != '\'' && last != '"' && last != ')') {
+    if (!is_terminal_punct(last_utf8_codepoint(s))) {
         s.push_back('.');
     }
     return "<" + lang + ">" + s + "</" + lang + ">";
@@ -419,27 +409,42 @@ static std::vector<int64_t> text_to_ids(const std::string& preprocessed, const s
     for (size_t i = 0; i < preprocessed.size();) {
         unsigned char c = static_cast<unsigned char>(preprocessed[i]);
         uint32_t cp = 0;
-        if ((c & 0x80) == 0) { cp = c; i += 1; }
-        else if ((c & 0xE0) == 0xC0 && i + 1 < preprocessed.size()) {
-            cp = ((c & 0x1F) << 6) | (static_cast<unsigned char>(preprocessed[i + 1]) & 0x3F);
+        if ((c & 0x80U) == 0) {
+            cp = c;
+            i += 1;
+        } else if ((c & 0xE0U) == 0xC0U && i + 1 < preprocessed.size()) {
+            cp = ((c & 0x1FU) << 6) | (static_cast<unsigned char>(preprocessed[i + 1]) & 0x3FU);
             i += 2;
-        } else if ((c & 0xF0) == 0xE0 && i + 2 < preprocessed.size()) {
-            cp = ((c & 0x0F) << 12) | ((static_cast<unsigned char>(preprocessed[i + 1]) & 0x3F) << 6) |
-                 (static_cast<unsigned char>(preprocessed[i + 2]) & 0x3F);
+        } else if ((c & 0xF0U) == 0xE0U && i + 2 < preprocessed.size()) {
+            cp = ((c & 0x0FU) << 12) | ((static_cast<unsigned char>(preprocessed[i + 1]) & 0x3FU) << 6) |
+                 (static_cast<unsigned char>(preprocessed[i + 2]) & 0x3FU);
             i += 3;
-        } else if ((c & 0xF8) == 0xF0 && i + 3 < preprocessed.size()) {
-            cp = ((c & 0x07) << 18) | ((static_cast<unsigned char>(preprocessed[i + 1]) & 0x3F) << 12) |
-                 ((static_cast<unsigned char>(preprocessed[i + 2]) & 0x3F) << 6) |
-                 (static_cast<unsigned char>(preprocessed[i + 3]) & 0x3F);
+        } else if ((c & 0xF8U) == 0xF0U && i + 3 < preprocessed.size()) {
+            cp = ((c & 0x07U) << 18) | ((static_cast<unsigned char>(preprocessed[i + 1]) & 0x3FU) << 12) |
+                 ((static_cast<unsigned char>(preprocessed[i + 2]) & 0x3FU) << 6) |
+                 (static_cast<unsigned char>(preprocessed[i + 3]) & 0x3FU);
             i += 4;
         } else {
             i += 1;
             continue;
         }
-        auto it = LATIN_NFKD.find(cp);
-        if (it != LATIN_NFKD.end()) {
-            for (uint16_t u : it->second) cps.push_back(u);
-        } else if (cp < 0x10000) {
+
+        uint16_t jamo[3];
+        const size_t jn = supertonic_nfkd::decompose_hangul(cp, jamo);
+        if (jn > 0U) {
+            for (size_t k = 0; k < jn; ++k) {
+                cps.push_back(jamo[k]);
+            }
+        } else if (cp >= 0x0080U && cp <= 0xFFFFU) {
+            const supertonic_nfkd::Entry* e = supertonic_nfkd::lookup(static_cast<uint16_t>(cp));
+            if (e != nullptr) {
+                for (size_t k = 0; k < e->len; ++k) {
+                    cps.push_back(supertonic_nfkd::kPool[e->offset + k]);
+                }
+            } else {
+                cps.push_back(static_cast<uint16_t>(cp));
+            }
+        } else if (cp < 0x0080U) {
             cps.push_back(static_cast<uint16_t>(cp));
         }
     }
@@ -460,17 +465,23 @@ static std::vector<std::string> chunk_text(const std::string& text, size_t max_c
     while (!trimmed.empty() && std::isspace(static_cast<unsigned char>(trimmed.back()))) trimmed.pop_back();
     if (trimmed.size() <= max_chars) return trimmed.empty() ? std::vector<std::string>{} : std::vector<std::string>{trimmed};
 
-    // Split into sentences on .!? followed by whitespace
+    // Split into sentences on ASCII .!? (followed by whitespace/end) OR CJK/non-ASCII 。！？؟।
     std::vector<std::string> sents;
     size_t start = 0;
-    for (size_t i = 0; i < trimmed.size(); i++) {
-        if ((trimmed[i] == '.' || trimmed[i] == '!' || trimmed[i] == '?') &&
-            (i + 1 == trimmed.size() || std::isspace(static_cast<unsigned char>(trimmed[i + 1])))) {
-            std::string piece = trimmed.substr(start, i - start + 1);
+    for (size_t i = 0; i < trimmed.size();) {
+        uint32_t cp = 0;
+        const size_t adv = decode_utf8_at(trimmed, i, cp);
+        const size_t next_i = i + adv;
+        const bool ascii_end = (cp == '.' || cp == '!' || cp == '?') &&
+                               (next_i == trimmed.size() || std::isspace(static_cast<unsigned char>(trimmed[next_i])));
+        const bool cjk_end = is_cjk_sentence_end(cp);
+        if (ascii_end || cjk_end) {
+            std::string piece = trimmed.substr(start, next_i - start);
             while (!piece.empty() && std::isspace(static_cast<unsigned char>(piece.front()))) piece.erase(piece.begin());
             if (!piece.empty()) sents.push_back(piece);
-            start = i + 1;
+            start = next_i;
         }
+        i = next_i;
     }
     if (start < trimmed.size()) {
         std::string tail = trimmed.substr(start);
@@ -481,11 +492,14 @@ static std::vector<std::string> chunk_text(const std::string& text, size_t max_c
     std::vector<std::string> chunks;
     std::string cur;
     for (const auto& s : sents) {
-        if (!cur.empty() && cur.size() + 1 + s.size() > max_chars) {
+        const uint32_t cur_last = last_utf8_codepoint(cur);
+        const bool need_space = !cur.empty() && !(cur_last == 0x3002U || cur_last == 0xFF01U || cur_last == 0xFF1FU);
+        const size_t sep = need_space ? 1U : 0U;
+        if (!cur.empty() && cur.size() + sep + s.size() > max_chars) {
             chunks.push_back(cur);
             cur = s;
         } else {
-            if (!cur.empty()) cur.push_back(' ');
+            if (need_space) cur.push_back(' ');
             cur += s;
         }
     }

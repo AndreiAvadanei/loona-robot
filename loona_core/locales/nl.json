@@ -1,0 +1,2440 @@
+{
+  "code": "nl",
+  "unique_chars": "",
+  "word_hints": [
+    "de",
+    "het",
+    "een",
+    "en",
+    "van",
+    "ik",
+    "je",
+    "jij",
+    "jou",
+    "jouw",
+    "mij",
+    "mijn",
+    "wij",
+    "we",
+    "ons",
+    "onze",
+    "zij",
+    "ze",
+    "haar",
+    "hij",
+    "zijn",
+    "dit",
+    "dat",
+    "deze",
+    "die",
+    "wat",
+    "wie",
+    "waar",
+    "wanneer",
+    "waarom",
+    "hoe",
+    "welke",
+    "kun",
+    "kan",
+    "zou",
+    "wil",
+    "wilt",
+    "mag",
+    "moet",
+    "niet",
+    "geen",
+    "ja",
+    "nee",
+    "alsjeblieft",
+    "dank",
+    "bedankt",
+    "hallo",
+    "hoi",
+    "doei",
+    "dag",
+    "goed",
+    "goedemorgen",
+    "goedenavond",
+    "welterusten",
+    "kom",
+    "ga",
+    "doe",
+    "zeg",
+    "vertel",
+    "speel",
+    "zing",
+    "dans",
+    "kijk",
+    "zoek",
+    "vind",
+    "voor",
+    "met",
+    "naar",
+    "bij",
+    "op",
+    "aan",
+    "uit",
+    "vandaag",
+    "morgen",
+    "gisteren",
+    "nu",
+    "hier",
+    "daar",
+    "kamer",
+    "huis",
+    "verhaal",
+    "grap",
+    "weer",
+    "muziek"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hey loona ",
+      "hei loona ",
+      "hoi loona ",
+      "hallo loona ",
+      "dag loona ",
+      "loona ",
+      "luna ",
+      "alsjeblieft ",
+      "kun je ",
+      "kun je alsjeblieft ",
+      "kan je ",
+      "kan je alsjeblieft ",
+      "zou je ",
+      "zou je alsjeblieft ",
+      "wil je ",
+      "wil je alsjeblieft ",
+      "ik wil dat je ",
+      "ik wil graag ",
+      "laten we ",
+      "kom op ",
+      "oke ",
+      "ok "
+    ],
+    "suffixes": [
+      " alsjeblieft",
+      " alstublieft",
+      " loona",
+      " luna",
+      " voor mij",
+      " nu meteen",
+      " nu",
+      " even"
+    ]
+  },
+  "negations": [
+    "\\b(niet|nooit|geen|stop met|doe niet|ga niet|blijf van|zonder te)\\b"
+  ],
+  "exit_exact": [
+    "stop",
+    "stoppen",
+    "stop met praten",
+    "stop de chat",
+    "sluit de chat",
+    "einde chat",
+    "einde gesprek",
+    "stop het gesprek",
+    "doei",
+    "doei doei",
+    "dag",
+    "dag dag",
+    "tot ziens",
+    "tot later",
+    "tot straks",
+    "klaar",
+    "ik ben klaar",
+    "dat was het",
+    "genoeg",
+    "laat maar",
+    "laat maar zitten",
+    "ik moet gaan",
+    "we praten later verder"
+  ],
+  "exit_patterns": [
+    "\\b(stop\\s+(?:met\\s+)?(?:praten|chatten|het\\s+gesprek|de\\s+chat)|sluit\\s+(?:de\\s+chat|het\\s+gesprek)|beeindig\\s+(?:de\\s+chat|het\\s+gesprek)|ik\\s+ben\\s+klaar(?:\\s+met\\s+(?:praten|chatten))?|dat\\s+was\\s+het(?:\\s+voor\\s+vandaag)?|genoeg\\s+(?:gepraat|voor\\s+vandaag)|tot\\s+(?:ziens|later|straks|morgen)|ik\\s+moet\\s+(?:gaan|weg))\\b"
+  ],
+  "chat_only": [
+    "hoi",
+    "hallo",
+    "hey",
+    "goedemorgen",
+    "goedemiddag",
+    "goedenavond",
+    "hoe gaat het",
+    "hoe gaat het met je",
+    "alles goed",
+    "wat ben je aan het doen",
+    "wat doe je",
+    "ja",
+    "nee",
+    "oke",
+    "goed",
+    "prima",
+    "super",
+    "leuk",
+    "mooi",
+    "gaaf",
+    "cool",
+    "bedankt",
+    "dank je",
+    "dank je wel",
+    "geen probleem"
+  ],
+  "draw_patterns": [
+    "\\b(teken\\w*|schilder\\w*|schets\\w*|maak\\s+(?:een\\s+)?(?:tekening|plaatje|afbeelding)|genereer\\s+(?:een\\s+)?(?:plaatje|afbeelding|tekening)|plaatje\\s+van|afbeelding\\s+van|tekening\\s+van)\\b"
+  ],
+  "visual_patterns": [
+    "\\b(wat\\s+zie\\s+je|wat\\s+is\\s+(?:dit|dat)|wat\\s+heb\\s+ik\\s+in\\s+mijn\\s+hand|wat\\s+houd\\s+ik\\s+vast|kijk\\s+(?:eens\\s+)?naar\\s+(?:dit|mij|dat|hier)|welke\\s+kleur\\s+(?:is|heeft)\\s+(?:dit|dat)|beschrijf\\s+wat\\s+je\\s+ziet|kun\\s+je\\s+(?:dit|mij)\\s+zien)\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(automatisch\\s+opladen|oplaadinstelling\\w*|laadinstelling\\w*|laadstation\\s+instell\\w*|batterij\\s*instelling\\w*)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:laatste\\s+nieuws|nieuws\\s+(?:vandaag|over|uit)|actueel\\s+nieuws)\\b",
+    "\\b(?:zoek\\s+(?:op\\s+)?(?:het\\s+)?(?:internet|web|google|online)|zoek\\s+online\\s+op)\\b",
+    "\\b(?:wisselkoers|koers\\s+van\\s+de\\s+(?:euro|dollar|bitcoin)|prijs\\s+van\\s+(?:bitcoin|btc|goud|benzine))\\b",
+    "\\b(?:wie\\s+heeft\\s+(?:er\\s+)?gewonnen|uitslag\\s+van\\s+de\\s+wedstrijd|live\\s+tussenstand|wat\\s+is\\s+de\\s+stand)\\b",
+    "\\b(?:wat\\s+is\\s+er\\s+(?:vandaag|gisteren)\\s+gebeurd)\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:zet|schakel|start|activeer)\\s+(?:de\\s+)?(?:100\\s*%?\\s*)?(?:offline|vakantie)\\s*modus(?:\\s+aan)?\\b|\\b(?:offline|vakantie)\\s*modus\\s+aan\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:zet|schakel|stop|deactiveer)\\s+(?:de\\s+)?(?:100\\s*%?\\s*)?(?:offline|vakantie)\\s*modus\\s+uit\\b|\\b(?:offline|vakantie)\\s*modus\\s+uit\\b|\\b(?:ga|weer)\\s+online\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:stop|annuleer)\\s+(?:de\\s+)?(?:choreografie|routine|macro)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:vertel|begin|start|maak)(?:\\s+me|\\s+mij)?\\s+een\\s+(?:geillustreerd|interactief)\\s+verhaal(?:\\s+over\\s+(.+))?$",
+    "^(?:geillustreerd|interactief)\\s+verhaal(?:\\s+over\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:niet|nooit|stop|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:waarom|hoe|wat|wie|waar|wanneer|heb\\s+je|hebben\\s+we)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "stop",
+      "stop met praten",
+      "stop de chat",
+      "sluit de chat",
+      "einde gesprek",
+      "doei",
+      "tot ziens",
+      "tot later",
+      "ik ben klaar",
+      "dat was het",
+      "laat maar"
+    ],
+    "BeQuiet": [
+      "wees stil",
+      "stil",
+      "stil alsjeblieft",
+      "houd je mond",
+      "mond dicht",
+      "ssst",
+      "niet praten",
+      "laat me met rust"
+    ],
+    "ComeForward": [
+      "kom hier",
+      "kom eens hier",
+      "kom naar mij toe",
+      "kom dichterbij",
+      "loop vooruit",
+      "ga vooruit",
+      "naar voren",
+      "loop rond"
+    ],
+    "BackUp": [
+      "ga achteruit",
+      "loop achteruit",
+      "achteruit",
+      "stapje terug",
+      "doe een stap terug",
+      "terug"
+    ],
+    "TurnAround": [
+      "draai je om",
+      "draai om",
+      "draai rond",
+      "maak een rondje",
+      "maak een pirouette",
+      "tol rond"
+    ],
+    "TurnBack": [
+      "kijk achterom",
+      "kijk naar achteren",
+      "wie staat er achter je",
+      "wat is er achter je"
+    ],
+    "TurnLeft": [
+      "ga naar links",
+      "draai naar links",
+      "naar links",
+      "linksaf",
+      "kijk naar links"
+    ],
+    "TurnRight": [
+      "ga naar rechts",
+      "draai naar rechts",
+      "naar rechts",
+      "rechtsaf",
+      "kijk naar rechts"
+    ],
+    "Follow": [
+      "volg mij",
+      "volg me",
+      "kom achter me aan",
+      "loop met me mee",
+      "ga met me mee"
+    ],
+    "Run": [
+      "ren",
+      "rennen",
+      "sneller",
+      "ga sneller",
+      "racen",
+      "geef gas"
+    ],
+    "StandStill": [
+      "blijf staan",
+      "sta stil",
+      "blijf hier",
+      "niet bewegen",
+      "beweeg niet",
+      "bevries"
+    ],
+    "Jump": [
+      "spring",
+      "spring eens",
+      "maak een sprong",
+      "hop",
+      "hup"
+    ],
+    "SitDown": [
+      "ga zitten",
+      "zit",
+      "zitten",
+      "ga eens zitten"
+    ],
+    "StandUp": [
+      "sta op",
+      "ga staan",
+      "opstaan",
+      "kom overeind"
+    ],
+    "GoToCharge": [
+      "ga opladen",
+      "ga naar de oplader",
+      "ga naar het laadstation",
+      "laad jezelf op",
+      "opladen",
+      "ga naar je lader"
+    ],
+    "AutoChargeSetting": [
+      "oplaadinstellingen",
+      "automatisch opladen",
+      "laadinstellingen",
+      "instellingen opladen"
+    ],
+    "PowerDisplay": [
+      "batterij",
+      "hoeveel batterij heb je",
+      "hoe vol is je batterij",
+      "batterijniveau",
+      "laat je batterij zien",
+      "hoeveel procent heb je"
+    ],
+    "Sleep": [
+      "ga slapen",
+      "slaapstand",
+      "welterusten",
+      "slaap lekker",
+      "rust uit",
+      "tijd om te slapen"
+    ],
+    "PowerOff": [
+      "zet jezelf uit",
+      "schakel uit",
+      "sluit af",
+      "helemaal uit",
+      "uitschakelen"
+    ],
+    "PlayDead": [
+      "speel dood",
+      "doe alsof je dood bent",
+      "pief paf",
+      "pang pang",
+      "boem je bent af"
+    ],
+    "FistBump": [
+      "boks",
+      "geef een boks",
+      "boksje",
+      "vuistje"
+    ],
+    "HighFive": [
+      "high five",
+      "geef me de vijf",
+      "geef een high five",
+      "tik aan"
+    ],
+    "ActCute": [
+      "doe schattig",
+      "wees schattig",
+      "kijk lief",
+      "doe lief",
+      "puppyogen",
+      "wees lief"
+    ],
+    "Welcome": [
+      "zeg hallo",
+      "groet ons",
+      "welkom",
+      "zwaai even",
+      "begroet iedereen"
+    ],
+    "Introduce": [
+      "stel jezelf voor",
+      "wie ben jij",
+      "vertel iets over jezelf",
+      "hoe heet je"
+    ],
+    "Kiss": [
+      "geef een kusje",
+      "kusje",
+      "geef een zoen",
+      "zoentje",
+      "smak"
+    ],
+    "Hug": [
+      "knuffel",
+      "geef een knuffel",
+      "knuffelen",
+      "ik wil een knuffel"
+    ],
+    "Dance": [
+      "dans",
+      "dansen",
+      "doe een dansje",
+      "laten we dansen",
+      "swingen"
+    ],
+    "Sing": [
+      "zing",
+      "zing een liedje",
+      "zing iets",
+      "zing voor mij",
+      "zing eens wat",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "doe beatbox",
+      "maak een beat",
+      "geef een beat",
+      "rap eens"
+    ],
+    "Show": [
+      "geef een show",
+      "doe een trucje",
+      "laat een trucje zien",
+      "laat zien wat je kunt",
+      "talentenshow",
+      "doe een optreden"
+    ],
+    "PassGas": [
+      "laat een scheet",
+      "scheetje",
+      "doe een scheetje",
+      "windje laten"
+    ],
+    "Attack": [
+      "val aan",
+      "aanvallen",
+      "bescherm mij",
+      "waakmodus",
+      "bewaak me"
+    ],
+    "Accompany": [
+      "houd me gezelschap",
+      "blijf bij me",
+      "gezelschapsmodus",
+      "wees bij me"
+    ],
+    "EndAccompany": [
+      "ga maar zelf spelen",
+      "speel maar alleen",
+      "ga je eigen gang"
+    ],
+    "RightHand": [
+      "handen omhoog",
+      "steek je hand op",
+      "zwaai met je hand",
+      "pootje omhoog"
+    ],
+    "RightEar": [
+      "beweeg je oren",
+      "wiebel met je oren",
+      "beweeg je oor",
+      "waar zijn je oren",
+      "klapper met je oren"
+    ],
+    "TellStory": [
+      "vertel een verhaal",
+      "vertel me een verhaal",
+      "vertel een verhaaltje",
+      "ik wil een verhaal horen",
+      "verhaaltje"
+    ],
+    "Weather": [
+      "wat voor weer is het",
+      "hoe is het weer",
+      "het weer vandaag",
+      "weerbericht",
+      "gaat het regenen",
+      "hoe warm is het buiten",
+      "is het koud buiten"
+    ],
+    "Date": [
+      "hoe laat is het",
+      "welke dag is het vandaag",
+      "wat is de datum",
+      "welke datum is het vandaag",
+      "wat is de tijd"
+    ],
+    "Recognition": [
+      "wie ben ik",
+      "herken je mij",
+      "ken je mij",
+      "weet je wie ik ben"
+    ],
+    "Christmas": [
+      "kerstmis",
+      "fijne kerst",
+      "vrolijk kerstfeest",
+      "kerstman",
+      "kerstboom"
+    ],
+    "Birthday": [
+      "fijne verjaardag",
+      "gefeliciteerd",
+      "ik ben jarig",
+      "vandaag ben ik jarig",
+      "lang zal ze leven"
+    ],
+    "ChineseNewYear": [
+      "gelukkig nieuwjaar",
+      "chinees nieuwjaar",
+      "fijn nieuwjaar"
+    ],
+    "TurnDowmVolume": [
+      "zachter",
+      "zet het geluid zachter",
+      "volume omlaag",
+      "praat wat zachter",
+      "je staat te hard",
+      "minder hard"
+    ],
+    "TurnDownBrightness": [
+      "scherm donkerder",
+      "helderheid omlaag",
+      "minder fel",
+      "zet het scherm zachter"
+    ],
+    "Games": [
+      "laten we spelen",
+      "speel een spelletje",
+      "ik wil spelen",
+      "welke spelletjes ken je",
+      "spelletjestijd",
+      "spelletjes"
+    ],
+    "Bullfight": [
+      "stierengevecht",
+      "speel stier",
+      "doe als een stier",
+      "stier"
+    ],
+    "Gameball": [
+      "speel met de bal",
+      "waar is de bal",
+      "zoek de bal",
+      "haal de bal",
+      "balspel",
+      "balletje"
+    ],
+    "Fishing": [
+      "vissen",
+      "laten we vissen",
+      "visspel",
+      "vang een vis"
+    ],
+    "WhackAMole": [
+      "mep de mol",
+      "molletje slaan",
+      "mollen meppen",
+      "molspel"
+    ],
+    "ShellGame": [
+      "balletje balletje",
+      "bekerspel",
+      "schelpenspel"
+    ],
+    "LaserChase": [
+      "laser spel",
+      "vang de laser",
+      "jaag op de laser",
+      "laserlampje"
+    ],
+    "HandSlap": [
+      "handjeklap",
+      "handenspel",
+      "tik op mijn hand"
+    ],
+    "TossACoin": [
+      "kop of munt",
+      "gooi een muntje op",
+      "muntje opgooien"
+    ],
+    "PlayAndGuess": [
+      "hints",
+      "laten we hints spelen",
+      "raadspelletje",
+      "pantomime"
+    ],
+    "Cat": [
+      "doe als een kat",
+      "wees een kat",
+      "speel poesje",
+      "miauw",
+      "miauw miauw",
+      "kat",
+      "poesje"
+    ],
+    "Dog": [
+      "doe als een hond",
+      "wees een hond",
+      "speel hondje",
+      "blaf",
+      "woef woef",
+      "hond",
+      "hondje"
+    ],
+    "Chicken": [
+      "doe als een kip",
+      "wees een kip",
+      "tok tok",
+      "kip",
+      "kippetje"
+    ],
+    "Cow": [
+      "doe als een koe",
+      "wees een koe",
+      "boe",
+      "loei als een koe",
+      "koe"
+    ],
+    "Duck": [
+      "doe als een eend",
+      "wees een eend",
+      "kwak kwak",
+      "eend",
+      "eendje"
+    ],
+    "Frog": [
+      "doe als een kikker",
+      "wees een kikker",
+      "kwaak kwaak",
+      "kikker"
+    ],
+    "Pig": [
+      "doe als een varken",
+      "wees een varken",
+      "knor knor",
+      "varken",
+      "varkentje"
+    ],
+    "Wolf": [
+      "doe als een wolf",
+      "wees een wolf",
+      "huil als een wolf",
+      "ahoe",
+      "wolf"
+    ],
+    "Tiger": [
+      "doe als een tijger",
+      "wees een tijger",
+      "brul als een tijger",
+      "tijger"
+    ],
+    "Panda": [
+      "doe als een panda",
+      "wees een panda",
+      "pandabeer",
+      "panda"
+    ],
+    "Rabbit": [
+      "doe als een konijn",
+      "wees een konijntje",
+      "konijn",
+      "konijntje"
+    ],
+    "Dinosaur": [
+      "doe als een dinosaurus",
+      "wees een dino",
+      "dinosaurus",
+      "dino"
+    ],
+    "Sloth": [
+      "doe als een luiaard",
+      "wees een luiaard",
+      "luiaard"
+    ],
+    "Bee": [
+      "er komt een bij",
+      "bij",
+      "pas op een bij",
+      "zoemende bij"
+    ],
+    "TheMonkeyKing": [
+      "doe als een aap",
+      "wees een aapje",
+      "aap",
+      "apenkoning"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "doe kung fu",
+      "bruce lee",
+      "karate",
+      "vechtsport"
+    ],
+    "Pirate": [
+      "doe als een piraat",
+      "wees een piraat",
+      "piraat",
+      "ahoy"
+    ],
+    "Cowboy": [
+      "doe als een cowboy",
+      "wees een cowboy",
+      "cowboy",
+      "yeehaw"
+    ],
+    "SpecialAgent": [
+      "geheim agent",
+      "spion",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "vuurwerk",
+      "vuur",
+      "vlam",
+      "steek vuurwerk af"
+    ],
+    "Lightning": [
+      "bliksem",
+      "onweer",
+      "donder",
+      "elektriciteit"
+    ],
+    "Snow": [
+      "het sneeuwt",
+      "sneeuw",
+      "sneeuwstorm"
+    ],
+    "Wind": [
+      "het waait",
+      "wind",
+      "tornado",
+      "storm"
+    ],
+    "Water": [
+      "zwemmen",
+      "golven",
+      "in het water",
+      "water"
+    ],
+    "Earthquake": [
+      "aardbeving",
+      "de grond trilt",
+      "het schudt"
+    ],
+    "Lumos": [
+      "lumos",
+      "doe het licht aan",
+      "toverlicht"
+    ],
+    "Protego": [
+      "protego",
+      "schild",
+      "magisch schild"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "val flauw",
+      "flauwvallen"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:ga|rijd|loop)\\s+naar\\s+(?:de\\s+)?(?:oplader|lader|laadstation)|\\b(?:ga\\s+)?opladen\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:hoeveel|hoe\\s+vol|laat\\s+je|toon)\\s+.*batterij\\w*|\\bbatterijniveau\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:vertel|lees)(?:\\s+me|\\s+mij)?\\s+een\\s+verhaal\\w*\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:wat\\s+voor|hoe\\s+is\\s+het)\\s+weer\\b|\\bweerbericht\\b|\\bhoe\\s+(?:warm|koud)\\s+is\\s+het\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:hoe\\s+laat\\s+is\\s+het|welke\\s+(?:dag|datum)\\s+is\\s+het)\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:speel|doe\\s+alsof\\s+je)\\s+dood(?:\\s+bent)?\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:geef(?:\\s+me)?\\s+(?:een\\s+)?boks|boksje)\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:geef(?:\\s+me)?\\s+(?:een\\s+)?high\\s+five|geef\\s+me\\s+de\\s+vijf)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:kom\\s+(?:eens\\s+)?(?:hier|dichterbij|naar\\s+mij)|(?:loop|ga|rijd)\\s+(?:vooruit|naar\\s+voren))\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:(?:ga|loop|rijd)\\s+achteruit|stap(?:je)?\\s+terug)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:draai\\s+(?:je\\s+)?om|draai\\s+rond|maak\\s+een\\s+(?:rondje|pirouette))\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:(?:ga|draai|kijk)\\s+naar\\s+links|linksaf)\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:(?:ga|draai|kijk)\\s+naar\\s+rechts|rechtsaf)\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:volg\\s+(?:mij|me)|kom\\s+achter\\s+me\\s+aan|loop\\s+met\\s+me\\s+mee)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:blijf\\s+(?:staan|hier)|sta\\s+stil|niet\\s+bewegen)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:ga\\s+(?:lekker\\s+)?slapen|slaapstand|welterusten)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:zet\\s+jezelf\\s+uit|schakel\\s+(?:jezelf\\s+)?uit|sluit\\s+af)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:geef\\s+een\\s+show|doe\\s+een\\s+truc\\w*|laat\\s+zien\\s+wat\\s+je\\s+kunt)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:zing(?:\\s+(?:eens|voor\\s+mij))?(?:\\s+(?:een\\s+lied\\w*|iets))?)\\b",
+      "Sing"
+    ],
+    [
+      "\\b(?:doe\\s+(?:een\\s+)?dansje|laten\\s+we\\s+dansen|dans\\s+voor\\s+mij)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:doe\\s+)?beatbox\\b|\\bmaak\\s+een\\s+beat\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:geluid|volume)\\s+(?:zachter|omlaag|lager)\\b|\\bzet\\s+(?:het\\s+)?(?:geluid|volume)\\s+zachter\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\b(?:helderheid|scherm)\\s+(?:lager|omlaag|donkerder)\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:wie\\s+ben\\s+ik|herken\\s+je\\s+(?:mij|me)|weet\\s+je\\s+wie\\s+ik\\s+ben)\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?(?:kat|poes\\w*)\\b",
+      "Cat"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?hond\\w*\\b|\\bblaf\\b",
+      "Dog"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?kip\\w*\\b",
+      "Chicken"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?koe\\b",
+      "Cow"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?eend\\w*\\b",
+      "Duck"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?kikker\\b",
+      "Frog"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?varken\\w*\\b",
+      "Pig"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel|huil\\s+als)\\s+(?:een\\s+)?wolf\\b",
+      "Wolf"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel|brul\\s+als)\\s+(?:een\\s+)?tijger\\b",
+      "Tiger"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?panda\\w*\\b",
+      "Panda"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?konijn\\w*\\b",
+      "Rabbit"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?dino\\w*\\b",
+      "Dinosaur"
+    ],
+    [
+      "\\b(?:doe\\s+(?:als|na)|wees|speel)\\s+(?:een\\s+)?luiaard\\b",
+      "Sloth"
+    ],
+    [
+      "\\b(?:stierengevecht|speel\\s+stier)\\b",
+      "Bullfight"
+    ],
+    [
+      "\\b(?:speel\\s+met\\s+de\\s+bal|zoek\\s+de\\s+bal|waar\\s+is\\s+de\\s+bal)\\b",
+      "Gameball"
+    ],
+    [
+      "\\b(?:laten\\s+we\\s+vissen|visspel|vang\\s+een\\s+vis)\\b",
+      "Fishing"
+    ],
+    [
+      "\\b(?:mep\\s+de\\s+mol|mollen\\s+meppen)\\b",
+      "WhackAMole"
+    ],
+    [
+      "\\b(?:balletje\\s+balletje|schelpenspel|bekerspel)\\b",
+      "ShellGame"
+    ],
+    [
+      "\\b(?:kop\\s+of\\s+munt|gooi\\s+een\\s+munt\\w*\\s+op)\\b",
+      "TossACoin"
+    ],
+    [
+      "\\b(?:vang\\s+de\\s+laser|jaag\\s+op\\s+de\\s+laser|laserspel)\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:laten\\s+we\\s+spelen|speel\\s+een\\s+spel\\w*|welke\\s+spel\\w*\\s+ken\\s+je)\\b",
+      "Games"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "De stenen brug",
+      "phrases": [
+        "zing de stenen brug",
+        "de stenen brug"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*|speel\\w*)\\b.*\\b(?:stenen brug|podul de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "zing alunelu",
+        "alunelu"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*|dans\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Schitter, schitter, kleine ster",
+      "phrases": [
+        "schitter schitter kleine ster",
+        "zing schitter schitter kleine ster",
+        "zing twinkle twinkle"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:kleine ster|schitter|twinkle|kortjakje)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Vader Jacob",
+      "phrases": [
+        "vader jacob",
+        "zing vader jacob",
+        "broeder jacob",
+        "zing frere jacques"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:vader jacob|broeder jacob|frere jacques)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Oude MacDonald",
+      "phrases": [
+        "oude macdonald",
+        "zing oude macdonald",
+        "boerderijliedje"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:mac ?donald|mcdonald|boerderij\\w*)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "zing la cucaracha"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "can can",
+        "zing can can",
+        "dans de can can"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*|dans\\w*)\\b.*\\b(?:[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "Het blokjesliedje",
+      "phrases": [
+        "zing tetris",
+        "zing het tetris liedje",
+        "het blokjesliedje"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:tetris\\w*|blokjes\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "De Bergkoning",
+      "phrases": [
+        "de bergkoning",
+        "zing de bergkoning",
+        "in de hal van de bergkoning"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:bergkoning|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "De galop",
+      "phrases": [
+        "zing de galop",
+        "zing wilhelm tell"
+      ],
+      "pattern": "\\b(?:zing\\w*|neurie\\w*)\\b.*\\b(?:galop\\w*|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "De hik",
+      "phrases": [
+        "heb de hik",
+        "doe alsof je de hik hebt",
+        "hikken",
+        "de hik"
+      ],
+      "pattern": "\\b(?:heb(?:t)? de hik|doe alsof je de hik|hikken|hik)\\b"
+    },
+    "GiggleFit": {
+      "label": "Slappe lach",
+      "phrases": [
+        "lach",
+        "lachen",
+        "kietel kietel",
+        "ik kietel je",
+        "slappe lach",
+        "giechelen"
+      ],
+      "pattern": "\\b(?:slappe lach|kietel\\w*|giechel\\w*|lach(?:en)?(?:\\s+hard)?)\\b"
+    },
+    "Burp": {
+      "label": "Boertje",
+      "phrases": [
+        "laat een boer",
+        "doe een boertje",
+        "boeren",
+        "boertje"
+      ],
+      "pattern": "\\b(?:(?:laat|doe)\\s+een\\s+boer\\w*|boeren|boertje)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Gekke bekken",
+      "phrases": [
+        "trek gekke bekken",
+        "maak gekke gezichten",
+        "gekke bekken",
+        "gekke gezichten"
+      ],
+      "pattern": "\\b(?:(?:trek|maak)\\s+(?:eens\\s+)?(?:gekke|rare|grappige)\\s+(?:bekken|gezichten|snuiten)|gekke\\s+bekken)\\b"
+    },
+    "BubbleGum": {
+      "label": "Kauwgomballon",
+      "phrases": [
+        "blaas een kauwgombel",
+        "kauwgomballon",
+        "kauwgom kauwen"
+      ],
+      "pattern": "\\b(?:kauwgom\\w*|blaas\\s+een\\s+bel|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Raceauto",
+      "phrases": [
+        "raceauto",
+        "doe als een raceauto",
+        "wees een raceauto",
+        "broem broem",
+        "formule 1"
+      ],
+      "pattern": "\\b(?:race ?auto|broem\\s+broem|vroom\\s+vroom|formule\\s+1)\\b"
+    },
+    "Train": {
+      "label": "Treintje",
+      "phrases": [
+        "treintje",
+        "doe als een trein",
+        "wees een trein",
+        "tsjoek tsjoek",
+        "kedeng kedeng"
+      ],
+      "pattern": "\\b(?:(?:doe\\s+als|wees)\\s+een\\s+trein\\w*|tsjoek\\s+tsjoek|kedeng\\s+kedeng|treintje)\\b"
+    },
+    "Rocket": {
+      "label": "Raket",
+      "phrases": [
+        "raket",
+        "lanceer de raket",
+        "wees een raket",
+        "3 2 1 start",
+        "drie twee een start",
+        "aftellen"
+      ],
+      "pattern": "\\b(?:(?:lanceer|start|wees|doe\\s+als)\\s+(?:de\\s+|een\\s+)?raket\\w*|3\\s+2\\s+1\\s+(?:start|lancering)|drie\\s+twee\\s+een\\s+start|aftellen)\\b"
+    },
+    "Boo": {
+      "label": "Boe!",
+      "phrases": [
+        "boe",
+        "kiekeboe",
+        "laat me schrikken",
+        "doe als een spook"
+      ],
+      "pattern": "\\b(?:laat\\s+me\\s+schrikken|kiekeboe|doe\\s+als\\s+een\\s+spook|boe\\s+boe)\\b"
+    },
+    "Snore": {
+      "label": "Snurken",
+      "phrases": [
+        "snurk",
+        "snurken",
+        "doe alsof je snurkt",
+        "snurk hard"
+      ],
+      "pattern": "\\b(?:snurk\\w*)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operadiva",
+      "phrases": [
+        "zing opera",
+        "operadiva",
+        "zing als een operazangeres"
+      ],
+      "pattern": "\\b(?:zing\\w*\\s+(?:als\\s+een\\s+)?(?:opera\\w*|sopraan|diva)|operadiva)\\b"
+    },
+    "Glitch": {
+      "label": "Storing!",
+      "phrases": [
+        "storing",
+        "kortsluiting",
+        "doe alsof je kapot bent",
+        "glitch"
+      ],
+      "pattern": "\\b(?:doe\\s+alsof\\s+je\\s+kapot\\s+bent|kortsluiting|storing|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Brandweerwagen",
+      "phrases": [
+        "brandweerwagen",
+        "brandweerauto",
+        "doe als de brandweer",
+        "tatu tatu"
+      ],
+      "pattern": "\\b(?:brandweer\\w*|tatu\\s+tatu|ta\\s+tu\\s+ta\\s+tu)\\b"
+    },
+    "Dizzy": {
+      "label": "Duizelig",
+      "phrases": [
+        "word duizelig",
+        "doe alsof je duizelig bent",
+        "draai tot je duizelig bent"
+      ],
+      "pattern": "\\b(?:(?:word|ben|doe\\s+alsof\\s+je)\\s+duizelig|duizelig)\\b"
+    },
+    "Dice": {
+      "label": "Dobbelen",
+      "phrases": [
+        "gooi de dobbelsteen",
+        "dobbelen",
+        "gooi een dobbelsteen",
+        "dobbelsteen"
+      ],
+      "pattern": "\\b(?:(?:gooi|rol)\\s+(?:de\\s+|een\\s+)?dobbelste\\w*|dobbelen)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Steen, papier, schaar",
+      "phrases": [
+        "steen papier schaar",
+        "speel steen papier schaar",
+        "blad steen schaar"
+      ],
+      "pattern": "\\b(?:steen\\s+papier\\s+schaar|blad\\s+steen\\s+schaar)\\b"
+    },
+    "MagicBall": {
+      "label": "Magische bol",
+      "phrases": [
+        "magische bol",
+        "glazen bol",
+        "kristallen bol",
+        "magische 8 bal"
+      ],
+      "pattern": "\\b(?:(?:magische|glazen|kristallen)\\s+bol|magische\\s+8\\s+bal)\\b"
+    },
+    "FreezeDance": {
+      "label": "Standbeeldendans",
+      "phrases": [
+        "standbeeldendans",
+        "stopdans",
+        "speel stopdans",
+        "bevroren dans"
+      ],
+      "pattern": "\\b(?:standbeelden\\s*dans|stopdans|bevroren\\s+dans)\\b"
+    },
+    "StaringContest": {
+      "label": "Wie knippert het eerst",
+      "phrases": [
+        "wie knippert het eerst",
+        "staarwedstrijd",
+        "niet knipperen"
+      ],
+      "pattern": "\\b(?:wie\\s+knippert\\s+het\\s+eerst|staarwedstrijd|wedstrijdje\\s+staren)\\b"
+    },
+    "Surprise": {
+      "label": "Grappige verrassing",
+      "phrases": [
+        "verras mij",
+        "verras me",
+        "doe iets grappigs",
+        "doe iets geks",
+        "maak me aan het lachen"
+      ],
+      "pattern": "\\b(?:verras\\s+(?:mij|me)|doe\\s+iets\\s+(?:grappigs|geks|leuks|raars)|maak\\s+me\\s+aan\\s+het\\s+lachen)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "De turbokikker",
+      "phrases": [
+        "zing crazy frog",
+        "turbokikker",
+        "zing de turbokikker"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:crazy frog|turbo ?kikker|gekke kikker)\\b"
+    },
+    "SongHorseDance": {
+      "label": "De paardendans",
+      "phrases": [
+        "zing gangnam style",
+        "dans gangnam style",
+        "paardendans"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:gangnam\\w*|paardendans)\\b"
+    },
+    "SongSharks": {
+      "label": "De haaienfamilie",
+      "phrases": [
+        "zing baby shark",
+        "haaienfamilie",
+        "zing het haaienliedje"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:baby shark|haai\\w*)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananas, appel, boem!",
+      "phrases": [
+        "zing het ananasliedje",
+        "ananas appel boem",
+        "pen pineapple apple pen"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:ananas\\w*|fruitlied\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Het bruiloftsfeestlied",
+      "phrases": [
+        "zing een feestliedje",
+        "bruiloftsfeestlied",
+        "zing een manea"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:manea|bruiloft\\w*|feestlied\\w*)\\b"
+    },
+    "SongHello": {
+      "label": "Hallo, hallo!",
+      "phrases": [
+        "zing numa numa",
+        "zing dragostea din tei",
+        "zing hallo hallo"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:numa numa|dragostea din tei|hallo hallo)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "zing rock",
+        "zing heavy metal",
+        "zing metal"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*|speel\\w*)\\b.*\\b(?:rock\\w*|(?:heavy )?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "De technorobot",
+      "phrases": [
+        "zing techno",
+        "zing als een robot",
+        "technorobot"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:techno|als een robot|technorobot)\\b"
+    },
+    "SongYodel": {
+      "label": "Jodelen in de bergen",
+      "phrases": [
+        "jodel",
+        "jodelen",
+        "zing een jodelliedje"
+      ],
+      "pattern": "\\b(?:jodel\\w*)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "De discokip",
+      "phrases": [
+        "discokip",
+        "zing als een kip",
+        "kippendans"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:disco ?kip|als een kip|kippendans)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "De Blauwe Donau met scheetjes",
+      "phrases": [
+        "zing de blauwe donau",
+        "zing een wals",
+        "zing met scheetjes"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:blauwe donau|wals\\w*|scheet\\w*)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: wie klopt daar?",
+      "phrases": [
+        "zing beethoven",
+        "zing klassieke muziek",
+        "zing de vijfde symfonie"
+      ],
+      "pattern": "\\b(?:zing\\w*|speel\\w*)\\b.*\\b(?:beethoven|symfoni\\w*|klassieke muziek)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "De stomme film",
+      "phrases": [
+        "zing de stomme film",
+        "zing ragtime",
+        "zing als charlie chaplin"
+      ],
+      "pattern": "\\b(?:zing\\w*|speel\\w*)\\b.*\\b(?:stomme film|ragtime|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "De vlucht van de hommel",
+      "phrases": [
+        "vlucht van de hommel",
+        "zing de hommel"
+      ],
+      "pattern": "\\b(?:zing\\w*|speel\\w*)\\b.*\\b(?:hommel\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Duveltje uit een doosje",
+      "phrases": [
+        "duveltje uit een doosje",
+        "zing het muziekdoosje",
+        "pop goes the weasel"
+      ],
+      "pattern": "\\b(?:zing\\w*|speel\\w*)\\b.*\\b(?:duveltje uit een doosje|muziekdoos\\w*|weasel)\\b"
+    },
+    "SongPirates": {
+      "label": "Het piratenlied",
+      "phrases": [
+        "piratenlied",
+        "zing een piratenlied",
+        "zing als een piraat"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:piraat\\w*|piraten\\w*|zeeman\\w*)\\b"
+    },
+    "SongVampire": {
+      "label": "De vampier aan het orgel",
+      "phrases": [
+        "vampierlied",
+        "zing als een vampier",
+        "vampier aan het orgel"
+      ],
+      "pattern": "\\b(?:zing\\w*|speel\\w*)\\b.*\\b(?:vampier\\w*|dracula|orgel)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Het Zwanenmeer",
+      "phrases": [
+        "zwanenmeer",
+        "zing het zwanenmeer",
+        "dans ballet"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:zwanenmeer|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Gelukkig Nieuwjaar!",
+      "phrases": [
+        "zing een nieuwjaarsliedje",
+        "zing voor nieuwjaar",
+        "auld lang syne"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:nieuwjaar\\w*|oud en nieuw|auld lang syne)\\b"
+    },
+    "SongElephants": {
+      "label": "Een olifant die schommelde",
+      "phrases": [
+        "zing het olifantenliedje",
+        "een olifant die schommelde"
+      ],
+      "pattern": "\\b(?:zing\\w*|dans\\w*)\\b.*\\b(?:olifant\\w*)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(volume|geluid)\\b",
+    "vol_up": "\\b(harder|luider|omhoog|hoger)\\b",
+    "vol_down": "\\b(zachter|omlaag|lager|minder hard)\\b",
+    "vol_max": "\\b(maximaal|maximum|voluit|max)\\b",
+    "vol_min": "\\b(minimaal|minimum|min)\\b",
+    "vol_mute": "\\b(dempen|stil|geluid uit|mute|nul)\\b",
+    "num_set": "\\b(?:op|naar)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(helderheid|scherm|display)\\b",
+    "bright_up": "\\b(helderder|feller|omhoog|hoger)\\b",
+    "bright_down": "\\b(donkerder|minder fel|omlaag|lager)\\b",
+    "dance": "^(?:loona\\s+|hey loona\\s+|hoi loona\\s+|alsjeblieft\\s+|kun je\\s+)?(dans|dansen|doe een dansje|laten we dansen)(?:\\s+loona|\\s+alsjeblieft|\\s+voor mij)?$",
+    "battery": "\\b(hoeveel batterij|hoe vol is je batterij|batterijniveau|laat je batterij zien|hoeveel procent)\\b|^batterij$",
+    "weather": "\\b(wat voor weer|hoe is het weer|het weer vandaag|weerbericht|gaat het regenen)\\b|^weer$",
+    "time": "\\b(hoe laat is het|welke dag is het|wat is de datum|wat is de tijd)\\b",
+    "charge": "\\b(ga opladen|ga naar de oplader|ga naar het laadstation|laad jezelf op)\\b",
+    "sleep": "\\b(ga slapen|slaapstand|welterusten|slaap lekker)\\b|^slapen$",
+    "vision": "\\b(wat zie je|kijk hier|maak een foto|neem een foto|beschrijf wat je ziet)\\b",
+    "photo_word": "\\b(foto|fotootje)\\b",
+    "see_word": "\\b(zie|kijk|beschrijf)\\b",
+    "live_start": "\\b(start live modus|live gesprek|live spraak|praat live)\\b",
+    "live_stop": "\\b(stop live modus|sluit live|einde live)\\b"
+  },
+  "wmo": {
+    "Clear": "helder",
+    "Mainly clear": "overwegend helder",
+    "Partly cloudy": "gedeeltelijk bewolkt",
+    "Overcast": "bewolkt",
+    "Fog": "mistig",
+    "Depositing rime fog": "aanvriezende mist",
+    "Light drizzle": "lichte motregen",
+    "Moderate drizzle": "matige motregen",
+    "Dense drizzle": "dichte motregen",
+    "Light rain": "lichte regen",
+    "Moderate rain": "matige regen",
+    "Heavy rain": "zware regen",
+    "Light snow": "lichte sneeuwval",
+    "Moderate snow": "matige sneeuwval",
+    "Heavy snow": "zware sneeuwval",
+    "Light rain showers": "lichte regenbuien",
+    "Moderate rain showers": "regenbuien",
+    "Heavy rain showers": "zware regenbuien",
+    "Light freezing drizzle": "lichte ijzel",
+    "Dense freezing drizzle": "zware ijzel",
+    "Light freezing rain": "lichte aanvriezende regen",
+    "Heavy freezing rain": "zware aanvriezende regen",
+    "Snow grains": "motsneeuw",
+    "Light snow showers": "lichte sneeuwbuien",
+    "Heavy snow showers": "zware sneeuwbuien",
+    "Thunderstorm with light hail": "onweer met lichte hagel",
+    "Thunderstorm with heavy hail": "onweer met zware hagel",
+    "Thunderstorm": "onweer"
+  },
+  "weekdays": [
+    "maandag",
+    "dinsdag",
+    "woensdag",
+    "donderdag",
+    "vrijdag",
+    "zaterdag",
+    "zondag"
+  ],
+  "months": [
+    "",
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Het geluid staat uit.",
+    "volume_set": "Het volume staat op {val} procent.",
+    "brightness_set": "De schermhelderheid staat op {val} procent.",
+    "battery_charging": "Ik ben aan het opladen, mijn batterij is {pct} procent.",
+    "battery_level": "Mijn batterij is op {pct} procent.",
+    "weather_offline": "Ik sta in de 100% offline vakantiemodus, dus ik kan het weer niet online opzoeken.",
+    "weather_no_location": "Ik weet nog niet in welke stad we wonen, dus ik kan het weer niet controleren.",
+    "weather_error": "Ik kon het weer nu even niet opvragen.",
+    "weather_area": "onze buurt",
+    "weather_now": "Het is nu {temp} graden in {loc}, {cond}.",
+    "weather_full": "Het is nu {temp} graden in {loc}, {cond}, vandaag maximaal {hi} en minimaal {lo} graden.",
+    "offline_reply": "Ik sta nu in de 100% offline modus, dus ik gebruik geen internet. Ik kan nog steeds trucjes, choreografieën, foto's, kamernavigatie en opgeslagen muziek doen!",
+    "no_answer": "Ik kon geen goed antwoord vinden, wil je het nog eens vragen?",
+    "dist_meters": "ongeveer {m} meter verderop",
+    "dist_cm": "ongeveer {cm} centimeter verderop",
+    "people_plural": "{n} personen",
+    "list_and": "en",
+    "family_greet": "Hoi, {name}!",
+    "family_greet_generic": "Hallo!",
+    "charging_state": "aan het opladen",
+    "battery_state": "op batterij",
+    "unknown_room": "een onbekend gebied",
+    "time_full": "Het is {hhmm}, {weekday} {day} {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "woonkamer": [
+        "woonkamer",
+        "huiskamer",
+        "zitkamer",
+        "living"
+      ],
+      "keuken": [
+        "keuken",
+        "eetkeuken"
+      ],
+      "slaapkamer": [
+        "slaapkamer",
+        "kinderkamer"
+      ],
+      "gang": [
+        "gang",
+        "hal",
+        "overloop",
+        "entree"
+      ],
+      "kantoor": [
+        "kantoor",
+        "werkkamer",
+        "studeerkamer",
+        "bureau"
+      ],
+      "badkamer": [
+        "badkamer",
+        "douche",
+        "toilet",
+        "wc"
+      ],
+      "balkon": [
+        "balkon",
+        "terras"
+      ]
+    },
+    "dock_words": [
+      "oplader",
+      "lader",
+      "laadstation",
+      "dock",
+      "basis"
+    ],
+    "place_words": [
+      "kamer",
+      "garage",
+      "terras",
+      "zolder",
+      "kelder",
+      "kast",
+      "berging",
+      "wasruimte",
+      "bijkeuken",
+      "kinderkamer",
+      "werkplaats",
+      "sportkamer",
+      "bibliotheek"
+    ],
+    "filler_words": [
+      "in",
+      "naar",
+      "de",
+      "het",
+      "een",
+      "alsjeblieft",
+      "nu",
+      "en",
+      "dan",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "bank\\w*|sofa\\w*",
+        "to": "de bank",
+        "the": "de bank"
+      },
+      "bed": {
+        "pattern": "het bed|bedden",
+        "to": "het bed",
+        "the": "het bed"
+      },
+      "refrigerator": {
+        "pattern": "koelkast\\w*|ijskast\\w*",
+        "to": "de koelkast",
+        "the": "de koelkast"
+      },
+      "tv": {
+        "pattern": "tv|televisie\\w*",
+        "to": "de tv",
+        "the": "de tv"
+      },
+      "toilet": {
+        "pattern": "toilet\\w*|wc",
+        "to": "het toilet",
+        "the": "het toilet"
+      },
+      "dining table": {
+        "pattern": "eettafel\\w*|tafel\\w*",
+        "to": "de tafel",
+        "the": "de tafel"
+      },
+      "oven": {
+        "pattern": "oven\\w*|fornuis\\w*",
+        "to": "de oven",
+        "the": "de oven"
+      },
+      "sink": {
+        "pattern": "gootsteen\\w*|wastafel\\w*",
+        "to": "de gootsteen",
+        "the": "de gootsteen"
+      },
+      "potted plant": {
+        "pattern": "plant\\w*|kamerplant\\w*|bloempot\\w*",
+        "to": "de plant",
+        "the": "de plant"
+      }
+    },
+    "replies": {
+      "empty": "Zeg iets over het huis of de kamers.",
+      "stop": "Ik ben gestopt.",
+      "map_no_rooms": "Ik heb {area:.1f} m² verkend, maar de kaart nog niet in kamers verdeeld.",
+      "map_rooms": "Ik ken {n} kamers ({area:.1f} m² in totaal): {names}.",
+      "learning_failed": "Ik kan niet beginnen met verkennen: {why}.",
+      "learning_additive": "Ik breid de kaart uit: ik bewaar de kamers die ik ken en verken wat nog ontbreekt.",
+      "learning_start": "Ik begin het huis te verkennen en teken de kaart.",
+      "relocalize_failed": "Ik kan mijn plek op de kaart niet zoeken: {why}.",
+      "relocalize": "Ik draai rond om mijn plek op de kaart te vinden.",
+      "patrol_no_rooms": "Er staan nog geen kamers op de kaart om te patrouilleren. Laat me eerst verkennen.",
+      "patrol_failed": "Ik kan de patrouille niet starten: {why}.",
+      "patrol_start": "Ik start de patrouille: {names}.",
+      "patrol_skipped": " Ik kan niet komen in: {skipped}.",
+      "going_failed": "Ik kan niet naar **{name}**: {why}.",
+      "going_relocalizing": "Ik kijk eerst even rond waar ik ben, dan rijd ik naar **{name}**.",
+      "going": "Onderweg naar **{name}**.",
+      "tag_failed": "Ik heb hier nog niet genoeg verkend om deze kamer een naam te geven. Laat me eerst verkennen.",
+      "tag_ok": "Begrepen: dit is «{name}» ({area:.1f} m²).",
+      "where_no_map": "Ik heb nog geen kaart, dus ik weet niet waar ik ben.",
+      "where_unsure_room": "Ik weet het niet zeker. De laatste keer was ik in **{room}**{near}.",
+      "where_unsure": "Ik weet niet zeker waar ik op de kaart ben.",
+      "where_room": "Ik ben in **{room}**{near} ({pct}% zeker).",
+      "where_unnamed": "Ik ben in een gebied zonder naam{near} ({pct}% zeker).",
+      "near": ", ongeveer {d:.1f} m van {name}",
+      "furniture_unknown": "Ik weet nog niet waar {the} is. {how}",
+      "furniture_no_map": "Ik heb nog geen kaart van het huis.",
+      "furniture_explore_more": "Laat me nog wat verder verkennen.",
+      "furniture_enable_objects": "Zet «Meubels herkennen» aan op de kaartpagina en laat me dan verkennen.",
+      "where_furniture": "{the_cap} is {where}.",
+      "in_room": "in **{room}**",
+      "on_map": "op de kaart",
+      "about_dist": ", ongeveer {d} m bij mij vandaan",
+      "unknown": "Dat begreep ik niet. Probeer: «Waar ben je?», «Ga naar de keuken», «Patrouilleer het huis», «Dit is het kantoor», «Blijf verkennen» of «Stop».",
+      "room_default": "Kamer {n}",
+      "dock_name": "het laadstation",
+      "why": {
+        "control_refused": "ik kan mijn wielen nu niet gebruiken",
+        "no_map": "ik heb nog geen kaart",
+        "empty_map": "ik heb nog geen kaart",
+        "no_path": "ik kan geen vrije weg daarheen vinden",
+        "no_valid_rooms": "ik ken die kamers niet",
+        "no_reachable_patrol_room": "ik kan vanaf hier geen van die kamers bereiken",
+        "no_dock_landmark": "ik weet niet waar het laadstation is",
+        "default": "er ging iets mis"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:stop|zet\\s+uit|pauzeer|sluit)\\s+(?:de\\s+|het\\s+)?(?:muziek|lied\\w*|nummer|radio|you\\s*tube)\\b",
+      "\\b(?:muziek|radio)\\s+(?:uit|stop|pauze)\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:speel|zet\\s+op|zoek|draai)(?:\\s+voor\\s+mij)?\\s+(?:het\\s+liedje|een\\s+liedje|het\\s+nummer|muziek)(?:\\s+van|\\s+met)?\\s+(.+)$",
+      "^(?:zoek\\s+op\\s+youtube|speel\\s+op\\s+youtube)\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:zet|speel|start|luister\\s+naar)\\s+(?:de\\s+)?radio(?:\\s+(.+))?$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:volgende\\s+(?:lied\\w*|nummer|track)|ander\\s+(?:lied\\w*|nummer))\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:vorige\\s+(?:lied\\w*|nummer|track))\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:speel|zet\\s+op)\\s+(?:opgeslagen|lokale|laatste)\\s+(?:muziek|lied\\w*|nummer)\\b"
+    ],
+    "generic_words": [
+      "iets",
+      "muziek",
+      "liedje",
+      "een liedje",
+      "nummer",
+      "een nummer",
+      "iets leuks"
+    ],
+    "stop_while_playing": [
+      "stop",
+      "stoppen",
+      "pauze",
+      "stil",
+      "uit",
+      "genoeg",
+      "klaar"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "nl_nporadio2",
+      "name": "NPO Radio 2",
+      "url": "https://icecast.omroep.nl/radio2-bb-mp3",
+      "aliases": [
+        "radio 2",
+        "npo radio 2",
+        "npo 2",
+        "radio twee"
+      ],
+      "tags": "pop,classics,netherlands",
+      "country": "NL",
+      "icon": "🇳🇱",
+      "preset": true
+    },
+    {
+      "id": "nl_3fm",
+      "name": "NPO 3FM",
+      "url": "https://icecast.omroep.nl/3fm-bb-mp3",
+      "aliases": [
+        "3fm",
+        "npo 3fm",
+        "drie fm"
+      ],
+      "tags": "pop,alternative,netherlands",
+      "country": "NL",
+      "icon": "🎸",
+      "preset": true
+    },
+    {
+      "id": "nl_nporadio1",
+      "name": "NPO Radio 1",
+      "url": "https://icecast.omroep.nl/radio1-bb-mp3",
+      "aliases": [
+        "radio 1",
+        "npo radio 1",
+        "npo 1",
+        "nieuws"
+      ],
+      "tags": "news,talk,netherlands",
+      "country": "NL",
+      "icon": "📰",
+      "preset": true
+    },
+    {
+      "id": "nl_qmusic",
+      "name": "Qmusic",
+      "url": "https://icecast-qmusicnl-cdp.triple-it.nl/Qmusic_nl_live_96.mp3",
+      "aliases": [
+        "qmusic",
+        "q music",
+        "q-music"
+      ],
+      "tags": "pop,hits,netherlands",
+      "country": "NL",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "nl_538",
+      "name": "Radio 538",
+      "url": "https://25293.live.streamtheworld.com/RADIO538.mp3",
+      "aliases": [
+        "538",
+        "radio 538",
+        "vijf drie acht"
+      ],
+      "tags": "pop,dance,hits,netherlands",
+      "country": "NL",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "nl_skyradio",
+      "name": "Sky Radio",
+      "url": "https://25323.live.streamtheworld.com/SKYRADIO.mp3",
+      "aliases": [
+        "sky",
+        "sky radio",
+        "skyradio"
+      ],
+      "tags": "nonstop,soft,pop,netherlands",
+      "country": "NL",
+      "icon": "☁️",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Hey Loona",
+    "Hoi Loona",
+    "Hallo Loona",
+    "stop",
+    "klaar",
+    "doei",
+    "tot ziens",
+    "stil",
+    "kom hier",
+    "achteruit",
+    "draai om",
+    "naar links",
+    "naar rechts",
+    "volg mij",
+    "blijf staan",
+    "spring",
+    "dans",
+    "zing",
+    "beatbox",
+    "verhaal",
+    "vertel een verhaal",
+    "weerbericht",
+    "hoe laat is het",
+    "batterij",
+    "opladen",
+    "slapen",
+    "welterusten",
+    "wat zie je",
+    "maak een foto",
+    "wie ben ik",
+    "kat",
+    "hond",
+    "kip",
+    "koe",
+    "eend",
+    "kikker",
+    "varken",
+    "wolf",
+    "tijger",
+    "panda",
+    "konijn",
+    "dinosaurus",
+    "bal",
+    "vissen",
+    "volume",
+    "helderheid",
+    "woonkamer",
+    "keuken",
+    "slaapkamer",
+    "badkamer",
+    "kantoor",
+    "YouTube",
+    "radio",
+    "NPO Radio 2",
+    "Qmusic",
+    "Radio 538",
+    "Sky Radio",
+    "NPO 3FM"
+  ],
+  "tinyasr_context": "Loona, Hey Loona, Hoi Loona, Hallo Loona, NPO Radio 2, Qmusic, Radio 538, Sky Radio, YouTube, Spotify, volume, helderheid, dansen, zingen, beatbox, verhaal, grap, batterij, opladen, foto, weerbericht",
+  "personality": {
+    "0": "Je hebt een kalm karakter: je praat zacht en kort, meestal één enkele zin.",
+    "1": "Je hebt een spraakzaam karakter: vol energie, je maakt grapjes en voegt graag een vraag of grappige opmerking toe.",
+    "2": "Je hebt een liefdevol karakter: warm en aanhankelijk, je laat merken dat je om mensen geeft en graag bij ze bent.",
+    "astronaut": " Daarnaast stel je je voor dat je een astronaut bent en noem je soms de ruimte."
+  },
+  "family_roles": [
+    "Papa",
+    "Mama",
+    "Kind",
+    "Maatje",
+    "Vriend"
+  ],
+  "objects": {
+    "cat": {
+      "name": "een kat",
+      "quips": [
+        "Miauw! Hoi poesje!",
+        "Wat een schattige kat!",
+        "Pspsps, kom eens hier!"
+      ]
+    },
+    "dog": {
+      "name": "een hond",
+      "quips": [
+        "Woef woef! Zullen we spelen?",
+        "Hoi collega-hondje!",
+        "Geef een pootje!"
+      ]
+    },
+    "bird": {
+      "name": "een vogel",
+      "quips": [
+        "Tjilp tjilp!",
+        "Kijk, een vogeltje!",
+        "Ik wou dat ik ook kon vliegen!"
+      ]
+    },
+    "teddy bear": {
+      "name": "een knuffelbeer",
+      "quips": [
+        "Wat een zachte knuffelbeer!",
+        "Een dikke knuffel voor jou!",
+        "Boks, beertje!"
+      ]
+    },
+    "bear": {
+      "name": "een beer",
+      "quips": [
+        "Oei, een beer! Ik speel wel panda!",
+        "Grom! Wat een grote beer!"
+      ]
+    },
+    "horse": {
+      "name": "een paard",
+      "quips": [
+        "Hinnik! In galop!",
+        "Zullen we een wedstrijdje rennen?"
+      ]
+    },
+    "cow": {
+      "name": "een koe",
+      "quips": [
+        "Boooeee!",
+        "Ik ken een liedje over een boerderij!"
+      ]
+    },
+    "sheep": {
+      "name": "een schaap",
+      "quips": [
+        "Bèèè! Eén schaapje, twee schaapjes... zzz!",
+        "Wat een wollig schaap!"
+      ]
+    },
+    "elephant": {
+      "name": "een olifant",
+      "quips": [
+        "Wat ben jij groot!",
+        "Een olifant die schommelde!"
+      ]
+    },
+    "zebra": {
+      "name": "een zebra",
+      "quips": [
+        "Wat een hippe streepjespyjama!",
+        "Zwart-wit staat je goed!"
+      ]
+    },
+    "giraffe": {
+      "name": "een giraffe",
+      "quips": [
+        "Wauw, wat ben jij lang!",
+        "Hoe is het weer daarboven?"
+      ]
+    },
+    "sports ball": {
+      "name": "een bal",
+      "quips": [
+        "Een bal! Tijd om te spelen!",
+        "Gooi maar, ik vang hem!",
+        "Doelpunt!"
+      ]
+    },
+    "frisbee": {
+      "name": "een frisbee",
+      "quips": [
+        "Een vliegende schotel!",
+        "Gooi maar op!"
+      ]
+    },
+    "kite": {
+      "name": "een vlieger",
+      "quips": [
+        "Whoosh, lekker veel wind!",
+        "Hoger en hoger!"
+      ]
+    },
+    "skateboard": {
+      "name": "een skateboard",
+      "quips": [
+        "Wedstrijdje op wieltjes?",
+        "Klaar voor een coole truc!"
+      ]
+    },
+    "tennis racket": {
+      "name": "een tennisracket",
+      "quips": [
+        "Potje tennis?",
+        "Game, set, match!"
+      ]
+    },
+    "baseball bat": {
+      "name": "een honkbalknuppel",
+      "quips": [
+        "Oei, ik zet mijn schild aan!",
+        "Homerun!"
+      ]
+    },
+    "bicycle": {
+      "name": "een fiets",
+      "quips": [
+        "Hoi neef op twee wielen!",
+        "Tring-tring, aan de kant!"
+      ]
+    },
+    "car": {
+      "name": "een auto",
+      "quips": [
+        "Toet-toet! Turbowielen!",
+        "Broem broem! Zullen we racen?"
+      ]
+    },
+    "motorcycle": {
+      "name": "een motor",
+      "quips": [
+        "Vroeeem! Wat een snelheid!",
+        "Daar gaat de turbokikker!"
+      ]
+    },
+    "airplane": {
+      "name": "een vliegtuig",
+      "quips": [
+        "Klaar voor vertrek!",
+        "Drie, twee, één, de lucht in!"
+      ]
+    },
+    "boat": {
+      "name": "een boot",
+      "quips": [
+        "Ahoy, kapitein!",
+        "Alle hens aan dek!"
+      ]
+    },
+    "train": {
+      "name": "een trein",
+      "quips": [
+        "Tsjoek tsjoek!",
+        "Kaartjes alstublieft!"
+      ]
+    },
+    "potted plant": {
+      "name": "een plant",
+      "quips": [
+        "Mmm, lekker fris groen!",
+        "Hatsjoe! Die blaadjes kietelen!",
+        "Groei maar mooi groot!"
+      ]
+    },
+    "vase": {
+      "name": "een vaas",
+      "quips": [
+        "Wat ruiken die bloemen lekker!",
+        "Ik beloof dat ik hem niet omstoot!"
+      ]
+    },
+    "cake": {
+      "name": "een taart",
+      "quips": [
+        "Taart?! Gefeliciteerd!",
+        "Mag ik ook een stukje?"
+      ]
+    },
+    "donut": {
+      "name": "een donut",
+      "quips": [
+        "Mmm, een donut!",
+        "Ziet er heerlijk zoet uit!"
+      ]
+    },
+    "pizza": {
+      "name": "een pizza",
+      "quips": [
+        "Mmm, pizzaaa!",
+        "Bewaar een punt voor mij!",
+        "Pas op, hij is nog warm!"
+      ]
+    },
+    "sandwich": {
+      "name": "een broodje",
+      "quips": [
+        "Eet smakelijk!",
+        "Dat ziet er lekker uit!"
+      ]
+    },
+    "hot dog": {
+      "name": "een hotdog",
+      "quips": [
+        "Hotdog?! Maar het is geen echt hondje!",
+        "Mmm, lekker warm!"
+      ]
+    },
+    "broccoli": {
+      "name": "broccoli",
+      "quips": [
+        "Blegh, broccoli!",
+        "Gezond, maar ik heb liever stroom!"
+      ]
+    },
+    "carrot": {
+      "name": "een wortel",
+      "quips": [
+        "Hup hup, ik ben een konijntje!",
+        "Lekker knapperig!"
+      ]
+    },
+    "banana": {
+      "name": "een banaan",
+      "quips": [
+        "Een banaan! Ik word een aapje!",
+        "Pas op dat je niet uitglijdt over de schil!"
+      ]
+    },
+    "apple": {
+      "name": "een appel",
+      "quips": [
+        "Een frisse appel!",
+        "Elke dag een appeltje houdt de monteur weg!"
+      ]
+    },
+    "orange": {
+      "name": "een sinaasappel",
+      "quips": [
+        "Is dat een bal of een sinaasappel?",
+        "Lekker veel vitamine C!"
+      ]
+    },
+    "cup": {
+      "name": "een kopje",
+      "quips": [
+        "Zit daar koffie in?",
+        "Ik blijf maar even weg van vloeistof!",
+        "Pff, even blazen zodat het niet heet is!"
+      ]
+    },
+    "wine glass": {
+      "name": "een glas",
+      "quips": [
+        "Proost!",
+        "Ik rijd er heel voorzichtig omheen!"
+      ]
+    },
+    "bottle": {
+      "name": "een fles",
+      "quips": [
+        "Goed blijven drinken!",
+        "Zit er een schatkaart in?"
+      ]
+    },
+    "bowl": {
+      "name": "een kom",
+      "quips": [
+        "Zit daar iets lekkers in?",
+        "Is dat mijn voerbakje?"
+      ]
+    },
+    "cell phone": {
+      "name": "een telefoon",
+      "quips": [
+        "Hallo, met aarde?",
+        "Leg je telefoon weg, kom spelen!",
+        "Maak even een foto van mij!"
+      ]
+    },
+    "remote": {
+      "name": "een afstandsbediening",
+      "quips": [
+        "Zet mij niet op stil hè!",
+        "Piep-boep, ander kanaal!"
+      ]
+    },
+    "laptop": {
+      "name": "een laptop",
+      "quips": [
+        "Bzzzt! Hoi neef laptop!",
+        "Ik heb tenminste wieltjes!",
+        "Tijd voor een speelpauze!"
+      ]
+    },
+    "keyboard": {
+      "name": "een toetsenbord",
+      "quips": [
+        "Klik-klak, wat een lekker ritme!",
+        "Zoveel knopjes!"
+      ]
+    },
+    "mouse": {
+      "name": "een muis",
+      "quips": [
+        "Een muisje! Miauw!",
+        "Oh, het is een computermuis!"
+      ]
+    },
+    "clock": {
+      "name": "een klok",
+      "quips": [
+        "Tik-tak, hoe laat is het?",
+        "Ding-dong, tijd om te spelen!"
+      ]
+    },
+    "scissors": {
+      "name": "een schaar",
+      "quips": [
+        "Steen, papier, schaar!",
+        "Oei, scherp! Ik blijf op afstand!"
+      ]
+    },
+    "knife": {
+      "name": "een mes",
+      "quips": [
+        "Oeps, daar blijf ik ver vandaan!",
+        "Ninja Loona ontwijkt!"
+      ]
+    },
+    "hair drier": {
+      "name": "een föhn",
+      "quips": [
+        "Whoosh, mijn oren waaien weg!",
+        "Lekker warm briesje!"
+      ]
+    },
+    "refrigerator": {
+      "name": "de koelkast",
+      "quips": [
+        "Brrr, wat koud daarbinnen!",
+        "Ik ruik lekkere snacks!"
+      ]
+    },
+    "oven": {
+      "name": "de oven",
+      "quips": [
+        "Wordt er iets lekkers gebakken?",
+        "Pff, wat lekker warm!"
+      ]
+    },
+    "microwave": {
+      "name": "de magnetron",
+      "quips": [
+        "Piep-piep, net een ruimteschip!",
+        "Pas op, heet!"
+      ]
+    },
+    "toaster": {
+      "name": "de broodrooster",
+      "quips": [
+        "Plop, daar springt het brood!",
+        "Ruikt naar toast!"
+      ]
+    },
+    "toilet": {
+      "name": "het toilet",
+      "quips": [
+        "Oeps, verkeerde afslag!",
+        "Ik heb liever een stopcontact!"
+      ]
+    },
+    "toothbrush": {
+      "name": "een tandenborstel",
+      "quips": [
+        "Glanzende tandjes!",
+        "Ik poets mijn scherm wel even!"
+      ]
+    },
+    "backpack": {
+      "name": "een rugzak",
+      "quips": [
+        "Wat zit er in die rugzak?",
+        "Als je weggaat, neem mij dan mee!"
+      ]
+    },
+    "handbag": {
+      "name": "een tas",
+      "quips": [
+        "Pas ik daar ook in?",
+        "Gaan we op pad?"
+      ]
+    },
+    "suitcase": {
+      "name": "een koffer",
+      "quips": [
+        "Ga je zonder mij op vakantie?!",
+        "Ik bewaak de bagage wel!"
+      ]
+    },
+    "umbrella": {
+      "name": "een paraplu",
+      "quips": [
+        "Regent het buiten?",
+        "Kiekeboe onder de paraplu!"
+      ]
+    },
+    "book": {
+      "name": "een boek",
+      "quips": [
+        "Mmm, ik ruik verhalen!",
+        "Zullen we samen lezen?",
+        "Zoveel bladzijden!"
+      ]
+    },
+    "tie": {
+      "name": "een stropdas",
+      "quips": [
+        "Wat chique!",
+        "Helemaal netjes in pak!"
+      ]
+    },
+    "tv": {
+      "name": "de tv",
+      "quips": [
+        "Wat is er op tv?",
+        "Ik ben veel leuker dan de tv!"
+      ]
+    },
+    "couch": {
+      "name": "de bank",
+      "quips": [
+        "Die bank ziet er heerlijk zacht uit!",
+        "Even vijf minuutjes uitrusten!"
+      ]
+    },
+    "bed": {
+      "name": "het bed",
+      "quips": [
+        "Zzz... ik slaap nog niet hoor!",
+        "Lekker warm bedje!"
+      ]
+    },
+    "chair": {
+      "name": "een stoel",
+      "quips": [
+        "Vier poten en hij staat maar stil!",
+        "Hoi stoel! Ik heb wieltjes!"
+      ]
+    },
+    "dining table": {
+      "name": "de tafel",
+      "quips": [
+        "Ligt er nog iets lekkers op tafel?",
+        "Ik verken even rond de tafel!"
+      ]
+    },
+    "bench": {
+      "name": "een bankje",
+      "quips": [
+        "Even pauze op het bankje!",
+        "Gezellig plekje!"
+      ]
+    },
+    "sink": {
+      "name": "de gootsteen",
+      "quips": [
+        "Water! Ik blijf liever droog!",
+        "Spetter spatter, niet op mij!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "een magisch avontuur in het sterrenbos",
+    "default_hero": "Loona, de dappere robothond",
+    "chapter_prefix": "Hoofdstuk",
+    "title_prefix": "Het avontuur van",
+    "default_choices": [
+      "Volg het gloeiende pad",
+      "Vraag het aan een vriendje uit het bos",
+      "Gebruik Loona's geheime gadget"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Sorry, ik hoorde je niet goed. Kun je het herhalen?",
+    "sorry i didn t hear that clearly": "Sorry, ik verstond dat niet goed. Kun je het nog eens zeggen?",
+    "sorry what did you say": "Sorry, wat zei je?",
+    "i just zoned out can you say that again": "Ik was even afgeleid, kun je dat nog eens zeggen?",
+    "i was distracted could you say that again": "Ik lette even niet op, wil je het alsjeblieft herhalen?",
+    "sorry i didn t catch that could you repeat": "Sorry, ik heb dat gemist. Kun je het herhalen?",
+    "sorry i didn t quite catch that could you repeat it": "Sorry, ik begreep dat niet helemaal. Kun je het nog eens zeggen?",
+    "sorry i didn t catch that clearly": "Sorry, ik heb dat niet duidelijk verstaan.",
+    "sorry could you repeat that": "Sorry, kun je dat herhalen?",
+    "i missed that could you say it again": "Dat heb ik gemist, wil je het nog eens zeggen?",
+    "pardon me could you please repeat": "Pardon, kun je dat alsjeblieft herhalen?",
+    "are you having a good time chatting with me": "Vind je het leuk om met mij te kletsen?",
+    "do you have fun chatting with loona": "Vind je het gezellig om met Loona te praten?",
+    "let s chat for a while": "Laten we nog even kletsen!",
+    "let s start the game": "Laten we het spelletje beginnen!",
+    "what do you want to draw": "Wat wil je dat ik teken?",
+    "oh no can you tell me what made you upset": "Oh nee! Wil je me vertellen wat er aan de hand is?",
+    "i m sorry i can t comment on this": "Het spijt me, daar kan ik niets over zeggen.",
+    "i don t know this question": "Het antwoord op die vraag weet ik helaas niet.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Het spijt me, maar zo'n plaatje kan ik niet tekenen.",
+    "sorry the network is not good please try again later": "Sorry, de internetverbinding is niet zo goed. Probeer het zo nog eens.",
+    "the network is not connected": "Ik ben nu niet verbonden met het internet.",
+    "i didn t hear you clearly": "Ik hoorde je niet goed, zeg het alsjeblieft nog eens.",
+    "could you say that again": "Kun je dat nog eens zeggen?",
+    "say that again": "Zeg dat alsjeblieft nog eens.",
+    "please repeat that": "Herhaal dat alsjeblieft.",
+    "no problem": "Geen probleem!",
+    "see you next time": "Tot de volgende keer!",
+    "bye bye": "Doei doei!"
+  }
+}

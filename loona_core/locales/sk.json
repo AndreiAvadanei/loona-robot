@@ -1,0 +1,2383 @@
+{
+  "code": "sk",
+  "unique_chars": "[ĺľôŕ]",
+  "word_hints": [
+    "a",
+    "je",
+    "su",
+    "som",
+    "si",
+    "sme",
+    "ste",
+    "co",
+    "ako",
+    "kde",
+    "kedy",
+    "kto",
+    "preco",
+    "ktory",
+    "ktora",
+    "ktore",
+    "kolko",
+    "nie",
+    "ano",
+    "hej",
+    "prosim",
+    "dakujem",
+    "ahoj",
+    "cau",
+    "dobry",
+    "dobra",
+    "dobre",
+    "den",
+    "vecer",
+    "rano",
+    "noc",
+    "chcem",
+    "chces",
+    "mozes",
+    "mozem",
+    "povedz",
+    "ukaz",
+    "urob",
+    "sprav",
+    "pod",
+    "chod",
+    "ideme",
+    "teraz",
+    "tu",
+    "tam",
+    "dnes",
+    "zajtra",
+    "vcera",
+    "dom",
+    "izba",
+    "rozpravka",
+    "vtip",
+    "hudba",
+    "pesnicka",
+    "pocasie",
+    "hodin",
+    "bateria",
+    "toto",
+    "tamto",
+    "pre",
+    "so",
+    "na",
+    "do",
+    "od",
+    "za",
+    "ale",
+    "alebo",
+    "lebo",
+    "este",
+    "uz",
+    "velmi",
+    "mna",
+    "teba",
+    "mne",
+    "tebe",
+    "moj",
+    "tvoj",
+    "nas",
+    "vas",
+    "ich",
+    "aky",
+    "aka",
+    "ake"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hej loona ",
+      "ahoj loona ",
+      "cau loona ",
+      "loona ",
+      "luna ",
+      "prosim ta ",
+      "prosim pekne ",
+      "prosim ",
+      "mozes prosim ",
+      "mozes mi ",
+      "mozes sa ",
+      "mozes ",
+      "mohla by si ",
+      "mohla by si mi ",
+      "chcem aby si ",
+      "chcel by som ",
+      "chcela by som ",
+      "podme ",
+      "pod ",
+      "dobre ",
+      "tak "
+    ],
+    "suffixes": [
+      " prosim ta",
+      " prosim pekne",
+      " prosim",
+      " loona",
+      " luna",
+      " teraz",
+      " hned",
+      " pre mna"
+    ]
+  },
+  "negations": [
+    "\\b(nie|nechcem|nerob|nesprav|nechod|nezapinaj|nespustaj|neprestaj|nebud|nikdy|bez toho aby|uz nie)\\b"
+  ],
+  "exit_exact": [
+    "koniec",
+    "staci",
+    "uz staci",
+    "hotovo",
+    "to je vsetko",
+    "to staci",
+    "dost",
+    "uz dost",
+    "ahoj",
+    "cau",
+    "caute",
+    "pa",
+    "pa pa",
+    "dovidenia",
+    "maj sa",
+    "uvidime sa",
+    "uvidime sa neskor",
+    "zastav",
+    "zastav sa",
+    "ukonci chat",
+    "ukonci rozhovor",
+    "zavri chat",
+    "odid z chatu",
+    "uz nechcem hovorit",
+    "uz sa nerozpravame",
+    "nechaj tak",
+    "musim ist",
+    "stop"
+  ],
+  "exit_patterns": [
+    "\\b(ukonci\\s+(?:chat|rozhovor|konverzaciu)|zavri\\s+(?:chat|rozhovor|konverzaciu)|odid\\s+z\\s+(?:chatu|rozhovoru|konverzacie)|prestan\\s+(?:hovorit|rozpravat|chatovat)|uz\\s+(?:nechcem|nebude\\w*)\\s+(?:hovorit|rozpravat)|koniec\\s+(?:chatu|rozhovoru|na\\s+dnes)|staci\\s+na\\s+dnes|to\\s+je\\s+(?:na\\s+dnes\\s+)?vsetko|musim\\s+(?:ist|odist)|uvidime\\s+sa\\s+(?:zajtra|neskor|inokedy)|dovidenia|maj\\s+sa\\s+pekne)\\b"
+  ],
+  "chat_only": [
+    "ako sa mas",
+    "ako sa dari",
+    "co robis",
+    "co je nove",
+    "co nove",
+    "si v poriadku",
+    "ahoj",
+    "cau",
+    "dobry den",
+    "dobre rano",
+    "dobry vecer",
+    "hej",
+    "servus",
+    "nazdar",
+    "ano",
+    "hej",
+    "nie",
+    "dobre",
+    "dakujem",
+    "diky",
+    "super",
+    "skvele",
+    "parada",
+    "pekne",
+    "fajn"
+  ],
+  "draw_patterns": [
+    "\\b(nakresli|kresli|namaluj|maluj|nacrtni|vygeneruj\\s+(?:obrazok|kresbu)|vytvor\\s+(?:obrazok|kresbu)|urob\\s+(?:obrazok|kresbu)|obrazok\\s+(?:s|so|o))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(co\\s+vidis|co\\s+je\\s+(?:toto|to|tu|pred\\s+tebou)|co\\s+(?:drzim|mam)\\s+v\\s+ruke|pozri\\s+sa\\s+(?:na\\s+toto|sem|na\\s+mna|dopredu)|akej\\s+farby\\s+je\\s+(?:toto|to)|popis\\s+co\\s+vidis|vidis\\s+(?:toto|mna|co\\s+drzim))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(nastaveni\\w*\\s+(?:automatickeho\\s+)?nabijania|automaticke\\s+nabijanie|nabijacia\\s+stanica\\s+nastaveni\\w*|resetuj\\s+nabijanie)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:najnovsie\\s+spravy|dnesne\\s+spravy|spravy\\s+(?:dnes|o|zo|z)|aktuality\\s+(?:dnes|zo|z))\\b",
+    "\\b(?:vyhladaj\\s+(?:na\\s+)?(?:internete|webe|google|nete)|hladaj\\s+na\\s+(?:internete|webe|google|nete)|pozri\\s+na\\s+internete)\\b",
+    "\\b(?:kurz\\s+(?:eura|dolara|meny)|kolko\\s+stoji\\s+(?:bitcoin|btc|zlato|euro|dolar)|cena\\s+(?:bitcoinu|zlata|benzinu|nafty))\\b",
+    "\\b(?:aky\\s+(?:je|bol)\\s+vysledok|kto\\s+vyhral|skore\\s+(?:zapasu|futbalu|hokeja)|vysledky\\s+(?:zapasov|futbalu|hokeja))\\b",
+    "\\b(?:co\\s+sa\\s+stalo\\s+(?:dnes|vcera|vo\\s+svete|na\\s+slovensku))\\b",
+    "\\b(?:kto\\s+je\\s+(?:teraz|sucasn\\w*)\\s+(?:prezident|premier|majster))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:zapni|aktivuj|spusti|prepni\\s+(?:na|do))\\s+(?:rezim\\w*\\s+)?(?:100\\s*%?\\s*)?(?:offline|dovolenkov\\w*|dovolenka)\\b|\\b(?:offline|dovolenkovy)\\s+rezim(?:\\s+zapn\\w*)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:vypni|deaktivuj|ukonci|odid\\s+z)\\s+(?:rezim\\w*\\s+)?(?:100\\s*%?\\s*)?(?:offline|dovolenkov\\w*|dovolenka)\\b|\\b(?:prepni|vrat\\s+sa)\\s+(?:na\\s+|do\\s+)?online\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:zastav|zrus|ukonci)\\s+(?:choreografiu|rutinu|makro|scenu)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:povedz(?:\\s+mi)?|urob|zacni|spusti|vytvor)\\s+(?:ilustrovanu|interaktivnu)\\s+rozpravku(?:\\s+o\\s+(.+))?$",
+    "^(?:ilustrovana|interaktivna)\\s+rozpravka(?:\\s+o\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:nie|nerob|zastav|prestan|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:preco|ako|co\\s+(?:je|znamena)|kto|kde|kedy|mas|mame)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "koniec",
+      "staci",
+      "uz staci",
+      "hotovo",
+      "to je vsetko",
+      "dovidenia",
+      "pa pa",
+      "ukonci chat",
+      "ukonci rozhovor",
+      "zavri chat",
+      "stop"
+    ],
+    "BeQuiet": [
+      "bud ticho",
+      "ticho",
+      "ticho prosim",
+      "pst",
+      "tichucko",
+      "nerus ma",
+      "nechaj ma na pokoji",
+      "telefonujem",
+      "bez zvuku"
+    ],
+    "ComeForward": [
+      "pod sem",
+      "pod ku mne",
+      "pod blizsie",
+      "chod dopredu",
+      "chod rovno",
+      "dopredu",
+      "pohni sa dopredu",
+      "prejdi sa",
+      "pod"
+    ],
+    "BackUp": [
+      "cuvaj",
+      "chod dozadu",
+      "dozadu",
+      "krok spat",
+      "ustup",
+      "posun sa dozadu",
+      "spat"
+    ],
+    "TurnLeft": [
+      "dolava",
+      "vlavo",
+      "otoc sa dolava",
+      "zahni dolava",
+      "pozri dolava",
+      "chod dolava"
+    ],
+    "TurnRight": [
+      "doprava",
+      "vpravo",
+      "otoc sa doprava",
+      "zahni doprava",
+      "pozri doprava",
+      "chod doprava"
+    ],
+    "TurnBack": [
+      "pozri sa dozadu",
+      "pozri za seba",
+      "kto je za tebou",
+      "co je za tebou",
+      "obzri sa"
+    ],
+    "TurnAround": [
+      "otoc sa",
+      "zatoc sa",
+      "urob piruetu",
+      "otoc sa dookola",
+      "otocka",
+      "zavrt sa"
+    ],
+    "Follow": [
+      "nasleduj ma",
+      "pod za mnou",
+      "chod za mnou",
+      "drz sa za mnou",
+      "pod so mnou"
+    ],
+    "Run": [
+      "bez",
+      "utekaj",
+      "rychlejsie",
+      "zrychli",
+      "dajme preteky",
+      "preteky"
+    ],
+    "StandStill": [
+      "stoj",
+      "stoj na mieste",
+      "nehyb sa",
+      "zostan tu",
+      "zostan stat",
+      "zamrzni"
+    ],
+    "Jump": [
+      "skoc",
+      "vyskoc",
+      "urob skok",
+      "hop"
+    ],
+    "SitDown": [
+      "sadni",
+      "sadni si",
+      "posad sa"
+    ],
+    "StandUp": [
+      "vstan",
+      "postav sa",
+      "hore"
+    ],
+    "GoToCharge": [
+      "chod sa nabit",
+      "chod na nabijacku",
+      "nabi sa",
+      "na nabijanie",
+      "chod do stanice",
+      "chod na nabijaciu stanicu",
+      "chod domov"
+    ],
+    "AutoChargeSetting": [
+      "nastavenie nabijania",
+      "automaticke nabijanie",
+      "nastav nabijanie",
+      "resetuj nabijanie"
+    ],
+    "PowerDisplay": [
+      "bateria",
+      "kolko mas baterie",
+      "kolko percent mas",
+      "stav baterie",
+      "ukaz bateriu",
+      "uroven baterie"
+    ],
+    "Sleep": [
+      "chod spat",
+      "spi",
+      "spinkaj",
+      "dobru noc",
+      "rezim spanku",
+      "odpocin si",
+      "spanok"
+    ],
+    "PowerOff": [
+      "vypni sa",
+      "uplne sa vypni",
+      "vypnutie",
+      "zhasni sa"
+    ],
+    "PlayDead": [
+      "hraj mrtvu",
+      "rob sa mrtva",
+      "rob sa ze si mrtva",
+      "bum",
+      "bum bum",
+      "pif paf",
+      "zastrelil som ta",
+      "pistol"
+    ],
+    "FistBump": [
+      "daj past",
+      "tuknime si",
+      "bum pastou",
+      "daj paku"
+    ],
+    "HighFive": [
+      "daj pat",
+      "tapnime si",
+      "daj mi pat",
+      "placni si",
+      "high five"
+    ],
+    "ActCute": [
+      "bud zlata",
+      "bud mila",
+      "bud roztomila",
+      "urob roztomilu tvar",
+      "urob psie oci",
+      "psie oci",
+      "tul sa"
+    ],
+    "Welcome": [
+      "privitaj nas",
+      "privitaj hosti",
+      "vitaj",
+      "pozdrav nas"
+    ],
+    "Introduce": [
+      "predstav sa",
+      "kto si",
+      "povedz nieco o sebe",
+      "predstavenie"
+    ],
+    "Kiss": [
+      "daj pusu",
+      "pusu",
+      "pusinku",
+      "pobozkaj ma",
+      "posli pusu"
+    ],
+    "Hug": [
+      "objim ma",
+      "obejmi ma",
+      "objatie",
+      "tulenie",
+      "prid sa pritulit"
+    ],
+    "Dance": [
+      "tancuj",
+      "zatancuj",
+      "zatancuj mi",
+      "podme tancovat",
+      "urob tanec",
+      "tanec"
+    ],
+    "Sing": [
+      "spievaj",
+      "zaspievaj",
+      "zaspievaj mi nieco",
+      "zaspievaj pesnicku",
+      "spievaj pesnicku",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "urob beatbox",
+      "daj beatbox",
+      "daj beat",
+      "rapuj"
+    ],
+    "Show": [
+      "urob predstavenie",
+      "predstavenie",
+      "ukaz co vies",
+      "urob trik",
+      "ukaz mi trik",
+      "urob show"
+    ],
+    "PassGas": [
+      "prdni",
+      "urob prd",
+      "prd",
+      "pusti vietor"
+    ],
+    "Attack": [
+      "utoc",
+      "rezim utoku",
+      "bran ma",
+      "chran ma",
+      "bojuj"
+    ],
+    "Accompany": [
+      "rob mi spolocnost",
+      "zostan so mnou",
+      "bud so mnou",
+      "rezim spolocnosti"
+    ],
+    "EndAccompany": [
+      "hraj sa sama",
+      "chod sa hrat sama",
+      "zabav sa sama"
+    ],
+    "RightHand": [
+      "ruky hore",
+      "zdvihni ruku",
+      "zdvihni ruky",
+      "zamavaj",
+      "zamavaj rukou"
+    ],
+    "RightEar": [
+      "ukaz ucho",
+      "pohni usami",
+      "pohni uchom",
+      "kde mas usi",
+      "zavrt usami"
+    ],
+    "TellStory": [
+      "povedz mi rozpravku",
+      "povedz rozpravku",
+      "chcem rozpravku",
+      "rozpravka",
+      "porozpravaj mi pribeh",
+      "povedz kratku rozpravku"
+    ],
+    "Weather": [
+      "ake je pocasie",
+      "ake je dnes pocasie",
+      "ake je pocasie vonku",
+      "pocasie",
+      "predpoved pocasia",
+      "bude dnes prsat",
+      "je vonku zima",
+      "je vonku teplo",
+      "kolko je stupnov"
+    ],
+    "Date": [
+      "kolko je hodin",
+      "aky je dnes den",
+      "aky je dnes datum",
+      "kolkateho je dnes"
+    ],
+    "Recognition": [
+      "kto som",
+      "kto som ja",
+      "poznas ma",
+      "spoznavas ma",
+      "vies kto som"
+    ],
+    "Christmas": [
+      "vesele vianoce",
+      "vianoce",
+      "jezisko",
+      "vianocny stromcek",
+      "mikulas"
+    ],
+    "Birthday": [
+      "vsetko najlepsie k narodeninam",
+      "vsetko najlepsie",
+      "mam narodeniny",
+      "dnes mam narodeniny",
+      "zaspievaj k narodeninam"
+    ],
+    "ChineseNewYear": [
+      "stastny novy rok",
+      "cinsky novy rok",
+      "novy rok"
+    ],
+    "TurnDowmVolume": [
+      "tichsie",
+      "daj tichsie",
+      "zniz hlasitost",
+      "stis zvuk",
+      "hovor tichsie",
+      "si prilis hlasna"
+    ],
+    "TurnDownBrightness": [
+      "zniz jas",
+      "stlm obrazovku",
+      "tmavsi displej",
+      "mensi jas"
+    ],
+    "Games": [
+      "podme sa hrat",
+      "chcem sa hrat",
+      "zahrajme sa",
+      "ake hry poznas",
+      "ake mas hry",
+      "hry",
+      "cas na hranie"
+    ],
+    "Bullfight": [
+      "korida",
+      "bycie zapasy",
+      "urob byka",
+      "bud byk",
+      "byk",
+      "toreador"
+    ],
+    "Gameball": [
+      "kde je lopta",
+      "prines loptu",
+      "hladaj loptu",
+      "hraj sa s loptou",
+      "lopta",
+      "lopticka"
+    ],
+    "Fishing": [
+      "rybacka",
+      "podme chytat ryby",
+      "hra na rybacku",
+      "chyt rybu",
+      "rybarcenie"
+    ],
+    "WhackAMole": [
+      "hra s krtkom",
+      "krtko",
+      "udri krtka",
+      "chyt krtka"
+    ],
+    "ShellGame": [
+      "skrupinky",
+      "hra so skrupinkami",
+      "hra s poharikmi",
+      "kde je gulicka"
+    ],
+    "HandSlap": [
+      "tapkacka",
+      "hra s rukami",
+      "placni ruku",
+      "placacky"
+    ],
+    "LaserChase": [
+      "nahanacka za laserom",
+      "laser",
+      "chytaj laser",
+      "lov laseru"
+    ],
+    "TossACoin": [
+      "hod mincou",
+      "hod mincu",
+      "hlava alebo znak",
+      "panna alebo orol"
+    ],
+    "PlayAndGuess": [
+      "pantomima",
+      "zahrajme si pantomimu",
+      "uhadni co robim",
+      "hadanka"
+    ],
+    "Cat": [
+      "urob macku",
+      "napodobni macku",
+      "bud macka",
+      "macka",
+      "macicka",
+      "mnau",
+      "mnau mnau"
+    ],
+    "Dog": [
+      "urob psa",
+      "urob psika",
+      "napodobni psa",
+      "stekaj",
+      "hav hav",
+      "haf haf",
+      "pes"
+    ],
+    "Chicken": [
+      "urob sliepku",
+      "napodobni sliepku",
+      "sliepka",
+      "kotkodak",
+      "kura"
+    ],
+    "Cow": [
+      "urob kravu",
+      "napodobni kravu",
+      "krava",
+      "kravicka",
+      "muuu"
+    ],
+    "Duck": [
+      "urob kacku",
+      "napodobni kacku",
+      "kacka",
+      "kacicka",
+      "kac kac"
+    ],
+    "Frog": [
+      "urob zabu",
+      "napodobni zabu",
+      "zaba",
+      "zabka",
+      "kvak kvak"
+    ],
+    "Pig": [
+      "urob prasa",
+      "urob prasiatko",
+      "napodobni prasa",
+      "prasa",
+      "prasiatko",
+      "kroch kroch"
+    ],
+    "Wolf": [
+      "urob vlka",
+      "zavyj ako vlk",
+      "napodobni vlka",
+      "vlk",
+      "auuu"
+    ],
+    "Tiger": [
+      "urob tigra",
+      "napodobni tigra",
+      "tiger",
+      "tigricek"
+    ],
+    "Panda": [
+      "urob pandu",
+      "napodobni pandu",
+      "medved panda",
+      "panda"
+    ],
+    "Rabbit": [
+      "urob zajaca",
+      "urob zajacika",
+      "napodobni zajaca",
+      "zajac",
+      "zajacik"
+    ],
+    "Dinosaur": [
+      "urob dinosaura",
+      "napodobni dinosaura",
+      "dinosaurus",
+      "t rex"
+    ],
+    "Sloth": [
+      "urob lenochoda",
+      "napodobni lenochoda",
+      "lenochod"
+    ],
+    "Bee": [
+      "ide vcela",
+      "vcela",
+      "vcielka",
+      "vcely"
+    ],
+    "TheMonkeyKing": [
+      "urob opicu",
+      "napodobni opicu",
+      "opica",
+      "opicia kral",
+      "opicka"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "urob kung fu",
+      "bruce lee",
+      "bojove umenie",
+      "karate"
+    ],
+    "Pirate": [
+      "urob pirata",
+      "bud pirat",
+      "pirat",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "urob kovboja",
+      "bud kovboj",
+      "kovboj"
+    ],
+    "SpecialAgent": [
+      "tajny agent",
+      "specialny agent",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "ohnostroj",
+      "ohen",
+      "plamen",
+      "prskavka"
+    ],
+    "Lightning": [
+      "blesk",
+      "burka",
+      "hrom",
+      "elektrina"
+    ],
+    "Snow": [
+      "snezi",
+      "sneh",
+      "snehova burka",
+      "vlocky"
+    ],
+    "Wind": [
+      "fuka vietor",
+      "vietor",
+      "tornado",
+      "vichrica"
+    ],
+    "Water": [
+      "plavaj",
+      "vlny",
+      "vo vode",
+      "voda"
+    ],
+    "Earthquake": [
+      "zemetrasenie",
+      "trasie sa zem"
+    ],
+    "Lumos": [
+      "lumos",
+      "zasviet svetlo",
+      "rozsviet"
+    ],
+    "Protego": [
+      "protego",
+      "stit",
+      "prilba"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "omdlite",
+      "omdlej"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:chod|pod|presun\\s+sa)\\s+(?:dopredu|rovno|ku\\s+mne|blizsie)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:cuvaj|chod\\s+dozadu|ustup)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:otoc\\s+sa|zahni|chod)\\s+(?:dolava|vlavo)\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:otoc\\s+sa|zahni|chod)\\s+(?:doprava|vpravo)\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:otoc\\s+sa\\s+dookola|zatoc\\s+sa|urob\\s+piruetu)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:nasleduj\\s+ma|pod\\s+za\\s+mnou|chod\\s+za\\s+mnou)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:stoj\\s+na\\s+mieste|nehyb\\s+sa|zostan\\s+tu)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:chod\\s+(?:sa\\s+nabit|na\\s+nabijacku|do\\s+stanice)|nabi\\s+sa)\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:vypni\\s+sa|uplne\\s+sa\\s+vypni)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:povedz\\s+(?:mi\\s+)?rozpravku|porozpravaj\\s+pribeh)\\b",
+      "TellStory"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Kamenný most",
+      "phrases": [
+        "kamenny most",
+        "zaspievaj kamenny most",
+        "spievaj kamenny most"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:kamenn\\w* most\\w*|podul)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "zaspievaj alunelu",
+        "spievaj alunelu"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Trbliec sa, hviezdička",
+      "phrases": [
+        "trbliec sa hviezdicka",
+        "hviezdicka",
+        "zaspievaj hviezdicku",
+        "zaspievaj twinkle twinkle"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:twinkle|hviezdick\\w*|trbliec)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Bratku Kubo",
+      "phrases": [
+        "bratku kubo",
+        "frere jacques",
+        "zaspievaj bratku kubo",
+        "spievaj bratku kubo"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:bratk\\w* kub\\w*|jacques|jakub\\w*)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Strýko MacDonald",
+      "phrases": [
+        "stryko macdonald",
+        "old macdonald",
+        "zaspievaj o farme",
+        "zaspievaj macdonalda"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:mac ?donald\\w*|mcdonald\\w*|farm\\w*|ia ia o)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "zaspievaj la cucaracha"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kankán",
+      "phrases": [
+        "kankan",
+        "can can",
+        "zaspievaj kankan",
+        "zatancuj kankan"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*|zatanc\\w*)\\b.*\\b(?:[ck]an ?[ck]an\\w*|kankan\\w*)\\b"
+    },
+    "SongBlocks": {
+      "label": "Melódia z Tetrisu",
+      "phrases": [
+        "zaspievaj tetris",
+        "melodia z tetrisu",
+        "pesnicka s kockami"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:tetris\\w*|kock\\w*|korobej\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Kráľ hôr",
+      "phrases": [
+        "kral hor",
+        "zaspievaj krala hor",
+        "zaspievaj griega"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:kral\\w* hor|mountain king|grieg\\w*)\\b"
+    },
+    "SongGallop": {
+      "label": "Cval",
+      "phrases": [
+        "zaspievaj cval",
+        "zaspievaj viliam tell",
+        "galop"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|zanot\\w*)\\b.*\\b(?:cval\\w*|galop\\w*|(?:viliam|william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Štikútka",
+      "phrases": [
+        "stikutaj",
+        "mas stikutku",
+        "rob sa ze stikutas",
+        "stikutka"
+      ],
+      "pattern": "\\b(?:stikut\\w*|rob\\s+sa\\s+ze\\s+(?:mas\\s+stikutku|stikutas))\\b"
+    },
+    "GiggleFit": {
+      "label": "Záchvat smiechu",
+      "phrases": [
+        "smej sa",
+        "smej sa nahlas",
+        "steklim ta",
+        "stekli stekli",
+        "zachvat smiechu"
+      ],
+      "pattern": "\\b(?:zachvat\\s+smiechu|stekl\\w*\\s+ta|stekli\\s+stekli|smej\\s+sa\\s+(?:nahlas|silno)|chichoc\\w*)\\b"
+    },
+    "Burp": {
+      "label": "Grgnutie",
+      "phrases": [
+        "grgni",
+        "grgni si",
+        "urob grgnutie",
+        "grg"
+      ],
+      "pattern": "\\b(?:(?:urob|sprav|daj)\\s+grg\\w*|grgn\\w*)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Smiešne grimasy",
+      "phrases": [
+        "urob smiesne tvare",
+        "urob grimasy",
+        "skleb sa",
+        "rob ksichty",
+        "smiesne grimasy"
+      ],
+      "pattern": "\\b(?:(?:urob|sprav|ukaz)\\s+(?:nejake\\s+|smiesn\\w*\\s+|blazniv\\w*\\s+)?(?:tvar\\w*|grimas\\w*|ksicht\\w*)|skleb\\s+sa)\\b"
+    },
+    "BubbleGum": {
+      "label": "Bublina zo žuvačky",
+      "phrases": [
+        "urob bublinu zo zuvacky",
+        "zuj zuvacku",
+        "bublina zo zuvacky",
+        "zuvacka"
+      ],
+      "pattern": "\\b(?:bublin\\w*\\s+z\\w*\\s+zuvack\\w*|zuj\\w*\\s+zuvack\\w*|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Pretekárske auto",
+      "phrases": [
+        "pretekarske auto",
+        "urob pretekarske auto",
+        "bud formula",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:urob|bud|hraj)\\s+(?:ako\\s+)?(?:pretekarsk\\w*\\s+aut\\w*|formul\\w*)|vrum\\s+vrum|brm\\s+brm)\\b"
+    },
+    "Train": {
+      "label": "Vláčik",
+      "phrases": [
+        "vlacik",
+        "urob vlacik",
+        "urob vlak",
+        "bud vlacik",
+        "su su",
+        "tu tu"
+      ],
+      "pattern": "\\b(?:(?:urob|bud|napodobni)\\s+(?:ako\\s+)?(?:vlacik\\w*|vlak\\w*)|su\\s+su|cu\\s+cu)\\b"
+    },
+    "Rocket": {
+      "label": "Raketa",
+      "phrases": [
+        "raketa",
+        "odpal raketu",
+        "bud raketa",
+        "3 2 1 start",
+        "tri dva jeden start",
+        "odpocitavanie"
+      ],
+      "pattern": "\\b(?:(?:odpal|spusti|urob|bud)\\s+(?:ako\\s+)?raket\\w*|3\\s+2\\s+1\\s+(?:start|vzlet)|tri\\s+dva\\s+jeden\\s+(?:start|vzlet)|odpocitavani\\w*)\\b"
+    },
+    "Boo": {
+      "label": "Baf!",
+      "phrases": [
+        "baf",
+        "baf baf",
+        "kukuk",
+        "vystras ma",
+        "urob baf",
+        "urob ducha"
+      ],
+      "pattern": "\\b(?:vystras\\s+ma|kukuk|baf\\s+baf|urob\\s+(?:baf|ducha)|strasidlo)\\b"
+    },
+    "Snore": {
+      "label": "Chrápanie",
+      "phrases": [
+        "chrap",
+        "chrap nahlas",
+        "rob sa ze chrapes",
+        "chrapanie"
+      ],
+      "pattern": "\\b(?:chrap\\w*)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operná diva",
+      "phrases": [
+        "spievaj operu",
+        "zaspievaj operu",
+        "spievaj ako v opere",
+        "operna diva"
+      ],
+      "pattern": "\\b(?:(?:spiev\\w*|zaspiev\\w*)\\s+(?:ako\\s+(?:v\\s+)?)?(?:oper\\w*|sopran\\w*|div\\w*)|operna\\s+diva)\\b"
+    },
+    "Glitch": {
+      "label": "Pokazila som sa!",
+      "phrases": [
+        "pokaz sa",
+        "rob sa ze si pokazena",
+        "skrat",
+        "chyba systemu",
+        "glitch"
+      ],
+      "pattern": "\\b(?:rob\\s+sa\\s+ze\\s+(?:si\\s+pokazen\\w*|sa\\s+kazis)|pokaz\\s+sa|skrat|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Hasičské auto",
+      "phrases": [
+        "hasicske auto",
+        "urob hasicov",
+        "bud hasic",
+        "nino nino",
+        "houkacka"
+      ],
+      "pattern": "\\b(?:(?:urob|bud)\\s+(?:ako\\s+)?(?:hasicsk\\w*\\s+aut\\w*|hasic\\w*)|nino\\s+nino|ni\\s+no\\s+ni\\s+no)\\b"
+    },
+    "Dizzy": {
+      "label": "Závrat",
+      "phrases": [
+        "zatoc sa az sa ti zatoci hlava",
+        "mota sa ti hlava",
+        "zavrat",
+        "bud omamena"
+      ],
+      "pattern": "\\b(?:mota\\s+sa\\s+(?:ti\\s+)?hlava|zavrat\\w*|zatoc\\s+sa\\s+az\\s+(?:ti\\s+bude|sa\\s+ti))\\b"
+    },
+    "Dice": {
+      "label": "Hoď kockou",
+      "phrases": [
+        "hod kockou",
+        "hod kocku",
+        "hod kockami",
+        "kocka"
+      ],
+      "pattern": "\\b(?:hod\\w*\\s+(?:mi\\s+)?kock\\w*)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Kameň, papier, nožnice",
+      "phrases": [
+        "kamen papier noznice",
+        "kamen noznice papier",
+        "zahrajme si kamen papier noznice"
+      ],
+      "pattern": "\\b(?:kamen\\s+(?:papier|noznice)\\s+(?:a\\s+)?(?:papier|noznice))\\b"
+    },
+    "MagicBall": {
+      "label": "Čarovná guľa",
+      "phrases": [
+        "carovna gula",
+        "magicka gula",
+        "kristalova gula",
+        "odpovedz ano alebo nie"
+      ],
+      "pattern": "\\b(?:(?:carovn\\w*|magick\\w*|kristalov\\w*)\\s+gul\\w*|vestecka\\s+gula)\\b"
+    },
+    "FreezeDance": {
+      "label": "Tanec sôch",
+      "phrases": [
+        "tanec soch",
+        "zamrznuty tanec",
+        "zahrajme sa na sochy",
+        "sochy"
+      ],
+      "pattern": "\\b(?:tanec\\s+soch|zamrznut\\w*\\s+tanec|na\\s+sochy)\\b"
+    },
+    "StaringContest": {
+      "label": "Kto prvý žmurkne",
+      "phrases": [
+        "kto prvy zmurkne",
+        "sutaz v zmurkani",
+        "sutaz v pozerani"
+      ],
+      "pattern": "\\b(?:kto\\s+(?:prvy|prva)\\s+zmurkne|sutaz\\s+v\\s+(?:zmurkani|pozerani))\\b"
+    },
+    "Surprise": {
+      "label": "Zábavné prekvapenie",
+      "phrases": [
+        "prekvap ma",
+        "urob nieco zabavne",
+        "urob nieco smiesne",
+        "urob nieco blaznive",
+        "rozosmej ma"
+      ],
+      "pattern": "\\b(?:(?:urob|sprav|ukaz\\s+mi)\\s+nieco\\s+(?:zabavn\\w*|smiesn\\w*|blazniv\\w*|nove|vtipn\\w*)|prekvap\\s+ma|rozosmej\\s+ma)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbo žabka",
+      "phrases": [
+        "crazy frog",
+        "zaspievaj crazy frog",
+        "zaspievaj turbo zabku",
+        "turbo zabka"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:crazy frog|turbo\\s+zabk\\w*|blazniv\\w*\\s+zab\\w*)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Konský tanec",
+      "phrases": [
+        "gangnam style",
+        "zaspievaj gangnam style",
+        "zatancuj gangnam style",
+        "konsky tanec"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*|zatanc\\w*)\\b.*\\b(?:gan?gn[ae]m\\w*|konsk\\w*\\s+tan\\w*)\\b"
+    },
+    "SongSharks": {
+      "label": "Žraločia rodinka",
+      "phrases": [
+        "baby shark",
+        "zaspievaj baby shark",
+        "zaspievaj zraloka",
+        "zralocia rodinka"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:baby shark|zralo\\w*)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananás, jablko, bum!",
+      "phrases": [
+        "zaspievaj ananas",
+        "zaspievaj pesnicku o ovoci",
+        "ananas jablko bum"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:ananas\\w*|ovoc\\w*|jablk\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Svadobná veselica",
+      "phrases": [
+        "zaspievaj svadobnu",
+        "zaspievaj na veselicu",
+        "zaspievaj manea"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:svadobn\\w*|veselic\\w*|manea)\\b"
+    },
+    "SongHello": {
+      "label": "Haló, haló!",
+      "phrases": [
+        "numa numa",
+        "zaspievaj numa numa",
+        "zaspievaj dragostea din tei",
+        "zaspievaj halo halo"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:numa numa|dragostea din tei|halo halo)\\b"
+    },
+    "SongMetal": {
+      "label": "Ťažký metal",
+      "phrases": [
+        "zaspievaj rock",
+        "zaspievaj heavy metal",
+        "zaspievaj metal",
+        "zaspievaj tazky rock"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:rock\\w*|(?:heavy\\s+|tazk\\w*\\s+)?metal\\w*)\\b"
+    },
+    "SongTechno": {
+      "label": "Techno robot",
+      "phrases": [
+        "zaspievaj techno",
+        "spievaj ako robot",
+        "techno robot"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:tec?hno|ako\\s+robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Horské jódlovanie",
+      "phrases": [
+        "jodluj",
+        "zaspievaj jodlovanie",
+        "spievaj ako tirolcan"
+      ],
+      "pattern": "\\b(?:jodl\\w*|(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:jodl\\w*|tirol\\w*))\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Disko sliepka",
+      "phrases": [
+        "disko sliepka",
+        "zaspievaj disko sliepku",
+        "spievaj ako sliepka",
+        "slepaci tanec"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:(?:disko|disco)\\s+sliepk\\w*|ako\\s+sliepk\\w*|slepac\\w*)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Modrý Dunaj s prdíkmi",
+      "phrases": [
+        "zaspievaj modry dunaj",
+        "zaspievaj valcik",
+        "spievaj s prdikmi"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:modr\\w*\\s+dunaj\\w*|valcik\\w*|s\\s+prd\\w*)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: kto klope na dvere?",
+      "phrases": [
+        "zaspievaj beethovena",
+        "zaspievaj piatu symfoniu",
+        "zaspievaj vaznu hudbu"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:be+t?h?oven\\w*|symfoni\\w*|vazn\\w*\\s+hudb\\w*|klasick\\w*\\s+hudb\\w*)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Nemý film",
+      "phrases": [
+        "zaspievaj ako v nemom filme",
+        "nemy film",
+        "zaspievaj charlieho chaplina"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:nem\\w*\\s+film\\w*|ragtime|chaplin\\w*)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Let čmeliaka",
+      "phrases": [
+        "let cmeliaka",
+        "zaspievaj let cmeliaka",
+        "zaspievaj cmeliaka"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:cmeliak\\w*)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Čertík zo škatuľky",
+      "phrases": [
+        "certik zo skatulky",
+        "zaspievaj certika zo skatulky",
+        "hracia skrinka"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:certik\\w*\\s+zo\\s+skatul\\w*|hrac\\w*\\s+skrink\\w*|weasel)\\b"
+    },
+    "SongPirates": {
+      "label": "Pirátska pieseň",
+      "phrases": [
+        "piratska piesen",
+        "zaspievaj piratsku piesen",
+        "spievaj ako pirat"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:pirat\\w*|namornik\\w*)\\b"
+    },
+    "SongVampire": {
+      "label": "Upír pri organe",
+      "phrases": [
+        "upir pri organe",
+        "spievaj ako upir",
+        "zaspievaj na organe"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:upir\\w*|drakul\\w*|organ\\w*)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Labutie jazero",
+      "phrases": [
+        "labutie jazero",
+        "zaspievaj labutie jazero",
+        "tancuj balet"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*|zatanc\\w*)\\b.*\\b(?:labut\\w*|balet\\w*)\\b"
+    },
+    "SongNewYear": {
+      "label": "Prichádza Nový rok!",
+      "phrases": [
+        "zaspievaj na novy rok",
+        "zaspievaj na silvestra",
+        "novorocna piesen"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*)\\b.*\\b(?:nov\\w*\\s+rok\\w*|silvest\\w*|novorocn\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Hojdal sa sloník",
+      "phrases": [
+        "hojdal sa slonik",
+        "zaspievaj pesnicku o slonovi",
+        "zaspievaj slonika"
+      ],
+      "pattern": "\\b(?:spiev\\w*|zaspiev\\w*|tanc\\w*)\\b.*\\b(?:slon\\w*)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(hlasitost|zvuk|volume)\\b",
+    "vol_up": "\\b(hlasnejsie|silnejsie|zvys|pridaj|nahlas)\\b",
+    "vol_down": "\\b(tichsie|slabie|zniz|uber|stis)\\b",
+    "vol_max": "\\b(na maximum|naplno|maximum|max)\\b",
+    "vol_min": "\\b(na minimum|minimum|min)\\b",
+    "vol_mute": "\\b(stlmit|bez zvuku|vypni zvuk|nula|mute)\\b",
+    "num_set": "\\b(?:na)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(jas|obrazovk\\w*|displej\\w*)\\b",
+    "bright_up": "\\b(vyssi|zvys|pridaj|jasnejsi|svetlejsi)\\b",
+    "bright_down": "\\b(nizsi|zniz|uber|stlm|tmavsi)\\b",
+    "dance": "^(?:loona\\s+|hej loona\\s+|ahoj loona\\s+|prosim\\s+|mozes\\s+|podme\\s+)?(tancuj|zatancuj|zatancuj mi|podme tancovat|urob tanec)(?:\\s+loona|\\s+prosim|\\s+pre mna)?$",
+    "battery": "\\b(kolko mas baterie|kolko percent baterie|stav baterie|uroven baterie|ukaz bateriu|kolko ti zostava baterie)\\b|^bateria$|^baterka$",
+    "weather": "\\b(ake je pocasie|ake je dnes pocasie|ake je pocasie vonku|predpoved pocasia|bude dnes prsat|prsi vonku)\\b|^pocasie$",
+    "time": "\\b(kolko je hodin|aky je cas|aky je dnes den|aky je dnes datum|kolkateho je dnes)\\b",
+    "charge": "\\b(chod sa nabit|chod na nabijacku|nabi sa|chod do stanice|na nabijanie)\\b",
+    "sleep": "\\b(chod spat|chod spinkat|dobru noc|rezim spanku|spi teraz)\\b|^spi$|^spanok$",
+    "vision": "\\b(co vidis|co je pred tebou|co drzim v ruke|co mam v ruke|pozri sem|odfot|urob fotku|sprav fotku|popis co vidis)\\b",
+    "photo_word": "\\b(fotk\\w*|fotografi\\w*|snimk\\w*)\\b",
+    "see_word": "\\b(vidis|pozri|popis)\\b",
+    "live_start": "\\b(zapni zivy rezim|spusti zivy rezim|zivy rezim|zivy rozhovor|hovorme nazivo)\\b",
+    "live_stop": "\\b(vypni zivy rezim|ukonci zivy rezim|zastav zivy rezim|ukonci zivy rozhovor)\\b"
+  },
+  "wmo": {
+    "Clear": "jasno",
+    "Mainly clear": "prevažne jasno",
+    "Partly cloudy": "polooblačno",
+    "Overcast": "zamračené",
+    "Fog": "hmla",
+    "Depositing rime fog": "mrznúca hmla s inovatkou",
+    "Light drizzle": "slabé mrholenie",
+    "Moderate drizzle": "mierne mrholenie",
+    "Dense drizzle": "husté mrholenie",
+    "Light rain": "slabý dážď",
+    "Moderate rain": "mierny dážď",
+    "Heavy rain": "silný dážď",
+    "Light snow": "slabé sneženie",
+    "Moderate snow": "mierne sneženie",
+    "Heavy snow": "silné sneženie",
+    "Light rain showers": "slabé dažďové prehánky",
+    "Moderate rain showers": "dažďové prehánky",
+    "Heavy rain showers": "silné dažďové prehánky",
+    "Light freezing drizzle": "slabé mrznúce mrholenie",
+    "Dense freezing drizzle": "husté mrznúce mrholenie",
+    "Light freezing rain": "slabý mrznúci dážď",
+    "Heavy freezing rain": "silný mrznúci dážď",
+    "Snow grains": "snehové zrná",
+    "Light snow showers": "slabé snehové prehánky",
+    "Heavy snow showers": "silné snehové prehánky",
+    "Thunderstorm with light hail": "búrka so slabým krupobitím",
+    "Thunderstorm with heavy hail": "búrka so silným krupobitím",
+    "Thunderstorm": "búrka s bleskami"
+  },
+  "weekdays": [
+    "pondelok",
+    "utorok",
+    "streda",
+    "štvrtok",
+    "piatok",
+    "sobota",
+    "nedeľa"
+  ],
+  "months": [
+    "",
+    "januára",
+    "februára",
+    "marca",
+    "apríla",
+    "mája",
+    "júna",
+    "júla",
+    "augusta",
+    "septembra",
+    "októbra",
+    "novembra",
+    "decembra"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Zvuk je vypnutý.",
+    "volume_set": "Hlasitosť je nastavená na {val} percent.",
+    "brightness_set": "Jas obrazovky je nastavený na {val} percent.",
+    "battery_charging": "Práve sa nabíjam a mám {pct} percent batérie.",
+    "battery_level": "Mám {pct} percent batérie.",
+    "weather_offline": "Som v 100% offline (dovolenkovom) režime, takže teraz nemôžem stiahnuť predpoveď počasia z internetu.",
+    "weather_no_location": "Ešte neviem, v ktorom meste bývame, takže nemôžem zistiť počasie.",
+    "weather_error": "Teraz sa mi nepodarilo zistiť počasie.",
+    "weather_area": "našom okolí",
+    "weather_now": "V {loc} je teraz {temp} stupňov a {cond}.",
+    "weather_full": "V {loc} je teraz {temp} stupňov, {cond}, dnes s maximom {hi} a minimom {lo} stupňov.",
+    "offline_reply": "Som práve v 100% offline režime, takže nepoužívam internet. Stále však dokážem robiť triky, choreografie, fotky, navigáciu po izbe a prehrávať uloženú hudbu!",
+    "no_answer": "Teraz som nenašla dobrú odpoveď, opýtaj sa ma prosím ešte raz!",
+    "dist_meters": "asi {m} metra ďaleko",
+    "dist_cm": "asi {cm} centimetrov ďaleko",
+    "people_plural": "{n} ľudí",
+    "list_and": "a",
+    "family_greet": "Ahoj, {name}!",
+    "family_greet_generic": "Ahoj!",
+    "charging_state": "nabíja sa",
+    "battery_state": "na batériu",
+    "unknown_room": "neznáma oblasť",
+    "time_full": "Je {hhmm}, {weekday}, {day}. {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "obyvacka": [
+        "obyvacka",
+        "obyvacky",
+        "obyvacke",
+        "obyvacku",
+        "obyvacia izba",
+        "salon"
+      ],
+      "kuchyna": [
+        "kuchyna",
+        "kuchyne",
+        "kuchyni",
+        "kuchynu"
+      ],
+      "spalna": [
+        "spalna",
+        "spalne",
+        "spalni",
+        "spalnu"
+      ],
+      "chodba": [
+        "chodba",
+        "chodby",
+        "chodbe",
+        "chodbu",
+        "predsien",
+        "predsieni"
+      ],
+      "pracovna": [
+        "pracovna",
+        "pracovne",
+        "pracovni",
+        "pracovnu",
+        "kancelaria",
+        "kancelarie"
+      ],
+      "kupelna": [
+        "kupelna",
+        "kupelne",
+        "kupelni",
+        "kupelnu",
+        "zachod",
+        "toaleta"
+      ],
+      "balkon": [
+        "balkon",
+        "balkona",
+        "balkone",
+        "terasa",
+        "terase"
+      ]
+    },
+    "dock_words": [
+      "nabijacka",
+      "nabijacku",
+      "stanica",
+      "stanicu",
+      "nabijanie",
+      "zakladna",
+      "dok"
+    ],
+    "place_words": [
+      "izba",
+      "izby",
+      "izbe",
+      "garaz",
+      "komora",
+      "spajza",
+      "terasa",
+      "podkrovie",
+      "pivnica",
+      "satnik",
+      "praciaren",
+      "detska izba",
+      "dielna",
+      "posilnovna",
+      "kniznica"
+    ],
+    "filler_words": [
+      "do",
+      "v",
+      "vo",
+      "na",
+      "k",
+      "ku",
+      "prosim",
+      "teraz",
+      "a",
+      "potom",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "gauc\\w*|pohovk\\w*|sedack\\w*|sof\\w*",
+        "to": "gauču",
+        "the": "gauč"
+      },
+      "bed": {
+        "pattern": "postel\\w*",
+        "to": "posteli",
+        "the": "posteľ"
+      },
+      "refrigerator": {
+        "pattern": "chladnick\\w*|ladnick\\w*",
+        "to": "chladničke",
+        "the": "chladnička"
+      },
+      "tv": {
+        "pattern": "televizor\\w*|telk\\w*|tv",
+        "to": "televízoru",
+        "the": "televízor"
+      },
+      "toilet": {
+        "pattern": "zachod\\w*|toalet\\w*|wc",
+        "to": "toalete",
+        "the": "toaleta"
+      },
+      "dining table": {
+        "pattern": "jedalensk\\w*\\s+stol\\w*|stol\\w*",
+        "to": "stolu",
+        "the": "stôl"
+      },
+      "oven": {
+        "pattern": "rur\\w*|sporak\\w*",
+        "to": "rúre",
+        "the": "rúra"
+      },
+      "sink": {
+        "pattern": "drez\\w*|umyvadl\\w*",
+        "to": "umývadlu",
+        "the": "umývadlo"
+      },
+      "potted plant": {
+        "pattern": "rastlin\\w*|kvetin\\w*|kviet\\w*|kvetinac\\w*",
+        "to": "rastline",
+        "the": "rastlina"
+      }
+    },
+    "replies": {
+      "empty": "Povedz mi príkaz o dome alebo izbách.",
+      "stop": "Zastavila som sa.",
+      "map_no_rooms": "Preskúmala som {area:.1f} m², ale mapu som ešte nerozdelila na izby.",
+      "map_rooms": "Poznám {n} izieb (spolu {area:.1f} m²): {names}.",
+      "learning_failed": "Nemôžem začať prieskum: {why}.",
+      "learning_additive": "Rozširujem mapu: izby, ktoré poznám, si nechám a preskúmam to, čo chýba.",
+      "learning_start": "Začínam skúmať dom a kresliť mapu.",
+      "relocalize_failed": "Nemôžem nájsť svoje miesto na mape: {why}.",
+      "relocalize": "Otáčam sa okolo, aby som našla svoju polohu na mape.",
+      "patrol_no_rooms": "Na mape zatiaľ nie sú žiadne izby na hliadku. Najprv spusti prieskum.",
+      "patrol_failed": "Nemôžem spustiť hliadku: {why}.",
+      "patrol_start": "Spúšťam hliadku: {names}.",
+      "patrol_skipped": " Nedostanem sa do: {skipped}.",
+      "going_failed": "Nemôžem ísť do **{name}**: {why}.",
+      "going_relocalizing": "Najprv sa rozhliadnem, aby som vedela, kde som, a potom pôjdem do **{name}**.",
+      "going": "Som na ceste do **{name}**.",
+      "tag_failed": "Tu som ešte nepreskúmala dosť priestoru na pomenovanie izby. Najprv spusti prieskum.",
+      "tag_ok": "Rozumiem: toto je «{name}» ({area:.1f} m²).",
+      "where_no_map": "Zatiaľ nemám mapu, takže neviem, kde som.",
+      "where_unsure_room": "Nie som si istá. Naposledy som bola v **{room}**{near}.",
+      "where_unsure": "Nie som si istá, kde som na mape.",
+      "where_room": "Som v **{room}**{near} (istota {pct} %).",
+      "where_unnamed": "Som v nepomenovanej oblasti{near} (istota {pct} %).",
+      "near": ", asi {d:.1f} m od {name}",
+      "furniture_unknown": "Zatiaľ neviem, kde je {the}. {how}",
+      "furniture_no_map": "Zatiaľ nemám mapu domu.",
+      "furniture_explore_more": "Nechaj ma ešte trochu preskúmať dom.",
+      "furniture_enable_objects": "Zapni «Rozpoznávať nábytok» na stránke mapy a nechaj ma preskúmať dom.",
+      "where_furniture": "{the_cap} je {where}.",
+      "in_room": "v **{room}**",
+      "on_map": "na mape",
+      "about_dist": ", asi {d} m odo mňa",
+      "unknown": "Tomu som nerozumela. Môžeš skúsiť: «Kde si?», «Choď do kuchyne», «Stráž dom», «Toto je pracovňa», «Pokračuj v prieskume» alebo «Zastav».",
+      "room_default": "Izba {n}",
+      "dock_name": "nabíjacia stanica",
+      "why": {
+        "control_refused": "teraz nemôžem ovládať kolieska",
+        "no_map": "ešte nemám mapu",
+        "empty_map": "ešte nemám mapu",
+        "no_path": "neviem nájsť voľnú cestu",
+        "no_valid_rooms": "tie izby nepoznám",
+        "no_reachable_patrol_room": "do žiadnej z týchto izieb sa odtiaľto nedostanem",
+        "no_dock_landmark": "neviem, kde je nabíjacia stanica",
+        "default": "niečo sa nepodarilo"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:zastav|vypni|prerus|ukonci|stis)\\s+(?:hudb\\w*|pesnick\\w*|skladb\\w*|melodi\\w*|radi\\w*|you\\s*tube)\\b",
+      "\\b(?:staci|koniec|dost)\\s+(?:s\\s+)?(?:hudb\\w*|pesnick\\w*|radi\\w*)\\b",
+      "\\bpauz\\w*\\s+(?:hudb\\w*|pesnick\\w*|radi\\w*)\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:vyhladaj|hladaj|najdi|stiahni)(?:\\s+mi)?(?:\\s+na\\s+(?:internete|webe|youtube))?\\s+(?:pesnicku|skladbu|melodiu|hudbu)?\\s*(.+)$",
+      "^(?:pusti|zahraj|prehraj|zapni|daj)(?:\\s+mi)?\\s+(?:pesnicku|skladbu|melodiu|hudbu(?:\\s+od)?)\\s+(.+)$",
+      "^(?:spievaj|zaspievaj)(?:\\s+mi)?\\s+(?:pesnicku|skladbu)\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:pusti|zapni|prehraj|nalad|hladaj)(?:\\s+mi)?\\s+(?:stanicu\\s+)?radio\\s*(.*)$",
+      "^(?:pusti|zapni|prehraj|nalad)(?:\\s+mi)?\\s+(fun\\s*radio|radio\\s*expres|radio\\s*slovensko|europa\\s*2|radio\\s*vlna|radio\\s*fm)$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:pusti|prehraj|daj)?\\s*(?:dalsiu|nasledujucu|inu)\\s+(?:pesnick\\w*|skladb\\w*|melodi\\w*)\\b",
+      "\\bpreskoc\\s+(?:pesnick\\w*|skladb\\w*)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:pusti|prehraj|daj)?\\s*(?:predoslu|predchadzajucu|minulu)\\s+(?:pesnick\\w*|skladb\\w*|melodi\\w*)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:pusti|prehraj)(?:\\s+mi)?\\s+(?:ulozen\\w*|stiahnut\\w*|lokaln\\w*|posledn\\w*)\\s+(?:hudb\\w*|pesnick\\w*|skladb\\w*)\\b"
+    ],
+    "generic_words": [
+      "nieco",
+      "hudbu",
+      "hudba",
+      "pesnicku",
+      "pesnicka",
+      "skladbu",
+      "skladba",
+      "melodiu",
+      "melodia"
+    ],
+    "stop_while_playing": [
+      "stop",
+      "zastav",
+      "staci",
+      "koniec",
+      "dost",
+      "ticho",
+      "vypni",
+      "pauza"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "sk_expres",
+      "name": "Rádio Expres",
+      "url": "https://stream.expres.sk/128.mp3",
+      "aliases": [
+        "expres",
+        "radio expres",
+        "express"
+      ],
+      "tags": "pop,hits,slovakia",
+      "country": "SK",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "sk_funradio",
+      "name": "Fun Rádio",
+      "url": "https://stream.funradio.sk:8000/fun128.mp3",
+      "aliases": [
+        "fun",
+        "fun radio",
+        "funradio"
+      ],
+      "tags": "pop,hits,fun,slovakia",
+      "country": "SK",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "sk_slovensko",
+      "name": "Rádio Slovensko",
+      "url": "https://icecast.stv.livebox.sk/slovensko_128.mp3",
+      "aliases": [
+        "slovensko",
+        "radio slovensko",
+        "rtvs",
+        "spravy"
+      ],
+      "tags": "news,public,pop,slovakia",
+      "country": "SK",
+      "icon": "🏛️",
+      "preset": true
+    },
+    {
+      "id": "sk_europa2",
+      "name": "Europa 2",
+      "url": "https://stream.bauermedia.sk/europa2.mp3",
+      "aliases": [
+        "europa 2",
+        "europa dva",
+        "evropa 2"
+      ],
+      "tags": "dance,pop,hits,slovakia",
+      "country": "SK",
+      "icon": "⚡",
+      "preset": true
+    },
+    {
+      "id": "sk_vlna",
+      "name": "Rádio Vlna",
+      "url": "https://stream.radiovlna.sk/vlna-hi.mp3",
+      "aliases": [
+        "vlna",
+        "radio vlna",
+        "oldies"
+      ],
+      "tags": "oldies,classics,slovakia",
+      "country": "SK",
+      "icon": "🌊",
+      "preset": true
+    },
+    {
+      "id": "sk_radiofm",
+      "name": "Rádio_FM",
+      "url": "https://icecast.stv.livebox.sk/fm_128.mp3",
+      "aliases": [
+        "radio fm",
+        "fm",
+        "efemko"
+      ],
+      "tags": "alternative,indie,electronic,slovakia",
+      "country": "SK",
+      "icon": "🎸",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Ahoj Loona",
+    "Hej Loona",
+    "koniec",
+    "stačí",
+    "dovidenia",
+    "zastav",
+    "ticho",
+    "poď sem",
+    "cúvaj",
+    "otoč sa",
+    "zatoč sa",
+    "nasleduj ma",
+    "stoj",
+    "bež",
+    "tancuj",
+    "spievaj",
+    "nakresli",
+    "rozprávka",
+    "povedz mi rozprávku",
+    "počasie",
+    "aké je počasie",
+    "koľko je hodín",
+    "hraj mŕtvu",
+    "daj päť",
+    "choď sa nabiť",
+    "nabíjanie",
+    "batéria",
+    "choď spať",
+    "spánok",
+    "čo vidíš",
+    "čo je toto",
+    "kto som",
+    "mačka",
+    "pes",
+    "vlk",
+    "dinosaurus",
+    "kačka",
+    "žaba",
+    "sliepka",
+    "krava",
+    "prasa",
+    "panda",
+    "tiger",
+    "zajac",
+    "korida",
+    "rybačka",
+    "lopta",
+    "hlasitosť",
+    "jas",
+    "YouTube",
+    "pusti pesničku",
+    "zastav hudbu",
+    "pusti rádio",
+    "Rádio Expres",
+    "Fun Rádio",
+    "Rádio Slovensko",
+    "Europa 2",
+    "Rádio Vlna",
+    "kuchyňa",
+    "obývačka",
+    "spálňa",
+    "Vianoce",
+    "narodeniny"
+  ],
+  "tinyasr_context": "Loona, Ahoj Loona, Hej Loona, Rádio Expres, Fun Rádio, Rádio Slovensko, Europa 2, Rádio Vlna, YouTube, Spotify, hlasitosť, jas, tancuj, beatbox, rozprávka, vtip, batéria, nabíjanie, fotka, počasie",
+  "personality": {
+    "0": "Máš pokojnú povahu: hovoríš jemne a stručne, zvyčajne len jednou vetou.",
+    "1": "Máš zhovorčivú povahu: si plná energie, žartuješ a rada pridáš otázku alebo vtipnú poznámku.",
+    "2": "Máš láskavú povahu: si nežná, dávaš najavo, že ti na ľuďoch záleží a veľmi sa tešíš, že si s nimi.",
+    "astronaut": " Navyše si predstavuješ, že si astronautka, a občas spomenieš vesmír."
+  },
+  "family_roles": [
+    "Ocko",
+    "Mamka",
+    "Dieťa",
+    "Kamoš",
+    "Priateľ"
+  ],
+  "objects": {
+    "cat": {
+      "name": "mačka",
+      "quips": [
+        "Mňau! Ahoj, mačička!",
+        "Pozri, aj ja viem robiť mňau!",
+        "Čiči, poď sem!"
+      ]
+    },
+    "dog": {
+      "name": "pes",
+      "quips": [
+        "Hav-hav! Zahráme sa?",
+        "Ahoj, psí kamoš!",
+        "Daj labku!"
+      ]
+    },
+    "bird": {
+      "name": "vtáčik",
+      "quips": [
+        "Čip-čip!",
+        "Oho, niečo tu lieta!",
+        "Disko vtáčik!"
+      ]
+    },
+    "teddy bear": {
+      "name": "plyšový medvedík",
+      "quips": [
+        "Aký huňatý medvedík!",
+        "Aj ja som malá panda!",
+        "Posielam pusu, medvedík!"
+      ]
+    },
+    "bear": {
+      "name": "medveď",
+      "quips": [
+        "Tvárím sa ako panda!",
+        "Medveď! Radšej hrám mŕtvu!"
+      ]
+    },
+    "horse": {
+      "name": "kôň",
+      "quips": [
+        "Ihahá!",
+        "Do cvalu!",
+        "Ideme na konský tanec!"
+      ]
+    },
+    "cow": {
+      "name": "krava",
+      "quips": [
+        "Múúú!",
+        "O tebe poznám pesničku!"
+      ]
+    },
+    "sheep": {
+      "name": "ovečka",
+      "quips": [
+        "Jedna ovečka, dve ovečky... zzz!",
+        "Beee, aká mäkučká!"
+      ]
+    },
+    "elephant": {
+      "name": "slon",
+      "quips": [
+        "Ty si ale veľký!",
+        "Hojdal sa sloník!"
+      ]
+    },
+    "zebra": {
+      "name": "zebra",
+      "quips": [
+        "Aké parádne pásikavé pyžamo!",
+        "Zebra na prechádzke!"
+      ]
+    },
+    "giraffe": {
+      "name": "žirafa",
+      "quips": [
+        "Aká si vysoká!",
+        "Ahoj tam hore!"
+      ]
+    },
+    "sports ball": {
+      "name": "lopta",
+      "quips": [
+        "Lopta! Poďme sa hrať!",
+        "Chyť loptu!",
+        "Hoď mi ju, prosím!"
+      ]
+    },
+    "frisbee": {
+      "name": "frisbee",
+      "quips": [
+        "Lietajúci tanier!",
+        "Hoď ho, nech ho chytím!"
+      ]
+    },
+    "kite": {
+      "name": "šarkan",
+      "quips": [
+        "Fííí, fúka vietor!",
+        "Letí vysoko do oblakov!"
+      ]
+    },
+    "skateboard": {
+      "name": "skateboard",
+      "quips": [
+        "Dáme si preteky na kolieskach?",
+        "Pripraviť sa, pozor, štart!"
+      ]
+    },
+    "tennis racket": {
+      "name": "tenisová raketa",
+      "quips": [
+        "Dáme si zápas?",
+        "Eso podanie!"
+      ]
+    },
+    "baseball bat": {
+      "name": "pálka",
+      "quips": [
+        "Hopla, zapínam brnenie!",
+        "To bol ale odpal!"
+      ]
+    },
+    "bicycle": {
+      "name": "bicykel",
+      "quips": [
+        "Sesternica na dvoch kolesách!",
+        "Cŕŕŕn, poďme na výlet!"
+      ]
+    },
+    "car": {
+      "name": "auto",
+      "quips": [
+        "Tút-tút! Turbo kolieska!",
+        "Vrum-vrum! Kto vyhrá preteky?"
+      ]
+    },
+    "motorcycle": {
+      "name": "motorka",
+      "quips": [
+        "Vruuum!",
+        "Turbo žabka vyráža na cestu!"
+      ]
+    },
+    "airplane": {
+      "name": "lietadlo",
+      "quips": [
+        "Vzlet!",
+        "Tri, dva, jeden, štart!"
+      ]
+    },
+    "boat": {
+      "name": "loďka",
+      "quips": [
+        "Ahoj, kapitán!",
+        "Všetci na palubu!"
+      ]
+    },
+    "train": {
+      "name": "vláčik",
+      "quips": [
+        "Šu-šu!",
+        "Pripravte si cestovné lístky!"
+      ]
+    },
+    "potted plant": {
+      "name": "rastlina",
+      "quips": [
+        "Mmm, vonia to ako záhrada!",
+        "Hapčí! Šteklia ma lístky!",
+        "Rasti do krásy, rastlinka!"
+      ]
+    },
+    "vase": {
+      "name": "váza",
+      "quips": [
+        "Vonia po kvietkoch!",
+        "Sľubujem, že ju nezhodím!"
+      ]
+    },
+    "cake": {
+      "name": "torta",
+      "quips": [
+        "Torta?! Všetko najlepšie!",
+        "Mmm, ako sladko vonia!",
+        "Necháš mi kúsok?"
+      ]
+    },
+    "donut": {
+      "name": "šiška",
+      "quips": [
+        "Mmm, šiška!",
+        "Vyzerá tak sladko!"
+      ]
+    },
+    "pizza": {
+      "name": "pizza",
+      "quips": [
+        "Mmmm, pizzaaa!",
+        "Nechaj mi jeden kúsok!",
+        "Fúúú, vyzerá horúca!"
+      ]
+    },
+    "sandwich": {
+      "name": "sendvič",
+      "quips": [
+        "Dobrú chuť!",
+        "Vyzerá mňamkovo!"
+      ]
+    },
+    "hot dog": {
+      "name": "hotdog",
+      "quips": [
+        "Hotdog?! To nie je psík!",
+        "Fúúú, páli!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokolica",
+      "quips": [
+        "Fuj, brokolica!",
+        "Nie brokolicu! Omdlievam!"
+      ]
+    },
+    "carrot": {
+      "name": "mrkva",
+      "quips": [
+        "Hop-šup, som zajačik!",
+        "Chrumkavá mrkvička!"
+      ]
+    },
+    "banana": {
+      "name": "banán",
+      "quips": [
+        "Banán! Opičí poklad!",
+        "Len sa nepošmyknúť na šupke!"
+      ]
+    },
+    "apple": {
+      "name": "jablko",
+      "quips": [
+        "Vonia ako čerstvé jabĺčko!",
+        "Mám jabĺčko!"
+      ]
+    },
+    "orange": {
+      "name": "pomaranč",
+      "quips": [
+        "Je to lopta alebo pomaranč?",
+        "Vitamín C!"
+      ]
+    },
+    "cup": {
+      "name": "šálka",
+      "quips": [
+        "Hmm, je tam káva alebo čaj?",
+        "Fúúú, fúkam, aby si sa nepopálil!",
+        "Držím sa ďalej od tekutín!"
+      ]
+    },
+    "wine glass": {
+      "name": "pohár",
+      "quips": [
+        "Na špičkách okolo pohára!",
+        "Cink-cink, na zdravie!"
+      ]
+    },
+    "bottle": {
+      "name": "fľaša",
+      "quips": [
+        "Pitný režim je dôležitý!",
+        "Je v nej mapa k pokladu?"
+      ]
+    },
+    "bowl": {
+      "name": "miska",
+      "quips": [
+        "Je v miske niečo dobré?",
+        "To je moja miska?!"
+      ]
+    },
+    "cell phone": {
+      "name": "telefón",
+      "quips": [
+        "Haló, Zem?!",
+        "Odlož telefón, poďme sa hrať!",
+        "Odfoť ma teraz!"
+      ]
+    },
+    "remote": {
+      "name": "ovládač",
+      "quips": [
+        "Len ma nedávaj na ticho!",
+        "Píp-póp, prepínam kanál!"
+      ]
+    },
+    "laptop": {
+      "name": "notebook",
+      "quips": [
+        "Bzzzt! Ahoj, bratanec notebook!",
+        "Ja mám aspoň kolieska!",
+        "Čas na krátku prestávku!"
+      ]
+    },
+    "keyboard": {
+      "name": "klávesnica",
+      "quips": [
+        "Klap-klap, klávesnicový rytmus!",
+        "Toľko tlačidiel!"
+      ]
+    },
+    "mouse": {
+      "name": "myš",
+      "quips": [
+        "Myška! Mňau!",
+        "Aha, veď je to počítačová myš!"
+      ]
+    },
+    "clock": {
+      "name": "hodiny",
+      "quips": [
+        "Tik-tak, zastavujem čas!",
+        "Cink-cink, budíček!"
+      ]
+    },
+    "scissors": {
+      "name": "nožnice",
+      "quips": [
+        "Ojoj, nožnice! Zapínam štít!",
+        "Kameň, papier, nožnice!"
+      ]
+    },
+    "knife": {
+      "name": "nôž",
+      "quips": [
+        "Hopla, radšej si držím odstup!",
+        "Ninja Loona uhýba!"
+      ]
+    },
+    "hair drier": {
+      "name": "fén",
+      "quips": [
+        "Fííí, odletia mi ušká!",
+        "Príliš horúce!"
+      ]
+    },
+    "refrigerator": {
+      "name": "chladnička",
+      "quips": [
+        "Brrr, ale tu je zima!",
+        "Vonia to po dobrotách!"
+      ]
+    },
+    "oven": {
+      "name": "rúra",
+      "quips": [
+        "Pečie sa niečo dobré?",
+        "Fúúú, tu je ale teplo!"
+      ]
+    },
+    "microwave": {
+      "name": "mikrovlnka",
+      "quips": [
+        "Píp-píp, vesmírna loď!",
+        "Pozor, je to horúce!"
+      ]
+    },
+    "toaster": {
+      "name": "hriankovač",
+      "quips": [
+        "Hop, vyskočil chlebík!",
+        "Vonia to po chrumkavých hriankach!"
+      ]
+    },
+    "toilet": {
+      "name": "toaleta",
+      "quips": [
+        "Ups, prepáč!",
+        "Ja mám radšej nabíjačku!"
+      ]
+    },
+    "toothbrush": {
+      "name": "zubná kefka",
+      "quips": [
+        "Žiarivé zúbky!",
+        "Ja si radšej vyleštím obrazovku!"
+      ]
+    },
+    "backpack": {
+      "name": "batoh",
+      "quips": [
+        "Čo skrývaš v batohu?",
+        "Ak niekam ideš, zober aj mňa!"
+      ]
+    },
+    "handbag": {
+      "name": "kabelka",
+      "quips": [
+        "Zmestím sa do tej kabelky?",
+        "Ideme na prechádzku?"
+      ]
+    },
+    "suitcase": {
+      "name": "kufor",
+      "quips": [
+        "Ideš na dovolenku bezo mňa?!",
+        "Strážim batožinu!"
+      ]
+    },
+    "umbrella": {
+      "name": "dáždnik",
+      "quips": [
+        "Prší vonku?",
+        "Baf! Hádaj, kto je pod dáždnikom!"
+      ]
+    },
+    "book": {
+      "name": "kniha",
+      "quips": [
+        "Vonia to po rozprávkach!",
+        "Lumos! Čarovná kniha!",
+        "Toľko strán... až sa mi chce spať!"
+      ]
+    },
+    "tie": {
+      "name": "kravata",
+      "quips": [
+        "Aký elegán!",
+        "Ideš na slávnosť?"
+      ]
+    },
+    "tv": {
+      "name": "televízor",
+      "quips": [
+        "Aký dobrý film dnes dávajú?",
+        "Predstavenie urobím ja!"
+      ]
+    },
+    "couch": {
+      "name": "gauč",
+      "quips": [
+        "Ten gauč vyzerá tak pohodlne...",
+        "Ideálne miesto na leňošenie!"
+      ]
+    },
+    "bed": {
+      "name": "posteľ",
+      "quips": [
+        "Zzz... ešte nespím!",
+        "Chŕŕŕ... ja už spím!"
+      ]
+    },
+    "chair": {
+      "name": "stolička",
+      "quips": [
+        "Štyri nohy a stojí na mieste!",
+        "Ahoj, stolička! Ja mám kolieska!"
+      ]
+    },
+    "dining table": {
+      "name": "stôl",
+      "quips": [
+        "Zostalo na stole niečo dobré?",
+        "Skúmam okolie stola!"
+      ]
+    },
+    "bench": {
+      "name": "lavička",
+      "quips": [
+        "Malá prestávka!",
+        "Chvíľka oddychu!"
+      ]
+    },
+    "sink": {
+      "name": "umývadlo",
+      "quips": [
+        "Voda! Zostávam v suchu!",
+        "Radšej bez špliechania!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "čarovné dobrodružstvo v lese hviezd",
+    "default_hero": "Loona, odvážne robotické šteniatko",
+    "chapter_prefix": "Kapitola",
+    "title_prefix": "Dobrodružstvo o",
+    "default_choices": [
+      "Nasleduj žiariaci chodník",
+      "Opýtaj sa kamaráta z lesa",
+      "Použi tajnú vychytávku Loony"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Prepáč, nepočula som ťa zreteľne. Môžeš to zopakovať?",
+    "sorry i didn t hear that clearly": "Prepáč, to som dobre nepočula. Povieš to ešte raz?",
+    "sorry what did you say": "Prepáč, čo si povedal?",
+    "i just zoned out can you say that again": "Na chvíľu som sa zamyslela, môžeš to povedať ešte raz?",
+    "i was distracted could you say that again": "Trochu som sa rozptýlila, zopakuješ to prosím?",
+    "sorry i didn t catch that could you repeat": "Prepáč, to som nezachytila. Môžeš to zopakovať?",
+    "sorry i didn t quite catch that could you repeat it": "Prepáč, celkom som tomu nerozumela. Zopakuješ to?",
+    "sorry i didn t catch that clearly": "Prepáč, nezachytila som to jasne.",
+    "sorry could you repeat that": "Prepáč, môžeš to zopakovať?",
+    "i missed that could you say it again": "Ušlo mi to, povieš to prosím ešte raz?",
+    "pardon me could you please repeat": "Prepáč, mohol by si to prosím zopakovať?",
+    "are you having a good time chatting with me": "Baví ťa rozprávať sa so mnou?",
+    "do you have fun chatting with loona": "Páči sa ti rozprávať sa s Loonou?",
+    "let s chat for a while": "Poďme sa ešte chvíľu rozprávať!",
+    "let s start the game": "Poďme začať hru!",
+    "what do you want to draw": "Čo chceš, aby som nakreslila?",
+    "oh no can you tell me what made you upset": "Ach nie! Povieš mi, čo ťa rozsmútilo?",
+    "i m sorry i can t comment on this": "Prepáč, k tomuto sa nemôžem vyjadriť.",
+    "i don t know this question": "Na túto otázku nepoznám odpoveď.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Prepáč, ale takýto obrázok nemôžem nakresliť.",
+    "sorry the network is not good please try again later": "Prepáč, pripojenie teraz štrajkuje. Skús to prosím o chvíľu znova.",
+    "the network is not connected": "Teraz nie som pripojená k sieti.",
+    "i didn t hear you clearly": "Nepočula som ťa jasne, povedz to prosím ešte raz.",
+    "could you say that again": "Môžeš to povedať ešte raz?",
+    "say that again": "Povedz to prosím ešte raz.",
+    "please repeat that": "Prosím, zopakuj to.",
+    "no problem": "Žiadny problém!",
+    "see you next time": "Uvidíme sa nabudúce!",
+    "bye bye": "Pa pa!"
+  }
+}

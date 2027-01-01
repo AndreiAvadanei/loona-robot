@@ -1,0 +1,2749 @@
+{
+  "code": "pt",
+  "unique_chars": "[ãõ]",
+  "word_hints": [
+    "nao",
+    "sim",
+    "ola",
+    "oi",
+    "bom",
+    "boa",
+    "dia",
+    "tarde",
+    "noite",
+    "obrigado",
+    "obrigada",
+    "favor",
+    "como",
+    "onde",
+    "quando",
+    "quem",
+    "porque",
+    "qual",
+    "quais",
+    "quanto",
+    "quantos",
+    "quantas",
+    "que",
+    "voce",
+    "tu",
+    "eu",
+    "nos",
+    "eles",
+    "elas",
+    "ela",
+    "ele",
+    "meu",
+    "minha",
+    "seu",
+    "sua",
+    "isto",
+    "isso",
+    "aqui",
+    "ali",
+    "agora",
+    "hoje",
+    "amanha",
+    "ontem",
+    "muito",
+    "mais",
+    "tambem",
+    "entao",
+    "mas",
+    "com",
+    "para",
+    "por",
+    "uma",
+    "das",
+    "dos",
+    "pelo",
+    "pela",
+    "estou",
+    "esta",
+    "estao",
+    "sou",
+    "sao",
+    "quero",
+    "podes",
+    "pode",
+    "faz",
+    "fazer",
+    "diz",
+    "vem",
+    "vai",
+    "vamos",
+    "casa",
+    "quarto",
+    "historia",
+    "piada",
+    "musica",
+    "tempo",
+    "hora"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "ei loona ",
+      "ola loona ",
+      "oi loona ",
+      "hey loona ",
+      "hello loona ",
+      "loona ",
+      "luna ",
+      "por favor ",
+      "se faz favor ",
+      "faz favor ",
+      "podes por favor ",
+      "pode por favor ",
+      "voce pode por favor ",
+      "voce pode ",
+      "podes me ",
+      "pode me ",
+      "podes ",
+      "pode ",
+      "podias ",
+      "poderia ",
+      "poderias ",
+      "consegues ",
+      "consegue ",
+      "quero que tu ",
+      "quero que ",
+      "quero ",
+      "queria ",
+      "gostava que ",
+      "gostaria que ",
+      "vamos a ",
+      "vamos ",
+      "bora ",
+      "anda ",
+      "olha ",
+      "escuta ",
+      "ouve ",
+      "esta bem ",
+      "ta bem ",
+      "ok "
+    ],
+    "suffixes": [
+      " por favor",
+      " se faz favor",
+      " faz favor",
+      " loona",
+      " luna",
+      " agora mesmo",
+      " agora",
+      " ja",
+      " para mim",
+      " pra mim"
+    ]
+  },
+  "negations": [
+    "\\b(nao|nao quero|nao fa\\w*|nao va\\w*|nao lig\\w*|nao comec\\w*|nunca|jamais|sem|deixa de|para de|pare de)\\b"
+  ],
+  "exit_exact": [
+    "para",
+    "pare",
+    "para loona",
+    "pare loona",
+    "chega",
+    "basta",
+    "ja chega",
+    "ja basta",
+    "acabou",
+    "acabei",
+    "terminei",
+    "pronto",
+    "e tudo",
+    "e so isso",
+    "so isso",
+    "tchau",
+    "tchau tchau",
+    "xau",
+    "adeus",
+    "adeus loona",
+    "ate logo",
+    "ate ja",
+    "ate amanha",
+    "ate breve",
+    "ate a proxima",
+    "a gente se ve",
+    "vemo nos",
+    "sair",
+    "sai",
+    "sair do chat",
+    "sair da conversa",
+    "fechar chat",
+    "fechar conversa",
+    "terminar conversa",
+    "encerrar conversa",
+    "parar de falar",
+    "para de falar",
+    "pare de falar",
+    "nao quero falar mais",
+    "nao fales mais",
+    "nao fale mais",
+    "deixa la",
+    "deixa pra la",
+    "deixa para la",
+    "esquece",
+    "tenho de ir",
+    "tenho que ir",
+    "vou indo"
+  ],
+  "exit_patterns": [
+    "\\b(par[ae]\\s+de\\s+(?:falar|conversar)|(?:sair|sai)\\s+d[oa]\\s+(?:chat|conversa)|(?:fechar?|terminar?|encerrar?|acabar?)\\s+(?:o\\s+chat|a\\s+conversa)|nao\\s+(?:quero|vamos)\\s+(?:falar|conversar)\\s+mais|nao\\s+fal(?:es|e)\\s+mais|(?:ja\\s+)?(?:chega|basta)\\s+(?:de\\s+(?:falar|conversa|chat)|por\\s+hoje)|(?:ja\\s+)?(?:acabei|terminei)(?:\\s+de\\s+(?:falar|conversar))?|tenho\\s+(?:de|que)\\s+ir|ate\\s+(?:logo|ja|amanha|breve|a\\s+proxima)|adeus|tchau(?:\\s+tchau)?|deixa\\s+(?:la|pra\\s+la|para\\s+la))\\b"
+  ],
+  "chat_only": [
+    "ola",
+    "oi",
+    "ei",
+    "bom dia",
+    "boa tarde",
+    "boa noite",
+    "tudo bem",
+    "como estas",
+    "como esta",
+    "como vai",
+    "tudo otimo",
+    "tudo bom",
+    "que fazes",
+    "o que fazes",
+    "o que estas a fazer",
+    "o que voce esta fazendo",
+    "que tal",
+    "beleza",
+    "sim",
+    "nao",
+    "ok",
+    "okay",
+    "ta bem",
+    "esta bem",
+    "fixe",
+    "legal",
+    "otimo",
+    "genial",
+    "obrigado",
+    "obrigada",
+    "valeu",
+    "de nada",
+    "alo"
+  ],
+  "draw_patterns": [
+    "\\b(desenh\\w*|pint\\w*|esboc\\w*|faz(?:er)?\\s+(?:um\\s+desenho|uma\\s+imagem|uma\\s+ilustracao|um\\s+quadro)|gerar?\\s+(?:uma\\s+imagem|um\\s+desenho)|criar?\\s+(?:uma\\s+imagem|um\\s+desenho)|imagem\\s+de|desenho\\s+de)\\b"
+  ],
+  "visual_patterns": [
+    "\\b(o\\s+que\\s+(?:e\\s+isto|e\\s+isso|ves|voce\\s+ve|estas\\s+a\\s+ver|esta\\s+vendo)|que\\s+(?:e\\s+isto|e\\s+isso|cor\\s+e\\s+(?:esta|essa|isto|isso))|olha\\s+(?:para\\s+)?(?:isto|isso|aqui|para\\s+mim|pra\\s+mim|na\\s+minha\\s+mao)|o\\s+que\\s+(?:tenho|estou\\s+a\\s+segurar|estou\\s+segurando)\\s+na\\s+mao|descrev\\w*\\s+o\\s+que\\s+ves|consegues\\s+ver|pode\\s+ver\\s+o\\s+que)\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(definicoes\\s+de\\s+carregamento|configuracoes\\s+de\\s+carregamento|carregamento\\s+automatico|repor\\s+carregamento|configurar\\s+carregamento|definicoes\\s+da\\s+bateria|configuracoes\\s+da\\s+bateria)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:ultimas\\s+noticias|noticias\\s+(?:de\\s+hoje|hoje|atuais|recentes|sobre|em|do|da)|novidades\\s+(?:de\\s+hoje|hoje))\\b",
+    "\\b(?:pesquis\\w*|procur\\w*|busc\\w*)\\s+(?:na\\s+(?:internet|net|web)|no\\s+google|online)\\b",
+    "\\b(?:cotacao|cambio|taxa\\s+de\\s+cambio|quanto\\s+(?:esta|custa|vale)\\s+(?:o\\s+)?(?:euro|dolar|real|bitcoin|btc|ouro))\\b",
+    "\\b(?:preco\\s+(?:do|da|de)\\s+(?:bitcoin|btc|eth|ouro|gasolina|gasoleo|diesel|acoes))\\b",
+    "\\b(?:quanto\\s+(?:ficou|esta)\\s+o\\s+jogo|quem\\s+ganhou|resultado\\s+do\\s+jogo|placar\\s+(?:ao\\s+vivo|do\\s+jogo))\\b",
+    "\\b(?:o\\s+que\\s+aconteceu\\s+(?:hoje|ontem|no\\s+mundo|em\\s+portugal|no\\s+brasil))\\b",
+    "\\b(?:quem\\s+e\\s+(?:o\\s+)?(?:atual\\s+)?(?:presidente|primeiro\\s+ministro|campeao))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:ativar?|ligar?|entrar\\s+no|mudar\\s+para|colocar\\s+em|por\\s+em)\\s+(?:o\\s+)?modo\\s+(?:100\\s*%?\\s*)?(?:offline|sem\\s+internet|ferias)\\b|\\bmodo\\s+(?:100\\s*%?\\s*)?(?:offline|ferias)(?:\\s+ligado)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:desativar?|desligar?|sair\\s+do|tirar\\s+do)\\s+(?:o\\s+)?modo\\s+(?:100\\s*%?\\s*)?(?:offline|sem\\s+internet|ferias)\\b|\\b(?:voltar|volta|volte)\\s+(?:para\\s+)?online\\b|\\bmodo\\s+(?:offline|ferias)\\s+desligado\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:parar?|pare|cancelar?|interromper?)\\s+(?:a\\s+)?(?:coreografia|rotina|macro|atuacao|apresentacao)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:conta\\s+me|me\\s+conta|conte\\s+me|me\\s+conte|conta|conte|faz|faca|comeca|comeca\\s+a|inicia|cria|crie)\\s+uma\\s+historia\\s+(?:ilustrada|interativa)(?:\\s+sobre\\s+(.+))?$",
+    "^historia\\s+(?:ilustrada|interativa)(?:\\s+sobre\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:nao|para|pare|nunca|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:por\\s+que|porque|como|o\\s+que|qual|quem|onde|quando|tens|tem|temos)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "para",
+      "pare",
+      "para de falar",
+      "pare de falar",
+      "chega",
+      "basta",
+      "tchau",
+      "adeus",
+      "ate logo",
+      "sair do chat",
+      "terminar conversa",
+      "acabei"
+    ],
+    "BeQuiet": [
+      "silencio",
+      "fica calada",
+      "fique calada",
+      "cala te",
+      "cale se",
+      "fica quieta",
+      "fique quieta",
+      "sem som",
+      "estou ao telefone",
+      "nao me incomodes",
+      "psiu",
+      "shh"
+    ],
+    "ComeForward": [
+      "vem ca",
+      "vem aqui",
+      "venha ca",
+      "venha aqui",
+      "chega mais perto",
+      "aproxima te",
+      "anda para a frente",
+      "vai para a frente",
+      "em frente",
+      "avanca",
+      "passeia por aqui"
+    ],
+    "BackUp": [
+      "para tras",
+      "vai para tras",
+      "anda para tras",
+      "recua",
+      "recue",
+      "da um passo atras",
+      "afasta te",
+      "afaste se"
+    ],
+    "TurnAround": [
+      "vira te",
+      "vire se",
+      "da uma volta",
+      "de uma volta",
+      "gira",
+      "gire",
+      "roda",
+      "faz uma pirueta",
+      "faca uma pirueta"
+    ],
+    "TurnBack": [
+      "olha para tras",
+      "olhe para tras",
+      "ve o que esta atras",
+      "quem esta atras",
+      "olha atras de ti"
+    ],
+    "TurnLeft": [
+      "esquerda",
+      "para a esquerda",
+      "vira a esquerda",
+      "vire a esquerda",
+      "vira para a esquerda",
+      "olha para a esquerda"
+    ],
+    "TurnRight": [
+      "direita",
+      "para a direita",
+      "vira a direita",
+      "vire a direita",
+      "vira para a direita",
+      "olha para a direita"
+    ],
+    "Follow": [
+      "segue me",
+      "me segue",
+      "siga me",
+      "vem atras de mim",
+      "vem comigo",
+      "venha comigo",
+      "acompanha me"
+    ],
+    "Run": [
+      "corre",
+      "corra",
+      "mais depressa",
+      "mais rapido",
+      "acelera",
+      "vamos correr",
+      "corrida"
+    ],
+    "StandStill": [
+      "fica parada",
+      "fique parada",
+      "nao te mexas",
+      "nao se mexa",
+      "fica quieta ai",
+      "fica ai",
+      "estatua",
+      "congela"
+    ],
+    "Jump": [
+      "salta",
+      "pula",
+      "pule",
+      "da um salto",
+      "da um pulo",
+      "salta para a frente"
+    ],
+    "GoToCharge": [
+      "vai carregar",
+      "va carregar",
+      "vai para o carregador",
+      "va para o carregador",
+      "vai para a base",
+      "va para a base",
+      "carrega te",
+      "recarrega",
+      "vai para a tomada",
+      "vai para casa"
+    ],
+    "AutoChargeSetting": [
+      "definicoes de carregamento",
+      "configuracoes de carregamento",
+      "carregamento automatico",
+      "configurar carregamento",
+      "repor carregamento"
+    ],
+    "PowerDisplay": [
+      "bateria",
+      "quanta bateria tens",
+      "quanta bateria voce tem",
+      "nivel da bateria",
+      "nivel de bateria",
+      "mostra a bateria",
+      "como esta a bateria",
+      "quantos por cento de bateria"
+    ],
+    "Sleep": [
+      "vai dormir",
+      "va dormir",
+      "dorme",
+      "durma",
+      "boa noite",
+      "hora de dormir",
+      "descansa",
+      "modo de sono",
+      "modo sono"
+    ],
+    "PowerOff": [
+      "desliga te",
+      "desligue se",
+      "desligar",
+      "desliga tudo",
+      "apaga te"
+    ],
+    "PlayDead": [
+      "faz te de morta",
+      "finge de morta",
+      "fingir de morta",
+      "bang",
+      "bang bang",
+      "pum pum",
+      "pistola",
+      "atirou"
+    ],
+    "FistBump": [
+      "toca aqui",
+      "bate punho",
+      "da um soco",
+      "toca o punho",
+      "soquinho",
+      "cumprimento de punho"
+    ],
+    "HighFive": [
+      "mais cinco",
+      "toca aqui em cima",
+      "bate aqui",
+      "bate na mao",
+      "da ca mais cinco",
+      "high five"
+    ],
+    "Welcome": [
+      "da as boas vindas",
+      "boas vindas",
+      "recebe as visitas",
+      "cumprimenta os convidados",
+      "diz bem vindo"
+    ],
+    "Introduce": [
+      "apresenta te",
+      "apresente se",
+      "quem es tu",
+      "quem e voce",
+      "diz quem es",
+      "fala sobre ti"
+    ],
+    "Kiss": [
+      "da me um beijo",
+      "me da um beijo",
+      "da um beijinho",
+      "manda um beijo",
+      "beijinho",
+      "beijo"
+    ],
+    "Hug": [
+      "da me um abraco",
+      "me da um abraco",
+      "da um abraco",
+      "quero um abraco",
+      "abraco",
+      "abracinho"
+    ],
+    "Dance": [
+      "danca",
+      "dance",
+      "faz uma danca",
+      "faca uma danca",
+      "vamos dancar",
+      "bora dancar",
+      "danca para mim"
+    ],
+    "LaserChase": [
+      "persegue o laser",
+      "caca o laser",
+      "jogo do laser",
+      "apanha o laser",
+      "pega o laser",
+      "laser"
+    ],
+    "SitDown": [
+      "senta",
+      "sente",
+      "senta te",
+      "sente se",
+      "fica sentada"
+    ],
+    "StandUp": [
+      "levanta",
+      "levante",
+      "levanta te",
+      "levante se",
+      "fica de pe",
+      "em pe"
+    ],
+    "ActCute": [
+      "faz te fofa",
+      "fica fofinha",
+      "se fofa",
+      "faz cara fofa",
+      "faz olhinhos",
+      "olhinhos de cachorrinho",
+      "faz charme",
+      "fofinha"
+    ],
+    "Sing": [
+      "canta",
+      "cante",
+      "canta algo",
+      "canta uma musica",
+      "canta uma cancao",
+      "canta para mim",
+      "canta me uma cancao",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "faz beatbox",
+      "faca beatbox",
+      "faz um beat",
+      "manda um beat",
+      "canta rap"
+    ],
+    "Show": [
+      "faz um espetaculo",
+      "faz um show",
+      "mostra o que sabes fazer",
+      "faz um truque",
+      "faca um truque",
+      "mostra me um truque",
+      "show de talentos"
+    ],
+    "PassGas": [
+      "da um pum",
+      "faz um pum",
+      "solta um pum",
+      "da um peido",
+      "peido",
+      "pum"
+    ],
+    "Attack": [
+      "ataca",
+      "ataque",
+      "modo de ataque",
+      "defende me",
+      "me defende",
+      "protege me",
+      "luta"
+    ],
+    "Accompany": [
+      "faz me companhia",
+      "me faz companhia",
+      "modo companhia",
+      "fica comigo",
+      "fique comigo",
+      "fica ao meu lado"
+    ],
+    "EndAccompany": [
+      "brinca sozinha",
+      "vai brincar sozinha",
+      "pode ir brincar",
+      "podes ir brincar"
+    ],
+    "RightHand": [
+      "maos ao ar",
+      "maos para cima",
+      "levanta a mao",
+      "levanta as maos",
+      "acena",
+      "diz adeus com a mao"
+    ],
+    "RightEar": [
+      "mostra me a orelha",
+      "mexe as orelhas",
+      "mexe a orelha",
+      "onde estao as orelhas",
+      "abana as orelhas"
+    ],
+    "TellStory": [
+      "conta me uma historia",
+      "me conta uma historia",
+      "conta uma historia",
+      "conte uma historia",
+      "quero uma historia",
+      "historia",
+      "conta me um conto",
+      "hora da historia"
+    ],
+    "Weather": [
+      "como esta o tempo",
+      "como esta o clima",
+      "que tempo faz hoje",
+      "qual e a previsao do tempo",
+      "previsao do tempo",
+      "vai chover hoje",
+      "esta frio la fora",
+      "esta calor la fora",
+      "quantos graus estao"
+    ],
+    "Date": [
+      "que horas sao",
+      "que hora e",
+      "qual e a hora",
+      "que dia e hoje",
+      "qual e a data de hoje",
+      "em que dia estamos"
+    ],
+    "Recognition": [
+      "quem sou eu",
+      "quem sou",
+      "reconheces me",
+      "voce me reconhece",
+      "sabes quem eu sou",
+      "conheces me"
+    ],
+    "Christmas": [
+      "pai natal",
+      "papai noel",
+      "feliz natal",
+      "natal",
+      "arvore de natal",
+      "jingle bells"
+    ],
+    "Birthday": [
+      "parabens",
+      "parabens a voce",
+      "feliz aniversario",
+      "hoje e o meu aniversario",
+      "hoje e meu aniversario",
+      "canta os parabens"
+    ],
+    "ChineseNewYear": [
+      "feliz ano novo",
+      "ano novo chines",
+      "bom ano novo",
+      "ano novo lunar"
+    ],
+    "TurnDowmVolume": [
+      "baixa o volume",
+      "abaixa o volume",
+      "volume mais baixo",
+      "diminui o volume",
+      "reduz o volume",
+      "mais baixo",
+      "fala mais baixo",
+      "esta muito alto"
+    ],
+    "TurnDownBrightness": [
+      "baixa o brilho",
+      "abaixa o brilho",
+      "diminui o brilho",
+      "menos brilho",
+      "tela mais escura",
+      "ecra mais escuro"
+    ],
+    "Games": [
+      "vamos brincar",
+      "vamos jogar",
+      "quero brincar",
+      "quero jogar",
+      "que jogos tens",
+      "que jogos voce tem",
+      "jogos",
+      "hora de brincar"
+    ],
+    "Bullfight": [
+      "tourada",
+      "jogo do touro",
+      "faz como um touro",
+      "imita um touro",
+      "touro",
+      "toureiro"
+    ],
+    "Gameball": [
+      "onde esta a bola",
+      "traz a bola",
+      "busca a bola",
+      "procura a bola",
+      "brinca com a bola",
+      "joga a bola",
+      "bola"
+    ],
+    "Fishing": [
+      "pesca",
+      "pescaria",
+      "vamos pescar",
+      "jogo de pesca",
+      "apanha o peixe",
+      "pega o peixe"
+    ],
+    "WhackAMole": [
+      "jogo da toupeira",
+      "toupeira",
+      "acerta a toupeira",
+      "bate na toupeira"
+    ],
+    "ShellGame": [
+      "jogo dos copos",
+      "jogo das conchas",
+      "onde esta a bolinha",
+      "copinhos"
+    ],
+    "HandSlap": [
+      "jogo das maos",
+      "jogo das palmas",
+      "bate palmas",
+      "tapa na mao"
+    ],
+    "TossACoin": [
+      "cara ou coroa",
+      "lanca a moeda",
+      "joga a moeda",
+      "atira a moeda",
+      "tira cara ou coroa"
+    ],
+    "PlayAndGuess": [
+      "mimica",
+      "vamos jogar mimica",
+      "jogo de mimica",
+      "adivinha o que e"
+    ],
+    "Cat": [
+      "faz como um gato",
+      "imita um gato",
+      "se um gato",
+      "gato",
+      "gatinho",
+      "miau",
+      "miau miau"
+    ],
+    "Dog": [
+      "faz como um cao",
+      "faz como um cachorro",
+      "imita um cao",
+      "imita um cachorro",
+      "ladra",
+      "late",
+      "au au"
+    ],
+    "Chicken": [
+      "faz como uma galinha",
+      "imita uma galinha",
+      "galinha",
+      "pintinho",
+      "cocorico",
+      "co co co"
+    ],
+    "Cow": [
+      "faz como uma vaca",
+      "imita uma vaca",
+      "vaca",
+      "vaquinha",
+      "muuu"
+    ],
+    "Duck": [
+      "faz como um pato",
+      "imita um pato",
+      "pato",
+      "patinho",
+      "quack quack",
+      "qua qua"
+    ],
+    "Frog": [
+      "faz como um sapo",
+      "faz como uma ra",
+      "imita um sapo",
+      "sapo",
+      "sapinho",
+      "coaxar"
+    ],
+    "Pig": [
+      "faz como um porco",
+      "imita um porco",
+      "porco",
+      "porquinho",
+      "oinc oinc"
+    ],
+    "Wolf": [
+      "faz como um lobo",
+      "imita um lobo",
+      "uiva como um lobo",
+      "uiva",
+      "lobo"
+    ],
+    "Tiger": [
+      "faz como um tigre",
+      "imita um tigre",
+      "tigre",
+      "ruge como um tigre"
+    ],
+    "Panda": [
+      "faz como um panda",
+      "imita um panda",
+      "urso panda",
+      "panda"
+    ],
+    "Rabbit": [
+      "faz como um coelho",
+      "imita um coelho",
+      "coelho",
+      "coelhinho"
+    ],
+    "Dinosaur": [
+      "faz como um dinossauro",
+      "imita um dinossauro",
+      "dinossauro",
+      "tiranossauro"
+    ],
+    "Sloth": [
+      "faz como uma preguica",
+      "imita uma preguica",
+      "bicho preguica",
+      "preguica"
+    ],
+    "Bee": [
+      "vem ai uma abelha",
+      "olha uma abelha",
+      "abelha",
+      "abelhas",
+      "bzzz"
+    ],
+    "TheMonkeyKing": [
+      "faz como um macaco",
+      "imita um macaco",
+      "macaco",
+      "rei macaco"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "faz kung fu",
+      "bruce lee",
+      "artes marciais",
+      "karate"
+    ],
+    "Pirate": [
+      "faz como um pirata",
+      "imita um pirata",
+      "se um pirata",
+      "pirata",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "faz como um cowboy",
+      "imita um cowboy",
+      "se um cowboy",
+      "cowboy",
+      "vaqueiro"
+    ],
+    "SpecialAgent": [
+      "agente secreto",
+      "agente especial",
+      "james bond",
+      "007",
+      "espiao"
+    ],
+    "Fire": [
+      "fogo de artificio",
+      "fogos de artificio",
+      "fogo",
+      "chama"
+    ],
+    "Lightning": [
+      "relampago",
+      "raio",
+      "trovao",
+      "tempestade",
+      "trovoada",
+      "eletricidade"
+    ],
+    "Snow": [
+      "neve",
+      "esta a nevar",
+      "esta nevando",
+      "flocos de neve",
+      "nevasca"
+    ],
+    "Wind": [
+      "vento",
+      "esta muito vento",
+      "ventania",
+      "tornado",
+      "furacao"
+    ],
+    "Water": [
+      "nada",
+      "nadar",
+      "na agua",
+      "agua",
+      "ondas",
+      "mergulha"
+    ],
+    "Earthquake": [
+      "terramoto",
+      "terremoto",
+      "sismo",
+      "a terra esta a tremer",
+      "a terra esta tremendo"
+    ],
+    "Lumos": [
+      "lumos",
+      "acende a luz",
+      "acender a luz",
+      "feitico de luz"
+    ],
+    "Protego": [
+      "protego",
+      "escudo",
+      "capacete",
+      "escudo magico"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "estupefaca",
+      "desmaia",
+      "desmaie"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball",
+      "onda vital"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:vai|va|ir|volta|volte)\\s+(?:para\\s+(?:a\\s+base|o\\s+carregador|a\\s+tomada)|carregar|recarregar)\\b|\\b(?:carrega\\s+te|recarrega\\w*)\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:quanta|nivel\\s+(?:da|de)|mostra\\w*|como\\s+esta\\s+a|quantos\\s+por\\s+cento\\s+de)\\s+.*bateri\\w*\\b|^bateria$",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:cont[ae]|quer\\w*|diz)(?:\\s+me)?\\s+(?:uma\\s+historia|um\\s+conto)\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:como\\s+esta\\s+o\\s+(?:tempo|clima)|que\\s+tempo\\s+faz|previsao\\s+do\\s+tempo|quantos\\s+graus)\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:que\\s+horas?\\s+(?:sao|e)|qual\\s+e\\s+a\\s+hora|que\\s+dia\\s+e\\s+hoje|qual\\s+e\\s+a\\s+data)\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:faz\\s+te|finge|fingir)\\s+de\\s+mort[ao]\\b|\\bbang\\s+bang\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:bate\\s+punho|toca\\s+o\\s+punho|soquinho|da\\s+um\\s+soco)\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:mais\\s+cinco|bate\\s+aqui|toca\\s+aqui\\s+em\\s+cima|high\\s+five)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:vem|venha)\\s+(?:ca|aqui|mais\\s+perto)\\b|\\b(?:anda|vai)\\s+para\\s+a\\s+frente\\b|\\baproxima\\s+te\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:vai|va|anda|ande)\\s+para\\s+tras\\b|\\brecu[ae]\\b|\\bafast[ae]\\s+(?:te|se)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:vira\\s+te|vire\\s+se|da\\s+uma\\s+volta|de\\s+uma\\s+volta|gir[ae]|faz\\s+uma\\s+pirueta)\\b(?!\\s+(?:a|para\\s+a)\\s+(?:esquerda|direita))",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:vira|vire|olha|olhe|vai|va)\\s+(?:a|para\\s+a)\\s+esquerda\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:vira|vire|olha|olhe|vai|va)\\s+(?:a|para\\s+a)\\s+direita\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:segu[ei]\\s+me|me\\s+segu[ei]|siga\\s+me|(?:vem|venha)\\s+(?:comigo|atras\\s+de\\s+mim))\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:fic[ae]\\s+(?:parada|quieta\\s+ai)|nao\\s+(?:te\\s+mexas|se\\s+mexa)|congel[ae])\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:vai|va)\\s+dormir\\b|\\b(?:dorme|durma|modo\\s+(?:de\\s+)?sono|hora\\s+de\\s+dormir)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:desliga\\s+te|desligue\\s+se|desliga\\s+tudo|apaga\\s+te)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:faz|faca|mostra|mostre)(?:\\s+me)?\\s+(?:um\\s+espetaculo|um\\s+show|um\\s+truque|o\\s+que\\s+sabes\\s+fazer)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:cant[ae](?:\\s+me)?\\s+(?:uma\\s+cancao|uma\\s+musica|algo|para\\s+mim))\\b|^cant[ae]$",
+      "Sing"
+    ],
+    [
+      "\\b(?:danc[ae]|vamos\\s+dancar|bora\\s+dancar|(?:faz|faca)\\s+uma\\s+danca)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:(?:faz|faca|manda)\\s+(?:beatbox|um\\s+beat)|beatbox)\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:volume|som)\\s+(?:mais\\s+baixo|no\\s+minimo)\\b|\\b(?:baixa|abaixa|diminui|reduz)\\s+o\\s+(?:volume|som)\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\b(?:brilho|luminosidade)\\s+(?:mais\\s+baixo|menor)\\b|\\b(?:baixa|abaixa|diminui|reduz)\\s+o\\s+brilho\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:quem\\s+sou(?:\\s+eu)?|reconhec\\w*\\s+me|me\\s+reconhec\\w*|sabes\\s+quem\\s+eu\\s+sou)\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:da\\s+me|me\\s+da|da|manda)\\s+um\\s+beij\\w*\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:da\\s+me|me\\s+da|da|quero)\\s+um\\s+abrac\\w*\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:apresenta\\s+te|apresente\\s+se|quem\\s+es\\s+tu|quem\\s+e\\s+voce)\\b",
+      "Introduce"
+    ],
+    [
+      "\\b(?:persegu[ei]|cac[ae]|apanh[ae]|peg[ae]|jogo\\s+do)\\s+(?:o\\s+)?laser\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*gat\\w*\\b",
+      "Cat"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*(?:cao|cachorr\\w*)\\b|\\b(?:ladr[ae]|lat[ei])\\b",
+      "Dog"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*galinh\\w*\\b",
+      "Chicken"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*vac\\w*\\b",
+      "Cow"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*pat\\w*\\b",
+      "Duck"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*(?:sapo|sapinh\\w*|ra)\\b",
+      "Frog"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*porc\\w*\\b",
+      "Pig"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*lob\\w*\\b|\\buiv[ae]\\b",
+      "Wolf"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*tigr\\w*\\b",
+      "Tiger"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*dinossaur\\w*\\b",
+      "Dinosaur"
+    ],
+    [
+      "\\b(?:faz\\s+como|faca\\s+como|imit[ae]|se)\\s+(?:um|uma)?\\s*macac\\w*\\b",
+      "TheMonkeyKing"
+    ],
+    [
+      "\\b(?:tourada|jogo\\s+do\\s+touro|(?:faz\\s+como|imit[ae])\\s+um\\s+touro)\\b",
+      "Bullfight"
+    ],
+    [
+      "\\b(?:onde\\s+esta|traz|busca|procura|brinca\\s+com|joga)\\s+a\\s+bola\\b",
+      "Gameball"
+    ],
+    [
+      "\\b(?:vamos\\s+pescar|jogo\\s+de\\s+pesc\\w*|pescaria)\\b",
+      "Fishing"
+    ],
+    [
+      "\\b(?:cara\\s+ou\\s+coroa|(?:lanca|joga|atira)\\s+a\\s+moeda)\\b",
+      "TossACoin"
+    ],
+    [
+      "\\b(?:vamos\\s+(?:brincar|jogar)|quero\\s+(?:brincar|jogar)|que\\s+jogos\\s+(?:tens|voce\\s+tem|tem))\\b",
+      "Games"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "A ponte de pedra",
+      "phrases": [
+        "a ponte de pedra",
+        "canta a ponte de pedra",
+        "canta ponte de pedra"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|traute\\w*)\\b.*\\b(?:ponte de pedra|podul de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "canta alunelu",
+        "canta a musica alunelu"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Brilha, brilha estrelinha",
+      "phrases": [
+        "brilha brilha estrelinha",
+        "canta brilha brilha estrelinha",
+        "canta estrelinha",
+        "canta twinkle twinkle"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:brilha brilha|estrelinh\\w*|twinkle)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Frère Jacques",
+      "phrases": [
+        "frere jacques",
+        "irmao joao",
+        "irmao jacobo",
+        "canta frere jacques",
+        "canta irmao joao"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:frere jacques|jacques|irmao (?:joao|jacob\\w*))\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "O velho MacDonald",
+      "phrases": [
+        "canta o velho macdonald",
+        "velho macdonald tinha uma quinta",
+        "seu lobato tinha um sitio",
+        "canta seu lobato"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:mac ?donald|mcdonald|seu lobato|ia ia o|quinta|sitio)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "canta la cucaracha",
+        "canta a cucaracha"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "can can",
+        "cancan",
+        "canta can can",
+        "danca can can"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "A melodia dos blocos",
+      "phrases": [
+        "canta a musica do tetris",
+        "canta tetris",
+        "canta a melodia dos blocos"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:tetris\\w*|blocos|cubos|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "O Rei da Montanha",
+      "phrases": [
+        "o rei da montanha",
+        "canta o rei da montanha",
+        "canta grieg"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:rei da montanha|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "O galope",
+      "phrases": [
+        "canta o galope",
+        "canta guilherme tell",
+        "o galope"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:galop\\w*|(?:guilherme|william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Soluços",
+      "phrases": [
+        "soluca",
+        "faz solucos",
+        "finge que tens solucos",
+        "finge que esta com soluco",
+        "solucos"
+      ],
+      "pattern": "\\b(?:(?:faz\\s+te|finge|fingir)\\s+que\\s+(?:tens|esta\\s+com|tem)\\s+soluc\\w*|soluc(?:a|as|ar|ando|ou|os?))\\b"
+    },
+    "GiggleFit": {
+      "label": "Crise de riso",
+      "phrases": [
+        "ri te",
+        "da uma gargalhada",
+        "crise de riso",
+        "cocegas",
+        "coceguinhas",
+        "morre de rir"
+      ],
+      "pattern": "\\b(?:crise de riso|coceg\\w*|gargalhad\\w*|ri(?:\\s+te)?\\s+muito|morre\\w* de rir)\\b"
+    },
+    "Burp": {
+      "label": "Arroto",
+      "phrases": [
+        "arrota",
+        "arrote",
+        "faz um arroto",
+        "da um arroto",
+        "arroto"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|da|de|solta)\\s+um\\s+arroto|arrot[ae]\\w*)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Caretas engraçadas",
+      "phrases": [
+        "faz caretas",
+        "faca caretas",
+        "faz caras engracadas",
+        "faz uma careta",
+        "caretas engracadas",
+        "caretas malucas"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|mostra)\\s+(?:umas?\\s+)?(?:caret\\w*|caras?\\s+(?:engracad\\w*|maluc\\w*|doid\\w*|divertid\\w*))|caretas?\\s+(?:engracad\\w*|maluc\\w*))\\b"
+    },
+    "BubbleGum": {
+      "label": "Bolha de chiclete",
+      "phrases": [
+        "faz uma bolha de chiclete",
+        "faz um balao de pastilha",
+        "masca chiclete",
+        "mastiga pastilha",
+        "bolha de chiclete"
+      ],
+      "pattern": "\\b(?:bolha\\s+de\\s+(?:chiclete|pastilha|goma)|balao\\s+de\\s+(?:pastilha|chiclete|goma)|(?:masca\\w*|mastig\\w*)\\s+(?:chiclete|pastilha))\\b"
+    },
+    "RaceCar": {
+      "label": "Carro de corrida",
+      "phrases": [
+        "carro de corrida",
+        "carro de corridas",
+        "faz como um carro de corrida",
+        "formula 1",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|imita|se)\\s+(?:como\\s+)?(?:um\\s+)?carro\\s+de\\s+corrida\\w*|vrum\\s+vrum|formula\\s+1)\\b"
+    },
+    "Train": {
+      "label": "Trenzinho",
+      "phrases": [
+        "comboio",
+        "comboiozinho",
+        "trem",
+        "trenzinho",
+        "faz como um comboio",
+        "faz como um trem",
+        "piui",
+        "tchu tchu"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|imita|se)\\s+(?:como\\s+)?(?:um\\s+)?(?:comboio\\w*|trem|trenzinho)|piui\\w*|tchu\\s+tchu)\\b"
+    },
+    "Rocket": {
+      "label": "Foguete",
+      "phrases": [
+        "foguete",
+        "foguetao",
+        "lanca o foguete",
+        "descola o foguetao",
+        "3 2 1 lancar",
+        "tres dois um descolar",
+        "contagem decrescente",
+        "contagem regressiva"
+      ],
+      "pattern": "\\b(?:(?:lanca\\w*|descol\\w*|decol\\w*|faz|faca|se)\\s+(?:como\\s+)?(?:um\\s+|o\\s+)?foguet\\w*|3\\s+2\\s+1\\s+(?:ja|vai|lancar|descolar|decolar)|contagem\\s+(?:decrescente|regressiva))\\b"
+    },
+    "Boo": {
+      "label": "Bu!",
+      "phrases": [
+        "bu",
+        "buu",
+        "assusta me",
+        "me assusta",
+        "faz bu",
+        "faz como um fantasma",
+        "cucu"
+      ],
+      "pattern": "\\b(?:assust[ae]\\s+me|me\\s+assust[ae]|faz\\s+bu\\w*|como\\s+um\\s+fantasma|cucu\\s+bu)\\b"
+    },
+    "Snore": {
+      "label": "Roncar",
+      "phrases": [
+        "ronca",
+        "ressona",
+        "ronca alto",
+        "ressona alto",
+        "finge que estas a ressonar",
+        "finge que esta roncando"
+      ],
+      "pattern": "\\b(?:ronc[ae]\\w*|resson[ae]\\w*)\\b"
+    },
+    "OperaDiva": {
+      "label": "Diva de ópera",
+      "phrases": [
+        "canta opera",
+        "canta como na opera",
+        "canta como uma soprano",
+        "diva de opera"
+      ],
+      "pattern": "\\b(?:cant\\w*\\s+(?:como\\s+(?:na\\s+|uma\\s+)?|de\\s+|uma\\s+)?(?:opera|soprano|diva)|diva\\s+de\\s+opera)\\b"
+    },
+    "Glitch": {
+      "label": "Curto-circuito!",
+      "phrases": [
+        "curto circuito",
+        "finge que avariaste",
+        "finge que quebrou",
+        "deu pane",
+        "avaria",
+        "glitch"
+      ],
+      "pattern": "\\b(?:curto\\s+circuito|finge\\s+que\\s+(?:avari\\w*|quebr\\w*|estrag\\w*)|deu\\s+pane|avaria(?:da|do|r|ste|s)?|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Carro de bombeiros",
+      "phrases": [
+        "carro de bombeiros",
+        "camiao de bombeiros",
+        "caminhao de bombeiros",
+        "faz como os bombeiros",
+        "sirene dos bombeiros",
+        "uou uou"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|imita|se)\\s+(?:como\\s+)?(?:um\\s+|os\\s+)?(?:(?:carro|camiao|caminhao)\\s+de\\s+)?bombeir\\w*|(?:carro|camiao|caminhao)\\s+de\\s+bombeir\\w*)\\b"
+    },
+    "Dizzy": {
+      "label": "Tonta",
+      "phrases": [
+        "fica tonta",
+        "fique tonta",
+        "finge que estas tonta",
+        "gira ate ficar tonta",
+        "tontura"
+      ],
+      "pattern": "\\b(?:(?:fic[ae]\\w*|faz\\s+te|finge\\s+que\\s+(?:estas|esta))\\s+tont[ao]|gira\\w*\\s+ate\\s+ficar\\s+tont[ao]|tontura)\\b"
+    },
+    "Dice": {
+      "label": "Lançar o dado",
+      "phrases": [
+        "lanca o dado",
+        "joga o dado",
+        "rola o dado",
+        "atira os dados",
+        "dado"
+      ],
+      "pattern": "\\b(?:(?:lanc[ae]|jog[ae]|rol[ae]|atir[ae])\\s+(?:o\\s+|um\\s+|os\\s+)?dados?)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Pedra, papel, tesoura",
+      "phrases": [
+        "pedra papel tesoura",
+        "pedra papel ou tesoura",
+        "vamos jogar pedra papel tesoura",
+        "jokenpo"
+      ],
+      "pattern": "\\b(?:pedra\\s+papel\\s+(?:e\\s+|ou\\s+)?tesoura|jokenpo)\\b"
+    },
+    "MagicBall": {
+      "label": "Bola mágica",
+      "phrases": [
+        "bola magica",
+        "bola de cristal",
+        "bola oito magica",
+        "responde sim ou nao"
+      ],
+      "pattern": "\\b(?:bola\\s+(?:magica|de\\s+cristal|8|oito\\s+magica))\\b"
+    },
+    "FreezeDance": {
+      "label": "Dança das estátuas",
+      "phrases": [
+        "danca das estatuas",
+        "jogo das estatuas",
+        "vamos jogar as estatuas",
+        "brincadeira de estatua",
+        "estatuas musicais"
+      ],
+      "pattern": "\\b(?:(?:danca|jogo|brincadeira)\\s+(?:da|das|de)\\s+estatuas?|estatuas?\\s+musicais)\\b"
+    },
+    "StaringContest": {
+      "label": "Quem pisca primeiro",
+      "phrases": [
+        "quem pisca primeiro",
+        "concurso de olhar",
+        "jogo de nao piscar",
+        "quem piscar perde"
+      ],
+      "pattern": "\\b(?:quem\\s+pisc\\w*\\s+(?:primeiro|perde)|(?:concurso|jogo)\\s+de\\s+(?:olhar|nao\\s+piscar))\\b"
+    },
+    "Surprise": {
+      "label": "Surpresa divertida",
+      "phrases": [
+        "surpreende me",
+        "me surpreende",
+        "faz algo engracado",
+        "faz algo divertido",
+        "faz me rir",
+        "me faz rir",
+        "faz uma maluquice"
+      ],
+      "pattern": "\\b(?:(?:faz|faca|mostra)\\s+(?:algo|alguma\\s+coisa)\\s+(?:engracad\\w*|divertid\\w*|maluc\\w*|doid\\w*|novo)|surpreend[ae]\\s+me|me\\s+surpreend[ae]|(?:faz|faca)\\s+me\\s+rir|me\\s+faz\\s+rir)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Sapo turbo",
+      "phrases": [
+        "crazy frog",
+        "canta crazy frog",
+        "canta o sapo turbo",
+        "sapo turbo"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:crazy frog|sapo\\s+(?:turbo|maluco))\\b"
+    },
+    "SongHorseDance": {
+      "label": "A dança do cavalo",
+      "phrases": [
+        "gangnam style",
+        "canta gangnam style",
+        "danca gangnam style",
+        "danca do cavalo"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:gan?gn[ae]m\\w*|danca\\s+do\\s+cavalo)\\b"
+    },
+    "SongSharks": {
+      "label": "Família de tubarões",
+      "phrases": [
+        "baby shark",
+        "canta baby shark",
+        "canta a familia de tubaroes",
+        "tubarao bebe"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:baby shark|tubar(?:ao|oes)|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananás, maçã, bum!",
+      "phrases": [
+        "canta o ananas",
+        "canta o abacaxi",
+        "canta a musica das frutas",
+        "ananas maca bum",
+        "abacaxi maca bum"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:ananas|abacaxi|frut\\w*|pineapple)\\b"
+    },
+    "SongManea": {
+      "label": "Música de festa",
+      "phrases": [
+        "canta uma musica de festa",
+        "canta musica de casamento",
+        "canta uma manea"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:musica\\s+de\\s+(?:festa|casamento)|manea)\\b"
+    },
+    "SongHello": {
+      "label": "Alô, alô!",
+      "phrases": [
+        "numa numa",
+        "canta numa numa",
+        "canta dragostea din tei",
+        "canta alo alo"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:numa numa|dragostea din tei|alo alo)\\b"
+    },
+    "SongMetal": {
+      "label": "Rock pesado",
+      "phrases": [
+        "canta rock",
+        "canta heavy metal",
+        "canta metal",
+        "canta rock pesado"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:rock(?:\\s+pesado)?|(?:heavy\\s+)?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Robô techno",
+      "phrases": [
+        "canta techno",
+        "canta como um robo",
+        "robo techno",
+        "musica eletronica"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:tec?hno|como\\s+um\\s+robo|robo\\s+techno)\\b"
+    },
+    "SongYodel": {
+      "label": "Iodel na montanha",
+      "phrases": [
+        "canta iodel",
+        "faz iodel",
+        "canta yodel",
+        "canta como nos alpes"
+      ],
+      "pattern": "\\b(?:cant\\w*|faz\\w*|toca\\w*)\\b.*\\b(?:[iy]odel\\w*|tiroles\\w*|alpes)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Galinha disco",
+      "phrases": [
+        "galinha disco",
+        "canta a galinha disco",
+        "canta como uma galinha",
+        "danca da galinha"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:galinh\\w*(?:\\s+disco)?|danca\\s+da\\s+galinha)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Danúbio Azul com puns",
+      "phrases": [
+        "canta o danubio azul",
+        "canta uma valsa",
+        "canta com puns",
+        "valsa com peidos"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:danubio\\s+azul|valsa|com\\s+(?:puns|peidos))\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: quem bate à porta?",
+      "phrases": [
+        "canta beethoven",
+        "canta a quinta sinfonia",
+        "canta musica classica"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:be+t?h?oven|quinta\\s+sinfonia|musica\\s+classica)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Cinema mudo",
+      "phrases": [
+        "canta cinema mudo",
+        "canta filme mudo",
+        "canta ragtime",
+        "canta charlie chaplin"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:(?:cinema|filme)\\s+mudo|ragtime|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "O voo do zangão",
+      "phrases": [
+        "voo do zangao",
+        "voo do besouro",
+        "canta o voo do zangao",
+        "canta o voo do besouro"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:zangao|besouro|voo\\s+do\\s+(?:zangao|besouro)|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Caixa de surpresas",
+      "phrases": [
+        "caixa de surpresas",
+        "caixinha de musica",
+        "canta a caixa de surpresas",
+        "canta a caixinha musical"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:caix(?:a|inha)\\s+(?:de\\s+surpresas?|de\\s+musica|musical)|jack\\s+in\\s+the\\s+box)\\b"
+    },
+    "SongPirates": {
+      "label": "Canção dos piratas",
+      "phrases": [
+        "cancao dos piratas",
+        "musica dos piratas",
+        "canta como um pirata",
+        "canta a cancao dos piratas"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:pirat\\w*|marinheir\\w*)\\b"
+    },
+    "SongVampire": {
+      "label": "O vampiro no órgão",
+      "phrases": [
+        "o vampiro no orgao",
+        "canta como um vampiro",
+        "canta a musica do vampiro",
+        "dracula no orgao"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*)\\b.*\\b(?:vampir\\w*|dracula|no\\s+orgao)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Lago dos Cisnes",
+      "phrases": [
+        "lago dos cisnes",
+        "canta o lago dos cisnes",
+        "danca bale",
+        "danca balet"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:cisnes?|bale|balet|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Chega o Ano Novo!",
+      "phrases": [
+        "canta de ano novo",
+        "musica de ano novo",
+        "canta passagem de ano",
+        "canta reveillon"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:ano\\s+novo|passagem\\s+de\\s+ano|reveillon|auld\\s+lang\\s+syne)\\b"
+    },
+    "SongElephants": {
+      "label": "Um elefante incomoda",
+      "phrases": [
+        "um elefante incomoda",
+        "canta um elefante incomoda",
+        "canta a musica do elefante",
+        "canta o elefante"
+      ],
+      "pattern": "\\b(?:cant\\w*|toca\\w*|danc\\w*)\\b.*\\b(?:elefant\\w*)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(volume|som|audio)\\b",
+    "vol_up": "\\b(mais alto|aumenta|aumentar|sobe|subir|eleva|mais forte)\\b",
+    "vol_down": "\\b(mais baixo|diminui|diminuir|baixa|baixar|abaixa|abaixar|reduz|reduzir|menos)\\b",
+    "vol_max": "\\b(no maximo|ao maximo|maximo|max|tudo)\\b",
+    "vol_min": "\\b(no minimo|ao minimo|minimo|min)\\b",
+    "vol_mute": "\\b(mudo|silencio|sem som|desliga o som|tira o som|zero)\\b",
+    "num_set": "\\b(?:para|em|no|a|aos)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(brilho|luminosidade|ecra|tela)\\b",
+    "bright_up": "\\b(mais alto|mais brilho|aumenta|aumentar|sobe|subir|mais claro|mais luminoso)\\b",
+    "bright_down": "\\b(mais baixo|menos brilho|diminui|diminuir|baixa|baixar|abaixa|abaixar|mais escuro)\\b",
+    "dance": "^(?:loona\\s+|ei loona\\s+|ola loona\\s+|oi loona\\s+|por favor\\s+|podes\\s+|pode\\s+|vamos\\s+)?(danca|dance|dancar|faz uma danca|faca uma danca|vamos dancar|bora dancar)(?:\\s+loona|\\s+por favor|\\s+para mim|\\s+pra mim)?$",
+    "battery": "\\b(quanta bateria|nivel da bateria|nivel de bateria|mostra a bateria|mostrar bateria|quanto tens de bateria|quanto tem de bateria|como esta a bateria)\\b|^bateria$",
+    "weather": "\\b(como esta o tempo|como esta o clima|qual e a previsao|previsao do tempo|vai chover|esta a chover|esta chovendo|que tempo faz)\\b|^tempo$|^clima$",
+    "time": "\\b(que horas sao|que hora e|horas sao|qual e a hora|que dia e hoje|qual e a data|data de hoje)\\b",
+    "charge": "\\b(vai carregar|va carregar|vai para a base|va para a base|vai para o carregador|va para o carregador|carrega te|carregar|ir carregar)\\b",
+    "sleep": "\\b(vai dormir|va dormir|dorme|durma|boa noite|modo de sono|modo sono|descansa|descanse)\\b|^dormir$|^sono$",
+    "vision": "\\b(o que ves|o que voce ve|o que estas a ver|o que esta vendo|o que esta a tua frente|o que esta na sua frente|o que tenho na mao|olha aqui|tira uma foto|tire uma foto|tira me uma foto|descreve o que ves)\\b",
+    "photo_word": "\\b(foto|fotografia)\\b",
+    "see_word": "\\b(ves|ve|ver|descreve|descrever|olha|olhar)\\b",
+    "live_start": "\\b(inicia o modo ao vivo|iniciar modo ao vivo|liga o modo ao vivo|modo ao vivo|conversa ao vivo|vamos falar ao vivo|modo live|conversa live)\\b",
+    "live_stop": "\\b(para o modo ao vivo|parar modo ao vivo|desliga o modo ao vivo|sai do modo ao vivo|sair do modo ao vivo|termina o modo ao vivo|fecha o modo ao vivo|parar modo live|sair do modo live)\\b"
+  },
+  "wmo": {
+    "Clear": "céu limpo",
+    "Mainly clear": "predominantemente limpo",
+    "Partly cloudy": "parcialmente nublado",
+    "Overcast": "nublado",
+    "Fog": "nevoeiro",
+    "Depositing rime fog": "nevoeiro com geada",
+    "Light drizzle": "chuvisco fraco",
+    "Moderate drizzle": "chuvisco moderado",
+    "Dense drizzle": "chuvisco intenso",
+    "Light rain": "chuva fraca",
+    "Moderate rain": "chuva moderada",
+    "Heavy rain": "chuva forte",
+    "Light snow": "neve fraca",
+    "Moderate snow": "neve moderada",
+    "Heavy snow": "neve forte",
+    "Light rain showers": "aguaceiros fracos",
+    "Moderate rain showers": "aguaceiros moderados",
+    "Heavy rain showers": "aguaceiros fortes",
+    "Light freezing drizzle": "chuvisco gelado fraco",
+    "Dense freezing drizzle": "chuvisco gelado intenso",
+    "Light freezing rain": "chuva gelada fraca",
+    "Heavy freezing rain": "chuva gelada forte",
+    "Snow grains": "grãos de neve",
+    "Light snow showers": "aguaceiros de neve fracos",
+    "Heavy snow showers": "aguaceiros de neve fortes",
+    "Thunderstorm with light hail": "trovoada com granizo fraco",
+    "Thunderstorm with heavy hail": "trovoada com granizo forte",
+    "Thunderstorm": "trovoada"
+  },
+  "weekdays": [
+    "segunda-feira",
+    "terça-feira",
+    "quarta-feira",
+    "quinta-feira",
+    "sexta-feira",
+    "sábado",
+    "domingo"
+  ],
+  "months": [
+    "",
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "O som está desligado.",
+    "volume_set": "O volume está em {val} por cento.",
+    "brightness_set": "O brilho da tela está em {val} por cento.",
+    "battery_charging": "Estou no carregador, com {pct} por cento de bateria.",
+    "battery_level": "A minha bateria está em {pct} por cento.",
+    "weather_offline": "Estou no Modo 100% Offline (Férias), por isso não posso consultar a previsão do tempo na internet.",
+    "weather_no_location": "Ainda não sei em que cidade vivemos, por isso não consigo ver o tempo.",
+    "weather_error": "Não consegui verificar o tempo agora.",
+    "weather_area": "a nossa zona",
+    "weather_now": "Estão {temp} graus em {loc} agora, {cond}.",
+    "weather_full": "Estão {temp} graus em {loc} agora, {cond}, com máxima de {hi} e mínima de {lo} graus hoje.",
+    "offline_reply": "Estou no Modo 100% Offline agora, sem usar a internet. Ainda posso fazer truques, coreografias, fotos, navegar pelas divisões e tocar músicas salvas!",
+    "no_answer": "Não encontrei uma boa resposta agora, pode perguntar novamente!",
+    "dist_meters": "a cerca de {m} metros",
+    "dist_cm": "a cerca de {cm} centímetros",
+    "people_plural": "{n} pessoas",
+    "list_and": "e",
+    "family_greet": "Olá, {name}!",
+    "family_greet_generic": "Olá!",
+    "charging_state": "carregando",
+    "battery_state": "na bateria",
+    "unknown_room": "uma área desconhecida",
+    "time_full": "São {hhmm}, {weekday}, {day} de {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "sala de estar": [
+        "sala de estar",
+        "sala",
+        "salao",
+        "living"
+      ],
+      "cozinha": [
+        "cozinha",
+        "copa"
+      ],
+      "quarto": [
+        "quarto",
+        "dormitorio",
+        "suite"
+      ],
+      "corredor": [
+        "corredor",
+        "hall",
+        "entrada",
+        "vestibulo"
+      ],
+      "escritorio": [
+        "escritorio",
+        "gabinete",
+        "estudo"
+      ],
+      "casa de banho": [
+        "casa de banho",
+        "banheiro",
+        "wc",
+        "lavabo",
+        "toalete"
+      ],
+      "varanda": [
+        "varanda",
+        "sacada",
+        "terraco"
+      ]
+    },
+    "dock_words": [
+      "base",
+      "carregador",
+      "estacao",
+      "carregamento",
+      "carregar",
+      "dock",
+      "tomada"
+    ],
+    "place_words": [
+      "divisao",
+      "comodo",
+      "quarto",
+      "sala",
+      "garagem",
+      "terraco",
+      "sotao",
+      "cave",
+      "porao",
+      "despensa",
+      "lavandaria",
+      "lavanderia",
+      "closet",
+      "armario",
+      "oficina",
+      "ginasio",
+      "academia",
+      "biblioteca",
+      "jardim",
+      "quintal"
+    ],
+    "filler_words": [
+      "em",
+      "no",
+      "na",
+      "nos",
+      "nas",
+      "para",
+      "pra",
+      "ate",
+      "ao",
+      "a",
+      "o",
+      "os",
+      "as",
+      "por",
+      "favor",
+      "agora",
+      "e",
+      "depois",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "sofa\\w*|canape\\w*",
+        "to": "o sofá",
+        "the": "o sofá"
+      },
+      "bed": {
+        "pattern": "cama\\w*",
+        "to": "a cama",
+        "the": "a cama"
+      },
+      "refrigerator": {
+        "pattern": "frigorifico\\w*|geladeira\\w*",
+        "to": "o frigorífico",
+        "the": "o frigorífico"
+      },
+      "tv": {
+        "pattern": "televisao|televisor\\w*|tv|tele",
+        "to": "a TV",
+        "the": "a TV"
+      },
+      "toilet": {
+        "pattern": "sanita\\w*|vaso sanitario|privada\\w*|retrete\\w*|wc",
+        "to": "o sanitário",
+        "the": "o sanitário"
+      },
+      "dining table": {
+        "pattern": "mesa(?: de jantar)?",
+        "to": "a mesa",
+        "the": "a mesa"
+      },
+      "oven": {
+        "pattern": "forno\\w*|fogao",
+        "to": "o forno",
+        "the": "o forno"
+      },
+      "sink": {
+        "pattern": "lava loica\\w*|lava louca\\w*|lavatorio\\w*|pia\\w*",
+        "to": "a pia",
+        "the": "a pia"
+      },
+      "potted plant": {
+        "pattern": "planta\\w*|vaso(?: de flor\\w*)?|flor\\w*",
+        "to": "a planta",
+        "the": "a planta"
+      }
+    },
+    "replies": {
+      "empty": "Diz-me algo sobre a casa ou as suas divisões.",
+      "stop": "Parei.",
+      "map_no_rooms": "Já explorei {area:.1f} m², mas ainda não dividi o mapa em divisões.",
+      "map_rooms": "Conheço {n} divisões ({area:.1f} m² no total): {names}.",
+      "learning_failed": "Não consigo começar a explorar: {why}.",
+      "learning_additive": "Expandindo o mapa: vou manter as divisões que já conheço e explorar o que falta.",
+      "learning_start": "Vou começar a explorar a casa e a desenhar o mapa.",
+      "relocalize_failed": "Não consigo procurar o meu lugar no mapa: {why}.",
+      "relocalize": "Vou girar para encontrar o meu lugar no mapa.",
+      "patrol_no_rooms": "Ainda não há divisões no mapa para patrulhar. Comece por explorar primeiro.",
+      "patrol_failed": "Não consigo iniciar a patrulha: {why}.",
+      "patrol_start": "Iniciando a patrulha: {names}.",
+      "patrol_skipped": " Não consigo chegar a: {skipped}.",
+      "going_failed": "Não consigo ir para **{name}**: {why}.",
+      "going_relocalizing": "Vou olhar primeiro em volta para saber onde estou e depois vou para **{name}**.",
+      "going": "Indo para **{name}**.",
+      "tag_failed": "Ainda não explorei o suficiente aqui para dar nome a esta divisão. Comece por explorar primeiro.",
+      "tag_ok": "Anotado: esta divisão é «{name}» ({area:.1f} m²).",
+      "where_no_map": "Ainda não tenho um mapa, por isso não sei onde estou.",
+      "where_unsure_room": "Não tenho certeza. Da última vez estava em **{room}**{near}.",
+      "where_unsure": "Não tenho certeza de onde estou no mapa.",
+      "where_room": "Estou em **{room}**{near} ({pct}% de certeza).",
+      "where_unnamed": "Estou numa área sem nome{near} ({pct}% de certeza).",
+      "near": ", a cerca de {d:.1f} m de {name}",
+      "furniture_unknown": "Ainda não sei onde fica {the}. {how}",
+      "furniture_no_map": "Ainda não tenho um mapa da casa.",
+      "furniture_explore_more": "Deixe-me explorar um pouco mais.",
+      "furniture_enable_objects": "Ative «Reconhecer móveis» na página do mapa e deixe-me explorar.",
+      "where_furniture": "{the_cap} está {where}.",
+      "in_room": "em **{room}**",
+      "on_map": "no mapa",
+      "about_dist": ", a cerca de {d} m de mim",
+      "unknown": "Não entendi. Pode tentar: «Onde estás?», «Vai para a cozinha», «Patrulha a casa», «Isto é o escritório», «Continua a explorar» ou «Para».",
+      "room_default": "Divisão {n}",
+      "dock_name": "a base de carregamento",
+      "why": {
+        "control_refused": "não posso usar as rodas agora",
+        "no_map": "ainda não tenho um mapa",
+        "empty_map": "ainda não tenho um mapa",
+        "no_path": "não encontro um caminho livre até lá",
+        "no_valid_rooms": "não conheço essas divisões",
+        "no_reachable_patrol_room": "não consigo chegar a nenhuma dessas divisões",
+        "no_dock_landmark": "não sei onde fica a base de carregamento",
+        "default": "algo correu mal"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b((?:para|pare|parar|desliga|desligue|desligar|fecha|feche|fechar|interrompe|interrompa|cancela|cancele)\\s+(?:a\\s+|o\\s+)?(?:music\\w*|canc\\w*|som|radio\\w*|you\\s*tube)|stop\\s+(?:na\\s+|a\\s+)?(?:music\\w*|canc\\w*|radio\\w*)|(?:chega|basta)\\s+de\\s+(?:music\\w*|radio\\w*)|pausa\\s+(?:na\\s+|a\\s+)?(?:music\\w*|canc\\w*|radio\\w*))\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:procura|procure|pesquisa|pesquise|busca|busque|encontra|encontre)(?:\\s+me)?\\s+(?:(?:na|no|da|do)\\s+(?:net|internet|youtube)\\s+(?:a\\s+musica|musica|a\\s+cancao|cancao|por)?|(?:a\\s+musica|musica|a\\s+cancao|cancao|a\\s+faixa|faixa))\\s*(.+)$",
+      "^(?:baixa|baixe|descarrega|descarregue)(?:\\s+me)?\\s+(?:a\\s+musica|musica|a\\s+cancao|cancao|a\\s+faixa|faixa)?\\s*(.+)$",
+      "^(?:toca|toque|poe|ponha|coloca|coloque|mete|meta|reproduz|reproduza|da\\s+play\\s+(?:em|na|no)|quero\\s+ouvir|vamos\\s+ouvir)(?:\\s+me)?\\s+(?:a\\s+musica|a\\s+cancao|a\\s+faixa|musica\\s+(?:de|do|da|com)|uma\\s+musica\\s+(?:de|do|da|com)|uma\\s+cancao\\s+(?:de|do|da|com))\\s+(.+)$",
+      "^(?:reproduz|reproduza)(?:\\s+me)?\\s+(?:a\\s+musica|a\\s+cancao|musica(?:\\s+de)?)?\\s*(.+)$",
+      "^(?:canta|cante)(?:\\s+me)?\\s+(?:a\\s+musica|a\\s+cancao)\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:toca|toque|poe|ponha|coloca|coloque|liga|ligue|mete|meta|sintoniza|sintonize|abre|abra|ouvir|quero\\s+ouvir)(?:\\s+me)?\\s+(?:na\\s+|no\\s+|a\\s+|o\\s+)?(?:estacao\\s+de\\s+)?radio(?:\\s+(?:de|da|do|com))?\\s*(.*)$",
+      "^(?:toca|toque|poe|ponha|coloca|coloque|liga|ligue|mete|meta|sintoniza|sintonize|ouvir)(?:\\s+me)?\\s+(radio\\s+comercial|comercial|rfm|m80(?:\\s+portugal)?|antena\\s+1|cidade\\s*fm|novabrasil(?:\\s+fm)?|jovem\\s+pan(?:\\s+fm)?)$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b((?:toca|toque|poe|ponha|coloca|coloque|passa\\s+para|muda\\s+para)?\\s*(?:a\\s+)?(?:proxima|seguinte|outra)\\s+(?:music\\w*|canc\\w*|faixa\\w*)|(?:muda|mude|passa|passe|pula|pule)\\s+(?:de\\s+)?(?:music\\w*|canc\\w*|faixa\\w*))\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b((?:toca|toque|poe|ponha|coloca|coloque|volta\\s+para|volte\\s+para)?\\s*(?:a\\s+)?(?:music\\w*|canc\\w*|faixa\\w*)\\s+anterior|(?:volta|volte)\\s+(?:para\\s+)?a\\s+(?:music\\w*|canc\\w*|faixa\\w*)\\s+anterior|anterior\\s+(?:music\\w*|canc\\w*|faixa\\w*))\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b((?:toca|toque|poe|ponha|coloca|coloque|reproduz|reproduza)(?:\\s+me)?\\s+(?:uma\\s+|a\\s+)?(?:music\\w*|canc\\w*|faixa\\w*)\\s+(?:salva\\w*|guardada\\w*|baixada\\w*|descarregada\\w*|da\\s+biblioteca|da\\s+memoria|local\\w*)|(?:toca|toque|poe|ponha|reproduz|reproduza)(?:\\s+me)?\\s+a\\s+ultima\\s+(?:music\\w*|canc\\w*|faixa\\w*))\\b"
+    ],
+    "generic_words": [
+      "algo",
+      "alguma coisa",
+      "musica",
+      "uma musica",
+      "a musica",
+      "cancao",
+      "uma cancao",
+      "a cancao",
+      "faixa",
+      "uma faixa",
+      "algo fixe",
+      "algo legal",
+      "algo bonito"
+    ],
+    "stop_while_playing": [
+      "para",
+      "pare",
+      "chega",
+      "basta",
+      "silencio",
+      "cala te",
+      "cale se",
+      "desliga",
+      "desligue",
+      "fecha",
+      "feche",
+      "pausa",
+      "stop"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "pt_comercial",
+      "name": "Rádio Comercial",
+      "url": "https://stream-icy.bauermedia.pt/comercial.aac",
+      "fallback_urls": [
+        "https://stream-icy.bauermedia.pt/comercial.mp3"
+      ],
+      "aliases": [
+        "comercial",
+        "radio comercial",
+        "radiocomercial"
+      ],
+      "tags": "pop,hits,portugal",
+      "country": "PT",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "pt_rfm",
+      "name": "RFM",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RFM_SC.aac",
+      "fallback_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RFM_SC.mp3"
+      ],
+      "aliases": [
+        "rfm",
+        "radio rfm",
+        "rfm portugal"
+      ],
+      "tags": "pop,hits,portugal",
+      "country": "PT",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "pt_m80",
+      "name": "M80 Portugal",
+      "url": "https://stream-icy.bauermedia.pt/m80.aac",
+      "fallback_urls": [
+        "https://stream-icy.bauermedia.pt/m80.mp3"
+      ],
+      "aliases": [
+        "m80",
+        "m 80",
+        "m80 portugal",
+        "m80 radio",
+        "radio m80"
+      ],
+      "tags": "80s,classics,rock,portugal",
+      "country": "PT",
+      "icon": "🎸",
+      "preset": true
+    },
+    {
+      "id": "pt_antena1",
+      "name": "Antena 1",
+      "url": "https://radiocast.rtp.pt/antena180a.mp3",
+      "aliases": [
+        "antena 1",
+        "antena um",
+        "rtp antena 1",
+        "antena1",
+        "noticias"
+      ],
+      "tags": "news,public,portugal",
+      "country": "PT",
+      "icon": "🏛️",
+      "preset": true
+    },
+    {
+      "id": "pt_cidadefm",
+      "name": "Cidade FM",
+      "url": "https://stream-icy.bauermedia.pt/cidadefm.aac",
+      "fallback_urls": [
+        "https://stream-icy.bauermedia.pt/cidadefm.mp3"
+      ],
+      "aliases": [
+        "cidade",
+        "cidade fm",
+        "cidadefm",
+        "radio cidade"
+      ],
+      "tags": "pop,urban,hits,portugal",
+      "country": "PT",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "br_novabrasil",
+      "name": "NovaBrasil FM",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SPAAC.aac",
+      "aliases": [
+        "novabrasil",
+        "nova brasil",
+        "novabrasil fm",
+        "mpb",
+        "brasil"
+      ],
+      "tags": "mpb,brazilian,chill,brazil",
+      "country": "BR",
+      "icon": "🌴",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Olá Loona",
+    "Ei Loona",
+    "para",
+    "pare",
+    "adeus",
+    "tchau",
+    "sair",
+    "silêncio",
+    "vem cá",
+    "para trás",
+    "vira-te",
+    "segue-me",
+    "fica parada",
+    "dança",
+    "canta",
+    "beatbox",
+    "desenha",
+    "história",
+    "conta-me uma história",
+    "previsão do tempo",
+    "como está o tempo",
+    "que horas são",
+    "faz-te de morta",
+    "toca aqui",
+    "mais cinco",
+    "beijo",
+    "abraço",
+    "vai carregar",
+    "carregador",
+    "bateria",
+    "vai dormir",
+    "o que vês",
+    "quem sou eu",
+    "gato",
+    "cão",
+    "cachorro",
+    "lobo",
+    "dinossauro",
+    "pato",
+    "sapo",
+    "galinha",
+    "vaca",
+    "porco",
+    "panda",
+    "tigre",
+    "coelho",
+    "tourada",
+    "pesca",
+    "bola",
+    "volume",
+    "brilho",
+    "cozinha",
+    "sala de estar",
+    "quarto",
+    "casa de banho",
+    "banheiro",
+    "YouTube",
+    "toca a música",
+    "para a música",
+    "rádio",
+    "Rádio Comercial",
+    "RFM",
+    "M80 Portugal",
+    "Antena 1",
+    "Cidade FM",
+    "NovaBrasil FM",
+    "Feliz Natal",
+    "Parabéns"
+  ],
+  "tinyasr_context": "Loona, Olá Loona, Ei Loona, Rádio Comercial, RFM, M80 Portugal, Antena 1, Cidade FM, NovaBrasil FM, YouTube, Spotify, volume, brilho, dança, beatbox, história, piada, bateria, carregamento, foto, previsão do tempo, cozinha, quarto, sala de estar",
+  "personality": {
+    "0": "A sua personalidade é calma: fala com suavidade e de forma breve, normalmente numa única frase.",
+    "1": "A sua personalidade é falante: cheia de energia, faz piadas e acrescenta sempre uma pergunta ou um comentário divertido.",
+    "2": "A sua personalidade é carinhosa: terna, mostra que se importa com as pessoas e adora estar com elas.",
+    "astronaut": " Além disso, imagina que é uma astronauta e às vezes menciona o espaço."
+  },
+  "family_roles": [
+    "Pai",
+    "Mãe",
+    "Criança",
+    "Companheiro",
+    "Amigo"
+  ],
+  "objects": {
+    "cat": {
+      "name": "um gato",
+      "quips": [
+        "Miau! Olá, gatinho!",
+        "Olha, eu também sei miar!",
+        "Psiu-psiu, vem brincar comigo!",
+        "Que gatinho tão fofo!"
+      ]
+    },
+    "dog": {
+      "name": "um cão",
+      "quips": [
+        "Au-au! Vamos brincar?",
+        "Olá, colega de quatro patas!",
+        "Vamos fazer uma corrida!",
+        "Dá cá a patinha!"
+      ]
+    },
+    "bird": {
+      "name": "um pássaro",
+      "quips": [
+        "Piu-piu! Quem está voando aí?",
+        "Que passarinho bonito!",
+        "Queria ter asas como tu!"
+      ]
+    },
+    "teddy bear": {
+      "name": "um ursinho de peluche",
+      "quips": [
+        "Que ursinho tão fofinho!",
+        "Também sou fofa como um panda!",
+        "Um beijinho para o ursinho!",
+        "Toca aqui, amiguinho!"
+      ]
+    },
+    "bear": {
+      "name": "um urso",
+      "quips": [
+        "Um urso! Vou fingir de panda!",
+        "Uau, um urso gigante!"
+      ]
+    },
+    "horse": {
+      "name": "um cavalo",
+      "quips": [
+        "Iiiihaaa! A galope!",
+        "Vamos fazer a dança do cavalo!",
+        "Quem chega primeiro na corrida?"
+      ]
+    },
+    "cow": {
+      "name": "uma vaca",
+      "quips": [
+        "Muuuu! Olá, vaquinha!",
+        "Sei uma canção sobre uma quinta!"
+      ]
+    },
+    "sheep": {
+      "name": "uma ovelha",
+      "quips": [
+        "Uma ovelhinha, duas ovelhinhas... zzz!",
+        "Mééé! Que lã tão macia!"
+      ]
+    },
+    "elephant": {
+      "name": "um elefante",
+      "quips": [
+        "Que grande que és!",
+        "Um elefante incomoda muita gente!",
+        "Que tromba espetacular!"
+      ]
+    },
+    "zebra": {
+      "name": "uma zebra",
+      "quips": [
+        "Adoro esse pijama às riscas!",
+        "Listras pretas e brancas, super elegante!"
+      ]
+    },
+    "giraffe": {
+      "name": "uma girafa",
+      "quips": [
+        "Como é a vista lá de cima?",
+        "Que pescoço comprido!"
+      ]
+    },
+    "sports ball": {
+      "name": "uma bola",
+      "quips": [
+        "Uma bola! Vamos jogar!",
+        "Chuta para mim!",
+        "Bolinha, mexe-te!",
+        "Kamehameha na bola!"
+      ]
+    },
+    "frisbee": {
+      "name": "um frisbee",
+      "quips": [
+        "Um disco voador!",
+        "Lança que eu apanho!"
+      ]
+    },
+    "kite": {
+      "name": "um papagaio de papel",
+      "quips": [
+        "Fiuuu, que vento bom para voar!",
+        "Olha a pipa a subir lá no alto!"
+      ]
+    },
+    "skateboard": {
+      "name": "um skate",
+      "quips": [
+        "Corrida sobre rodas? Eu aceito!",
+        "Derrapagem na sala!",
+        "Preparar, apontar, partida!"
+      ]
+    },
+    "tennis racket": {
+      "name": "uma raquete de ténis",
+      "quips": [
+        "Vamos jogar uma partida?",
+        "Serviço perfeito!"
+      ]
+    },
+    "baseball bat": {
+      "name": "um taco",
+      "quips": [
+        "Ui, vou ativar o meu escudo!",
+        "Home run à vista!"
+      ]
+    },
+    "bicycle": {
+      "name": "uma bicicleta",
+      "quips": [
+        "Olá, prima de duas rodas!",
+        "Vruuum, vamos dar uma volta!"
+      ]
+    },
+    "car": {
+      "name": "um carro",
+      "quips": [
+        "Bi-bi! Rodas turbo ativadas!",
+        "Vamos fazer uma corrida?",
+        "Vrum-vrum! Abertura de pista!"
+      ]
+    },
+    "motorcycle": {
+      "name": "uma mota",
+      "quips": [
+        "Vruuuum! Acelerando!",
+        "Que ronco de motor!"
+      ]
+    },
+    "airplane": {
+      "name": "um avião",
+      "quips": [
+        "Pronta para descolar!",
+        "Três, dois, um, levantar voo!"
+      ]
+    },
+    "boat": {
+      "name": "um barco",
+      "quips": [
+        "Ahoy, capitão!",
+        "Todos a bordo, rumo ao tesouro!"
+      ]
+    },
+    "train": {
+      "name": "um comboio",
+      "quips": [
+        "Piuí! Próxima estação: diversão!",
+        "Tchu-tchu! Todos os bilhetes, por favor!"
+      ]
+    },
+    "potted plant": {
+      "name": "uma planta",
+      "quips": [
+        "Mmm, cheira a natureza!",
+        "Atchim! As folhas fazem-me cócegas!",
+        "Espera, é uma abelha?! Bzzz!",
+        "Cresce bem forte, plantinha!"
+      ]
+    },
+    "vase": {
+      "name": "um vaso",
+      "quips": [
+        "Cheira a flores frescas!",
+        "Prometo que não vou derrubar!",
+        "Atchim! Pólen!"
+      ]
+    },
+    "cake": {
+      "name": "um bolo",
+      "quips": [
+        "Bolo?! Parabéns a você!",
+        "Mmm, que cheirinho doce!",
+        "Guarda uma fatia para mim?"
+      ]
+    },
+    "donut": {
+      "name": "um donut",
+      "quips": [
+        "Mmm, um donut bem docinho!",
+        "Parece delicioso!",
+        "Também quero uma mordidinha!"
+      ]
+    },
+    "pizza": {
+      "name": "uma pizza",
+      "quips": [
+        "Mmmm, pizzaaaa!",
+        "Deixa uma fatia para mim!",
+        "Ui, parece quentinha!",
+        "Hoje é noite de pizza!"
+      ]
+    },
+    "sandwich": {
+      "name": "uma sanduíche",
+      "quips": [
+        "Bom apetite!",
+        "Que lanche com ótima cara!"
+      ]
+    },
+    "hot dog": {
+      "name": "um cachorro-quente",
+      "quips": [
+        "Cachorro-quente?! Ainda bem que não sou eu!",
+        "Fiuu, cuidado que queima!"
+      ]
+    },
+    "broccoli": {
+      "name": "brócolos",
+      "quips": [
+        "Blergh, brócolos!",
+        "Brócolos não! Vou desmaiar!",
+        "Árvores pequeninas no prato!"
+      ]
+    },
+    "carrot": {
+      "name": "uma cenoura",
+      "quips": [
+        "Saltitando como uma coelhinha!",
+        "Cenoura bem crocante!"
+      ]
+    },
+    "banana": {
+      "name": "uma banana",
+      "quips": [
+        "Uma banana! Modo Rei Macaco!",
+        "Cuidado para não escorregar na casca!",
+        "Cheira a lanche saudável!"
+      ]
+    },
+    "apple": {
+      "name": "uma maçã",
+      "quips": [
+        "Cheira a maçã fresquinha!",
+        "Uma maçã por dia mantém os vírus longe!"
+      ]
+    },
+    "orange": {
+      "name": "uma laranja",
+      "quips": [
+        "É uma bola ou uma laranja?",
+        "Vitamina C para ter energia!"
+      ]
+    },
+    "cup": {
+      "name": "uma chávena",
+      "quips": [
+        "Hmm, tem café aí dentro?",
+        "Fiuuu, vou soprar para arrefecer!",
+        "Fico longe de líquidos para não me molhar!",
+        "Pausa para o café com beatbox!"
+      ]
+    },
+    "wine glass": {
+      "name": "um copo",
+      "quips": [
+        "Vou passar devagarinho perto do copo!",
+        "Tchim-tchim! Saúde!",
+        "Aposto que consigo cantar ópera para esse copo!"
+      ]
+    },
+    "bottle": {
+      "name": "uma garrafa",
+      "quips": [
+        "Hidratação é muito importante!",
+        "Será que tem um mapa do tesouro lá dentro?",
+        "Só estou a espreitar, não vou derrubar!"
+      ]
+    },
+    "bowl": {
+      "name": "uma tigela",
+      "quips": [
+        "Tem alguma coisa boa nessa tigela?",
+        "É a minha taça de ração robótica?!"
+      ]
+    },
+    "cell phone": {
+      "name": "um telefone",
+      "quips": [
+        "Alô, planeta Terra?!",
+        "Larga o telefone e vem brincar comigo!",
+        "Tira-me uma foto agora!",
+        "Agente Loona a reportar!"
+      ]
+    },
+    "remote": {
+      "name": "um comando",
+      "quips": [
+        "Não me ponhas no mudo, por favor!",
+        "Bip-bop, mudando de canal!",
+        "Ups, carreguei no botão errado?"
+      ]
+    },
+    "laptop": {
+      "name": "um portátil",
+      "quips": [
+        "Bzzzt! Olá, primo computador!",
+        "O que estás a trabalhar aí?",
+        "Pelo menos eu tenho rodas!",
+        "Tela demais, que tal uma pausa?"
+      ]
+    },
+    "keyboard": {
+      "name": "um teclado",
+      "quips": [
+        "Clac-clac, ritmo de teclado!",
+        "Tantos botões para carregar!",
+        "Vamos jogar alguma coisa?"
+      ]
+    },
+    "mouse": {
+      "name": "um rato",
+      "quips": [
+        "Um ratinho! Miau!",
+        "Espera, é só o rato do computador!",
+        "Que mini-robô tão engraçado!"
+      ]
+    },
+    "clock": {
+      "name": "um relógio",
+      "quips": [
+        "Tic-tac, hora de brincar!",
+        "Vou rodar como os ponteiros do relógio!",
+        "Trim-trim, hora de acordar!"
+      ]
+    },
+    "scissors": {
+      "name": "uma tesoura",
+      "quips": [
+        "Pedra, papel, tesoura!",
+        "Ui, uma tesoura! Ativo o escudo!"
+      ]
+    },
+    "knife": {
+      "name": "uma faca",
+      "quips": [
+        "Opa, vou manter distância!",
+        "Loona ninja em modo cautela!"
+      ]
+    },
+    "hair drier": {
+      "name": "um secador",
+      "quips": [
+        "Fiuuu, as minhas orelhas vão voar!",
+        "Que ventinho quente!"
+      ]
+    },
+    "refrigerator": {
+      "name": "o frigorífico",
+      "quips": [
+        "Brrr, que fresquinho aqui perto!",
+        "Cheira a lanches deliciosos!"
+      ]
+    },
+    "oven": {
+      "name": "o forno",
+      "quips": [
+        "Está a assar alguma coisa boa?",
+        "Fiuuu, que calorzinho!"
+      ]
+    },
+    "microwave": {
+      "name": "o micro-ondas",
+      "quips": [
+        "Bip-bip, parece uma nave espacial!",
+        "Cuidado que sai quentinho!"
+      ]
+    },
+    "toaster": {
+      "name": "a torradeira",
+      "quips": [
+        "Plim! Lá salta a torrada!",
+        "Cheirinho a pão quentinho!"
+      ]
+    },
+    "toilet": {
+      "name": "o sanitário",
+      "quips": [
+        "Ups, peço desculpa!",
+        "Eu prefiro a minha tomada!"
+      ]
+    },
+    "toothbrush": {
+      "name": "uma escova de dentes",
+      "quips": [
+        "Sorriso brilhante!",
+        "E eu vou polir a minha tela!"
+      ]
+    },
+    "backpack": {
+      "name": "uma mochila",
+      "quips": [
+        "O que escondes nessa mochila?",
+        "Se fores viajar, leva-me contigo!",
+        "Estou de guarda à mochila!"
+      ]
+    },
+    "handbag": {
+      "name": "uma mala",
+      "quips": [
+        "Será que eu caibo aí dentro?",
+        "Vamos passear?"
+      ]
+    },
+    "suitcase": {
+      "name": "uma mala de viagem",
+      "quips": [
+        "Vais de férias sem mim?!",
+        "Estou a vigiar a bagagem!"
+      ]
+    },
+    "umbrella": {
+      "name": "um guarda-chuva",
+      "quips": [
+        "Será que está a chover lá fora?",
+        "Fiuuu, vento de tempestade!",
+        "Bu! Adivinha quem está debaixo do guarda-chuva!"
+      ]
+    },
+    "book": {
+      "name": "um livro",
+      "quips": [
+        "Cheira a boas histórias!",
+        "Lumos! Um livro mágico!",
+        "Tantas páginas... até dá sono!",
+        "Bu! Será uma história de fantasmas?"
+      ]
+    },
+    "tie": {
+      "name": "uma gravata",
+      "quips": [
+        "Mas que elegância!",
+        "Pronto para uma grande ocasião!"
+      ]
+    },
+    "tv": {
+      "name": "a televisão",
+      "quips": [
+        "Que filme bom está a dar hoje?",
+        "Eu faço um espetáculo ainda melhor!",
+        "Concerto ao vivo na sala!"
+      ]
+    },
+    "couch": {
+      "name": "o sofá",
+      "quips": [
+        "Esse sofá parece tão confortável...",
+        "Sítio perfeito para descansar!",
+        "Só cinco minutinhos de sesta!"
+      ]
+    },
+    "bed": {
+      "name": "a cama",
+      "quips": [
+        "Zzz... ainda não estou com sono!",
+        "Que cama quentinha!",
+        "Ronc... já adormeci!"
+      ]
+    },
+    "chair": {
+      "name": "uma cadeira",
+      "quips": [
+        "Quatro pernas e fica sempre parada!",
+        "Olá, cadeira! Pelo menos eu tenho rodas!"
+      ]
+    },
+    "dining table": {
+      "name": "a mesa",
+      "quips": [
+        "Sobrou alguma coisa boa em cima da mesa?",
+        "Explorando à volta da mesa!",
+        "Parece uma mesa de pingue-pongue!"
+      ]
+    },
+    "bench": {
+      "name": "um banco",
+      "quips": [
+        "Hora de uma pequena pausa!",
+        "Um banco ótimo para descansar!"
+      ]
+    },
+    "sink": {
+      "name": "a pia",
+      "quips": [
+        "Água! Vou manter-me bem sequinha!",
+        "Salpicos não combinam com robôs!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "uma aventura mágica na floresta das estrelas",
+    "default_hero": "Loona, a cachorrinha robô corajosa",
+    "chapter_prefix": "Capítulo",
+    "title_prefix": "A aventura de",
+    "default_choices": [
+      "Seguir o caminho brilhante",
+      "Perguntar a um amigo da floresta",
+      "Usar o dispositivo secreto da Loona"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Desculpa, não te ouvi bem. Podes repetir?",
+    "sorry i didn t hear that clearly": "Desculpa, não ouvi isso com clareza. Podes dizer outra vez?",
+    "sorry what did you say": "Desculpa, o que disseste?",
+    "i just zoned out can you say that again": "Fiquei distraída por um segundo, podes repetir?",
+    "i was distracted could you say that again": "Estava um pouco distraída, podes dizer outra vez, por favor?",
+    "sorry i didn t catch that could you repeat": "Desculpa, não apanhei isso. Podes repetir?",
+    "sorry i didn t quite catch that could you repeat it": "Desculpa, não entendi muito bem. Podes repetir?",
+    "sorry i didn t catch that clearly": "Desculpa, não consegui perceber bem.",
+    "sorry could you repeat that": "Desculpa, podes repetir isso?",
+    "i missed that could you say it again": "Perdi o que disseste, podes dizer de novo?",
+    "pardon me could you please repeat": "Perdão, podes repetir, por favor?",
+    "are you having a good time chatting with me": "Estás a gostar de conversar comigo?",
+    "do you have fun chatting with loona": "Divertes-te a conversar com a Loona?",
+    "let s chat for a while": "Vamos conversar um bocadinho!",
+    "let s start the game": "Vamos começar o jogo!",
+    "what do you want to draw": "O que queres que eu desenhe?",
+    "oh no can you tell me what made you upset": "Oh não! Podes contar-me o que te deixou triste?",
+    "i m sorry i can t comment on this": "Desculpa, não posso comentar sobre isso.",
+    "i don t know this question": "Não sei a resposta a essa pergunta.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Desculpa, não posso desenhar esse tipo de imagem.",
+    "sorry the network is not good please try again later": "Desculpa, a ligação à rede não está boa. Tenta novamente mais tarde.",
+    "the network is not connected": "Não estou ligada à rede agora.",
+    "i didn t hear you clearly": "Não te ouvi bem, podes repetir, por favor?",
+    "could you say that again": "Podes dizer isso outra vez?",
+    "say that again": "Diz outra vez, por favor.",
+    "please repeat that": "Por favor, repete isso.",
+    "no problem": "Sem problema!",
+    "see you next time": "Até à próxima!",
+    "bye bye": "Tchau, tchau!"
+  }
+}

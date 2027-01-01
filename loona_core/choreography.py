@@ -13,10 +13,12 @@ import pathlib
 import re
 import threading
 import time
-import unicodedata
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from loona_core.json_store import load_json, save_json
+from loona_core.languages import LANGUAGE_REGISTRY, resolve_lang_code
+from loona_core.locale_loader import language_prompt_label
+from loona_core.text_norm import fold_diacritics, normalize_for_match
 
 VALID_EYE_PACKS = ("", "classic", "cyber_visor", "kawaii_star", "neon_fox", "pixel_arcade", "spider_hero", "super_kitty")
 VALID_EYE_PALETTES = ("", "original", "turquoise", "crimson", "violet", "sakura", "emerald", "solar", "rainbow")
@@ -32,7 +34,7 @@ DRIVE_ACC, TURN_ACC = 0.7, 6.0  # how gently ManualDrive speeds up
 
 # number: [least, most, default]; list: the choices, the first is the default
 LIMITS: Dict[str, Dict[str, Any]] = {
-    "say": {"text": 300, "lang": ["", "ro", "en"]},
+    "say": {"text": 300, "lang": ["", *LANGUAGE_REGISTRY.keys()]},
     "intent": {"name": "trick", "cut_after_ms": [0, 45000, 0]},
     "gesture": {"kind": list(GESTURES), "times": [1, 12, 3], "speed": ["normal", "slow", "fast"]},
     "turn": {"degrees": [-720, 720, 180], "speed": ["normal", "slow", "fast"]},
@@ -72,8 +74,12 @@ def trick_name(raw: Any) -> str:
 
 
 def _fold(text: str) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode("ascii")
+    s = fold_diacritics(str(text or "")).encode("ascii", "ignore").decode("ascii")
     return " ".join(re.sub(r"[^a-z0-9\s]", " ", s.lower()).split())
+
+
+def _match_fold(text: str) -> str:
+    return normalize_for_match(str(text or ""))
 
 
 def slugify_macro_id(name_or_id: str) -> str:
@@ -367,7 +373,7 @@ class ChoreographyStore:
 
     def match_voice_command(self, text: str) -> Optional[Dict[str, Any]]:
         """Match either explicit 'rulează coregrafia X' or a macro's voice_trigger phrase."""
-        folded = _fold(text)
+        folded = _match_fold(text)
         if not folded:
             return None
 
@@ -383,9 +389,9 @@ class ChoreographyStore:
 
         if explicit_target:
             for m in macros:
-                m_name = _fold(m["name"])
-                m_trig = _fold(m.get("voice_trigger", ""))
-                m_id = _fold(m["id"].replace("_", " "))
+                m_name = _match_fold(m["name"])
+                m_trig = _match_fold(m.get("voice_trigger", ""))
+                m_id = _match_fold(m["id"].replace("_", " "))
                 if explicit_target in (m_name, m_trig, m_id) or (m_name and m_name in explicit_target) or (
                     m_trig and m_trig in explicit_target
                 ):
@@ -393,8 +399,10 @@ class ChoreographyStore:
 
         # Her own phrase, alone or with a few words around it: "the party was nice yesterday" is not a request
         for m in macros:
-            trig = _fold(m.get("voice_trigger", ""))
-            if len(trig) < 4 or len(folded.split()) > len(trig.split()) + 4:
+            trig = _match_fold(m.get("voice_trigger", ""))
+            if len(trig) < 2 or len(folded.split()) > len(trig.split()) + 4:
+                continue
+            if len(trig) < 4 and trig.isascii():
                 continue
             if folded == trig or re.search(r"(?:^|\s)" + re.escape(trig) + r"(?:$|\s)", folded):
                 return dict(m)
@@ -406,6 +414,16 @@ class ChoreographyStore:
 
 def ai_messages(prompt: str, *, mode: str = "new", current: Optional[Dict[str, Any]] = None, lang: str = "ro") -> List[Dict[str, str]]:
     """What the language model is asked. ``mode``: new, change (the whole of ``current``) or add (more steps after it)."""
+    code = resolve_lang_code(lang, default="ro")
+    if code == "ro":
+        lang_desc = "Romanian with correct diacritics"
+        say_lang_hint = "ro|en"
+    elif code == "en":
+        lang_desc = "English"
+        say_lang_hint = "en|ro"
+    else:
+        lang_desc = f"{language_prompt_label(code)} with proper native spelling"
+        say_lang_hint = f"{code}|en"
     tricks = "\n".join(
         f"{n} | {t.get('label_en') or n} | {t['sec'][0]:g}-{t['sec'][1]:g}s" + (f" | moves {t['cm']} cm" if t["cm"] >= 10 else "")
         for n, t in TRICKS.items())
@@ -417,7 +435,7 @@ Answer ONLY with JSON:
 {{"idea": "one or two sentences for the user: what she will do and why it fits", "name": "short title", "icon": "one emoji", "voice_trigger": "2-4 word phrase that starts it", "steps": [...]}}
 
 STEP TYPES (numbers are [least, most, usual]; never go outside them; every value not needed may be left out):
-- say: {{"type":"say","text":"up to 300 letters, no emoji","lang":"ro|en"}} about 14 letters a second
+- say: {{"type":"say","text":"up to 300 letters, no emoji","lang":"{say_lang_hint}"}} about 14 letters a second
 - intent: {{"type":"intent","name":"<exact name from TRICKS>","cut_after_ms":0}} a ready-made performance with its own face, sound and moves. cut_after_ms {LIMITS['intent']['cut_after_ms']}: 0 = until it ends
 - gesture: {{"type":"gesture","kind":"wiggle|nod|sway|ears|flap","times":{LIMITS['gesture']['times']},"speed":"slow|normal|fast"}} wiggle = hips left-right on the spot, nod = head down-up, sway = head side to side, ears = ears in turn, flap = both ears together
 - turn: {{"type":"turn","degrees":{LIMITS['turn']['degrees']},"speed":"slow|normal|fast"}} on the spot; + is to her left, 360 is a full spin
@@ -433,7 +451,7 @@ Not possible together: two steps that need the same part (say+say, turn+drive+wi
 
 RULES: at most {MAX_STEPS} steps, usually 5 to 14. 15 to 60 seconds in total unless asked otherwise; tricks are long, one or two are enough.
 Use only what is listed here. If she cannot do something asked for (jump on a table, pick things up, other light colours), do the closest thing she can and say so in "idea".
-Speak and write in {'Romanian with correct diacritics' if lang == 'ro' else 'English'} unless the user asks for another language. Warm, funny, safe for small children.
+Speak and write in {lang_desc} unless the user asks for another language. Warm, funny, safe for small children.
 
 TRICKS (name | what it is | length):
 {tricks}"""

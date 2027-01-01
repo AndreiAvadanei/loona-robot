@@ -27,6 +27,8 @@ from typing import Any, Dict, Optional, Tuple
 from ..config import LoonaConfig, resolve_secret
 from ..http_client import http_request
 from ..json_store import save_json
+from ..languages import LANGUAGE_REGISTRY, SUPERTONIC_LANGUAGES, get_language, resolve_lang_code
+from ..locale_loader import get_locale_pack
 from .tts_supertonic import SupertonicWorkerClient, VALID_SUPERTONIC_VOICES
 
 _XML_TAG_RE = re.compile(r"<[^>]+>")
@@ -106,41 +108,53 @@ _WEATHER_MAX_RE = re.compile(
 
 
 def localize_builtin_en_prompt(text: str, target_lang: str) -> Tuple[str, bool]:
-    """Translate known 1.2.82.MII_app hardcoded English system strings into Romanian.
+    """Translate known 1.2.82.MII_app hardcoded English system strings into ``target_lang``.
 
-    Returns ``(localized_text, was_localized)``. Leaves normal Romanian text or
+    Returns ``(localized_text, was_localized)``. Leaves normal target-language text or
     arbitrary user-requested English text untouched.
     """
-    if not text or (target_lang or "").lower()[:2] != "ro":
+    if not text or not target_lang:
+        return text, False
+
+    raw_tl = str(target_lang).strip().lower()
+    code = resolve_lang_code(raw_tl, default=raw_tl[:2])
+    if not code or code == "en":
         return text, False
 
     key = _NORM_KEY_RE.sub(" ", text.lower()).strip()
-    if key in _BUILTIN_EN_TO_RO:
-        return _BUILTIN_EN_TO_RO[key], True
 
-    # Built-in weather templates emitted by 1.2.82.MII_app WeatherController
-    if "the weather today is" in key or "the weather tomorrow is" in key or "degrees celsius" in key:
-        parts = []
-        m_day = _WEATHER_TODAY_RE.search(text)
-        if m_day:
-            day_ro = "azi" if m_day.group(1).lower() == "today" else "mâine"
-            cond_raw = m_day.group(2).strip().lower()
-            cond_ro = _WEATHER_COND_EN_TO_RO.get(cond_raw, cond_raw)
-            parts.append(f"Vremea {day_ro} este {cond_ro}.")
-        m_cur = _WEATHER_TEMP_RE.search(text)
-        if m_cur:
-            parts.append(f"Temperatura este de {m_cur.group(1)} grade Celsius.")
-        m_min = _WEATHER_MIN_RE.search(text)
-        m_max = _WEATHER_MAX_RE.search(text)
-        if m_min and m_max:
-            parts.append(f"Minima este de {m_min.group(1)} grade și maxima de {m_max.group(1)} grade Celsius.")
-        elif m_min:
-            parts.append(f"Temperatura minimă este de {m_min.group(1)} grade Celsius.")
-        elif m_max:
-            parts.append(f"Temperatura maximă este de {m_max.group(1)} grade Celsius.")
-        if parts:
-            return " ".join(parts), True
+    if code == "ro":
+        if key in _BUILTIN_EN_TO_RO:
+            return _BUILTIN_EN_TO_RO[key], True
 
+        # Built-in weather templates emitted by 1.2.82.MII_app WeatherController
+        if "the weather today is" in key or "the weather tomorrow is" in key or "degrees celsius" in key:
+            parts = []
+            m_day = _WEATHER_TODAY_RE.search(text)
+            if m_day:
+                day_ro = "azi" if m_day.group(1).lower() == "today" else "mâine"
+                cond_raw = m_day.group(2).strip().lower()
+                cond_ro = _WEATHER_COND_EN_TO_RO.get(cond_raw, cond_raw)
+                parts.append(f"Vremea {day_ro} este {cond_ro}.")
+            m_cur = _WEATHER_TEMP_RE.search(text)
+            if m_cur:
+                parts.append(f"Temperatura este de {m_cur.group(1)} grade Celsius.")
+            m_min = _WEATHER_MIN_RE.search(text)
+            m_max = _WEATHER_MAX_RE.search(text)
+            if m_min and m_max:
+                parts.append(f"Minima este de {m_min.group(1)} grade și maxima de {m_max.group(1)} grade Celsius.")
+            elif m_min:
+                parts.append(f"Temperatura minimă este de {m_min.group(1)} grade Celsius.")
+            elif m_max:
+                parts.append(f"Temperatura maximă este de {m_max.group(1)} grade Celsius.")
+            if parts:
+                return " ".join(parts), True
+
+        return text, False
+
+    pack = get_locale_pack(code)
+    if not pack.is_fallback and key in pack.builtin_en_prompts:
+        return pack.builtin_en_prompts[key], True
     return text, False
 
 
@@ -181,6 +195,16 @@ def _generate_mock_pcm(duration_s: float = 0.35, freq_hz: float = 440.0, sample_
     return bytes(buf)
 
 
+def _effective_forced_tts_code(lang_cfg: Optional[Dict[str, Any]]) -> str:
+    if not lang_cfg:
+        return ""
+    tts_code = str(lang_cfg.get("tts_language_code") or "").strip().lower()
+    def_code = str(lang_cfg.get("default") or "").strip().lower()
+    if tts_code == "ro" and def_code and resolve_lang_code(def_code, default="ro") != "ro":
+        return def_code
+    return tts_code or def_code
+
+
 def _select_voice_id(
     cfg: Dict, lang_cfg: Dict, lang: str, voice_name: str, asked_lang: Optional[str] = None
 ) -> Tuple[str, str]:
@@ -190,31 +214,50 @@ def _select_voice_id(
     voice, other pronunciation.
 
     ``1.2.82.MII_app`` hardcodes ``xml:lang="en-US"`` in Azure SSML even when Loona speaks
-    Romanian. When ``language.force_tts_language`` is True, we override to the configured
-    Romanian voice and pass ``language_code="ro"`` to ElevenLabs Flash v2.5 for crisp
-    native pronunciation.
+    another language. When ``language.force_tts_language`` is True, we override to the
+    configured voice and pass ``prof.elevenlabs_lang_code`` for crisp native pronunciation.
     """
     vmap = cfg.get("voice_map") or {}
     if lang_cfg and lang_cfg.get("force_tts_language", False):
-        forced_code = str(lang_cfg.get("tts_language_code") or lang_cfg.get("default") or "").strip().lower()
+        forced_code = _effective_forced_tts_code(lang_cfg)
+        forced_resolved = resolve_lang_code(forced_code, default="") if forced_code else ""
+        bcp47 = get_language(forced_resolved).bcp47 if (forced_resolved and forced_resolved in LANGUAGE_REGISTRY) else ""
         forced_voice = str(
             lang_cfg.get("tts_voice_id")
             or vmap.get(forced_code)
+            or (vmap.get(forced_resolved) if forced_resolved else None)
             or vmap.get(f"{forced_code}-{forced_code.upper()}")
+            or (vmap.get(bcp47) if bcp47 else None)
             or cfg.get("default_voice_id")
             or "3z9q8Y7plHbvhDZehEII"
         )
-        return forced_voice, (asked_lang or forced_code)
+        raw_target = str(asked_lang or forced_code).strip().lower()
+        target_resolved = resolve_lang_code(raw_target, default="") if raw_target else ""
+        el_code = (
+            get_language(target_resolved).elevenlabs_lang_code
+            if (target_resolved and target_resolved in LANGUAGE_REGISTRY)
+            else raw_target
+        )
+        return forced_voice, el_code
 
-    lang_prefix = (lang or "").split("-", 1)[0].lower()
+    raw_target = str(asked_lang or lang or "").strip()
+    lang_prefix = raw_target.split("-", 1)[0].lower()
+    target_resolved = resolve_lang_code(raw_target, default="") if raw_target else ""
+    el_code = (
+        get_language(target_resolved).elevenlabs_lang_code
+        if (target_resolved and target_resolved in LANGUAGE_REGISTRY)
+        else lang_prefix
+    )
     if voice_name and voice_name in vmap:
-        return str(vmap[voice_name]), lang_prefix
+        return str(vmap[voice_name]), el_code
     if lang and lang in vmap:
-        return str(vmap[lang]), lang_prefix
+        return str(vmap[lang]), el_code
+    if el_code and el_code in vmap:
+        return str(vmap[el_code]), el_code
     for k, v in vmap.items():
         if k.lower().startswith(lang_prefix + "-") or k.lower() == lang_prefix:
-            return str(v), lang_prefix
-    return str(vmap.get("default") or cfg.get("default_voice_id") or "3z9q8Y7plHbvhDZehEII"), lang_prefix
+            return str(v), el_code
+    return str(vmap.get("default") or cfg.get("default_voice_id") or "3z9q8Y7plHbvhDZehEII"), el_code
 
 
 VALID_TTS_BACKENDS = ("elevenlabs", "supertonic", "macos_say", "mock")
@@ -372,7 +415,8 @@ class TTSProvider:
             pcm = self._synth_macos_say(clean)
             meta = {"backend": "macos_say", "chars": str(len(clean)), "bytes": str(len(pcm))}
         else:
-            pcm, meta = self._synth_elevenlabs(clean, "ro-RO", "")
+            def_code = resolve_lang_code((self.lang_cfg or {}).get("default"), default="ro")
+            pcm, meta = self._synth_elevenlabs(clean, get_language(def_code).bcp47, "")
         wall_ms = round((time.monotonic() - t0) * 1000.0, 1)
         audio_s = round(len(pcm) / 32000.0, 2)
         rtf = round((wall_ms / 1000.0) / max(audio_s, 1e-6), 2) if audio_s > 0 else 0.0
@@ -402,13 +446,14 @@ class TTSProvider:
 
     def synthesize_ssml(self, ssml_bytes: bytes, *, asked_lang: Optional[str] = None) -> Tuple[bytes, Dict[str, str]]:
         text, lang, voice_name = parse_ssml(ssml_bytes)
-        asked_lang = str(asked_lang or "").strip().lower()[:2] or None
+        raw_asked = str(asked_lang or "").strip().lower()
+        asked_lang = resolve_lang_code(raw_asked, default=raw_asked[:2]) if raw_asked else None
         if not text:
             return b"\x00" * 3200, {"backend": "silence", "lang": lang, "chars": "0"}
 
         localized = False
         if self.lang_cfg and self.lang_cfg.get("force_tts_language", False):
-            target_code = str(self.lang_cfg.get("tts_language_code") or self.lang_cfg.get("default") or "")
+            target_code = _effective_forced_tts_code(self.lang_cfg)
             text, localized = localize_builtin_en_prompt(text, asked_lang or target_code)
 
         t0 = time.monotonic()
@@ -433,11 +478,35 @@ class TTSProvider:
             }
 
         if backend == "supertonic":
-            target_lang = asked_lang or (
-                str(self.lang_cfg.get("tts_language_code") or self.lang_cfg.get("default") or "ro").strip().lower()
+            raw_target = asked_lang or (
+                (_effective_forced_tts_code(self.lang_cfg) or "ro")
                 if (self.lang_cfg and self.lang_cfg.get("force_tts_language", False))
                 else ((lang or "ro").split("-", 1)[0].lower() or "ro")
             )
+            target_lang = resolve_lang_code(raw_target, default=raw_target or "ro")
+            if target_lang not in SUPERTONIC_LANGUAGES:
+                reason = f"supertonic_unsupported_language:{target_lang}"
+                if self.offline:
+                    raise RuntimeError(f"offline_mode_active: Supertonic 3 does not support language '{target_lang}'")
+                if not bool(self.cfg.get("fallback_to_cloud", True)):
+                    raise RuntimeError(
+                        f"Supertonic 3 does not support language '{target_lang}' and fallback_to_cloud is disabled"
+                    )
+                pcm, meta = self._synth_elevenlabs(text, lang, voice_name, asked_lang or target_lang)
+                meta["fallback_from"] = "supertonic"
+                meta["fallback_error"] = reason
+                if localized:
+                    meta["localized_ro"] = "true"
+                with self._lock:
+                    self._last_result = {
+                        "backend": "elevenlabs",
+                        "voice": meta.get("voice_id", ""),
+                        "wall_ms": round((time.monotonic() - t0) * 1000.0, 1),
+                        "audio_s": round(len(pcm) / 32000.0, 2),
+                        "fallback": True,
+                        "fallback_error": reason,
+                    }
+                return pcm, meta
             try:
                 pcm, st_meta = self.supertonic.synthesize(text, lang=target_lang)
                 str_meta = {k: str(v) for k, v in st_meta.items()}
@@ -457,7 +526,7 @@ class TTSProvider:
                     }
                 return pcm, str_meta
             except Exception as exc:
-                if not bool(self.cfg.get("fallback_to_cloud", True)):
+                if self.offline or not bool(self.cfg.get("fallback_to_cloud", True)):
                     raise
                 pcm, meta = self._synth_elevenlabs(text, lang, voice_name, asked_lang)
                 meta["fallback_from"] = "supertonic"
@@ -501,7 +570,14 @@ class TTSProvider:
             raise RuntimeError(f"Missing env var {self.cfg.get('elevenlabs_api_key_env', 'ELEVENLABS_API_KEY')}")
 
         voice_id, el_lang_code = _select_voice_id(self.cfg, self.lang_cfg, lang, voice_name, asked_lang)
-        model_id = str(self.cfg.get("elevenlabs_model", "eleven_flash_v2_5"))
+        configured_model = str(self.cfg.get("elevenlabs_model", "eleven_flash_v2_5"))
+        model_id = configured_model
+        target_code = resolve_lang_code(asked_lang or el_lang_code or lang, default="")
+        if target_code and target_code in LANGUAGE_REGISTRY:
+            prof = get_language(target_code)
+            el_lang_code = prof.elevenlabs_lang_code
+            if configured_model in ("eleven_flash_v2_5", "eleven_turbo_v2_5") and prof.elevenlabs_model == "eleven_v3":
+                model_id = "eleven_v3"
         timeout = float(self.cfg.get("timeout_seconds", 20.0))
 
         url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=pcm_16000"

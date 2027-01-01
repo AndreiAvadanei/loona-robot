@@ -176,6 +176,9 @@ done
 for m in "$HAL_ROOT"/models/yolo26n_416.onnx "$HAL_ROOT"/models/silero_vad.onnx "$HAL_ROOT"/models/*.tzf; do
   [ ! -f "$m" ] || send_if_changed "$m" "$HOME_DIR/models/$(basename "$m")" 644
 done
+for m in "$HAL_ROOT"/models/tinyasr/*.tzf "$HAL_ROOT"/models/tinyasr/tinylid.bin; do
+  [ ! -f "$m" ] || send_if_changed "$m" "$HOME_DIR/models/tinyasr/$(basename "$m")" 644
+done
 # These two may still be in the old gateway folder; the takeover then brings them along without sending them again
 if [ "$SYNC_MODELS" -eq 1 ] || ! rssh "$ROBOT_HOST" '
     for d in /userdata/loona_hal/models /userdata/loona_gateway/supertonic_models; do
@@ -185,6 +188,11 @@ if [ "$SYNC_MODELS" -eq 1 ] || ! rssh "$ROBOT_HOST" '
   echo "    sending:   supertonic3_q8"
   COPYFILE_DISABLE=1 tar -C "$HAL_ROOT/models" --exclude='._*' --exclude='.DS_Store' -cf - supertonic3_q8 |
     unpack_folder "$HOME_DIR/models" supertonic3_q8 -xf
+else
+  # Sync any newly added Supertonic 3 voice styles (e.g. M2..M5.json) without re-sending ONNX weights
+  for vs in "$HAL_ROOT"/models/supertonic3_q8/voice_styles/*.json; do
+    [ ! -f "$vs" ] || send_if_changed "$vs" "$HOME_DIR/models/supertonic3_q8/voice_styles/$(basename "$vs")" 644
+  done
 fi
 if [ "$SYNC_MODELS" -eq 1 ] || ! rssh "$ROBOT_HOST" '
     [ -x /userdata/loona_hal/yt_runtime/bin/yt-dlp-musl ] || [ -x /userdata/loona_gateway/yt_runtime/bin/yt-dlp-musl ]'; then

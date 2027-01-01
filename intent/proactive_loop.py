@@ -17,6 +17,8 @@ from typing import Any, Callable, Deque, Dict, Optional, Tuple
 
 from loona_core import extra_acts
 from loona_core.family_store import FamilyDirectory, decode_uid_from_param_hex
+from loona_core.languages import resolve_lang_code
+from loona_core.locale_loader import get_locale_pack
 from .intent_mapper import MODE_FACE, MODE_GROUND
 
 
@@ -131,21 +133,32 @@ class ProactiveDecision:
 
 def personality_prompt(target_behavior: int, lang: str = "ro") -> str:
     """How the personality chosen in the app sounds in a conversation."""
-    en = lang == "en"
-    line = {
-        0: ("Ai o fire calmă: vorbești blând și puțin, de obicei o singură propoziție.",
-            "Your personality is calm: you speak gently and little, usually a single sentence."),
-        1: ("Ai o fire vorbăreață: ești plină de energie, faci glume și adaugi câte o întrebare sau o remarcă haioasă.",
-            "Your personality is talkative: full of energy, you joke and add a question or a funny remark."),
-        2: ("Ai o fire afectuoasă: ești tandră, arăți că îți pasă de oameni și te bucuri mult că ești cu ei.",
-            "Your personality is affectionate: tender, you show that you care about people and love being with them."),
-    }.get(int(target_behavior) % 10)
-    if line is None:
+    code = resolve_lang_code(lang, default="ro")
+    key = str(int(target_behavior) % 10)
+    if key not in ("0", "1", "2"):
         return ""
-    out = line[1 if en else 0]
+    pack = get_locale_pack(code)
+    out = str(pack.personality.get(key) or "")
+    if not out:
+        en = code != "ro"
+        fallback = {
+            "0": ("Ai o fire calmă: vorbești blând și puțin, de obicei o singură propoziție.",
+                  "Your personality is calm: you speak gently and little, usually a single sentence."),
+            "1": ("Ai o fire vorbăreață: ești plină de energie, faci glume și adaugi câte o întrebare sau o remarcă haioasă.",
+                  "Your personality is talkative: full of energy, you joke and add a question or a funny remark."),
+            "2": ("Ai o fire afectuoasă: ești tandră, arăți că îți pasă de oameni și te bucuri mult că ești cu ei.",
+                  "Your personality is affectionate: tender, you show that you care about people and love being with them."),
+        }
+        out = fallback[key][1 if en else 0]
     if int(target_behavior) >= 10:
-        out += (" You also imagine you are an astronaut and sometimes mention space." if en
-                else " În plus, te crezi astronaut și uneori pomenești de spațiu.")
+        astro = str(pack.personality.get("astronaut") or "")
+        if not astro:
+            astro = (
+                " În plus, te crezi astronaut și uneori pomenești de spațiu."
+                if code == "ro"
+                else " You also imagine you are an astronaut and sometimes mention space."
+            )
+        out += astro
     return out
 
 

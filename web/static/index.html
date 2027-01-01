@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<script>/* English unless this phone chose Romanian; the page stays hidden for the moment it takes to translate it */
-try{if(localStorage.getItem('loona_lang')==='ro'){document.documentElement.lang='ro';document.documentElement.classList.add('i18n-wait')}}catch(_){}</script>
+<script>/* Multi-language boot: apply lang & dir immediately, hide body briefly while dictionary translates it */
+try{const _l=String(localStorage.getItem('loona_lang')||'').trim().toLowerCase();const _rtl=new Set(['ar','he','fa','ur','ps','ku']);if(/^[a-z]{2,3}(?:-[a-z]{2})?$/.test(_l)&&_l!=='en'){document.documentElement.lang=_l;document.documentElement.dir=_rtl.has(_l.split('-')[0])?'rtl':'ltr';document.documentElement.classList.add('i18n-wait')}else{document.documentElement.dir='ltr'}}catch(_){}</script>
 <meta name="theme-color" content="#bdf2d5" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -518,6 +518,34 @@ details.more > summary::after { content: ""; width: 9px; height: 9px; border: so
 details.more[open] > summary::after { transform: rotate(225deg) translate(-3px, -3px); }
 .note { background: var(--primary-soft); color: var(--on-primary-soft); border-radius: var(--r-sm); padding: 12px 14px; font-size: 14px; margin-top: 10px; }
 
+/* ---- Multilingual Language, TinyASR Models & Wake Words ---- */
+.lang-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px 0; overscroll-behavior: contain; }
+.lang-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 48px; padding: 8px 12px; border-radius: var(--r-sm);
+  background: var(--soft); text-align: left; transition: background-color .15s;
+}
+.lang-row.active { background: var(--primary-soft); color: var(--on-primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+.lang-meta { min-width: 0; flex: 1; }
+.lang-native { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.lang-sub { font-size: 12.5px; color: var(--muted); line-height: 1.25; }
+.lang-row.active .lang-sub { color: inherit; opacity: .82; }
+.lang-badges { display: flex; align-items: center; gap: 6px; flex: none; }
+.lang-badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: var(--surface); color: var(--muted); white-space: nowrap; }
+.lang-badge.ok { background: var(--primary-soft); color: var(--on-primary-soft); }
+.lang-row.active .lang-badge.ok { background: var(--primary); color: var(--on-primary); }
+.stt-model-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; overscroll-behavior: contain; }
+.stt-model-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--soft); }
+.stt-model-row.active { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+.wake-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.wake-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.25; max-width: 100%; }
+.wake-pill.custom { background: var(--primary-soft); color: var(--on-primary-soft); }
+.wake-ph { display: block; font: 500 11.5px/1.25 var(--mono); color: var(--muted); margin-top: 2px; direction: ltr; unicode-bidi: isolate; }
+.wake-pill.custom .wake-ph { color: inherit; opacity: .82; }
+.wake-preview { font: 500 13px/1.4 var(--mono); padding: 8px 12px; border-radius: var(--r-sm); background: var(--soft); color: var(--muted); margin-top: 8px; direction: ltr; text-align: left; }
+.wake-preview.ok { background: var(--primary-soft); color: var(--on-primary-soft); }
+.wake-preview.err { background: var(--rose-soft); color: var(--on-rose-soft); }
+
 .health-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-bottom: 8px; }
 .hcard { background: var(--soft); border-radius: var(--r-sm); padding: 12px; min-width: 0; }
 .hcard-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
@@ -762,6 +790,33 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
   .sp-fabs { flex-direction: row-reverse; top: auto; bottom: 10px; }
   .sp-edit-tray, .sp-tool-banner, .sp-notice { right: 10px; }
 }
+/* ---- RTL polish (Arabic, Hebrew, Persian, Urdu) ---- */
+[dir="rtl"] select { padding-right: 14px; padding-left: 38px; background-position: left 12px center; }
+[dir="rtl"] .switch-sl::before { left: auto; right: 4px; }
+[dir="rtl"] .switch input:checked + .switch-sl::before { transform: translateX(-22px); }
+[dir="rtl"] input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(270deg, var(--fill) var(--pct, 50%), var(--track) var(--pct, 50%)); }
+[dir="rtl"] .slider-val { text-align: left; }
+[dir="rtl"] .step-sum, [dir="rtl"] .mac-pick, [dir="rtl"] .pack-card, [dir="rtl"] .choice-btn, [dir="rtl"] .sp-bridge-opt, [dir="rtl"] .lang-row { text-align: right; }
+[dir="rtl"] .step-item.with, [dir="rtl"] .step-link { margin-left: 0; margin-right: 22px; }
+[dir="rtl"] .mac-ai ul { padding-left: 0; padding-right: 18px; }
+[dir="rtl"] details.more > summary::after { margin-right: 0; margin-left: 6px; }
+[dir="rtl"] .msg.user, [dir="rtl"] .sp-msg.user { border-bottom-right-radius: 20px; border-bottom-left-radius: 6px; }
+[dir="rtl"] .msg.bot, [dir="rtl"] .sp-msg.loona { border-bottom-left-radius: 20px; border-bottom-right-radius: 6px; }
+[dir="rtl"] .float-bar { padding: 8px 14px 8px 8px; }
+[dir="rtl"] .sp-status-pill { padding: 0 14px 0 6px; }
+[dir="rtl"] .sp-fabs { right: auto; left: 10px; }
+[dir="rtl"] .sp-cam3d-bar { left: auto; right: 10px; }
+[dir="rtl"] .sp-edit-tray, [dir="rtl"] .sp-tool-banner, [dir="rtl"] .sp-notice { left: 68px; right: 10px; }
+[dir="rtl"] .log-box, [dir="rtl"] .joy-pad, [dir="rtl"] .drv-keys { direction: ltr; }
+@media (min-width: 960px), (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  [dir="rtl"] .bnav { left: auto; right: 0; padding: calc(var(--topbar-h) + var(--safe-t)) calc(4px + var(--safe-r)) 8px 4px; }
+  [dir="rtl"] .topbar, [dir="rtl"] .shell { margin-left: 0; margin-right: var(--rail); padding-left: calc(var(--pad) + var(--safe-l)); padding-right: var(--pad); }
+  [dir="rtl"] .hero { text-align: right; }
+  [dir="rtl"] #tab-map.active { left: 0; right: var(--rail); }
+  [dir="rtl"] .float-bar { left: calc(12px + var(--safe-l)); right: calc(12px + var(--rail) + var(--safe-r)); }
+  [dir="rtl"] .toast { left: 16px; right: calc(16px + var(--rail)); }
+}
+
 @media (hover: hover) {
   .btn:hover, .chip:hover, .sp-btn:hover, .hero-pill:hover, .icon-btn:hover, .sp-mini:hover, .sp-fab:hover, .hero-theme-pill:hover, .pack-card:hover { filter: brightness(.965); }
   [data-theme="dark"] :is(.btn, .chip, .sp-btn, .hero-pill, .icon-btn, .sp-mini, .sp-fab, .hero-theme-pill, .pack-card):hover { filter: brightness(1.1); }
@@ -1730,10 +1785,6 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
   <section id="tab-settings" class="tab-panel" aria-label="Settings">
     <div class="block">
       <h1 class="page-title">Settings</h1>
-      <div id="langSeg" class="seg two form-narrow" role="group" aria-label="Language" style="margin-bottom:8px">
-        <button class="seg-btn" data-lang="en" lang="en" onclick="setLang('en')">English</button>
-        <button class="seg-btn" data-lang="ro" lang="ro" onclick="setLang('ro')">Română</button>
-      </div>
       <div class="seg form-narrow" role="group" aria-label="App theme">
         <button id="th-auto" class="seg-btn" onclick="setTheme('auto')"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg><span>Automatic</span></button>
         <button id="th-light" class="seg-btn" onclick="setTheme('light')"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button>
@@ -1743,6 +1794,34 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
 
     <div class="cols">
       <div>
+        <div class="card" id="langCard">
+          <div class="card-h">
+            <h2 class="card-title">Spoken &amp; App Language</h2>
+            <span id="langActiveBadge" class="live-badge on" data-no-i18n="1">--</span>
+          </div>
+          <div class="card-sub" style="margin-bottom:10px">Choose the language Loona listens, speaks and replies in by default. Remembered across restarts.</div>
+          <div id="langQuickPills" class="row-wrap" style="margin-bottom:10px" data-no-i18n="1">
+            <button class="chip tight" data-lang="en" lang="en" onclick="selectRobotLanguage('en')">English</button>
+            <button class="chip tight" data-lang="ro" lang="ro" onclick="selectRobotLanguage('ro')">Română</button>
+            <button class="chip tight" data-lang="pl" lang="pl" onclick="selectRobotLanguage('pl')">Polski</button>
+          </div>
+          <div class="set-row" style="padding:4px 0 10px">
+            <div><div class="set-label">Also change page language</div></div>
+            <label class="switch"><input id="langSyncPage" type="checkbox" checked aria-label="Also change page language"><span class="switch-sl"></span></label>
+          </div>
+          <input id="langSearch" type="search" class="w-full" placeholder="Search language…" aria-label="Search language…" oninput="renderLanguagePicker()" style="margin-bottom:8px">
+          <div id="langFullList" class="lang-list"></div>
+          <div id="langOfflineTtsNote" class="note" style="display:none">Offline TTS unavailable for this language — using cloud voice when online</div>
+          <details class="more" id="langMoreDetails" style="margin-top:6px">
+            <summary>All languages</summary>
+            <div id="langExtraList" class="lang-list" style="padding-top:6px"></div>
+          </details>
+          <details class="more" id="langSecDetails" style="margin-top:4px">
+            <summary>Secondary languages</summary>
+            <div id="langSecChips" class="row-wrap" style="padding-top:6px"></div>
+          </details>
+        </div>
+
         <div class="card">
           <h2 class="card-title" style="margin-bottom:12px">Sound and screen</h2>
           <div class="slider-row">
@@ -1778,7 +1857,18 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
             <input id="slKwsThr" type="range" min="0.60" max="0.95" step="0.01" value="0.80" aria-label="Wake-word sensitivity"
                    oninput="syncKwsSlider(+this.value)"
                    onchange="apiPost('/api/settings',{kws_threshold:+this.value},T('Voice sensitivity saved'))">
-            <div class="card-sub">Say “Hello Loona”, “Hey/Hei Loona”, “Bună Loona”, or “Salut Loona”. Sensitive answers more easily; Strict wakes up by mistake less often.</div>
+            <div class="card-sub">Sensitive answers more easily. Strict wakes up by mistake less often.</div>
+          </div>
+          <div class="divider" id="wakeWordsBox">
+            <div class="slider-head" style="margin-bottom:4px"><span>Wake-up words</span><span id="wakeBudgetBadge" class="live-badge">-- B</span></div>
+            <div class="card-sub">Active wake phrases on microphone chip</div>
+            <div id="wakePhrasesList" class="wake-list"></div>
+            <div class="field-l">Add custom wake phrase</div>
+            <div class="row">
+              <input id="wakePhraseInput" class="grow" maxlength="40" placeholder="e.g. Hey Loona" aria-label="Add custom wake phrase" oninput="previewWakePhrase()" onkeydown="if(event.key==='Enter')saveCustomWakePhrase()">
+              <button id="btnSaveWakePhrase" class="btn sm primary" onclick="saveCustomWakePhrase()">Test &amp; Save</button>
+            </div>
+            <div id="wakePhonemePreview" class="wake-preview" style="display:none"></div>
           </div>
           <div class="divider">
             <div class="slider-head" style="margin-bottom:8px"><span>How she understands you</span><span id="sttActiveBadge" class="live-badge">Cloud</span></div>
@@ -1797,6 +1887,19 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
               </div>
             </div>
             <div id="sttMetaHint" class="card-sub">For classic commands. The live conversation is separate.</div>
+            <div class="set-row" style="margin-top:8px;border-top:1px solid var(--line)">
+              <div><div class="set-label">Auto-detect spoken language (TinyLID)</div></div>
+              <label class="switch"><input id="autoDetectSpeechToggle" type="checkbox" aria-label="Auto-detect spoken language (TinyLID)" onchange="setAutoDetectSpeech(this.checked)"><span class="switch-sl"></span></label>
+            </div>
+            <details class="more" id="sttModelsDetails" style="margin-top:4px" ontoggle="if(this.open)loadSttModels()">
+              <summary><span>Offline speech recognition models (TinyASR)</span></summary>
+              <div style="padding-top:6px">
+                <div class="card-sub" style="margin-bottom:8px">Download only the language packs you need (~32 MB each). Only the active model stays in RAM.</div>
+                <div id="tinylidModelRow" style="margin-bottom:8px"></div>
+                <input id="sttModelSearch" type="search" class="w-full" placeholder="Search language…" aria-label="Search language…" oninput="renderSttModels()">
+                <div id="sttModelsList" class="stt-model-list"></div>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -2101,8 +2204,18 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
      loc(obj, 'label')                         a name the robot sends in both languages
    Texts in the markup are looked up too, once, right below.
    ===================================================================== */
-const LANG = document.documentElement.lang === 'ro' ? 'ro' : 'en';
-const LOCALE = LANG === 'ro' ? 'ro-RO' : 'en-GB';
+const _RAW_LANG = String(document.documentElement.lang || 'en').trim().toLowerCase();
+const LANG = /^[a-z]{2,3}(?:-[a-z]{2})?$/.test(_RAW_LANG) ? _RAW_LANG : 'en';
+const RTL_SET = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'ku']);
+const LOCALE_MAP = {
+  ro: 'ro-RO', en: 'en-GB', pl: 'pl-PL', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', pt: 'pt-PT',
+  nl: 'nl-NL', uk: 'uk-UA', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN', ru: 'ru-RU', tr: 'tr-TR', ar: 'ar-SA',
+  sv: 'sv-SE', el: 'el-GR', hr: 'hr-HR', sl: 'sl-SI', he: 'he-IL', cs: 'cs-CZ', sk: 'sk-SK', hu: 'hu-HU',
+  bg: 'bg-BG', da: 'da-DK', fi: 'fi-FI', nb: 'nb-NO', hi: 'hi-IN', id: 'id-ID', vi: 'vi-VN', th: 'th-TH',
+  ms: 'ms-MY', et: 'et-EE', lt: 'lt-LT', lv: 'lv-LV',
+};
+const LOCALE = LOCALE_MAP[LANG] || LANG || 'en-GB';
+document.documentElement.dir = RTL_SET.has(LANG.split('-')[0]) ? 'rtl' : 'ltr';
 const RO = {
 "Connecting…": "Se conectează...",
 "Battery": "Baterie",
@@ -3180,34 +3293,118 @@ const RO = {
 "The AI answered with the same steps. Try describing it in more detail.": "AI-ul a răspuns cu aceiași pași. Încearcă o descriere mai detaliată.",
 "{name} is ready. Watch it, then save it.": "{name} e gata. Vezi-o, apoi salveaz-o.",
 "{name} was changed. Undo brings it back.": "{name} s-a schimbat. „Înapoi un pas” o readuce.",
-"Steps added to {name}.": "Am adăugat pași la {name}."
+"Steps added to {name}.": "Am adăugat pași la {name}.",
+"Spoken & App Language": "Limba aplicației și a vocii",
+"Loona's default language": "Limba implicită a Loonei",
+"Choose the language Loona listens, speaks and replies in by default. Remembered across restarts.": "Alege limba în care Loona ascultă, vorbește și răspunde implicit. Se păstrează și după repornire.",
+"Search language…": "Caută limbă…",
+"All languages": "Toate limbile",
+"Also change page language": "Schimbă și limba paginii",
+"Offline speech ready": "Voce offline disponibilă",
+"Cloud speech": "Voce prin cloud",
+"Offline speech recognition models (TinyASR)": "Modele offline de recunoaștere vocală (TinyASR)",
+"Download only the language packs you need (~32 MB each). Only the active model stays in RAM.": "Descarcă doar pachetele de limbă de care ai nevoie (~32 MB fiecare). Doar modelul activ stă în RAM.",
+"Installed": "Instalat",
+"Download": "Descarcă",
+"Downloading…": "Se descarcă…",
+"Remove": "Șterge",
+"Active": "Activ",
+"Bundled": "Inclus",
+"Auto-detect spoken language (TinyLID)": "Detectare automată a limbii vorbite (TinyLID)",
+"Wake-up words": "Cuvinte de trezire",
+"Active wake phrases on microphone chip": "Fraze de trezire active pe cipul de microfon",
+"Add custom wake phrase": "Adaugă o frază proprie de trezire",
+"e.g. Hey Loona": "ex. Salut Loona",
+"Test & Save": "Testează și salvează",
+"Language saved": "Limba a fost salvată",
+"Loona now speaks {lang}": "Loona vorbește acum {lang}",
+"Model downloaded": "Modelul a fost descărcat",
+"Model removed": "Modelul a fost șters",
+"Wake phrases updated": "Frazele de trezire au fost actualizate",
+"Offline TTS unavailable for this language — using cloud voice when online": "Vocea locală nu este disponibilă pentru această limbă — se folosește vocea din cloud când există internet",
+"Secondary languages": "Limbi secundare",
+"F1 — Female, warm & clear": "F1 — Feminină, caldă & clară",
+"F2 — Female, expressive & natural": "F2 — Feminină, expresivă & naturală",
+"F3 — Female, calm": "F3 — Feminină, calmă",
+"F4 — Female, energetic": "F4 — Feminină, energică",
+"F5 — Female, broadcast": "F5 — Feminină, radiofonică",
+"M1 — Male, natural": "M1 — Masculină, naturală",
+"M2 — Male, deep": "M2 — Masculină, gravă",
+"M3 — Male, calm": "M3 — Masculină, calmă",
+"M4 — Male, dynamic": "M4 — Masculină, dinamică",
+"M5 — Male, storyteller": "M5 — Masculină, povestitor"
 };
-const fillIn = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s);
-function T(en, v) { return fillIn((LANG === 'ro' && RO[en]) || en, v); }
-function TN(n, one, many, v) {
-  const forms = (LANG === 'ro' && RO[many]) || [one, many, many];
-  const rest = n % 100;
-  return fillIn(forms[n === 1 ? 0 : (n === 0 || (rest > 0 && rest < 20) ? 1 : 2)], { n, ...v });
+let DICT = LANG === 'ro' ? { ...RO } : {};
+if (LANG !== 'en') {
+  try {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', '/static/i18n/' + encodeURIComponent(LANG) + '.json', false);
+    xhr.send(null);
+    if (xhr.status === 200 && xhr.responseText) {
+      const parsed = JSON.parse(xhr.responseText);
+      if (parsed && typeof parsed === 'object') {
+        DICT = LANG === 'ro' ? { ...RO, ...parsed } : parsed;
+      }
+    }
+  } catch (_) {}
 }
-const loc = (o, k) => (LANG === 'en' && o[k + '_en']) || o[k] || '';
+let _PLURAL_RULES = null;
+try { if (typeof Intl !== 'undefined' && Intl.PluralRules) _PLURAL_RULES = new Intl.PluralRules(LOCALE); } catch (_) {}
+const fillIn = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s);
+function T(en, v) {
+  const hit = (LANG !== 'en' && typeof DICT[en] === 'string' && DICT[en]) ? DICT[en] : en;
+  return fillIn(hit, v);
+}
+function TN(n, one, many, v) {
+  const num = Number(n);
+  const entry = LANG !== 'en' ? DICT[many] : null;
+  let tmpl = '';
+  if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+    let cat = 'other';
+    try { cat = _PLURAL_RULES ? _PLURAL_RULES.select(num) : (num === 1 ? 'one' : 'other'); } catch (_) { cat = num === 1 ? 'one' : 'other'; }
+    tmpl = (num === 0 && entry.zero) || entry[cat] || (num === 2 && entry.two) || entry.other || entry.many || entry.few || entry.one || '';
+  } else if (Array.isArray(entry) && entry.length >= 3) {
+    const rest = Math.abs(num) % 100;
+    tmpl = entry[num === 1 ? 0 : (num === 0 || (rest > 0 && rest < 20) ? 1 : 2)];
+  } else if (typeof entry === 'string') {
+    tmpl = entry;
+  }
+  if (!tmpl) tmpl = (num === 1 ? one : many);
+  return fillIn(tmpl, { n, ...v });
+}
+const loc = (o, k) => {
+  if (!o || typeof o !== 'object') return '';
+  const enKey = o[k + '_en'];
+  return (LANG === 'ro' && o[k])
+    || o[k + '_' + LANG]
+    || (LANG !== 'en' && enKey && typeof DICT[enKey] === 'string' && DICT[enKey])
+    || (LANG !== 'ro' && enKey)
+    || o[k]
+    || '';
+};
 function setLang(l) {
-  if (l === LANG) return;
-  try { localStorage.setItem('loona_lang', l); sessionStorage.setItem('loona_tab', activeTab); } catch (_) {}
+  const code = String(l || 'en').trim().toLowerCase();
+  if (!/^[a-z]{2,3}(?:-[a-z]{2})?$/.test(code) || code === LANG) return;
+  try { localStorage.setItem('loona_lang', code); sessionStorage.setItem('loona_tab', activeTab); } catch (_) {}
   location.reload();
 }
 (function translatePage() {
   try {
-    if (LANG !== 'ro') return;
+    if (LANG === 'en') return;
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (x) => (/^(SCRIPT|STYLE)$/.test(x.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (x) => {
+        if (/^(SCRIPT|STYLE)$/.test(x.parentNode.nodeName)) return NodeFilter.FILTER_REJECT;
+        if (x.parentNode.closest && x.parentNode.closest('[data-no-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
     });
     while (walk.nextNode()) {
       const x = walk.currentNode, key = x.data.trim().replace(/\s+/g, ' ');
-      if (typeof RO[key] === 'string') x.data = x.data.replace(x.data.trim(), () => RO[key]);
+      if (key && typeof DICT[key] === 'string') x.data = x.data.replace(x.data.trim(), () => DICT[key]);
     }
     document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el => ['title', 'aria-label', 'placeholder', 'alt'].forEach(a => {
-      const ro = RO[el.getAttribute(a)];
-      if (typeof ro === 'string') el.setAttribute(a, ro);
+      const raw = el.getAttribute(a);
+      if (raw && typeof DICT[raw] === 'string') el.setAttribute(a, DICT[raw]);
     }));
   } finally { document.documentElement.classList.remove('i18n-wait'); }
 })();
@@ -3338,8 +3535,8 @@ function setTheme(t) {
 
 const when = (ts) => (ts ? new Date(ts * 1000).toLocaleString(LOCALE, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
 const yn = (v) => (v ? T('yes') : T('no'));
-// Object names come from the camera in English, with a Romanian name next to them
-const thing = (x) => (LANG === 'ro' && x.ro_name) || x.label || x.ro_name || '';
+// Object names come from the camera in English, with localized names alongside
+const thing = (x) => (LANG === 'ro' && x.ro_name) || x['name_' + LANG] || (LANG !== 'en' && x.label && typeof DICT[x.label] === 'string' && DICT[x.label]) || x.label || x.ro_name || '';
 function toast(msg, ms) {
   const el = document.getElementById('toast');
   // Messages stay plain text: decorative symbols are dropped here, in one place
@@ -3450,6 +3647,9 @@ function loadTab(id) {
   if (id === 'stories') loadStories();
   if (id === 'music') loadMusic();
   if (id === 'settings') {
+    loadLanguageSettings(false);
+    loadSttModels();
+    loadWakePhrases();
     loadFaces();
     loadWifiStatus();
     if (advOpen) loadLogs();
@@ -3869,6 +4069,10 @@ function renderState(st) {
   if (st.tts && typeof st.tts === 'object') {
     renderTtsSettings(st.tts);
   }
+  if (st.language && typeof st.language === 'object' && st.language.default_language) {
+    if (!robotLang) robotLang = st.language.default_language;
+    if (typeof st.language.auto_detect_speech === 'boolean') setChk('autoDetectSpeechToggle', st.language.auto_detect_speech);
+  }
 
   // Advanced Diagnostics & Classic STT
   const ai = st.ai || {};
@@ -4122,7 +4326,7 @@ async function sendChat() {
   addChatBubble('user', text);
   const loader = addTypingBubble();
   const speak = document.getElementById('chatSpeak').checked;
-  const res = await apiPost('/api/chat', { text, speak, lang: LANG });
+  const res = await apiPost('/api/chat', { text, speak, lang: activeSpeechLang() });
   loader.remove();
   if (res.reply) addChatBubble('bot', res.reply);
   else if (res.ok) addChatBubble('sys', T('Done!'));
@@ -4147,7 +4351,7 @@ async function doSpeakSheet() {
   const text = (document.getElementById('shSpeakTxt').value || '').trim();
   if (!text) return;
   closeSheet();
-  const d = await apiPost('/api/speak', { text, lang: LANG }, T('Said out loud'));
+  const d = await apiPost('/api/speak', { text, lang: activeSpeechLang() }, T('Said out loud'));
   if (d.ok) addChatBubble('sys', T('Loona says: {text}', { text }));
 }
 function openSearchSheet() {
@@ -4167,7 +4371,7 @@ async function doSearchSheet() {
   closeSheet();
   addChatBubble('user', q);
   const loader = addTypingBubble();
-  const res = await apiPost('/api/web/search', { query: q, speak: document.getElementById('chatSpeak').checked, lang: LANG });
+  const res = await apiPost('/api/web/search', { query: q, speak: document.getElementById('chatSpeak').checked, lang: activeSpeechLang() });
   loader.remove();
   addChatBubble(res.answer ? 'bot' : 'sys', res.answer || res.error || T('Nothing found.'));
 }
@@ -4557,7 +4761,7 @@ async function askCameraVision(promptText) {
   const vb = document.getElementById('visionBox');
   vb.style.display = 'block';
   vb.textContent = T('Loona is looking closely…');
-  const d = await apiPost('/api/camera/look', { prompt: promptText || '', speak: true, save_gallery: true, lang: LANG });
+  const d = await apiPost('/api/camera/look', { prompt: promptText || '', speak: true, save_gallery: true, lang: activeSpeechLang() });
   vb.textContent = d.reply || d.error || T("She couldn't make sense of the picture.");
   if (d.image_file) {
     if (!camStreaming) showCamImage('/api/gallery/' + encodeURIComponent(d.image_file), null, hideCamImage);
@@ -5141,7 +5345,7 @@ async function startStory() {
       hero: document.getElementById('storyHero').value.trim() || 'Loona',
       age: +document.getElementById('storyAge').value || 7,
       max_chapters: +document.getElementById('storyChs').value || 4,
-      speak: true, show_on_screen: true, lang: LANG,
+      speak: true, show_on_screen: true, lang: activeSpeechLang(),
     }, T('The story has begun!'));
     if (d.story) { curStory = d.story; curChapterIdx = (d.story.chapters || []).length - 1; renderStory(); loadStories(); }
   } finally {
@@ -5166,7 +5370,7 @@ async function continueStoryIdx(choiceIdx) {
   storyBusy = true;
   document.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; });
   toast(T('Writing the next chapter…'), 60000);
-  const d = await apiPost('/api/stories/continue', { story_id: curStory.id, choice, speak: true, show_on_screen: true, lang: LANG });
+  const d = await apiPost('/api/stories/continue', { story_id: curStory.id, choice, speak: true, show_on_screen: true, lang: activeSpeechLang() });
   storyBusy = false;
   if (d.story) { curStory = d.story; curChapterIdx = (d.story.chapters || []).length - 1; renderStory(); loadStories(); toast(T('Here is the next chapter!')); }
   else document.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; });
@@ -5174,7 +5378,7 @@ async function continueStoryIdx(choiceIdx) {
 const shownChapter = () => ((curStory && curStory.chapters) || [])[curChapterIdx];
 function readChapter() {
   const ch = shownChapter();
-  if (ch) apiPost('/api/stories/read', { story_id: curStory.id, chapter_num: ch.chapter_num, lang: LANG }, T('Loona is reading!'));
+  if (ch) apiPost('/api/stories/read', { story_id: curStory.id, chapter_num: ch.chapter_num, lang: activeSpeechLang() }, T('Loona is reading!'));
 }
 function chapterToScreen() {
   const ch = shownChapter();
@@ -5458,7 +5662,7 @@ async function greetFace(idx) {
   if (!f) return;
   const who = displayFaceName(f);
   toast(T('Greeting {name}…', { name: who }));
-  await apiPost('/api/faces/greet', { uid: String(f.index), name: f.myName || '', lang: LANG });
+  await apiPost('/api/faces/greet', { uid: String(f.index), name: f.myName || '', lang: activeSpeechLang() });
 }
 function openClaimFace(uid) {
   openSheet(`
@@ -5607,9 +5811,405 @@ async function setSttOpt(opts) {
   if (d && d.ok) refreshState();
 }
 
+/* ---- Multilingual Language Picker, TinyASR Model Manager & TH1520 Wake Phrases ---- */
+let robotLang = '';
+let robotSecondaryLangs = [];
+let langCatalog = [];
+let langMap = {};
+let availUiLangs = new Set(['en', 'ro']);
+let sttModelsCache = [];
+let sttTinylidCache = null;
+let sttModelPollTimer = null;
+let wakePhrasesCache = [];
+let customWakePhrasesCache = [];
+let wakePreviewTimer = null;
+
+function activeSpeechLang() {
+  return robotLang || LANG || 'ro';
+}
+
+async function loadLanguageSettings(onBoot) {
+  let d;
+  try {
+    d = await apiGet('/api/language', 6000);
+  } catch (_) {
+    return;
+  }
+  if (!d || !d.ok) return;
+  robotLang = d.default_language || robotLang || 'ro';
+  robotSecondaryLangs = Array.isArray(d.secondary_languages) ? d.secondary_languages : [];
+  langCatalog = Array.isArray(d.languages) ? d.languages : langCatalog;
+  langMap = {};
+  langCatalog.forEach(p => { if (p && p.code) langMap[p.code] = p; });
+  if (Array.isArray(d.available_ui_languages) && d.available_ui_languages.length) {
+    availUiLangs = new Set(d.available_ui_languages);
+  }
+  setChk('autoDetectSpeechToggle', !!d.auto_detect_speech);
+
+  // On boot, align page UI with robot's persisted default/UI language when:
+  //   - browser has no localStorage loona_lang yet (fresh device/phone), OR
+  //   - robot's persisted effective_ui_language changed since last sync on this browser.
+  if (onBoot) {
+    let curLocal = null;
+    let lastRobotUi = '';
+    try {
+      curLocal = localStorage.getItem('loona_lang');
+      lastRobotUi = localStorage.getItem('loona_robot_ui_lang') || '';
+    } catch (_) {}
+    const effUi = String(d.effective_ui_language || (availUiLangs.has(robotLang) ? robotLang : 'en')).toLowerCase();
+    let alreadySynced = '';
+    try { alreadySynced = sessionStorage.getItem('loona_lang_synced') || ''; } catch (_) {}
+    const robotChanged = Boolean(effUi && lastRobotUi && effUi !== lastRobotUi);
+    if (effUi && availUiLangs.has(effUi)) {
+      try { localStorage.setItem('loona_robot_ui_lang', effUi); } catch (_) {}
+    }
+    if ((curLocal === null || robotChanged) && effUi && effUi !== LANG && availUiLangs.has(effUi) && alreadySynced !== effUi) {
+      try {
+        sessionStorage.setItem('loona_lang_synced', effUi);
+        localStorage.setItem('loona_lang', effUi);
+      } catch (_) {}
+      location.reload();
+      return;
+    }
+  }
+
+  renderLanguagePicker();
+  if (Array.isArray(d.wake_phrases)) {
+    wakePhrasesCache = d.wake_phrases;
+    customWakePhrasesCache = Array.isArray(d.custom_wake_phrases) ? d.custom_wake_phrases : [];
+    renderWakePhrases();
+  }
+}
+
+function renderLanguagePicker() {
+  const curCode = robotLang || LANG || 'ro';
+  const curProf = langMap[curCode];
+  const badge = document.getElementById('langActiveBadge');
+  if (badge) {
+    badge.textContent = curProf ? `${curProf.native_name} (${curProf.code.toUpperCase()})` : curCode.toUpperCase();
+  }
+  const ttsNote = document.getElementById('langOfflineTtsNote');
+  if (ttsNote) {
+    ttsNote.style.display = (curProf && curProf.has_offline_tts === false) ? 'block' : 'none';
+  }
+
+  // Quick pills: English, Română, Polski + active language (if different)
+  const quickEl = document.getElementById('langQuickPills');
+  if (quickEl) {
+    const base = ['en', 'ro', 'pl'];
+    if (curCode && !base.includes(curCode)) base.push(curCode);
+    quickEl.innerHTML = base.map(code => {
+      const p = langMap[code];
+      const lbl = p ? p.native_name : (code === 'ro' ? 'Română' : code === 'pl' ? 'Polski' : code === 'en' ? 'English' : code.toUpperCase());
+      const act = code === curCode;
+      return `<button class="chip tight${act ? ' active' : ''}" data-lang="${esc(code)}" lang="${esc(code)}" aria-pressed="${act}" onclick="selectRobotLanguage('${esc(code)}')">${esc(lbl)}</button>`;
+    }).join('');
+  }
+
+  const qRaw = ((document.getElementById('langSearch') || {}).value || '').trim().toLowerCase();
+  const matches = (p) => {
+    if (!qRaw) return true;
+    return (p.code || '').toLowerCase().includes(qRaw)
+      || (p.english_name || '').toLowerCase().includes(qRaw)
+      || (p.native_name || '').toLowerCase().includes(qRaw);
+  };
+  const fullList = langCatalog.filter(p => p.has_full_pack && matches(p));
+  const extraList = langCatalog.filter(p => !p.has_full_pack && matches(p));
+
+  const rowHtml = (p) => {
+    const act = p.code === curCode;
+    const offBadge = (p.has_offline_tts && p.has_offline_stt)
+      ? `<span class="lang-badge ok">${esc(T('Offline speech ready'))}</span>`
+      : `<span class="lang-badge">${esc(T('Cloud speech'))}</span>`;
+    return `<button class="lang-row${act ? ' active' : ''}" data-no-i18n="1" onclick="selectRobotLanguage('${esc(p.code)}')">
+      <div class="lang-meta">
+        <div class="lang-native" lang="${esc(p.code)}">${esc(p.native_name || p.english_name)}</div>
+        <div class="lang-sub">${esc(p.english_name)} · ${esc(p.code.toUpperCase())}</div>
+      </div>
+      <div class="lang-badges">${offBadge}${act ? '<span class="lang-badge ok">✓</span>' : ''}</div>
+    </button>`;
+  };
+
+  const fullBox = document.getElementById('langFullList');
+  if (fullBox) {
+    fullBox.innerHTML = fullList.length
+      ? fullList.map(rowHtml).join('')
+      : `<div class="card-sub" style="padding:8px">${T('Nothing found.')}</div>`;
+  }
+  const extraBox = document.getElementById('langExtraList');
+  const moreDet = document.getElementById('langMoreDetails');
+  if (extraBox) {
+    extraBox.innerHTML = extraList.length
+      ? extraList.map(rowHtml).join('')
+      : `<div class="card-sub" style="padding:8px">${T('Nothing found.')}</div>`;
+    if (qRaw && !fullList.length && extraList.length && moreDet) moreDet.open = true;
+  }
+
+  // Secondary languages chips (quick toggle among full-pack languages)
+  const secBox = document.getElementById('langSecChips');
+  if (secBox) {
+    secBox.innerHTML = langCatalog.filter(p => p.has_full_pack && p.code !== curCode).map(p => {
+      const on = robotSecondaryLangs.includes(p.code);
+      return `<button class="chip tight${on ? ' active' : ''}" data-no-i18n="1" aria-pressed="${on}" onclick="toggleSecondaryLang('${esc(p.code)}')">${esc(p.native_name)} (${esc(p.code.toUpperCase())})</button>`;
+    }).join('');
+  }
+}
+
+async function selectRobotLanguage(code) {
+  const clean = String(code || '').trim().toLowerCase();
+  if (!clean) return;
+  const syncEl = document.getElementById('langSyncPage');
+  const syncPage = !syncEl || syncEl.checked;
+  const targetUi = availUiLangs.has(clean) ? clean : 'en';
+  const payload = { default_language: clean, ui_language: syncPage ? targetUi : LANG };
+  const d = await apiPost('/api/language', payload);
+  if (!d || d.ok === false) return;
+  robotLang = d.default_language || clean;
+  robotSecondaryLangs = Array.isArray(d.secondary_languages) ? d.secondary_languages : robotSecondaryLangs;
+  const prof = langMap[robotLang] || d.profile || {};
+  toast(T('Loona now speaks {lang}', { lang: prof.native_name || prof.english_name || robotLang }));
+  const effUiSaved = String(d.effective_ui_language || (syncPage ? targetUi : LANG)).toLowerCase();
+  try { localStorage.setItem('loona_robot_ui_lang', effUiSaved); } catch (_) {}
+  if (syncPage && targetUi !== LANG) {
+    try {
+      localStorage.setItem('loona_lang', targetUi);
+      sessionStorage.setItem('loona_tab', activeTab);
+    } catch (_) {}
+    location.reload();
+    return;
+  }
+  if (syncPage) {
+    try { localStorage.setItem('loona_lang', targetUi); } catch (_) {}
+  }
+  renderLanguagePicker();
+  loadWakePhrases();
+  loadSttModels();
+  if (typeof loadMusic === 'function') loadMusic();
+}
+
+async function toggleSecondaryLang(code) {
+  let next = robotSecondaryLangs.slice();
+  if (next.includes(code)) next = next.filter(c => c !== code);
+  else if (next.length < 4) next.push(code);
+  else next = [...next.slice(1), code];
+  const d = await apiPost('/api/language', { secondary_languages: next }, T('Language saved'));
+  if (d && d.ok) {
+    robotSecondaryLangs = Array.isArray(d.secondary_languages) ? d.secondary_languages : next;
+    renderLanguagePicker();
+    loadWakePhrases();
+  }
+}
+
+async function setAutoDetectSpeech(enabled) {
+  const d = await apiPost('/api/language', { auto_detect_speech: !!enabled }, T('Language saved'));
+  if (d && d.ok) {
+    setChk('autoDetectSpeechToggle', !!d.auto_detect_speech);
+  }
+}
+
+async function loadSttModels() {
+  let d;
+  try {
+    d = await apiGet('/api/stt/models', 6000);
+  } catch (_) {
+    return;
+  }
+  if (!d || !d.ok) return;
+  sttModelsCache = Array.isArray(d.models) ? d.models : [];
+  sttTinylidCache = d.tinylid || null;
+  if (typeof d.auto_detect_speech === 'boolean') setChk('autoDetectSpeechToggle', d.auto_detect_speech);
+  renderSttModels();
+
+  const anyDl = sttModelsCache.some(m => m.downloading) || (sttTinylidCache && sttTinylidCache.downloading);
+  clearTimeout(sttModelPollTimer);
+  if (anyDl) {
+    sttModelPollTimer = setTimeout(loadSttModels, 1800);
+  }
+}
+
+function renderSttModels() {
+  const tlRow = document.getElementById('tinylidModelRow');
+  if (tlRow && sttTinylidCache) {
+    const tl = sttTinylidCache;
+    const sz = tl.size_mb != null ? `${tl.size_mb} MB` : (tl.size ? `${(tl.size / 1048576).toFixed(1)} MB` : '3.7 MB');
+    const actionBtn = tl.downloading
+      ? `<button class="btn xs" disabled>${T('Downloading…')}</button>`
+      : (tl.installed
+          ? `<span class="lang-badge ok">${T('Installed')}</span>`
+          : `<button class="btn xs primary" onclick="downloadSttModel('tinylid')">${T('Download')}</button>`);
+    tlRow.innerHTML = `<div class="stt-model-row">
+      <div class="lang-meta">
+        <div class="lang-native">TinyLID · ${esc(sz)}</div>
+        <div class="lang-sub">${esc(T('Auto-detect spoken language (TinyLID)'))}</div>
+      </div>
+      <div class="lang-badges">${actionBtn}</div>
+    </div>`;
+  }
+
+  const box = document.getElementById('sttModelsList');
+  if (!box) return;
+  const q = ((document.getElementById('sttModelSearch') || {}).value || '').trim().toLowerCase();
+  const curCode = robotLang || LANG || 'ro';
+  const curProf = langMap[curCode];
+  const prefIds = new Set((curProf && curProf.tinyasr_models) || []);
+
+  const filtered = sttModelsCache.filter(m => {
+    if (!q) return true;
+    if ((m.id || '').toLowerCase().includes(q)) return true;
+    return (m.languages || []).some(c => {
+      const p = langMap[c];
+      return c.toLowerCase().includes(q)
+        || (p && ((p.english_name || '').toLowerCase().includes(q) || (p.native_name || '').toLowerCase().includes(q)));
+    });
+  }).sort((a, b) => {
+    const score = (m) => (m.active ? 0 : prefIds.has(m.id) ? 1 : m.installed ? 2 : 3);
+    const diff = score(a) - score(b);
+    return diff !== 0 ? diff : String(a.id).localeCompare(String(b.id));
+  });
+
+  if (!filtered.length) {
+    box.innerHTML = `<div class="card-sub" style="padding:8px">${T('Nothing found.')}</div>`;
+    return;
+  }
+
+  box.innerHTML = filtered.map(m => {
+    const sz = m.size_mb != null ? `${m.size_mb} MB` : (m.size ? `${(m.size / 1048576).toFixed(1)} MB` : '--');
+    const langsTxt = (m.languages || []).map(c => {
+      const p = langMap[c];
+      return p ? `${c.toUpperCase()} (${p.native_name})` : c.toUpperCase();
+    }).join(' · ');
+    let badges = '';
+    if (m.active) badges += `<span class="lang-badge ok">${T('Active')}</span>`;
+    else if (m.bundled) badges += `<span class="lang-badge">${T('Bundled')}</span>`;
+    else if (m.installed) badges += `<span class="lang-badge ok">${T('Installed')}</span>`;
+
+    let btn = '';
+    if (m.downloading) {
+      const pct = m.progress ? ` ${Math.round(Number(m.progress) * (Number(m.progress) <= 1 ? 100 : 1))}%` : '';
+      btn = `<button class="btn xs" disabled>${T('Downloading…')}${pct}</button>`;
+    } else if (!m.installed) {
+      btn = `<button class="btn xs primary" onclick="downloadSttModel('${esc(m.id)}')">${T('Download')}</button>`;
+    } else if (!m.bundled) {
+      btn = `<button class="btn xs rose" onclick="deleteSttModel('${esc(m.id)}')">${T('Remove')}</button>`;
+    }
+    const errTxt = m.error ? `<div class="lang-sub" style="color:var(--rose)">${esc(m.error)}</div>` : '';
+    return `<div class="stt-model-row${m.active ? ' active' : ''}">
+      <div class="lang-meta">
+        <div class="lang-native">${esc(m.id)} <span class="lang-sub">· ${esc(sz)}</span></div>
+        <div class="lang-sub">${esc(langsTxt)}</div>
+        ${errTxt}
+      </div>
+      <div class="lang-badges">${badges}${btn}</div>
+    </div>`;
+  }).join('');
+}
+
+async function downloadSttModel(modelId) {
+  toast(T('Downloading…'));
+  const d = await apiPost('/api/stt/models/download', { model_id: modelId });
+  if (d && d.ok) {
+    if (!d.downloading) toast(T('Model downloaded'));
+    loadSttModels();
+  }
+}
+
+async function deleteSttModel(modelId) {
+  if (!confirm(T('Delete “{name}”?', { name: modelId }))) return;
+  const d = await apiPost('/api/stt/models/delete', { model_id: modelId }, T('Model removed'));
+  if (d && d.ok) loadSttModels();
+}
+
+async function loadWakePhrases() {
+  let d;
+  try {
+    d = await apiGet('/api/wake-phrases', 6000);
+  } catch (_) {
+    return;
+  }
+  if (!d || !d.ok) return;
+  wakePhrasesCache = Array.isArray(d.phrases) ? d.phrases : (Array.isArray(d.wake_phrases) ? d.wake_phrases : []);
+  customWakePhrasesCache = Array.isArray(d.custom_wake_phrases) ? d.custom_wake_phrases : [];
+  const budgetEl = document.getElementById('wakeBudgetBadge');
+  if (budgetEl && d.payload_bytes != null) {
+    budgetEl.textContent = `${d.payload_bytes}/${d.max_payload_bytes || 480} B`;
+  }
+  renderWakePhrases();
+}
+
+function renderWakePhrases() {
+  const box = document.getElementById('wakePhrasesList');
+  if (!box) return;
+  if (!wakePhrasesCache.length) {
+    box.innerHTML = `<div class="card-sub">--</div>`;
+    return;
+  }
+  box.innerHTML = wakePhrasesCache.map((p) => {
+    const isCust = !!p.custom;
+    const delBtn = isCust
+      ? `<button class="family-pill-del" title="${esc(T('Remove'))}" aria-label="${esc(T('Remove'))}" onclick="removeCustomWakePhrase('${esc(p.phonemes)}')">&times;</button>`
+      : '';
+    return `<span class="wake-pill${isCust ? ' custom' : ''}">
+      <span><b>${esc(p.label || p.phonemes)}</b><span class="wake-ph">${esc(p.phonemes || '')}</span></span>
+      ${delBtn}
+    </span>`;
+  }).join('');
+}
+
+function previewWakePhrase() {
+  clearTimeout(wakePreviewTimer);
+  const inp = document.getElementById('wakePhraseInput');
+  const out = document.getElementById('wakePhonemePreview');
+  if (!inp || !out) return;
+  const txt = inp.value.trim();
+  if (!txt) { out.style.display = 'none'; out.textContent = ''; return; }
+  wakePreviewTimer = setTimeout(async () => {
+    try {
+      const d = await api('POST', '/api/wake-phrases', { preview_text: txt }, 5000);
+      out.style.display = 'block';
+      if (d && d.valid) {
+        out.className = 'wake-preview ok';
+        out.textContent = 'ARPABET: ' + d.phonemes;
+      } else {
+        out.className = 'wake-preview err';
+        out.textContent = (d && (d.validation_error || d.phonemes)) || T('Nothing found.');
+      }
+    } catch (_) {}
+  }, 220);
+}
+
+async function saveCustomWakePhrase() {
+  const inp = document.getElementById('wakePhraseInput');
+  const txt = inp ? inp.value.trim() : '';
+  if (!txt) { toast(T('Type something first')); return; }
+  const prev = await apiPost('/api/wake-phrases', { preview_text: txt });
+  if (!prev || !prev.ok || !prev.valid) {
+    toast((prev && prev.validation_error) || T('Something went wrong ({n})', { n: 400 }));
+    return;
+  }
+  const next = customWakePhrasesCache.filter(x => x.phonemes !== prev.phonemes);
+  next.push({ label: txt, phonemes: prev.phonemes, thresh_offset: -0.05 });
+  const d = await apiPost('/api/wake-phrases', { custom_wake_phrases: next }, T('Wake phrases updated'));
+  if (d && d.ok) {
+    if (inp) inp.value = '';
+    const out = document.getElementById('wakePhonemePreview');
+    if (out) out.style.display = 'none';
+    loadWakePhrases();
+  }
+}
+
+async function removeCustomWakePhrase(phonemes) {
+  const next = customWakePhrasesCache.filter(x => x.phonemes !== phonemes);
+  const d = await apiPost('/api/wake-phrases', { custom_wake_phrases: next }, T('Wake phrases updated'));
+  if (d && d.ok) loadWakePhrases();
+}
+
 /* ---- Live-Switchable TTS (ElevenLabs Cloud vs Local Supertonic 3) ---- */
 let curTtsState = null;
-const VOICE_NAMES = { F1: T('F1, female, warm'), F2: T('F2, female, expressive'), F3: T('F3, female, calm'), F4: T('F4, female, lively'), F5: T('F5, female, radio style'), M1: T('M1, male, natural') };
+const VOICE_NAMES = {
+  F1: T('F1, female, warm'), F2: T('F2, female, expressive'), F3: T('F3, female, calm'),
+  F4: T('F4, female, lively'), F5: T('F5, female, radio style'), M1: T('M1, male, natural'),
+  M2: T('M2 — Male, deep'), M3: T('M3 — Male, calm'), M4: T('M4 — Male, dynamic'), M5: T('M5 — Male, storyteller'),
+};
 function syncTtsSpeedSlider(v) {
   const el = document.getElementById('ttsStSpeed');
   const lbl = document.getElementById('ttsStSpeedVal');
@@ -5645,7 +6245,7 @@ function renderTtsSettings(tts) {
 
   const selV = document.getElementById('ttsStVoice');
   if (selV && Array.isArray(st.voices) && st.voices.length && selV.options.length !== st.voices.length) {
-    selV.innerHTML = st.voices.map(v => `<option value="${esc(v.id)}">${esc(VOICE_NAMES[v.id] || v.label || v.id)}</option>`).join('');
+    selV.innerHTML = st.voices.map(v => `<option value="${esc(v.id)}">${esc(VOICE_NAMES[v.id] || loc(v, 'label') || v.id)}</option>`).join('');
   }
   if (selV && st.voice && !isMine('ttsStVoice')) selV.value = st.voice;
   const selS = document.getElementById('ttsStSteps');
@@ -5816,7 +6416,7 @@ const SP_NAMES_RO = { 'My Home': 'Casa Mea', 'Charging dock': 'Stație încărca
 function dn(name) {
   const s = String(name == null ? '' : name);
   if (LANG === 'ro') return SP_NAMES_RO[s] || s;
-  if (SP_NAMES[s]) return SP_NAMES[s];
+  if (SP_NAMES[s]) return T(SP_NAMES[s]);
   let m = /^Camera (\d+)$/.exec(s);
   if (m) return 'Room ' + m[1];
   m = /^Patrulă: (.*)$/.exec(s);
@@ -5838,11 +6438,11 @@ function renderHomeSpatialCard(sp) {
     if (sp.mode && sp.mode !== 'idle') {
       row.innerHTML =
         `<button class="chip stop" onclick="spStopRobot()">${ic('stop','sm')}${T('Stop')}</button>` +
-        `<button class="chip" onclick="goTab('map')">${ic('map','sm')}Vezi live</button>`;
+        `<button class="chip" onclick="goTab('map')">${ic('map','sm')}${T('See the map')}</button>`;
     } else if ((sp.rooms_count || 0) > 0) {
       row.innerHTML =
         `<button class="chip" onclick="goTab('map'); spOpenSubTab('rooms','half')">${T('Rooms')}</button>` +
-        `<button class="chip" onclick="goTab('map'); spStartLearning(true, true, true)">Extinde harta</button>` +
+        `<button class="chip" onclick="goTab('map'); spStartLearning(true, true, true)">${T('Auto, extend')}</button>` +
         `<button class="chip" onclick="spGoToDock()">${T('To the charger')}</button>` +
         `<button class="chip" onclick="goTab('map')">${ic('map','sm')}${T('See the map')}</button>`;
     } else {
@@ -6775,7 +7375,7 @@ async function spSendChat(override) {
   const text = (override !== undefined ? override : inp.value).trim();
   if (!text) return;
   if (override === undefined) inp.value = '';
-  await spApi('POST', '/api/spatial/chat', { message: text, lang: LANG });
+  await spApi('POST', '/api/spatial/chat', { message: text, lang: activeSpeechLang() });
   spOpenSubTab('chat', 'half');
   spPollState();
 }
@@ -7406,7 +8006,7 @@ async function macCompose() {
   if (prompt.length < 3) { toast(T('First write what Loona should do')); el.focus(); return; }
   const mode = macMode;
   macBusy = true; macPromptUI();
-  const d = await apiPost('/api/macros/compose', { prompt, mode, macro: mode === 'new' ? null : macDraft, lang: LANG });
+  const d = await apiPost('/api/macros/compose', { prompt, mode, macro: mode === 'new' ? null : macDraft, lang: activeSpeechLang() });
   macBusy = false; macPromptUI();
   if (!d.ok) return;
   const before = macDraft ? JSON.stringify(macDraft.steps) : '';
@@ -7529,11 +8129,37 @@ function macText(s, i, key, label, tag) {
   const on = `maxlength="${max}" oninput="macSet(${i},'${key}',this.value,true)" onchange="macDragging=''"`;
   return `<label><div class="field-l">${label} · ${T('at most {n} letters', { n: max })}</div>${tag === 'area' ? `<textarea rows="3" ${on}>${esc(s[key])}</textarea>` : `<input value="${esc(s[key])}" ${on}>`}</label>`;
 }
+function macSayLangControl(s, i) {
+  const safeCode = (c) => (/^[a-z]{2,3}(?:-[a-z]{2})?$/.test(String(c || '')) ? String(c) : '');
+  const quickCodes = [];
+  const addQuick = (c) => { const sc = safeCode(c); if (sc && !quickCodes.includes(sc)) quickCodes.push(sc); };
+  addQuick(robotLang);
+  addQuick('ro');
+  addQuick('en');
+  addQuick('pl');
+  if (s.lang) addQuick(s.lang);
+  const labelFor = (c) => {
+    const p = langMap[c];
+    if (p) return p.native_name || p.english_name || c.toUpperCase();
+    return c === 'ro' ? 'Română' : c === 'en' ? 'English' : c === 'pl' ? 'Polski' : c.toUpperCase();
+  };
+  const installedLangs = new Set();
+  sttModelsCache.forEach(m => { if (m && m.installed && Array.isArray(m.languages)) m.languages.forEach(c => installedLangs.add(c)); });
+  const chips = [['', T('Her usual one')], ...quickCodes.map(c => [c, labelFor(c)])];
+  const allLangs = langCatalog.length
+    ? langCatalog.filter(p => p.has_full_pack || installedLangs.has(p.code) || p.code === robotLang || p.code === s.lang)
+    : quickCodes.map(c => ({ code: c, native_name: labelFor(c), english_name: labelFor(c) }));
+  const selOpts = `<option value="">${esc(T('Her usual one'))}</option>` + allLangs.map(p =>
+    `<option value="${esc(p.code)}"${s.lang === p.code ? ' selected' : ''}>${esc(p.native_name || p.english_name)} (${esc(p.code.toUpperCase())})</option>`
+  ).join('');
+  return macChips(s, i, 'lang', T('Language'), chips)
+    + `<label style="margin-top:4px"><select class="w-full" aria-label="${esc(T('All languages'))}" onchange="macSet(${i},'lang',this.value)">${selOpts}</select></label>`;
+}
 function macFields(s, i) {
   const speed = () => macChips(s, i, 'speed', T('Speed'), [['slow', T('Slow')], ['normal', T('Normal')], ['fast', T('Fast')]]);
   const dur = (label, step) => macSlide(s, i, 'duration_ms', label, 'sec', step || 100);
   switch (s.type) {
-    case 'say': return macText(s, i, 'text', T('What she says'), 'area') + macChips(s, i, 'lang', T('Language'), [['', T('Her usual one')], ['ro', 'Română'], ['en', 'English']]);
+    case 'say': return macText(s, i, 'text', T('What she says'), 'area') + macSayLangControl(s, i);
     case 'intent': {
       const t = macTrick(s.name);
       return `<button class="mac-pick" style="background:var(--surface);margin:0" onclick="macTrickSheet(${i})"><span>${esc(t.icon)}</span><span class="grow"><b>${esc(loc(t, 'label'))}</b><span class="card-sub" style="display:block">${macTrickLen(t)}</span></span>${ic('chev-r', 'sm')}</button>`
@@ -7831,8 +8457,8 @@ function handleHashRoute() {
   }
 }
 window.addEventListener('hashchange', handleHashRoute);
-document.querySelectorAll('#langSeg button').forEach(b => { b.classList.toggle('active', b.dataset.lang === LANG); b.setAttribute('aria-pressed', b.dataset.lang === LANG); });
 initAllSliders();
+loadLanguageSettings(true);
 loadCatalog();
 loadMemory();
 loadFaceTheme(false);

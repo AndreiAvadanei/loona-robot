@@ -18,12 +18,14 @@ import re
 import secrets
 import threading
 import time
-import unicodedata
 from typing import Any, Callable, Dict, List, Optional
 
 from ..config import LoonaConfig
 from ..json_store import load_json, save_json
+from ..languages import resolve_lang_code
+from ..locale_loader import get_locale_pack, language_prompt_label, loaded_packs_for_languages
 from ..text_lang import norm_lang
+from ..text_norm import normalize_for_match
 
 _CODE_FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S)
 _JSON_OBJ_RE = re.compile(r"\{.*\}", re.S)
@@ -36,8 +38,7 @@ _VOICE_STORY_PATTERNS = (
 
 
 def _strip_accents_lower(text: str) -> str:
-    nfd = unicodedata.normalize("NFD", text or "")
-    return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn").lower().strip()
+    return normalize_for_match(text)
 
 
 def _parse_story_json(raw_text: str) -> Optional[Dict[str, Any]]:
@@ -90,7 +91,11 @@ class StoryService:
         self._db_path = self.stories_dir / "stories.json"
         self._lock = threading.Lock()
         self._stories: Dict[str, Dict[str, Any]] = {}
+        self._languages: List[str] = [resolve_lang_code((cfg.language or {}).get("default") or "ro", default="ro")]
         self._load()
+
+    def set_languages(self, langs: List[str]) -> None:
+        self._languages = [resolve_lang_code(x, default="ro") for x in (langs or ["ro"]) if x] or ["ro"]
 
     def set_screen_provider(self, fn: Callable[[], Any]) -> None:
         self._screen_provider = fn
@@ -152,40 +157,48 @@ class StoryService:
         lang: str = "ro",
     ) -> Dict[str, Any]:
         is_final = chapter_num >= max_chapters
-        en = lang == "en"
-        hero_desc = hero or ("Loona, the brave robot puppy" if en else "Loona, cățelușul robot curajos")
-        sys_prompt = (
-            "Ești un povestitor magic pentru copii în limba română. "
-            "Răspunde STRICT cu un obiect JSON valid (fără text în afara JSON-ului, fără emoji-uri), "
-            "având exact cheile:\n"
-            "  \"title\": titlul poveștii în română,\n"
-            "  \"chapter_title\": titlul scurt al capitolului în română,\n"
-            "  \"narration\": textul capitolului în română (3-5 propoziții calde, expresive, ușor de citit cu voce tare),\n"
-            "  \"image_prompt\": o descriere vizuală vie în engleză pentru o ilustrație de carte de povești (storybook watercolor / Pixar style, bright colors, no text in image),\n"
-            "  \"choices\": listă cu exact 3 alegeri scurte și distractive în română pentru ce să facă eroul mai departe (sau listă goală [] dacă is_ending este true),\n"
-            "  \"is_ending\": boolean (true doar dacă povestea se încheie frumos în acest capitol)."
+        code = norm_lang(lang)
+        ro = code == "ro"
+        en = code == "en"
+        loc_pack = None if (ro or en) else get_locale_pack(code)
+        loc_story = (loc_pack.story if loc_pack is not None else {}) or {}
+        hero_desc = hero or (
+            "Loona, cățelușul robot curajos"
+            if ro
+            else ("Loona, the brave robot puppy" if en else str(loc_story.get("default_hero") or "Loona, the brave robot puppy"))
         )
-        if chapter_num == 1:
-            user_prompt = (
-                f"Începe Capitolul 1 din {max_chapters} al unei povești interactive pentru un copil de {age} ani.\n"
-                f"Tema: {theme}.\n"
-                f"Eroul principal: {hero_desc}.\n"
-                f"Fă finalul capitolului plin de suspans blând și oferă 3 alegeri clare."
+        if ro:
+            sys_prompt = (
+                "Ești un povestitor magic pentru copii în limba română. "
+                "Răspunde STRICT cu un obiect JSON valid (fără text în afara JSON-ului, fără emoji-uri), "
+                "având exact cheile:\n"
+                "  \"title\": titlul poveștii în română,\n"
+                "  \"chapter_title\": titlul scurt al capitolului în română,\n"
+                "  \"narration\": textul capitolului în română (3-5 propoziții calde, expresive, ușor de citit cu voce tare),\n"
+                "  \"image_prompt\": o descriere vizuală vie în engleză pentru o ilustrație de carte de povești (storybook watercolor / Pixar style, bright colors, no text in image),\n"
+                "  \"choices\": listă cu exact 3 alegeri scurte și distractive în română pentru ce să facă eroul mai departe (sau listă goală [] dacă is_ending este true),\n"
+                "  \"is_ending\": boolean (true doar dacă povestea se încheie frumos în acest capitol)."
             )
-        else:
-            ending_note = (
-                "Acesta este ULTIMUL capitol: încheie povestea într-un mod fericit, cald și memorabil, cu is_ending=true și choices=[]."
-                if is_final
-                else f"Continuă povestea în Capitolul {chapter_num} din {max_chapters} și oferă 3 alegeri noi (is_ending=false)."
-            )
-            user_prompt = (
-                f"Tema poveștii: {theme}. Eroul: {hero_desc}. Vârsta: {age} ani.\n"
-                f"Rezumat până acum:\n{history_summary}\n\n"
-                f"Alegerea copilului: {choice_text}\n"
-                f"{ending_note}"
-            )
-
-        if en:
+            if chapter_num == 1:
+                user_prompt = (
+                    f"Începe Capitolul 1 din {max_chapters} al unei povești interactive pentru un copil de {age} ani.\n"
+                    f"Tema: {theme}.\n"
+                    f"Eroul principal: {hero_desc}.\n"
+                    f"Fă finalul capitolului plin de suspans blând și oferă 3 alegeri clare."
+                )
+            else:
+                ending_note = (
+                    "Acesta este ULTIMUL capitol: încheie povestea într-un mod fericit, cald și memorabil, cu is_ending=true și choices=[]."
+                    if is_final
+                    else f"Continuă povestea în Capitolul {chapter_num} din {max_chapters} și oferă 3 alegeri noi (is_ending=false)."
+                )
+                user_prompt = (
+                    f"Tema poveștii: {theme}. Eroul: {hero_desc}. Vârsta: {age} ani.\n"
+                    f"Rezumat până acum:\n{history_summary}\n\n"
+                    f"Alegerea copilului: {choice_text}\n"
+                    f"{ending_note}"
+                )
+        elif en:
             sys_prompt = (
                 "You are a magical storyteller for children, writing in English. "
                 "Answer STRICTLY with one valid JSON object (no text outside the JSON, no emoji) "
@@ -209,6 +222,38 @@ class StoryService:
                     "This is the LAST chapter: end the story in a happy, warm and memorable way, with is_ending=true and choices=[]."
                     if is_final
                     else f"Continue the story in Chapter {chapter_num} of {max_chapters} and offer 3 new choices (is_ending=false)."
+                )
+                user_prompt = (
+                    f"Theme of the story: {theme}. Hero: {hero_desc}. Age: {age}.\n"
+                    f"The story so far:\n{history_summary}\n\n"
+                    f"The child chose: {choice_text}\n"
+                    f"{ending_note}"
+                )
+        else:
+            ll = language_prompt_label(code)
+            sys_prompt = (
+                f"You are a magical storyteller for children, writing strictly in natural {ll}. "
+                "Answer STRICTLY with one valid JSON object (no text outside the JSON, no emoji) "
+                "with exactly these keys:\n"
+                f"  \"title\": the title of the story in {ll},\n"
+                f"  \"chapter_title\": a short title for this chapter in {ll},\n"
+                f"  \"narration\": the text of the chapter in {ll} (3-5 warm, expressive sentences easy to read aloud),\n"
+                "  \"image_prompt\": a vivid visual description in English for a storybook illustration (storybook watercolor / Pixar style, bright colors, no text in image),\n"
+                f"  \"choices\": a list of exactly 3 short, fun choices in {ll} for what the hero does next (or an empty list [] when is_ending is true),\n"
+                "  \"is_ending\": boolean (true only when the story comes to a happy end in this chapter)."
+            )
+            if chapter_num == 1:
+                user_prompt = (
+                    f"Begin Chapter 1 of {max_chapters} of an interactive story in {ll} for a {age}-year-old child.\n"
+                    f"Theme: {theme}.\n"
+                    f"Main hero: {hero_desc}.\n"
+                    f"End the chapter with gentle suspense and offer 3 clear choices in {ll}."
+                )
+            else:
+                ending_note = (
+                    f"This is the LAST chapter: end the story in {ll} in a happy, warm and memorable way, with is_ending=true and choices=[]."
+                    if is_final
+                    else f"Continue the story in {ll} in Chapter {chapter_num} of {max_chapters} and offer 3 new choices in {ll} (is_ending=false)."
                 )
                 user_prompt = (
                     f"Theme of the story: {theme}. Hero: {hero_desc}. Age: {age}.\n"
@@ -244,18 +289,30 @@ class StoryService:
             if ending:
                 choices = []
             elif not choices:
-                choices = [
-                    "Follow the glowing path",
-                    "Ask a friend from the forest",
-                    "Use Loona's secret gadget",
-                ] if en else [
-                    "Urmează poteca luminoasă",
-                    "Întreabă un prieten din pădure",
-                    "Folosește gadgetul secret al Loonei",
-                ]
+                if ro:
+                    choices = [
+                        "Urmează poteca luminoasă",
+                        "Întreabă un prieten din pădure",
+                        "Folosește gadgetul secret al Loonei",
+                    ]
+                elif en:
+                    choices = [
+                        "Follow the glowing path",
+                        "Ask a friend from the forest",
+                        "Use Loona's secret gadget",
+                    ]
+                else:
+                    loc_ch = [str(c).strip() for c in (loc_story.get("default_choices") or []) if str(c).strip()][:3]
+                    choices = loc_ch or [
+                        "Follow the glowing path",
+                        "Ask a friend from the forest",
+                        "Use Loona's secret gadget",
+                    ]
+            ch_pref = "Capitolul" if ro else ("Chapter" if en else str(loc_story.get("chapter_prefix") or "Chapter"))
+            t_pref = "Aventura despre" if ro else ("The adventure of" if en else str(loc_story.get("title_prefix") or "The adventure of"))
             return {
-                "title": str(parsed.get("title") or (f"The adventure of {theme}" if en else f"Aventura despre {theme}")).strip(),
-                "chapter_title": str(parsed.get("chapter_title") or (f"Chapter {chapter_num}" if en else f"Capitolul {chapter_num}")).strip(),
+                "title": str(parsed.get("title") or f"{t_pref} {theme}").strip(),
+                "chapter_title": str(parsed.get("chapter_title") or f"{ch_pref} {chapter_num}").strip(),
                 "narration": narration,
                 "image_prompt": str(
                     parsed.get("image_prompt")
@@ -268,6 +325,8 @@ class StoryService:
         # Deterministic child-friendly fallback (also makes offline/mock tests super clean)
         if en:
             return self._offline_chapter_en(theme, hero_desc, chapter_num, choice_text, is_final)
+        if not ro:
+            return self._offline_chapter_locale(code, loc_story, theme, hero_desc, chapter_num, choice_text, is_final)
         clean_raw = _EMOTION_TAG_RE.sub("", raw).strip()
         if is_final:
             narration = (
@@ -332,6 +391,38 @@ class StoryService:
         return {
             "title": f"{hero_desc.split(',')[0]}'s adventure: {theme}",
             "chapter_title": f"Chapter {chapter_num}",
+            "narration": narration,
+            "image_prompt": f"Colorful children storybook illustration, {theme}, cute robot puppy hero, chapter {chapter_num}, magical lighting, no text",
+            "choices": choices,
+            "is_ending": is_final,
+        }
+
+    @staticmethod
+    def _offline_chapter_locale(
+        code: str,
+        loc_story: Dict[str, Any],
+        theme: str,
+        hero_desc: str,
+        chapter_num: int,
+        choice_text: str,
+        is_final: bool,
+    ) -> Dict[str, Any]:
+        del code
+        ch_pref = str(loc_story.get("chapter_prefix") or "Chapter")
+        t_pref = str(loc_story.get("title_prefix") or "The adventure of")
+        def_choices = [str(c).strip() for c in (loc_story.get("default_choices") or []) if str(c).strip()][:3]
+        if not def_choices:
+            def_choices = ["Follow the glowing path", "Ask a friend from the forest", "Use Loona's secret gadget"]
+        choices: List[str] = [] if is_final else list(def_choices)
+        if is_final:
+            narration = f"{hero_desc}: {choice_text or theme}. {t_pref} {theme}!"
+        elif chapter_num == 1:
+            narration = f"{t_pref} {theme} — {hero_desc}!"
+        else:
+            narration = f"{ch_pref} {chapter_num}: {hero_desc} — {choice_text or theme}."
+        return {
+            "title": f"{t_pref} {theme}",
+            "chapter_title": f"{ch_pref} {chapter_num}",
             "narration": narration,
             "image_prompt": f"Colorful children storybook illustration, {theme}, cute robot puppy hero, chapter {chapter_num}, magical lighting, no text",
             "choices": choices,
@@ -414,9 +505,13 @@ class StoryService:
         lang: str = "ro",
     ) -> Dict[str, Any]:
         lang = norm_lang(lang)
-        clean_theme = str(theme or "").strip() or (
-            "a magical adventure in the forest of stars" if lang == "en" else "o aventură magică în pădurea stelelor"
-        )
+        if lang == "ro":
+            def_theme = "o aventură magică în pădurea stelelor"
+        elif lang == "en":
+            def_theme = "a magical adventure in the forest of stars"
+        else:
+            def_theme = str((get_locale_pack(lang).story or {}).get("default_theme") or "a magical adventure in the forest of stars")
+        clean_theme = str(theme or "").strip() or def_theme
         clean_hero = str(hero or "").strip()
         age_val = max(3, min(16, int(age or 7)))
         max_ch = max(2, min(8, int(max_chapters or 4)))
@@ -492,8 +587,13 @@ class StoryService:
         next_num = len(chapters) + 1
         max_ch = int(st_copy.get("max_chapters", 4))
         lang = norm_lang(st_copy.get("lang"))  # a story stays in the language it began in
+        ch_pref = (
+            "Capitolul"
+            if lang == "ro"
+            else ("Chapter" if lang == "en" else str((get_locale_pack(lang).story or {}).get("chapter_prefix") or "Chapter"))
+        )
         history_summary = "\n".join(
-            f"{'Chapter' if lang == 'en' else 'Capitolul'} {c['chapter_num']} ({c.get('chapter_title', '')}): {c.get('narration', '')}"
+            f"{ch_pref} {c['chapter_num']} ({c.get('chapter_title', '')}): {c.get('narration', '')}"
             for c in chapters[-3:]
         )
 
@@ -578,9 +678,26 @@ class StoryService:
                 theme = (m.group(1) or "").strip() if m.lastindex else ""
                 # Run asynchronously so /inference/resolveintent returns immediately without timing out
                 threading.Thread(
-                    target=lambda: self.start_story(theme or "Loona și prietenii ei", speak=True, show_on_screen=True),
+                    target=lambda t=theme: self.start_story(t or "Loona și prietenii ei", speak=True, show_on_screen=True, lang="ro"),
                     name="loona-voice-story",
                     daemon=True,
                 ).start()
                 return {"action": "story_start", "theme": theme or "Loona și prietenii ei"}
+
+        for pack in loaded_packs_for_languages(self._languages):
+            if pack.code == "ro":
+                continue
+            for pat in pack.story_voice_patterns:
+                m = pat.match(norm) or pat.search(norm)
+                if m:
+                    theme = (m.group(1) or "").strip() if m.lastindex else ""
+                    def_t = str((pack.story or {}).get("default_theme") or "Loona")
+                    eff_t = theme or def_t
+                    pcode = pack.code
+                    threading.Thread(
+                        target=lambda t=eff_t, lc=pcode: self.start_story(t, speak=True, show_on_screen=True, lang=lc),
+                        name="loona-voice-story",
+                        daemon=True,
+                    ).start()
+                    return {"action": "story_start", "theme": eff_t, "lang": pcode}
         return None

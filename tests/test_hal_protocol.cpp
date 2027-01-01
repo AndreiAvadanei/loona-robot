@@ -8,6 +8,7 @@
 #include "loona_hal/sysfs_hw.hpp"
 #include "loona_hal/th1520_client.hpp"
 #include "loona_hal/txt_script.hpp"
+#include "../src/supertonic_nfkd_table.hpp"
 #include "rootfs.hpp"
 
 #include <cassert>
@@ -352,7 +353,18 @@ static void test_th1520_protocol() {
     assert(!th1520_kws_passes_threshold(std::numeric_limits<float>::infinity(), 0.9));
     assert(!th1520_kws_passes_threshold(-std::numeric_limits<float>::infinity(), 0.0));
     assert(!th1520_kws_passes_threshold(0.95f, std::numeric_limits<double>::quiet_NaN()));
-    std::printf("[PASS] test_th1520_protocol (TX=0 CRC, RX=th1520_crc32, NaN/Inf KWS guard verified)\n");
+
+    // Multilingual multi-phrase SetWorkParam payload (e.g. Polish + universal EN)
+    {
+        std::vector<Th1520WakePhrase> pl_phrases = {
+            {"hh ah l ow l uw n ah", 0.0f, 1},
+            {"ch eh sh ch l uw n ah", -0.05f, 1},
+        };
+        auto pl_bytes = th1520_build_multi_work_param_payload(0.65f, pl_phrases);
+        std::string pl_str(pl_bytes.begin(), pl_bytes.end());
+        assert(pl_str == "words=hh ah l ow l uw n ah,ch eh sh ch l uw n ah;thresh=0.650,0.600;major=1,1;\n");
+    }
+    std::printf("[PASS] test_th1520_protocol (TX=0 CRC, RX=th1520_crc32, NaN/Inf KWS guard, multi-phrase verified)\n");
 }
 
 static void test_sysfs_helpers() {
@@ -974,6 +986,66 @@ static void test_mii_path_detection() {
     std::printf("[PASS] test_mii_path_detection (numeric semver 1.5.9 < 1.5.27, 1.2.70 < 1.2.71)\n");
 }
 
+static void test_supertonic_nfkd_table() {
+    using namespace supertonic_nfkd;
+    assert(kEntryCount >= 3000U);
+    assert(kPoolSize > 0U);
+    // Table must be strictly sorted for binary search and in-bounds for kPool
+    for (size_t i = 0; i < kEntryCount; ++i) {
+        if (i > 0) {
+            assert(kEntries[i - 1].cp < kEntries[i].cp);
+        }
+        assert(kEntries[i].len >= 1U);
+        assert(static_cast<size_t>(kEntries[i].offset) + kEntries[i].len <= kPoolSize);
+    }
+
+    auto expect_seq = [](uint16_t cp, const std::vector<uint16_t>& want) {
+        const Entry* e = lookup(cp);
+        assert(e != nullptr);
+        assert(e->len == want.size());
+        for (size_t i = 0; i < want.size(); ++i) {
+            assert(kPool[e->offset + i] == want[i]);
+        }
+    };
+
+    // Polish (ą, ć, ę, ń, ś, ź, ż)
+    expect_seq(0x0105, {0x0061, 0x0328}); // ą
+    expect_seq(0x0107, {0x0063, 0x0301}); // ć
+    expect_seq(0x0119, {0x0065, 0x0328}); // ę
+    expect_seq(0x0144, {0x006E, 0x0301}); // ń
+    expect_seq(0x015B, {0x0073, 0x0301}); // ś
+    expect_seq(0x017A, {0x007A, 0x0301}); // ź
+    expect_seq(0x017C, {0x007A, 0x0307}); // ż
+    // Romanian standard + legacy cedilla folding (ş/ţ -> s/t + 0x0326)
+    expect_seq(0x0103, {0x0061, 0x0306}); // ă
+    expect_seq(0x0219, {0x0073, 0x0326}); // ș
+    expect_seq(0x021B, {0x0074, 0x0326}); // ț
+    expect_seq(0x015F, {0x0073, 0x0326}); // ş -> s + 0x0326
+    expect_seq(0x0163, {0x0074, 0x0326}); // ţ -> t + 0x0326
+    // Czech, Hungarian, Vietnamese, Russian, Japanese dakuten, Arabic, fullwidth CJK punct
+    expect_seq(0x0159, {0x0072, 0x030C}); // ř
+    expect_seq(0x0151, {0x006F, 0x030B}); // ő
+    expect_seq(0x1EC7, {0x0065, 0x0323, 0x0302}); // ệ (CCC 220 dot-below before CCC 230 circumflex)
+    expect_seq(0x0451, {0x0435, 0x0308}); // ё
+    expect_seq(0x304C, {0x304B, 0x3099}); // が
+    expect_seq(0x0623, {0x0627, 0x0654}); // أ
+    expect_seq(0xFF01, {0x0021});         // ！ -> !
+    expect_seq(0xFF1F, {0x003F});         // ？ -> ?
+    // Non-decomposable codepoints return nullptr
+    assert(lookup(0x0041) == nullptr);
+    assert(lookup(0x0142) == nullptr); // ł is already directly indexed
+
+    // Hangul algorithmic Jamo decomposition (안 = U+C548 -> L+V+T, 하 = U+D558 -> L+V)
+    uint16_t jamo[3]{};
+    assert(decompose_hangul(0xC548, jamo) == 3U);
+    assert(jamo[0] == 0x110B && jamo[1] == 0x1161 && jamo[2] == 0x11AB);
+    assert(decompose_hangul(0xD558, jamo) == 2U);
+    assert(jamo[0] == 0x1112 && jamo[1] == 0x1161);
+    assert(decompose_hangul(0x0041, jamo) == 0U);
+    std::printf("[PASS] test_supertonic_nfkd_table (%zu sorted BMP entries, %zu pool u16s, Hangul Jamo verified)\n",
+                kEntryCount, kPoolSize);
+}
+
 int main(int argc, char** argv) {
     test_spi_crc16();
     test_spi_framing_and_escaping();
@@ -984,6 +1056,7 @@ int main(int argc, char** argv) {
     test_jack_ringbuffer();
     test_rotating_logger();
     test_mii_path_detection();
+    test_supertonic_nfkd_table();
     std::string sample_txt =
         (argc > 1)
             ? argv[1]

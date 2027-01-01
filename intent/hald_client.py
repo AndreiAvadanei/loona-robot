@@ -495,6 +495,34 @@ class HaldClient:
         val = 0.0 if float(threshold) <= 0.0 else max(0.60, min(0.95, float(threshold)))
         return self.request("set_kws_threshold", threshold=round(val, 3))
 
+    def set_wake_phrases(
+        self,
+        phrases: List[Dict[str, Any]],
+        thresh: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        clean: List[Dict[str, Any]] = []
+        for item in phrases or []:
+            if not isinstance(item, dict):
+                continue
+            ph = " ".join(str(item.get("phonemes") or "").strip().lower().split())
+            if not ph:
+                continue
+            off = float(item.get("thresh_offset", 0.0) or 0.0)
+            maj = 1 if item.get("major") is None else int(item.get("major"))
+            clean.append(
+                {
+                    "phonemes": ph,
+                    "thresh_offset": round(max(-0.35, min(0.35, off)), 3),
+                    "major": 0 if maj == 0 else 1,
+                }
+            )
+        if not clean:
+            return {"ok": False, "applied": 0, "err": "empty phrases"}
+        kw: Dict[str, Any] = {"phrases": clean}
+        if thresh is not None:
+            kw["thresh"] = round(max(0.35, min(0.98, float(thresh))), 3)
+        return self.request("set_wake_phrases", idempotent=True, **kw)
+
     def play_audio_pcm(
         self,
         pcm_s16: bytes,

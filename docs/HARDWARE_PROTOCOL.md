@@ -144,7 +144,7 @@ All constants, struct offsets, framing rules, checksums, and device paths below 
   - Uses standard IEEE 802.3 reflected table (`0xEDB88320`), initial accumulator `0xFFFFFFFF`.
   - **Custom finalizer:** `return ((int32_t)acc < 0) ? ~acc : (acc + 1);` (verified against `.rodata` table at `0x137d848`).
 - **Response mapping:** `rsp_cmd = send_cmd + 0x100`.
-- **Key Commands:** `0x0190` (`connect`), `0x0111` (`get_volume`), `0x0112` (`set_volume`), `0x0130` (`switch_to_static_scene`), `0x0131` (`switch_to_dynamic_scene`), `0x0106` (`mic_switch_to_1_2`).
+- **Key Commands:** `0x0190` (`connect`), `0x0111` (`get_volume`), `0x0112` (`set_volume`), `0x0130` (`switch_to_static_scene`), `0x0131` (`switch_to_dynamic_scene`), `0x0132` (`set_asr`), `0x0134` (`set_work_param` — live ARPABET wake phrases + threshold), `0x0135` (`get_work_param`), `0x0106` (`mic_switch_to_1_2`).
 
 ---
 

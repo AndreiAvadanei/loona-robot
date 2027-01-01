@@ -85,7 +85,7 @@ home are rougher.</sub></p>
 - **Natural conversation:** talk freely and interrupt her, with Google Gemini, or use an Ollama model on your own computer
   for text chat.
 - **Music:** YouTube songs, 40,000+ radio stations, dancing to the beat and hand gestures for play control.
-- **English and Romanian**, both in the app and when she speaks. Want another language? [Ask for it](https://github.com/AndreiAvadanei/loona-robot/issues/new?title=Language%20request:%20) and we might add it.
+- **36 full languages (and 75+ spoken):** full app UI, voice commands, stories, radio presets and customizable wake words in 36 languages (including English, Romanian, Polish, German, French, Spanish, Japanese, Korean, Arabic and more), plus 75+ spoken languages via on-demand TinyASR models, Supertonic 3 and cloud providers — with your chosen default language saved on the robot. See the full [Wake-Up Calls & Supported Languages table](docs/WAKE_WORDS_AND_LANGUAGES.md). Want another full pack? [Ask for it](https://github.com/AndreiAvadanei/loona-robot/issues/new?title=Language%20request:%20) and we might add it.
 
 ### 📱 One app, on your own network
 Open it in the phone's browser; there is nothing to get from an app store. You get live camera, joystick, walkie-talkie,
@@ -103,7 +103,7 @@ games, maps, music, family, Wi-Fi and every setting in one place.
 | | |
 |---|---|
 | **Privacy** | Offline Mode, your choice of AI provider for each job, and no connection from our software to KEYi's servers |
-| **Speech on the robot** | Speech recognition and voices that work without internet, in English and Romanian |
+| **Speech on the robot** | Offline TinyASR speech recognition (38 downloadable models, 75 languages) and Supertonic 3 voices (31 languages, 10 voices) without internet |
 | **App** | Works in the browser on your Wi-Fi, with no account and an optional access code |
 | **Home** | A saved map with rooms, no-go areas and "go to the kitchen" |
 | **Performances** | 50 songs, scenes and mini-games of our own, in 103 versions |
@@ -259,8 +259,8 @@ correct rooms and mark no-go areas by hand. Do not rely on a no-go area for safe
 <details>
 <summary><b>Can she speak other languages?</b></summary>
 
-The app and her own phrases are in English and Romanian. The cloud AI understands more languages, but we only test these two.
-<a href="https://github.com/AndreiAvadanei/loona-robot/issues/new?title=Language%20request:%20">Ask for another language</a> and we might add it.
+Yes! The web app, local voice commands, stories, object reactions and customizable wake words ship with 36 full language packs (with automatic RTL layout for Arabic and Hebrew), and her default language is saved on the robot. Offline speech recognition supports 75 languages via downloadable TinyASR models (plus optional TinyLID auto-detection), offline Supertonic 3 TTS speaks 31 languages across 10 voices, and cloud providers cover the rest.
+<a href="https://github.com/AndreiAvadanei/loona-robot/issues/new?title=Language%20request:%20">Ask for another full language pack</a> and we might add it.
 </details>
 
 <details>

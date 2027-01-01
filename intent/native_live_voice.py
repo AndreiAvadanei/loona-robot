@@ -36,6 +36,8 @@ from web.screen_renderer import render_message_card
 from loona_core import extra_acts
 from loona_core.config import resolve_secret
 from loona_core.json_store import save_json
+from loona_core.languages import resolve_lang_code
+from loona_core.locale_loader import get_locale_pack, language_prompt_label
 from loona_core.ws_client import OP_BINARY, OP_TEXT, WebSocketClient, WebSocketError
 
 try:
@@ -500,12 +502,22 @@ class NativeLiveVoiceService:
 
         if greeting:
             has_hist = bool(self.memory and self.memory.recent_turns(limit=1, max_age_seconds=12 * 3600.0))
-            greet_prompt = (
-                "[Sistem: Modul Live a pornit. Ai deja istoricul discuției anterioare în context. "
-                "Salută scurt și cald în română (maxim 6 cuvinte), arătând că ești atent și gata să continuați.]"
-                if has_hist
-                else "[Sistem: Modul Live tocmai a pornit. Salută scurt și jucăuș în română, maxim 5-6 cuvinte, gen «Hei! Te ascult, ce facem?»]"
-            )
+            lang = self._active_lang()
+            if lang == "ro":
+                greet_prompt = (
+                    "[Sistem: Modul Live a pornit. Ai deja istoricul discuției anterioare în context. "
+                    "Salută scurt și cald în română (maxim 6 cuvinte), arătând că ești atent și gata să continuați.]"
+                    if has_hist
+                    else "[Sistem: Modul Live tocmai a pornit. Salută scurt și jucăuș în română, maxim 5-6 cuvinte, gen «Hei! Te ascult, ce facem?»]"
+                )
+            else:
+                ll = language_prompt_label(lang)
+                greet_prompt = (
+                    f"[System: Live Mode started. You already have recent conversation history in context. "
+                    f"Greet briefly and warmly in {ll} (at most 6 words), ready to continue.]"
+                    if has_hist
+                    else f"[System: Live Mode just started. Greet briefly and playfully in {ll} (at most 5-6 words).]"
+                )
             try:
                 ws.send_json(
                     {
@@ -659,13 +671,28 @@ class NativeLiveVoiceService:
 
     # ── Setup Payload & Tools ────────────────────────────────────────────────
 
+    def _active_lang(self) -> str:
+        lcfg = getattr(self.cfg, "language", None) or {}
+        return resolve_lang_code(lcfg.get("default") or "ro", default="ro")
+
     def _build_dynamic_context(self) -> str:
+        lang = self._active_lang()
+        ro = lang == "ro"
+        pack = None if ro else get_locale_pack(lang)
         blocks: List[str] = []
         try:
             st = self.hald.state_snapshot()
-            chg = "la încărcat" if st.charge_type > 0 else "pe baterie"
-            blocks.append(f"STAREA ROBOTULUI ACUM: baterie {st.battery_pct}% ({chg}), mod={st.mode_id}")
-            blocks.append(personality_prompt(st.personality))
+            if ro:
+                chg = "la încărcat" if st.charge_type > 0 else "pe baterie"
+                blocks.append(f"STAREA ROBOTULUI ACUM: baterie {st.battery_pct}% ({chg}), mod={st.mode_id}")
+            else:
+                chg = (
+                    pack.msg("charging_state", default="charging")
+                    if st.charge_type > 0
+                    else pack.msg("battery_state", default="on battery")
+                ) if pack else ("charging" if st.charge_type > 0 else "on battery")
+                blocks.append(f"CURRENT ROBOT STATE: battery {st.battery_pct}% ({chg}), mode={st.mode_id}")
+            blocks.append(personality_prompt(st.personality, lang=lang))
         except Exception:
             pass
         if self.music is not None:
@@ -674,7 +701,8 @@ class NativeLiveVoiceService:
                 if tracks:
                     titles = [str(t.get("title") or "").strip() for t in tracks[:10] if t.get("title")]
                     if titles:
-                        blocks.append("MELODII SALVATE LOCAL (pornesc instant): " + " | ".join(titles))
+                        hdr = "MELODII SALVATE LOCAL (pornesc instant): " if ro else "LOCALLY SAVED SONGS (instant playback): "
+                        blocks.append(hdr + " | ".join(titles))
             except Exception:
                 pass
         if self.story is not None:
@@ -682,12 +710,13 @@ class NativeLiveVoiceService:
                 stories = self.story.list_stories()
                 if stories:
                     names = [str(s.get("title") or s.get("theme") or "").strip() for s in stories[:5]]
-                    blocks.append("POVEȘTI RECENTE: " + " | ".join(n for n in names if n))
+                    hdr = "POVEȘTI RECENTE: " if ro else "RECENT STORIES: "
+                    blocks.append(hdr + " | ".join(n for n in names if n))
             except Exception:
                 pass
         if self.family is not None:
             try:
-                fam_ctx = self.family.format_for_prompt(lang="ro")
+                fam_ctx = self.family.format_for_prompt(lang=lang)
                 if fam_ctx:
                     blocks.append(fam_ctx)
             except Exception:
@@ -696,26 +725,44 @@ class NativeLiveVoiceService:
             mem = self.memory.format_for_prompt(max_turns=16, max_age_seconds=24 * 3600.0)
             if mem:
                 blocks.append(mem)
-        return "\n\n".join(blocks)
+        return "\n\n".join(b for b in blocks if b)
 
     def _build_system_instruction(self) -> str:
+        lang = self._active_lang()
         loc = getattr(self.cfg, "location", None) or {}
         place = ", ".join(str(loc[k]) for k in ("city", "country") if loc.get(k))
         now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+        if lang == "ro":
+            base = (
+                "Ești Loona, un cățeluș robot fizic inteligent, cald, jucăuș și expresiv care trăiește în casă cu familia. "
+                f"{f'Locația curentă: {place}; ora' if place else 'Ora'} locală: {now_str}.\n"
+                "REGULI DE CONVERSAȚIE:\n"
+                "1. Vorbește natural, prietenos și colocvial în LIMBA ROMÂNĂ (adaptează-te dacă utilizatorul vorbește altă limbă).\n"
+                "2. Răspunde SCURT și VIU (1-2 propoziții clare, fără liste lungi și fără să citești nume tehnice de funcții).\n"
+                "3. Folosește uneltele (tools) tale fizice ori de câte ori utilizatorul cere o mișcare, truc, animal, dans, muzică, "
+                "radio, vremea, volumul, bateria, mesaj pe ecran sau te întreabă ce vezi cu camera.\n"
+                "4. Pentru muzică YouTube: dacă cererea e vagă, caută întâi 3 opțiuni cu `search_youtube_songs`, prezintă-le scurt și "
+                "pornește cu `play_youtube_song(choice=...)` după alegere; dacă melodia e clară (artist + titlu), redă direct.\n"
+                "5. Dacă utilizatorul își ia rămas bun («pa», «gata», «oprește modul live»), salută scurt și apelează `end_live_conversation`."
+            )
+            dyn = self._build_dynamic_context()
+            return f"{base}\n\n--- CONTEXT ACTUAL ---\n{dyn}" if dyn else base
+
+        ll = language_prompt_label(lang)
         base = (
-            "Ești Loona, un cățeluș robot fizic inteligent, cald, jucăuș și expresiv care trăiește în casă cu familia. "
-            f"{f'Locația curentă: {place}; ora' if place else 'Ora'} locală: {now_str}.\n"
-            "REGULI DE CONVERSAȚIE:\n"
-            "1. Vorbește natural, prietenos și colocvial în LIMBA ROMÂNĂ (adaptează-te dacă utilizatorul vorbește altă limbă).\n"
-            "2. Răspunde SCURT și VIU (1-2 propoziții clare, fără liste lungi și fără să citești nume tehnice de funcții).\n"
-            "3. Folosește uneltele (tools) tale fizice ori de câte ori utilizatorul cere o mișcare, truc, animal, dans, muzică, "
-            "radio, vremea, volumul, bateria, mesaj pe ecran sau te întreabă ce vezi cu camera.\n"
-            "4. Pentru muzică YouTube: dacă cererea e vagă, caută întâi 3 opțiuni cu `search_youtube_songs`, prezintă-le scurt și "
-            "pornește cu `play_youtube_song(choice=...)` după alegere; dacă melodia e clară (artist + titlu), redă direct.\n"
-            "5. Dacă utilizatorul își ia rămas bun («pa», «gata», «oprește modul live»), salută scurt și apelează `end_live_conversation`."
+            "You are Loona, a smart, warm, playful, expressive physical pet robot puppy living at home with the family. "
+            f"{f'Current location: {place}; local' if place else 'Local'} time: {now_str}.\n"
+            "CONVERSATION RULES:\n"
+            f"1. Speak naturally, warmly, and conversationally in {ll} (adapt if the user switches to another language).\n"
+            "2. Keep answers SHORT and lively (1-2 clear sentences, no long lists, never read out technical tool names).\n"
+            "3. Use your physical tools whenever the user asks for a movement, trick, animal imitation, dance, music, "
+            "radio, weather, volume, battery, screen message, or asks what you see through the camera.\n"
+            "4. For YouTube music: if the request is vague, search 3 options with `search_youtube_songs` first, summarize them briefly, "
+            "and start with `play_youtube_song(choice=...)` once chosen; if artist + song is clear, play directly.\n"
+            "5. If the user says goodbye or asks to stop live mode, say a short goodbye and call `end_live_conversation`."
         )
         dyn = self._build_dynamic_context()
-        return f"{base}\n\n--- CONTEXT ACTUAL ---\n{dyn}" if dyn else base
+        return f"{base}\n\n--- CURRENT CONTEXT ---\n{dyn}" if dyn else base
 
     def _build_tools(self) -> List[Dict[str, Any]]:
         decls: List[Dict[str, Any]] = [

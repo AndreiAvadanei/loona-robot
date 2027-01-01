@@ -118,8 +118,14 @@ public:
     virtual bool set_pick_fall_detection(bool enable) { (void)enable; return true; }
     virtual bool unlock_waist_motor() { return true; }
 
-    // TH1520 audio DSP mode & ALSA speaker volume (Master Playback Volume numid=4)
+    // TH1520 audio DSP mode, live multilingual wake phrases & ALSA speaker volume (Master Playback Volume numid=4)
     virtual bool set_th1520_mode(bool fullspeed, float thresh) = 0;
+    virtual bool set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
+                                         float thresh = -1.0f,
+                                         size_t* out_applied = nullptr) = 0;
+    virtual std::vector<Th1520WakePhrase> get_th1520_wake_phrases() const {
+        return th1520_default_wake_phrases();
+    }
     virtual bool set_volume(uint8_t vol) = 0;
     virtual bool get_volume(uint8_t& out_vol) = 0;
     // Live distortion-free speaker loudness boost (1.0 .. 2.5, default 1.6 -> anim=boost, tts=boost*1.65 + tanh soft-limiter)
@@ -264,6 +270,10 @@ public:
     bool unlock_waist_motor() override;
 
     bool set_th1520_mode(bool fullspeed, float thresh) override;
+    bool set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
+                                 float thresh = -1.0f,
+                                 size_t* out_applied = nullptr) override;
+    std::vector<Th1520WakePhrase> get_th1520_wake_phrases() const override;
     bool set_volume(uint8_t vol) override;
     bool get_volume(uint8_t& out_vol) override;
     void set_audio_boost(float boost) override;
@@ -348,6 +358,7 @@ private:
 
     mutable std::mutex state_mtx_;
     HardwareSensorState state_{};
+    std::vector<Th1520WakePhrase> custom_wake_phrases_;
 };
 
 // Realistic offline simulator (--mock-hw) for 100% offline integration testing & benchmarking
@@ -404,6 +415,10 @@ public:
     bool unlock_waist_motor() override;
 
     bool set_th1520_mode(bool fullspeed, float thresh) override;
+    bool set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
+                                 float thresh = -1.0f,
+                                 size_t* out_applied = nullptr) override;
+    std::vector<Th1520WakePhrase> get_th1520_wake_phrases() const override;
     bool set_volume(uint8_t vol) override;
     bool get_volume(uint8_t& out_vol) override;
 
@@ -450,6 +465,7 @@ private:
 
     mutable std::mutex state_mtx_;
     HardwareSensorState state_{};
+    std::vector<Th1520WakePhrase> custom_wake_phrases_;
     uint8_t volume_ = 60;
     uint8_t brightness_ = 80;
     bool mcu_sleeping_ = false;

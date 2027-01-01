@@ -11,11 +11,12 @@ from __future__ import annotations
 import json
 import pathlib
 import re
-import unicodedata
 from dataclasses import dataclass, field
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from loona_core.extra_acts import EVENTS as EXTRA_ACT_EVENTS
+from loona_core.locale_loader import loaded_packs_for_languages
+from loona_core.text_norm import normalize_for_match
 
 # Canonical Mode IDs verified directly in material.db 1.2.70
 MODE_GROUND = 1
@@ -69,11 +70,8 @@ EV_GPT_VOICE_COMPLETE_1 = 88895
 
 
 def fold_ro(text: str) -> str:
-    """Lowercase and strip Romanian diacritics & punctuation for deterministic matching."""
-    s = unicodedata.normalize("NFD", str(text or "").lower())
-    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
-    s = re.sub(r"[^a-z0-9]+", " ", s)
-    return " ".join(s.split())
+    """Lowercase and fold diacritics/strokes & punctuation for deterministic multi-language matching."""
+    return normalize_for_match(text)
 
 
 _NEGATION_PREFIX_RE = re.compile(
@@ -200,15 +198,71 @@ class IntentAction:
 
 
 class IntentMapper:
-    """Maps resolved canonical intent names & Romanian/English phrases to HAL actions."""
+    """Maps resolved canonical intent names & multilingual phrases to HAL actions."""
 
-    def __init__(self, voice_intents_path: Optional[pathlib.Path] = None, log_cb: Any = None):
+    def __init__(
+        self,
+        voice_intents_path: Optional[pathlib.Path] = None,
+        log_cb: Any = None,
+        languages: Optional[List[str]] = None,
+    ):
         self.intent_to_event: Dict[str, int] = {}
         self._log_cb = log_cb
+        self._languages: List[str] = []
+        self._extra_negations: Tuple[re.Pattern, ...] = ()
+        self._extra_shortcuts: Dict[str, Tuple[re.Pattern, ...]] = {}
         self._load_tricks_events(pathlib.Path(__file__).resolve().parent.parent / "loona_core" / "data" / "tricks.json")
         if voice_intents_path is not None and voice_intents_path.exists():
             self._load_voice_intents(voice_intents_path)
         self._apply_verified_overrides()
+        self.set_languages(languages or ["ro", "en"])
+
+    def set_languages(self, langs: List[str]) -> None:
+        """Load negation and local-shortcut regexes for the active languages (keeping RO/EN baseline intact)."""
+        neg_list: List[re.Pattern] = []
+        sc_map: Dict[str, List[re.Pattern]] = {}
+        for pack in loaded_packs_for_languages(langs or ["ro", "en"]):
+            if pack.code in ("ro", "en"):
+                continue
+            neg_list.extend(pack.negation_patterns)
+            for key, raw_pat in (pack.shortcuts or {}).items():
+                pats = raw_pat if isinstance(raw_pat, list) else [raw_pat]
+                for p in pats:
+                    if not p:
+                        continue
+                    try:
+                        sc_map.setdefault(str(key), []).append(re.compile(str(p), re.UNICODE))
+                    except re.error:
+                        continue
+        self._languages = list(langs or ["ro", "en"])
+        self._extra_negations = tuple(neg_list)
+        self._extra_shortcuts = {k: tuple(v) for k, v in sc_map.items()}
+
+    def _sc_search(self, base: re.Pattern, key: str, folded: str) -> Optional["re.Match[str]"]:
+        m = base.search(folded)
+        if m:
+            return m
+        for pat in self._extra_shortcuts.get(key, ()):
+            m = pat.search(folded)
+            if m:
+                return m
+        return None
+
+    def _sc_match(self, base: re.Pattern, key: str, folded: str) -> Optional["re.Match[str]"]:
+        m = base.match(folded)
+        if m:
+            return m
+        for pat in self._extra_shortcuts.get(key, ()):
+            m = pat.match(folded)
+            if m:
+                return m
+        return None
+
+    def _sc_fullmatch_extra(self, key: str, folded: str) -> bool:
+        for pat in self._extra_shortcuts.get(key, ()):
+            if pat.fullmatch(folded):
+                return True
+        return False
 
     def _load_tricks_events(self, path: pathlib.Path) -> None:
         """Seed event codes from our local tricks table so all built-in tricks work even without voice_intents.json."""
@@ -244,108 +298,120 @@ class IntentMapper:
             self.intent_to_event[k] = v
 
     def _is_negated(self, folded: str) -> bool:
-        return bool(_NEGATION_PREFIX_RE.search(folded))
+        if _NEGATION_PREFIX_RE.search(folded):
+            return True
+        return any(p.search(folded) for p in self._extra_negations)
 
     def _parse_local_shortcut(self, folded: str, intent_name: str) -> Optional[IntentAction]:
         wc = len(folded.split())
         neg = self._is_negated(folded)
+
+        vol_word = self._sc_search(_VOL_WORD_RE, "vol_word", folded)
+        vol_up = self._sc_search(_VOL_UP_RE, "vol_up", folded)
+        vol_down = self._sc_search(_VOL_DOWN_RE, "vol_down", folded)
+        vol_max = self._sc_search(_VOL_MAX_RE, "vol_max", folded)
+        vol_min = self._sc_search(_VOL_MIN_RE, "vol_min", folded)
+        vol_mute = self._sc_search(_VOL_MUTE_RE, "vol_mute", folded)
+        num_set = self._sc_search(_NUM_SET_RE, "num_set", folded)
 
         # 1. Volume commands (requires short command-like phrasing, blocks math/nature genitives)
         is_vol_phrase = (
             wc <= 8
             and not _VOL_GENITIVE_BLOCK_RE.search(folded)
             and (
-                (
-                    _VOL_WORD_RE.search(folded)
+                (vol_word and (vol_up or vol_down or vol_max or vol_min or vol_mute or num_set or (wc <= 4 and _NUM_RE.search(folded))))
+                or bool(re.match(r"^(?:da\s+|fa\s+)?(mai tare|mai incet|volum mai mare|volum mai mic|volum la \d+|mut|mute)$", folded))
+                or (
+                    wc <= 3
                     and (
-                        _VOL_UP_RE.search(folded)
-                        or _VOL_DOWN_RE.search(folded)
-                        or _VOL_MAX_RE.search(folded)
-                        or _VOL_MIN_RE.search(folded)
-                        or _VOL_MUTE_RE.search(folded)
-                        or _NUM_SET_RE.search(folded)
+                        self._sc_fullmatch_extra("vol_up", folded)
+                        or self._sc_fullmatch_extra("vol_down", folded)
+                        or self._sc_fullmatch_extra("vol_mute", folded)
                     )
                 )
-                or bool(re.match(r"^(?:da\s+|fa\s+)?(mai tare|mai incet|volum mai mare|volum mai mic|volum la \d+|mut|mute)$", folded))
             )
         )
         if not neg and (is_vol_phrase or (intent_name == "TurnDowmVolume" and wc <= 7 and not _VOL_GENITIVE_BLOCK_RE.search(folded))):
-            m_num = _NUM_SET_RE.search(folded) or (_NUM_RE.search(folded) if _VOL_WORD_RE.search(folded) else None)
-            if _VOL_MUTE_RE.search(folded):
+            m_num = num_set or (_NUM_RE.search(folded) if vol_word else None)
+            if vol_mute:
                 return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.98, params={"set": 0})
-            if _VOL_MAX_RE.search(folded):
+            if vol_max:
                 return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.98, params={"set": 100})
-            if _VOL_MIN_RE.search(folded):
+            if vol_min:
                 return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.98, params={"set": 10})
-            if m_num:
+            if m_num and m_num.lastindex:
                 val = max(0, min(100, int(m_num.group(1))))
                 return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.98, params={"set": val})
-            if _VOL_UP_RE.search(folded) and not _VOL_DOWN_RE.search(folded):
+            if vol_up and not vol_down:
                 return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.97, params={"delta": 20})
             return IntentAction(kind="local_volume", intent_name="TurnDowmVolume", event_code=EV_VC_VOLUME_DOWN, confidence=0.97, params={"delta": -20})
 
         # 2. Brightness commands
+        br_word = self._sc_search(_BRIGHT_WORD_RE, "bright_word", folded)
+        br_up = self._sc_search(_BRIGHT_UP_RE, "bright_up", folded)
+        br_down = self._sc_search(_BRIGHT_DOWN_RE, "bright_down", folded)
         is_br_phrase = (
             wc <= 8
             and not _BRIGHT_GENITIVE_BLOCK_RE.search(folded)
-            and _BRIGHT_WORD_RE.search(folded)
-            and (
-                _BRIGHT_UP_RE.search(folded)
-                or _BRIGHT_DOWN_RE.search(folded)
-                or _VOL_MAX_RE.search(folded)
-                or _VOL_MIN_RE.search(folded)
-                or _NUM_SET_RE.search(folded)
-            )
+            and br_word
+            and (br_up or br_down or vol_max or vol_min or num_set or (wc <= 4 and _NUM_RE.search(folded)))
         )
         if not neg and (is_br_phrase or (intent_name == "TurnDownBrightness" and wc <= 7 and not _BRIGHT_GENITIVE_BLOCK_RE.search(folded))):
-            m_num = _NUM_SET_RE.search(folded) or (_NUM_RE.search(folded) if _BRIGHT_WORD_RE.search(folded) else None)
-            if _VOL_MAX_RE.search(folded):
+            m_num = num_set or (_NUM_RE.search(folded) if br_word else None)
+            if vol_max:
                 return IntentAction(kind="local_brightness", intent_name="TurnDownBrightness", event_code=EV_VC_BRIGHTNESS_DOWN, confidence=0.98, params={"set": 100})
-            if _VOL_MIN_RE.search(folded):
+            if vol_min:
                 return IntentAction(kind="local_brightness", intent_name="TurnDownBrightness", event_code=EV_VC_BRIGHTNESS_DOWN, confidence=0.98, params={"set": 10})
-            if m_num:
+            if m_num and m_num.lastindex:
                 val = max(10, min(100, int(m_num.group(1))))
                 return IntentAction(kind="local_brightness", intent_name="TurnDownBrightness", event_code=EV_VC_BRIGHTNESS_DOWN, confidence=0.98, params={"set": val})
-            if _BRIGHT_UP_RE.search(folded) and not _BRIGHT_DOWN_RE.search(folded):
+            if br_up and not br_down:
                 return IntentAction(kind="local_brightness", intent_name="TurnDownBrightness", event_code=EV_VC_BRIGHTNESS_DOWN, confidence=0.97, params={"delta": 20})
             return IntentAction(kind="local_brightness", intent_name="TurnDownBrightness", event_code=EV_VC_BRIGHTNESS_DOWN, confidence=0.97, params={"delta": -20})
 
         # 3. Battery level (rejects non-robot battery questions like "cât costă o baterie AA")
         if not _BATT_BLOCK_RE.search(folded) and (
-            _BATT_CMD_RE.search(folded) or (intent_name == "PowerDisplay" and wc <= 6)
+            self._sc_search(_BATT_CMD_RE, "battery", folded) or (intent_name == "PowerDisplay" and wc <= 6)
         ):
             return IntentAction(kind="local_battery", intent_name="PowerDisplay", event_code=EV_VC_BATTERY, confidence=0.98)
 
         # 4. Weather
-        if not neg and wc <= 8 and (_WEATHER_CMD_RE.search(folded) or intent_name == "Weather"):
+        if not neg and wc <= 8 and (self._sc_search(_WEATHER_CMD_RE, "weather", folded) or intent_name == "Weather"):
             return IntentAction(kind="local_weather", intent_name="Weather", confidence=0.98)
 
         # 5. Date / Time
-        if wc <= 8 and (_TIME_CMD_RE.search(folded) or intent_name == "Date"):
+        if wc <= 8 and (self._sc_search(_TIME_CMD_RE, "time", folded) or intent_name == "Date"):
             return IntentAction(kind="local_time", intent_name="Date", confidence=0.98)
 
         # 6. Dance (imperative only — rejects 3rd-person "dansează cineva la tv")
-        if not neg and _DANCE_CMD_RE.match(folded):
+        if not neg and (self._sc_match(_DANCE_CMD_RE, "dance", folded) or (intent_name == "Dance" and wc <= 4)):
             return IntentAction(kind="local_dance", intent_name="Dance", event_code=EV_APP_DANCE_IN, mode_id=MODE_DANCE, confidence=0.98)
 
         # 7. Camera Vision ("ce vezi?" / "fă o poză") & Gemini Live Voice toggle
-        if not neg and wc <= 12 and _VISION_CMD_RE.search(folded):
-            take_photo = bool(re.search(r"\b(poza|photo|picture)\b", folded))
+        if not neg and wc <= 12 and self._sc_search(_VISION_CMD_RE, "vision", folded):
+            take_photo = bool(
+                re.search(r"\b(poza|photo|picture)\b", folded)
+                or any(p.search(folded) for p in self._extra_shortcuts.get("photo_word", ()))
+            )
+            wants_see = bool(
+                re.search(r"\b(vezi|descrie|see|look)\b", folded)
+                or any(p.search(folded) for p in self._extra_shortcuts.get("see_word", ()))
+            )
             return IntentAction(
                 kind="local_vision",
                 intent_name="CameraVision",
                 confidence=0.98,
-                params={"take_photo_only": take_photo and not bool(re.search(r"\b(vezi|descrie|see|look)\b", folded))},
+                params={"take_photo_only": take_photo and not wants_see},
             )
-        if not neg and wc <= 8 and _LIVE_STOP_RE.search(folded):
+        if not neg and wc <= 8 and self._sc_search(_LIVE_STOP_RE, "live_stop", folded):
             return IntentAction(kind="local_live_stop", intent_name="LiveStop", confidence=0.98)
-        if not neg and wc <= 8 and _LIVE_START_RE.search(folded):
+        if not neg and wc <= 8 and self._sc_search(_LIVE_START_RE, "live_start", folded):
             return IntentAction(kind="local_live_start", intent_name="LiveStart", confidence=0.98)
 
         # 8. Charge / Sleep (strictly blocked when negated!)
-        if not neg and wc <= 6 and (intent_name == "GoToCharge" or _CHARGE_CMD_RE.search(folded)):
+        if not neg and wc <= 6 and (intent_name == "GoToCharge" or self._sc_search(_CHARGE_CMD_RE, "charge", folded)):
             return IntentAction(kind="native_voice_event", intent_name="GoToCharge", event_code=EV_VC_GO_TO_CHARGE, confidence=0.98)
-        if not neg and wc <= 5 and (intent_name == "Sleep" or _SLEEP_CMD_RE.search(folded)):
+        if not neg and wc <= 5 and (intent_name == "Sleep" or self._sc_search(_SLEEP_CMD_RE, "sleep", folded)):
             return IntentAction(kind="native_voice_event", intent_name="Sleep", event_code=EV_VC_SLEEP, confidence=0.98)
 
         return None

@@ -1,0 +1,2333 @@
+{
+  "code": "tr",
+  "unique_chars": "[ğış]",
+  "word_hints": [
+    "merhaba",
+    "selam",
+    "evet",
+    "hayir",
+    "ne",
+    "nasil",
+    "nerede",
+    "ne zaman",
+    "kim",
+    "neden",
+    "nicin",
+    "hangi",
+    "kac",
+    "ben",
+    "sen",
+    "biz",
+    "siz",
+    "bu",
+    "su",
+    "ve",
+    "veya",
+    "ama",
+    "icin",
+    "ile",
+    "bir",
+    "lutfen",
+    "tesekkur",
+    "tesekkurler",
+    "tamam",
+    "peki",
+    "guzel",
+    "iyi",
+    "kotu",
+    "bugun",
+    "yarin",
+    "dun",
+    "simdi",
+    "burada",
+    "orada",
+    "ev",
+    "oda",
+    "mutfak",
+    "salon",
+    "masal",
+    "saka",
+    "hava",
+    "saat",
+    "sabah",
+    "aksam",
+    "gece",
+    "muzik",
+    "sarki",
+    "radyo",
+    "ses",
+    "dur",
+    "yeter",
+    "gel",
+    "git",
+    "yap",
+    "soyle",
+    "anlat",
+    "goster",
+    "ac",
+    "kapat",
+    "oyna",
+    "dans",
+    "hadi",
+    "haydi",
+    "bana",
+    "sana",
+    "cok",
+    "biraz",
+    "degil",
+    "var",
+    "yok",
+    "istiyorum",
+    "misin",
+    "musun"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hey loona ",
+      "merhaba loona ",
+      "selam loona ",
+      "loona ",
+      "luna ",
+      "lutfen ",
+      "hadi ",
+      "haydi ",
+      "tamam ",
+      "peki ",
+      "bana ",
+      "simdi "
+    ],
+    "suffixes": [
+      " lutfen",
+      " loona",
+      " luna",
+      " simdi",
+      " hemen",
+      " benim icin",
+      " bakar misin",
+      " yapar misin"
+    ]
+  },
+  "negations": [
+    "\\b(?:yapma|etme|gitme|gelme|acma|calma|konusma|istemiyorum|asla|hicbir zaman|degil)\\b"
+  ],
+  "exit_exact": [
+    "dur",
+    "yeter",
+    "sohbeti bitir",
+    "konusmayi bitir",
+    "cik",
+    "sohbetten cik",
+    "kapat",
+    "sohbeti kapat",
+    "hosca kal",
+    "gorusuruz",
+    "sonra gorusuruz",
+    "bay bay",
+    "gule gule",
+    "bitti",
+    "tamam yeter",
+    "bu kadar",
+    "bu kadar yeter",
+    "artik konusmayalim",
+    "bos ver",
+    "gitmem lazim",
+    "kendine iyi bak"
+  ],
+  "exit_patterns": [
+    "\\b(?:sohbeti\\s+(?:bitir|kapat|sonlandir)|konusmayi\\s+(?:bitir|kapat|kes)|sohbetten\\s+cik|artik\\s+konusmayalim|bu\\s+kadar\\s+yeter|hosca\\s+kal|gule\\s+gule|sonra\\s+gorusuruz|gitmem\\s+lazim)\\b"
+  ],
+  "chat_only": [
+    "merhaba",
+    "selam",
+    "gunaydin",
+    "iyi gunler",
+    "iyi aksamlar",
+    "nasilsin",
+    "ne yapiyorsun",
+    "ne haber",
+    "naber",
+    "iyi misin",
+    "evet",
+    "hayir",
+    "tamam",
+    "peki",
+    "tesekkurler",
+    "tesekkur ederim",
+    "sag ol",
+    "harika",
+    "super",
+    "cok guzel",
+    "aferin",
+    "anladim"
+  ],
+  "draw_patterns": [
+    "\\b(?:ciz\\w*|resim\\s+(?:ciz\\w*|yap\\w*|olustur\\w*)|gorsel\\s+(?:olustur\\w*|uret\\w*)|resmini\\s+(?:ciz\\w*|yap\\w*))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(?:ne\\s+goruyorsun|onunde\\s+ne\\s+var|bu\\s+nedir|bu\\s+ne|elimde\\s+ne\\s+var|buna\\s+bak|bana\\s+bak|bu\\s+ne\\s+renk|gordugunu\\s+(?:anlat|tarif\\s+et)|gorebiliyor\\s+musun)\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(?:(?:otomatik\\s+)?sarj\\s+ayar\\w*|otomatik\\s+sarj|sarji\\s+(?:ayarla|sifirla))\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:son\\s+dakika|guncel\\s+haber\\w*|bugunku\\s+haber\\w*|haberler\\w*)\\b",
+    "\\b(?:internette\\s+ara|google\\s*da\\s+ara|webde\\s+ara|cevrimici\\s+ara)\\b",
+    "\\b(?:dolar\\s+(?:kac|kuru)|euro\\s+(?:kac|kuru)|altin\\s+fiyat\\w*|bitcoin\\s+fiyat\\w*|doviz\\s+kuru)\\b",
+    "\\b(?:mac\\s+sonuc\\w*|kim\\s+kazandi|skor\\s+kac)\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:cevrimdisi|tatil)\\s+mod\\w*\\s+(?:ac|baslat|etkinlestir)\\b|\\b(?:cevrimdisi|tatil)\\s+modu\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:cevrimdisi|tatil)\\s+mod\\w*\\s+(?:kapat|durdur|cik)\\b|\\bcevrimici\\s+(?:ol|moduna\\s+gec)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:koreografi\\w*|makro\\w*|rutin\\w*)\\s+(?:durdur|iptal\\s+et|bitir)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:bana\\s+)?(?:resimli|interaktif)\\s+(?:bir\\s+)?masal\\s+(?:anlat|baslat|olustur)(?:\\s+(.+))?$",
+    "^(.+?)\\s+hakkinda\\s+(?:resimli|interaktif)\\s+(?:bir\\s+)?masal\\s+(?:anlat|baslat)$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:yapma|calma|durdur|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:neden|nicin|nasil|nedir|kim|nerede|ne\\s+zaman|var\\s+mi)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "dur",
+      "yeter",
+      "sohbeti bitir",
+      "konusmayi bitir",
+      "cik",
+      "sohbetten cik",
+      "kapat",
+      "sohbeti kapat",
+      "hosca kal",
+      "gorusuruz",
+      "sonra gorusuruz",
+      "bay bay",
+      "gule gule",
+      "bitti",
+      "tamam yeter",
+      "bu kadar",
+      "bu kadar yeter",
+      "artik konusmayalim",
+      "bos ver",
+      "gitmem lazim"
+    ],
+    "BeQuiet": [
+      "sessiz ol",
+      "sus",
+      "sessizlik",
+      "sessiz ol lutfen",
+      "sesini kis",
+      "ses cikarma",
+      "telefondayim",
+      "telefonla konusuyorum",
+      "beni rahat birak",
+      "rahatsiz etme",
+      "sss",
+      "hss"
+    ],
+    "ComeForward": [
+      "gel",
+      "buraya gel",
+      "yanima gel",
+      "bana gel",
+      "yaklas",
+      "ileri git",
+      "duz git",
+      "ileri",
+      "one gel",
+      "biraz dolas",
+      "yuru",
+      "hareket et"
+    ],
+    "BackUp": [
+      "geri git",
+      "geriye git",
+      "geri gel",
+      "geri cekil",
+      "geri adim at",
+      "geri",
+      "biraz geri git",
+      "uzaklas"
+    ],
+    "TurnAround": [
+      "arkani don",
+      "don",
+      "etrafinda don",
+      "etrafimda don",
+      "kendi etrafinda don",
+      "tur at",
+      "bir tur don",
+      "piruet yap"
+    ],
+    "TurnBack": [
+      "arkana bak",
+      "arkada ne var",
+      "arkanda kim var",
+      "geriye bak"
+    ],
+    "TurnLeft": [
+      "sola don",
+      "sola bak",
+      "sola git",
+      "sola",
+      "sol tarafa don"
+    ],
+    "TurnRight": [
+      "saga don",
+      "saga bak",
+      "saga git",
+      "saga",
+      "sag tarafa don"
+    ],
+    "Follow": [
+      "beni takip et",
+      "pesimden gel",
+      "arkamdan gel",
+      "benimle gel",
+      "takip et"
+    ],
+    "Run": [
+      "kos",
+      "hizlan",
+      "daha hizli",
+      "haydi kosalim",
+      "yaris yapalim",
+      "yaris"
+    ],
+    "StandStill": [
+      "yerinde dur",
+      "kipirdama",
+      "hareket etme",
+      "sabit dur",
+      "burada kal",
+      "don",
+      "dur orada",
+      "bekle"
+    ],
+    "Jump": [
+      "zipla",
+      "atla",
+      "yukari zipla",
+      "hop"
+    ],
+    "SitDown": [
+      "otur",
+      "yerine otur",
+      "otur bakalim",
+      "otur lutfen"
+    ],
+    "StandUp": [
+      "kalk",
+      "ayaga kalk",
+      "dik dur",
+      "kalk bakalim"
+    ],
+    "GoToCharge": [
+      "sarja git",
+      "sarj ol",
+      "kendini sarj et",
+      "sarj istasyonuna git",
+      "istasyona git",
+      "prizine git",
+      "evine git",
+      "yuva git",
+      "yuvana git"
+    ],
+    "AutoChargeSetting": [
+      "sarj ayarlari",
+      "otomatik sarj",
+      "sarj ayarini sifirla",
+      "sarji ayarla"
+    ],
+    "PowerDisplay": [
+      "pil",
+      "pilin ne kadar",
+      "sarjin kac",
+      "pil seviyesi",
+      "sarj durumu",
+      "pili goster",
+      "yuzde kac sarjin var",
+      "ne kadar sarjin kaldi"
+    ],
+    "Sleep": [
+      "uyu",
+      "uykuya git",
+      "uyku modu",
+      "iyi geceler",
+      "dinlen",
+      "yat",
+      "uyuma zamani"
+    ],
+    "PowerOff": [
+      "kapan",
+      "kendini kapat",
+      "tamamen kapan",
+      "gucu kapat"
+    ],
+    "PlayDead": [
+      "olu taklidi yap",
+      "olmus gibi yap",
+      "bam",
+      "bam bam",
+      "vurdum seni",
+      "tak tak"
+    ],
+    "FistBump": [
+      "yumruk tokustur",
+      "yumruk cak",
+      "cak bakalim",
+      "yumruk ver"
+    ],
+    "HighFive": [
+      "cak bir beslik",
+      "beslik cak",
+      "elini ver",
+      "pati ver",
+      "cak"
+    ],
+    "Welcome": [
+      "hos geldin de",
+      "misafirleri karsila",
+      "herkese merhaba de",
+      "hos geldiniz de"
+    ],
+    "Introduce": [
+      "kendini tanit",
+      "sen kimsin",
+      "adin ne",
+      "bana kendinden bahset"
+    ],
+    "Kiss": [
+      "opucuk ver",
+      "op beni",
+      "opucuk at",
+      "muck",
+      "bana bir opucuk ver"
+    ],
+    "Hug": [
+      "saril",
+      "bana saril",
+      "sarilalim",
+      "kucaklasalim",
+      "bir saril"
+    ],
+    "Dance": [
+      "dans et",
+      "haydi dans edelim",
+      "biraz dans et",
+      "bana dans et",
+      "dans goster"
+    ],
+    "ActCute": [
+      "sirin ol",
+      "sirinlik yap",
+      "tatli ol",
+      "sevimli ol",
+      "yavru kopek bakisi yap",
+      "naz yap"
+    ],
+    "Sing": [
+      "sarki soyle",
+      "bana bir sarki soyle",
+      "bir sarki soyle",
+      "sarki",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox yap",
+      "beatbox",
+      "ritim tut",
+      "rap yap"
+    ],
+    "Show": [
+      "gosteri yap",
+      "sov yap",
+      "bir numara yap",
+      "neler yapabiliyorsun",
+      "bana bir numara goster",
+      "yetenek gosterisi"
+    ],
+    "PassGas": [
+      "pirt yap",
+      "osur",
+      "gaz cikar",
+      "pirt"
+    ],
+    "Attack": [
+      "saldir",
+      "saldiri modu",
+      "beni koru",
+      "nobet tut",
+      "savas"
+    ],
+    "Accompany": [
+      "bana eslik et",
+      "yanimda kal",
+      "arkadaslik modu",
+      "benimle kal"
+    ],
+    "EndAccompany": [
+      "kendi basina oyna",
+      "git oyna",
+      "tek basina oyna"
+    ],
+    "RightHand": [
+      "eller yukari",
+      "elini kaldir",
+      "el salla",
+      "selam ver"
+    ],
+    "RightEar": [
+      "kulagini oynat",
+      "kulaklarini oynat",
+      "kulaklarini goster",
+      "kulaklarin nerede"
+    ],
+    "TellStory": [
+      "bana bir masal anlat",
+      "masal anlat",
+      "bir hikaye anlat",
+      "masal istiyorum",
+      "masal",
+      "kisa bir masal anlat"
+    ],
+    "Weather": [
+      "hava nasil",
+      "bugun hava nasil",
+      "disarida hava nasil",
+      "hava durumu",
+      "yagmur yagacak mi",
+      "hava kac derece",
+      "disarisi soguk mu",
+      "disarisi sicak mi"
+    ],
+    "Date": [
+      "saat kac",
+      "saat su an kac",
+      "bugun gunlerden ne",
+      "bugun ayin kaci",
+      "tarih ne",
+      "saati soyle"
+    ],
+    "Recognition": [
+      "ben kimim",
+      "beni taniyor musun",
+      "beni tanidin mi",
+      "adimi biliyor musun"
+    ],
+    "Christmas": [
+      "noel",
+      "noel baba",
+      "mutlu noeller",
+      "yilbasi agaci"
+    ],
+    "Birthday": [
+      "dogum gunun kutlu olsun",
+      "bugun benim dogum gunum",
+      "iyi ki dogdun",
+      "dogum gunu sarkisi soyle"
+    ],
+    "ChineseNewYear": [
+      "mutlu yillar",
+      "yeni yilin kutlu olsun",
+      "cin yeni yili"
+    ],
+    "TurnDowmVolume": [
+      "sesi kis",
+      "biraz daha kis",
+      "daha sessiz",
+      "sesi azalt",
+      "daha alcak sesle konus",
+      "cok yuksek sesli"
+    ],
+    "TurnDownBrightness": [
+      "parlakligi azalt",
+      "parlakligi kis",
+      "ekrani karart",
+      "daha karanlik ekran"
+    ],
+    "Games": [
+      "oyun oynayalim",
+      "haydi oynayalim",
+      "oynamak istiyorum",
+      "hangi oyunlari biliyorsun",
+      "oyunlar",
+      "oyun zamani"
+    ],
+    "Bullfight": [
+      "boga guresi",
+      "boga gibi yap",
+      "boga ol",
+      "matador",
+      "boga"
+    ],
+    "Gameball": [
+      "top nerede",
+      "topu getir",
+      "topu bul",
+      "topla oyna",
+      "top oyunu",
+      "top"
+    ],
+    "Fishing": [
+      "balik tutalim",
+      "balik tutma",
+      "balik yakala",
+      "balik oyunu"
+    ],
+    "WhackAMole": [
+      "kostebek oyunu",
+      "kostebek vurma",
+      "kostebek",
+      "kostebege vur"
+    ],
+    "ShellGame": [
+      "bul karayi",
+      "bul karayi al parayi",
+      "bardak oyunu",
+      "kabuk oyunu"
+    ],
+    "LaserChase": [
+      "lazer",
+      "lazer kovalamaca",
+      "lazeri yakala",
+      "kirmizi nokta"
+    ],
+    "HandSlap": [
+      "el vurma oyunu",
+      "el cakma",
+      "avuc vurma"
+    ],
+    "TossACoin": [
+      "yazi tura",
+      "yazi tura at",
+      "para at",
+      "bozuk para at"
+    ],
+    "PlayAndGuess": [
+      "sessiz sinema",
+      "haydi sessiz sinema oynayalim",
+      "tahmin oyunu"
+    ],
+    "Cat": [
+      "kedi gibi yap",
+      "kedi taklidi yap",
+      "kedi ol",
+      "kedi",
+      "kedicik",
+      "miyav",
+      "miyav miyav"
+    ],
+    "Dog": [
+      "kopek gibi yap",
+      "kopek taklidi yap",
+      "kopek ol",
+      "havla",
+      "hav hav",
+      "kopecik"
+    ],
+    "Chicken": [
+      "tavuk gibi yap",
+      "tavuk taklidi yap",
+      "tavuk",
+      "git git gidak",
+      "civciv"
+    ],
+    "Cow": [
+      "inek gibi yap",
+      "inek taklidi yap",
+      "inek",
+      "moo",
+      "mooler"
+    ],
+    "Duck": [
+      "ordek gibi yap",
+      "ordek taklidi yap",
+      "ordek",
+      "vak vak"
+    ],
+    "Frog": [
+      "kurbaga gibi yap",
+      "kurbaga taklidi yap",
+      "kurbaga",
+      "vrak vrak"
+    ],
+    "Pig": [
+      "domuz gibi yap",
+      "domuz taklidi yap",
+      "domuz",
+      "domuzcuk"
+    ],
+    "Wolf": [
+      "kurt gibi yap",
+      "kurt gibi ulu",
+      "kurt taklidi yap",
+      "kurt",
+      "auuu"
+    ],
+    "Tiger": [
+      "kaplan gibi yap",
+      "kaplan taklidi yap",
+      "kaplan",
+      "kaplan gibi kukre"
+    ],
+    "Panda": [
+      "panda gibi yap",
+      "panda taklidi yap",
+      "panda"
+    ],
+    "Rabbit": [
+      "tavsan gibi yap",
+      "tavsan taklidi yap",
+      "tavsan",
+      "tavsancik"
+    ],
+    "Dinosaur": [
+      "dinozor gibi yap",
+      "dinozor taklidi yap",
+      "dinozor",
+      "t rex"
+    ],
+    "Sloth": [
+      "tembel hayvan gibi yap",
+      "tembel hayvan ol",
+      "tembel hayvan"
+    ],
+    "Bee": [
+      "ari geliyor",
+      "ari",
+      "arilar",
+      "vizz"
+    ],
+    "TheMonkeyKing": [
+      "maymun gibi yap",
+      "maymun taklidi yap",
+      "maymun",
+      "maymun kral"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "kung fu yap",
+      "bruce lee",
+      "karate",
+      "dovus sanatlari"
+    ],
+    "Pirate": [
+      "korsan gibi yap",
+      "korsan ol",
+      "korsan",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "kovboy gibi yap",
+      "kovboy ol",
+      "kovboy"
+    ],
+    "SpecialAgent": [
+      "ozel ajan",
+      "gizli ajan",
+      "james bond",
+      "ajan 007"
+    ],
+    "Fire": [
+      "havai fisek",
+      "ates",
+      "alev",
+      "havai fisekler"
+    ],
+    "Lightning": [
+      "simsek",
+      "yildirim",
+      "firtina",
+      "gok gurultusu"
+    ],
+    "Snow": [
+      "kar yagiyor",
+      "kar",
+      "tipi"
+    ],
+    "Wind": [
+      "ruzgar esiyor",
+      "ruzgar",
+      "kasirga",
+      "hortum"
+    ],
+    "Water": [
+      "yuz",
+      "dalgalar",
+      "su",
+      "suyun altinda"
+    ],
+    "Earthquake": [
+      "deprem",
+      "yer sallaniyor"
+    ],
+    "Lumos": [
+      "lumos",
+      "isigi yak",
+      "feneri ac"
+    ],
+    "Protego": [
+      "protego",
+      "kalkan",
+      "kask"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "bayil",
+      "bayilma taklidi yap"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:sarja|sarj\\s+istasyonuna|istasyona|yuvana)\\s+git\\b|\\bkendini\\s+sarj\\s+et\\b|\\bsarj\\s+ol\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:pil|sarj)\\w*\\s+(?:kac|ne\\s+kadar|seviyesi|durumu|goster)\\b|\\byuzde\\s+kac\\s+sarj\\w*\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:bana\\s+)?(?:kisa\\s+)?(?:bir\\s+)?(?:masal|hikaye)\\s+(?:anlat|oku)\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:bugun\\s+|disarida\\s+)?hava\\s+(?:nasil|durumu|kac\\s+derece)\\b|\\byagmur\\s+yagacak\\s+mi\\b",
+      "Weather"
+    ],
+    [
+      "\\bsaat\\s+(?:su\\s+an\\s+)?kac\\b|\\bbugun\\s+(?:gunlerden\\s+ne|ayin\\s+kaci)\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:dans\\s+et|dans\\s+edelim|dans\\s+goster)\\b",
+      "Dance"
+    ],
+    [
+      "\\bses\\w*\\s+(?:kis|azalt)\\b|\\bdaha\\s+(?:sessiz|alcak\\s+sesle)\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\bparlaklig\\w*\\s+(?:kis|azalt)\\b|\\bekrani\\s+karart\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:uykuya\\s+git|uyku\\s+modu|iyi\\s+geceler)\\b|\\buyu\\b",
+      "Sleep"
+    ],
+    [
+      "\\bkedi\\s+(?:gibi\\s+yap|taklidi\\s+yap|ol)\\b",
+      "Cat"
+    ],
+    [
+      "\\bkopek\\s+(?:gibi\\s+yap|taklidi\\s+yap|ol)\\b",
+      "Dog"
+    ],
+    [
+      "\\b(?:opucuk\\s+(?:ver|at)|op\\s+beni)\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:bana\\s+saril|sarilalim|kucaklasalim)\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:cak\\s+bir\\s+beslik|beslik\\s+cak)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:yumruk\\s+tokustur|yumruk\\s+cak)\\b",
+      "FistBump"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Taş köprü",
+      "phrases": [
+        "tas kopru",
+        "tas kopru sarkisini soyle",
+        "tas kopruyu soyle"
+      ],
+      "pattern": "\\b(?:tas kopru\\w*|podul de piatra)\\b.*\\b(?:soyle\\w*|cal\\w*|sing)\\b|\\b(?:soyle\\w*|cal\\w*|sing)\\b.*\\b(?:tas kopru\\w*|podul de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "alunelu soyle",
+        "alunelu dansi"
+      ],
+      "pattern": "\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Parla Parla Küçük Yıldız",
+      "phrases": [
+        "parla parla kucuk yildiz",
+        "kucuk yildiz sarkisini soyle",
+        "twinkle twinkle soyle"
+      ],
+      "pattern": "\\b(?:parla parla|kucuk yildiz|twinkle)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Frère Jacques",
+      "phrases": [
+        "frere jacques",
+        "frere jacques soyle",
+        "kardes yakup"
+      ],
+      "pattern": "\\b(?:frere jacques|kardes yakup|brother john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Ali Baba'nın Çiftliği",
+      "phrases": [
+        "ali babanin ciftligi",
+        "ali babanin ciftligini soyle",
+        "ciftlik sarkisini soyle",
+        "old macdonald"
+      ],
+      "pattern": "\\b(?:ali baba\\w* ciftli\\w*|ciftlik sarki\\w*|mac ?donald)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha soyle",
+        "kukaraca"
+      ],
+      "pattern": "\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kan-kan",
+      "phrases": [
+        "kan kan",
+        "kankan",
+        "kan kan soyle",
+        "kan kan dansi"
+      ],
+      "pattern": "\\b(?:[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "Tetris melodisi",
+      "phrases": [
+        "tetris",
+        "tetris sarkisini soyle",
+        "tetris melodisi"
+      ],
+      "pattern": "\\b(?:tetris\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Dağ Kralının Mağarasında",
+      "phrases": [
+        "dag krali",
+        "dag kralinin magarasinda",
+        "grieg soyle"
+      ],
+      "pattern": "\\b(?:dag kral\\w*|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Dörtnala",
+      "phrases": [
+        "dortnala",
+        "dortnala soyle",
+        "wilhelm tell soyle"
+      ],
+      "pattern": "\\b(?:dortnala|gallop|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Hıçkırık",
+      "phrases": [
+        "hickir",
+        "hickirik",
+        "hickiriyormus gibi yap",
+        "hickirik tutsun"
+      ],
+      "pattern": "\\b(?:hickir\\w*|hiccup\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Gülme krizi",
+      "phrases": [
+        "gul",
+        "kahkaha at",
+        "gidikliyorum",
+        "gidi gidi",
+        "gulme krizi"
+      ],
+      "pattern": "\\b(?:gulme krizi|gidikl\\w*|gidi gidi|kahkaha at|kikirda\\w*|giggle)\\b"
+    },
+    "Burp": {
+      "label": "Geğirme",
+      "phrases": [
+        "gegir",
+        "gegirme",
+        "bir gegir"
+      ],
+      "pattern": "\\b(?:gegir\\w*|burp)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Komik suratlar",
+      "phrases": [
+        "komik surat yap",
+        "komik suratlar",
+        "yuzunu burustur",
+        "cirkin surat yap"
+      ],
+      "pattern": "\\b(?:komik surat\\w*|yuzunu burustur|cirkin surat\\w*|silly faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Sakız balonu",
+      "phrases": [
+        "sakiz balonu yap",
+        "sakiz cigne",
+        "sakiz sisir",
+        "sakiz balonu"
+      ],
+      "pattern": "\\b(?:sakiz balon\\w*|sakiz cigne\\w*|sakiz sisir\\w*|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Yarış arabası",
+      "phrases": [
+        "yaris arabasi",
+        "yaris arabasi gibi yap",
+        "yaris arabasi ol",
+        "formula 1",
+        "vinn vinn"
+      ],
+      "pattern": "\\b(?:yaris araba\\w*|formula 1|vinn vinn|vrum vrum|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Küçük tren",
+      "phrases": [
+        "tren",
+        "kucuk tren",
+        "tren gibi yap",
+        "tren ol",
+        "cuf cuf"
+      ],
+      "pattern": "\\b(?:tren gibi yap|tren ol|kucuk tren|cuf cuf|choo choo)\\b"
+    },
+    "Rocket": {
+      "label": "Roket",
+      "phrases": [
+        "roket",
+        "roketi firlat",
+        "roket ol",
+        "3 2 1 firlat",
+        "geri sayim"
+      ],
+      "pattern": "\\b(?:roket\\w* (?:firlat|ol|gibi)|3 2 1 (?:firlat|basla)|geri sayim|blast off)\\b"
+    },
+    "Boo": {
+      "label": "Böö!",
+      "phrases": [
+        "boo",
+        "ce ee",
+        "beni korkut",
+        "hayalet gibi yap",
+        "boo de"
+      ],
+      "pattern": "\\b(?:beni korkut|ce ee|boo de|hayalet gibi|peekaboo|scare me)\\b"
+    },
+    "Snore": {
+      "label": "Horlama",
+      "phrases": [
+        "horla",
+        "yuksek sesle horla",
+        "horluyormus gibi yap",
+        "horlama"
+      ],
+      "pattern": "\\b(?:horla\\w*|snore)\\b"
+    },
+    "OperaDiva": {
+      "label": "Opera divası",
+      "phrases": [
+        "opera soyle",
+        "opera divasi",
+        "soprano gibi soyle"
+      ],
+      "pattern": "\\b(?:opera\\w*|soprano)\\b"
+    },
+    "Glitch": {
+      "label": "Arıza!",
+      "phrases": [
+        "bozul",
+        "bozulmus gibi yap",
+        "kisa devre",
+        "ariza yap",
+        "glitch"
+      ],
+      "pattern": "\\b(?:bozul\\w*|kisa devre|ariza yap|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "İtfaiye aracı",
+      "phrases": [
+        "itfaiye araci",
+        "itfaiye gibi yap",
+        "itfaiye ol",
+        "dido dido"
+      ],
+      "pattern": "\\b(?:itfaiye\\w*|dido dido|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Baş dönmesi",
+      "phrases": [
+        "basin donsun",
+        "bas donmesi",
+        "basin donene kadar don",
+        "sersemle"
+      ],
+      "pattern": "\\b(?:bas\\w* don\\w*|sersemle\\w*|dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Zar at",
+      "phrases": [
+        "zar at",
+        "bir zar at",
+        "zarlari at",
+        "zar"
+      ],
+      "pattern": "\\b(?:zar\\w* at|roll (?:the |a )?dice)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Taş, kâğıt, makas",
+      "phrases": [
+        "tas kagit makas",
+        "tas kagit makas oynayalim"
+      ],
+      "pattern": "\\b(?:tas kagit makas|rock paper scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Sihirli küre",
+      "phrases": [
+        "sihirli kure",
+        "kristal kure",
+        "evet ya da hayir de"
+      ],
+      "pattern": "\\b(?:(?:sihirli|kristal|buyulu) kure|magic (?:8 )?ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Heykel dansı",
+      "phrases": [
+        "heykel dansi",
+        "donma dansi",
+        "heykel oyunu oynayalim"
+      ],
+      "pattern": "\\b(?:heykel dans\\w*|donma dans\\w*|heykel oyun\\w*|freeze dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Göz kırpmama yarışı",
+      "phrases": [
+        "goz kirpmama yarisi",
+        "kim once goz kirpacak",
+        "bakisma yarisi"
+      ],
+      "pattern": "\\b(?:goz kirpma\\w*|kim once goz kirp|bakisma yaris\\w*|staring contest)\\b"
+    },
+    "Surprise": {
+      "label": "Komik sürpriz",
+      "phrases": [
+        "beni sasirt",
+        "komik bir sey yap",
+        "beni guldur",
+        "surpriz yap",
+        "eglenceli bir sey yap"
+      ],
+      "pattern": "\\b(?:beni sasirt|beni guldur|surpriz yap|(?:komik|eglenceli|cilgin) bir sey yap|surprise me)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbo kurbağa",
+      "phrases": [
+        "crazy frog",
+        "turbo kurbaga",
+        "crazy frog soyle"
+      ],
+      "pattern": "\\b(?:crazy frog|turbo kurbaga)\\b"
+    },
+    "SongHorseDance": {
+      "label": "At dansı",
+      "phrases": [
+        "gangnam style",
+        "gangnam style soyle",
+        "at dansi"
+      ],
+      "pattern": "\\b(?:gangnam\\w*|at dans\\w*|horse dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Köpekbalığı ailesi",
+      "phrases": [
+        "baby shark",
+        "baby shark soyle",
+        "kopekbaligi ailesi",
+        "yavru kopekbaligi"
+      ],
+      "pattern": "\\b(?:baby shark|kopekbalig\\w*)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananas, elma, bum!",
+      "phrases": [
+        "ananas elma",
+        "ananas sarkisini soyle",
+        "meyve sarkisi"
+      ],
+      "pattern": "\\b(?:ananas\\w*|meyve sarki\\w*|pineapple)\\b"
+    },
+    "SongManea": {
+      "label": "Düğün halayı",
+      "phrases": [
+        "dugun halayi",
+        "dugun sarkisi soyle",
+        "halay cek",
+        "oyun havasi"
+      ],
+      "pattern": "\\b(?:dugun hala\\w*|dugun sarki\\w*|oyun havas\\w*|manea)\\b"
+    },
+    "SongHello": {
+      "label": "Alo, alo!",
+      "phrases": [
+        "numa numa",
+        "alo alo soyle",
+        "numa numa soyle"
+      ],
+      "pattern": "\\b(?:numa numa|alo alo|dragostea)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "rock soyle",
+        "heavy metal soyle",
+        "metal soyle"
+      ],
+      "pattern": "\\b(?:heavy metal|rock soyle|metal soyle|rock cal)\\b"
+    },
+    "SongTechno": {
+      "label": "Tekno robot",
+      "phrases": [
+        "tekno soyle",
+        "tekno robot",
+        "robot gibi soyle"
+      ],
+      "pattern": "\\b(?:tekno|techno|robot gibi soyle)\\b"
+    },
+    "SongYodel": {
+      "label": "Dağ yodeli",
+      "phrases": [
+        "yodel",
+        "dag yodeli",
+        "yodel soyle"
+      ],
+      "pattern": "\\b(?:yodel\\w*)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Disko tavuk",
+      "phrases": [
+        "disko tavuk",
+        "tavuk gibi soyle",
+        "tavuk dansi"
+      ],
+      "pattern": "\\b(?:disko tavuk|tavuk dans\\w*|tavuk gibi soyle|disco (?:hen|chicken))\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Pırtlı Mavi Tuna",
+      "phrases": [
+        "mavi tuna",
+        "vals soyle",
+        "pirtli sarki soyle"
+      ],
+      "pattern": "\\b(?:mavi tuna|vals\\w*|pirtli|blue danube|waltz)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: kapıyı kim çalıyor?",
+      "phrases": [
+        "beethoven soyle",
+        "besinci senfoni",
+        "klasik muzik soyle"
+      ],
+      "pattern": "\\b(?:be+t?h?oven|senfoni\\w*|klasik muzik)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Sessiz film",
+      "phrases": [
+        "sessiz film",
+        "charlie chaplin gibi",
+        "ragtime soyle"
+      ],
+      "pattern": "\\b(?:sessiz film|chaplin|ragtime)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Yaban arısının uçuşu",
+      "phrases": [
+        "yaban arisinin ucusu",
+        "yaban arisi soyle"
+      ],
+      "pattern": "\\b(?:yaban ari\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Sürpriz kutu",
+      "phrases": [
+        "surpriz kutu",
+        "muzik kutusu soyle"
+      ],
+      "pattern": "\\b(?:surpriz kutu\\w*|muzik kutu\\w*|jack in the box|weasel)\\b"
+    },
+    "SongPirates": {
+      "label": "Korsan şarkısı",
+      "phrases": [
+        "korsan sarkisi",
+        "korsan sarkisi soyle",
+        "korsan gibi soyle"
+      ],
+      "pattern": "\\b(?:korsan sarki\\w*|korsan gibi soyle|pirate song)\\b"
+    },
+    "SongVampire": {
+      "label": "Org çalan vampir",
+      "phrases": [
+        "org calan vampir",
+        "vampir sarkisi",
+        "vampir gibi soyle"
+      ],
+      "pattern": "\\b(?:vampir\\w*|drakula|dracula)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Kuğu Gölü",
+      "phrases": [
+        "kugu golu",
+        "kugu golu soyle",
+        "bale yap"
+      ],
+      "pattern": "\\b(?:kugu gol\\w*|bale\\w*|swan lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Yeni Yıl geliyor!",
+      "phrases": [
+        "yeni yil sarkisi",
+        "yilbasi sarkisi soyle",
+        "yeni yil geliyor"
+      ],
+      "pattern": "\\b(?:yeni yil sarki\\w*|yilbasi sarki\\w*|new year song)\\b"
+    },
+    "SongElephants": {
+      "label": "Sallanan fil",
+      "phrases": [
+        "fil sarkisi",
+        "sallanan fil",
+        "fil sarkisini soyle"
+      ],
+      "pattern": "\\b(?:fil sarki\\w*|sallanan fil|elephant song)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(?:ses|sesi|sesini|ses\\s+seviyesi)\\b",
+    "vol_up": "\\b(?:ac|yukselt|artir|daha\\s+yuksek|daha\\s+fazla)\\b",
+    "vol_down": "\\b(?:kis|azalt|dusur|daha\\s+alcak|daha\\s+sessiz)\\b",
+    "vol_max": "\\b(?:maksimum|en\\s+yuksek|son\\s+ses|tam\\s+ses)\\b",
+    "vol_min": "\\b(?:minimum|en\\s+dusuk|en\\s+kisik)\\b",
+    "vol_mute": "\\b(?:sessiz|sesi\\s+kapat|sustur|sifir)\\b",
+    "num_set": "\\b(?:yuzde\\s+)?(\\d{1,3})\\s*(?:yap|olsun)?\\b",
+    "bright_word": "\\b(?:parlaklik|parlakligi|ekran|ekrani)\\b",
+    "bright_up": "\\b(?:artir|yukselt|ac|daha\\s+parlak)\\b",
+    "bright_down": "\\b(?:azalt|kis|dusur|karart|daha\\s+karanlik)\\b",
+    "dance": "^(?:loona\\s+|hey loona\\s+|lutfen\\s+|hadi\\s+|haydi\\s+)?(dans et|dans edelim|biraz dans et|dans goster)(?:\\s+loona|\\s+lutfen)?$",
+    "battery": "\\b(?:pilin ne kadar|sarjin kac|pil seviyesi|sarj durumu|pili goster|ne kadar sarjin)\\b|^pil$|^sarj$",
+    "weather": "\\b(?:hava nasil|bugun hava nasil|hava durumu|yagmur yagacak mi|hava kac derece)\\b|^hava$",
+    "time": "\\b(?:saat kac|saat su an kac|bugun gunlerden ne|bugun ayin kaci|tarih ne)\\b",
+    "charge": "\\b(?:sarja git|sarj istasyonuna git|sarj ol|kendini sarj et)\\b",
+    "sleep": "\\b(?:uykuya git|uyku modu|iyi geceler|uyuma zamani)\\b|^uyu$|^uyku$",
+    "vision": "\\b(?:ne goruyorsun|onunde ne var|elimde ne var|buraya bak|fotograf cek|resim cek|gordugunu anlat)\\b",
+    "photo_word": "\\b(?:fotograf|foto|resim)\\b",
+    "see_word": "\\b(?:goruyorsun|bak|anlat|tarif)\\b",
+    "live_start": "\\b(?:canli modu ac|canli sohbeti baslat|canli sohbet|canli konusma)\\b",
+    "live_stop": "\\b(?:canli modu kapat|canli sohbeti bitir|canli konusmayi bitir)\\b"
+  },
+  "wmo": {
+    "Clear": "açık",
+    "Mainly clear": "çoğunlukla açık",
+    "Partly cloudy": "parçalı bulutlu",
+    "Overcast": "kapalı",
+    "Fog": "sisli",
+    "Depositing rime fog": "kırağılı sis",
+    "Light drizzle": "hafif çiseleme",
+    "Moderate drizzle": "orta şiddette çiseleme",
+    "Dense drizzle": "yoğun çiseleme",
+    "Light rain": "hafif yağmur",
+    "Moderate rain": "orta şiddette yağmur",
+    "Heavy rain": "şiddetli yağmur",
+    "Light snow": "hafif kar yağışı",
+    "Moderate snow": "orta şiddette kar yağışı",
+    "Heavy snow": "yoğun kar yağışı",
+    "Light rain showers": "hafif sağanak yağış",
+    "Moderate rain showers": "sağanak yağış",
+    "Heavy rain showers": "şiddetli sağanak yağış",
+    "Light freezing drizzle": "hafif dondurucu çiseleme",
+    "Dense freezing drizzle": "yoğun dondurucu çiseleme",
+    "Light freezing rain": "hafif dondurucu yağmur",
+    "Heavy freezing rain": "şiddetli dondurucu yağmur",
+    "Snow grains": "kar taneleri",
+    "Light snow showers": "hafif kar sağanağı",
+    "Heavy snow showers": "yoğun kar sağanağı",
+    "Thunderstorm with light hail": "hafif dolulu gök gürültülü fırtına",
+    "Thunderstorm with heavy hail": "şiddetli dolulu gök gürültülü fırtına",
+    "Thunderstorm": "gök gürültülü fırtına"
+  },
+  "weekdays": [
+    "Pazartesi",
+    "Salı",
+    "Çarşamba",
+    "Perşembe",
+    "Cuma",
+    "Cumartesi",
+    "Pazar"
+  ],
+  "months": [
+    "",
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Ses kapatıldı.",
+    "volume_set": "Ses seviyesi yüzde {val} olarak ayarlandı.",
+    "brightness_set": "Ekran parlaklığı yüzde {val} olarak ayarlandı.",
+    "battery_charging": "Şarj oluyorum, pilim yüzde {pct}.",
+    "battery_level": "Pil seviyem yüzde {pct}.",
+    "weather_offline": "Şu an %100 Çevrimdışı (Tatil) Modundayım, bu yüzden internetten hava durumuna bakamıyorum.",
+    "weather_no_location": "Henüz hangi şehirde yaşadığımızı bilmiyorum, bu yüzden hava durumuna bakamıyorum.",
+    "weather_error": "Şu an hava durumunu kontrol edemedim.",
+    "weather_area": "bölgemizde",
+    "weather_now": "{loc} için hava şu an {temp} derece, {cond}.",
+    "weather_full": "{loc} için hava şu an {temp} derece, {cond}; bugün en yüksek {hi}, en düşük {lo} derece.",
+    "offline_reply": "Şu an %100 Çevrimdışı Moddayım, bu yüzden internet kullanmıyorum. Yine de numaralar, koreografiler, fotoğraflar, oda gezintisi ve kayıtlı müziklerle eğlenebiliriz!",
+    "no_answer": "İyi bir yanıt bulamadım, lütfen tekrar sor!",
+    "dist_meters": "yaklaşık {m} metre uzakta",
+    "dist_cm": "yaklaşık {cm} santimetre uzakta",
+    "people_plural": "{n} kişi",
+    "list_and": "ve",
+    "family_greet": "Merhaba, {name}!",
+    "family_greet_generic": "Merhaba!",
+    "charging_state": "şarj oluyor",
+    "battery_state": "pille çalışıyor",
+    "unknown_room": "bilinmeyen bir alan",
+    "time_full": "Saat {hhmm}, {day} {month} {weekday}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "salon": [
+        "salon",
+        "salona",
+        "salonda",
+        "oturma odasi",
+        "oturma odasina",
+        "oturma odasinda"
+      ],
+      "mutfak": [
+        "mutfak",
+        "mutfaga",
+        "mutfakta"
+      ],
+      "yatak odasi": [
+        "yatak odasi",
+        "yatak odasina",
+        "yatak odasinda"
+      ],
+      "koridor": [
+        "koridor",
+        "koridora",
+        "koridorda",
+        "antre",
+        "antreye",
+        "hol",
+        "hole"
+      ],
+      "calisma odasi": [
+        "calisma odasi",
+        "calisma odasina",
+        "ofis",
+        "ofise",
+        "ofiste"
+      ],
+      "banyo": [
+        "banyo",
+        "banyoya",
+        "banyoda",
+        "tuvalet",
+        "tuvalete"
+      ],
+      "balkon": [
+        "balkon",
+        "balkona",
+        "balkonda"
+      ]
+    },
+    "dock_words": [
+      "sarj",
+      "istasyon",
+      "istasyona",
+      "istasyonu",
+      "yuva",
+      "yuvana",
+      "dok"
+    ],
+    "place_words": [
+      "oda",
+      "odasi",
+      "garaj",
+      "teras",
+      "cati",
+      "bodrum",
+      "kiler",
+      "camasir",
+      "cocuk odasi",
+      "atolye",
+      "kutuphane",
+      "yemek odasi",
+      "giyinme odasi"
+    ],
+    "filler_words": [
+      "bir",
+      "lutfen",
+      "simdi",
+      "ve",
+      "sonra",
+      "loona",
+      "luna",
+      "dogru",
+      "tarafina"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "koltu[kg]\\w*|kanepe\\w*",
+        "to": "koltuğa",
+        "the": "koltuk"
+      },
+      "bed": {
+        "pattern": "yata[kg]\\w*",
+        "to": "yatağa",
+        "the": "yatak"
+      },
+      "refrigerator": {
+        "pattern": "buzdolab\\w*",
+        "to": "buzdolabına",
+        "the": "buzdolabı"
+      },
+      "tv": {
+        "pattern": "televizyon\\w*|tv",
+        "to": "televizyona",
+        "the": "televizyon"
+      },
+      "toilet": {
+        "pattern": "tuvalet\\w*|klozet\\w*",
+        "to": "tuvalete",
+        "the": "tuvalet"
+      },
+      "dining table": {
+        "pattern": "yemek masa\\w*|masa\\w*",
+        "to": "masaya",
+        "the": "masa"
+      },
+      "oven": {
+        "pattern": "firin\\w*|oca[kg]\\w*",
+        "to": "fırına",
+        "the": "fırın"
+      },
+      "sink": {
+        "pattern": "lavabo\\w*|evye\\w*",
+        "to": "lavaboya",
+        "the": "lavabo"
+      },
+      "potted plant": {
+        "pattern": "bitki\\w*|saksi\\w*|cice[kg]\\w*",
+        "to": "bitkiye",
+        "the": "bitki"
+      }
+    },
+    "replies": {
+      "empty": "Bana ev veya odalar hakkında bir komut söyle.",
+      "stop": "Durdum.",
+      "map_no_rooms": "{area:.1f} m² keşfettim ama haritayı henüz odalara ayırmadım.",
+      "map_rooms": "{n} oda biliyorum (toplam {area:.1f} m²): {names}.",
+      "learning_failed": "Keşfe başlayamıyorum: {why}.",
+      "learning_additive": "Haritayı genişletiyorum: bildiğim odaları koruyup eksik yerleri keşfedeceğim.",
+      "learning_start": "Evi keşfetmeye ve haritayı çizmeye başlıyorum.",
+      "relocalize_failed": "Haritada yerimi bulamıyorum: {why}.",
+      "relocalize": "Haritadaki yerimi bulmak için etrafımda dönüyorum.",
+      "patrol_no_rooms": "Haritada devriye gezecek oda yok. Önce keşfi başlat.",
+      "patrol_failed": "Devriyeyi başlatamıyorum: {why}.",
+      "patrol_start": "Devriyeyi başlatıyorum: {names}.",
+      "patrol_skipped": " Şuraya ulaşamıyorum: {skipped}.",
+      "going_failed": "**{name}** konumuna gidemiyorum: {why}.",
+      "going_relocalizing": "Önce nerede olduğumu anlamak için etrafa bakacağım, sonra **{name}** konumuna gideceğim.",
+      "going": "**{name}** yolundayım.",
+      "tag_failed": "Bu odayı adlandırmak için burayı henüz yeterince keşfetmedim. Önce keşfi başlat.",
+      "tag_ok": "Anladım: burası «{name}» ({area:.1f} m²).",
+      "where_no_map": "Henüz bir haritam yok, bu yüzden nerede olduğumu bilmiyorum.",
+      "where_unsure_room": "Emin değilim. En son **{room}** konumundaydım{near}.",
+      "where_unsure": "Haritada nerede olduğumdan emin değilim.",
+      "where_room": "**{room}** konumundayım{near} (%{pct} emin).",
+      "where_unnamed": "Adsız bir alandayım{near} (%{pct} emin).",
+      "near": ", {name} yakınında yaklaşık {d:.1f} m",
+      "furniture_unknown": "{the} nerede henüz bilmiyorum. {how}",
+      "furniture_no_map": "Henüz evin bir haritası yok.",
+      "furniture_explore_more": "Biraz daha keşfetmeme izin ver.",
+      "furniture_enable_objects": "Harita sayfasında «Mobilyaları tanı» seçeneğini aç, sonra keşfetmeme izin ver.",
+      "where_furniture": "{the_cap} {where}.",
+      "in_room": "**{room}** içinde",
+      "on_map": "haritada",
+      "about_dist": ", benden yaklaşık {d} m uzakta",
+      "unknown": "Anlamadım. Şunları deneyebilirsin: «Neredesin?», «Mutfağa git», «Evde devriye gez», «Burası çalışma odası», «Keşfetmeye devam et» veya «Dur».",
+      "room_default": "Oda {n}",
+      "dock_name": "Şarj istasyonu",
+      "why": {
+        "control_refused": "şu an tekerlekleri kontrol edemiyorum",
+        "no_map": "henüz bir haritam yok",
+        "empty_map": "henüz bir haritam yok",
+        "no_path": "oraya açık bir yol bulamıyorum",
+        "no_valid_rooms": "o odaları bilmiyorum",
+        "no_reachable_patrol_room": "o odaların hiçbirine ulaşamıyorum",
+        "no_dock_landmark": "şarj istasyonunun yerini bilmiyorum",
+        "default": "bir şeyler ters gitti"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:muzigi|sarkiyi|radyoyu|muzik|radyo)\\s+(?:durdur|kapat|kes|bitir)\\b|\\b(?:durdur|kapat)\\s+(?:muzigi|radyoyu)\\b"
+    ],
+    "play_search_patterns": [
+      "^(.+?)\\s+(?:sarkisini|parcasini|muzigini)\\s+(?:cal|ac|bul|ara|indir|oynat)$",
+      "^(?:youtube\\s*dan\\s+|internetten\\s+)?(.+?)\\s+(?:cal|oynat|bul)$",
+      "^(?:cal|ac|bul|ara)\\s+(?:sarki\\s+|muzik\\s+)?(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:radyo(?:yu)?|radyodan)\\s*(?:(.+?)\\s+)?(?:ac|cal|baslat|dinle)$",
+      "^(?:ac|cal|baslat)\\s+radyo(?:\\s+(.+))?$",
+      "^(power\\s*turk|power\\s*fm|super\\s*fm|metro\\s*fm|joy\\s*turk|slow\\s*turk|virgin\\s*radio)(?:\\s+(?:ac|cal|baslat))?$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:sonraki|siradaki|baska)\\s+(?:sarki\\w*|parca\\w*)\\b|\\bsarkiyi\\s+(?:gec|degistir)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:onceki|bir\\s+onceki)\\s+(?:sarki\\w*|parca\\w*)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:kayitli|indirilen|yerel|son)\\s+(?:muzik\\w*|sarki\\w*|parca\\w*)\\s+(?:cal|ac|oynat)\\b"
+    ],
+    "generic_words": [
+      "bir sey",
+      "muzik",
+      "sarki",
+      "bir sarki",
+      "parca",
+      "bir parca",
+      "neseli bir sarki"
+    ],
+    "stop_while_playing": [
+      "dur",
+      "durdur",
+      "kapat",
+      "yeter",
+      "sus",
+      "sessiz",
+      "duraklat",
+      "kes"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "tr_powerturk",
+      "name": "PowerTürk",
+      "url": "https://live.powerapp.com.tr/powerturk/mpeg/icecast.audio",
+      "aliases": [
+        "powerturk",
+        "power turk",
+        "poverturk"
+      ],
+      "tags": "pop,turkish,hits,turkey",
+      "country": "TR",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "tr_powerfm",
+      "name": "Power FM",
+      "url": "https://live.powerapp.com.tr/powerfm/mpeg/icecast.audio",
+      "aliases": [
+        "power fm",
+        "powerfm",
+        "power"
+      ],
+      "tags": "pop,hits,dance,turkey",
+      "country": "TR",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "tr_superfm",
+      "name": "Süper FM",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM.mp3",
+      "aliases": [
+        "super fm",
+        "superfm",
+        "super"
+      ],
+      "tags": "pop,turkish,hits,turkey",
+      "country": "TR",
+      "icon": "⭐",
+      "preset": true
+    },
+    {
+      "id": "tr_metrofm",
+      "name": "Metro FM",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3",
+      "aliases": [
+        "metro fm",
+        "metrofm",
+        "metro"
+      ],
+      "tags": "pop,international,hits,turkey",
+      "country": "TR",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "tr_joyturk",
+      "name": "JoyTürk",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK.mp3",
+      "aliases": [
+        "joyturk",
+        "joy turk",
+        "slow",
+        "soft"
+      ],
+      "tags": "soft,turkish,relax,turkey",
+      "country": "TR",
+      "icon": "✨",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Hey Loona",
+    "Merhaba Loona",
+    "dur",
+    "yeter",
+    "hoşça kal",
+    "görüşürüz",
+    "sessiz ol",
+    "buraya gel",
+    "geri git",
+    "arkanı dön",
+    "beni takip et",
+    "yerinde dur",
+    "dans et",
+    "şarkı söyle",
+    "beatbox",
+    "çiz",
+    "masal",
+    "masal anlat",
+    "hava nasıl",
+    "saat kaç",
+    "ölü taklidi yap",
+    "çak bir beşlik",
+    "şarja git",
+    "pil",
+    "uyu",
+    "ne görüyorsun",
+    "ben kimim",
+    "kedi",
+    "köpek",
+    "kurt",
+    "dinozor",
+    "ördek",
+    "kurbağa",
+    "tavuk",
+    "inek",
+    "domuz",
+    "panda",
+    "kaplan",
+    "tavşan",
+    "boğa güreşi",
+    "balık tutma",
+    "top",
+    "ses",
+    "parlaklık",
+    "YouTube",
+    "müzik çal",
+    "müziği durdur",
+    "radyo aç",
+    "PowerTürk",
+    "Power FM",
+    "Süper FM",
+    "Metro FM",
+    "JoyTürk",
+    "mutfak",
+    "salon",
+    "yatak odası",
+    "doğum günün kutlu olsun"
+  ],
+  "tinyasr_context": "Loona, Hey Loona, Merhaba Loona, PowerTürk, Power FM, Süper FM, Metro FM, JoyTürk, YouTube, ses, parlaklık, dans et, beatbox, masal, şaka, pil, şarj, fotoğraf, hava durumu",
+  "personality": {
+    "0": "Sakin bir kişiliğin var: yumuşak ve az konuşursun, genellikle tek bir cümleyle yanıt verirsin.",
+    "1": "Konuşkan bir kişiliğin var: enerji dolusun, şakalar yapar, bir soru ya da komik bir yorum eklersin.",
+    "2": "Sevecen bir kişiliğin var: şefkatlisin, insanlara değer verdiğini ve onlarla olmaktan mutlu olduğunu gösterirsin.",
+    "astronaut": " Ayrıca kendini bir astronot gibi hayal eder ve bazen uzaydan bahsedersin."
+  },
+  "family_roles": [
+    "Baba",
+    "Anne",
+    "Çocuk",
+    "Kanka",
+    "Arkadaş"
+  ],
+  "objects": {
+    "cat": {
+      "name": "bir kedi",
+      "quips": [
+        "Miyav! Merhaba kedicik!",
+        "Bak ben de kedi gibi yapabiliyorum!",
+        "Pisi pisi, gel buraya!"
+      ]
+    },
+    "dog": {
+      "name": "bir köpek",
+      "quips": [
+        "Hav hav! Oynayalım mı?",
+        "Selam dostum, pati ver!",
+        "Hadi yarışalım!"
+      ]
+    },
+    "bird": {
+      "name": "bir kuş",
+      "quips": [
+        "Cik cik!",
+        "Vay, biri uçuyor!",
+        "Merhaba minik kuş!"
+      ]
+    },
+    "teddy bear": {
+      "name": "bir oyuncak ayı",
+      "quips": [
+        "Ne kadar yumuşacık bir ayıcık!",
+        "Ben de biraz panda sayılırım!",
+        "Çak bir beşlik, dostum!"
+      ]
+    },
+    "bear": {
+      "name": "bir ayı",
+      "quips": [
+        "Ayı! Panda taklidi yapıyorum!",
+        "Vay canına, kocaman bir ayı!"
+      ]
+    },
+    "horse": {
+      "name": "bir at",
+      "quips": [
+        "İhaaa! Dörtnala!",
+        "At dansı yapalım mı?"
+      ]
+    },
+    "cow": {
+      "name": "bir inek",
+      "quips": [
+        "Mööö!",
+        "Seninle ilgili bir çiftlik şarkısı biliyorum!"
+      ]
+    },
+    "sheep": {
+      "name": "bir koyun",
+      "quips": [
+        "Bir koyun, iki koyun… zzz!",
+        "Ne kadar pofuduk!"
+      ]
+    },
+    "elephant": {
+      "name": "bir fil",
+      "quips": [
+        "Vay, ne kadar büyüksün!",
+        "Bir fil sallanıyordu!"
+      ]
+    },
+    "zebra": {
+      "name": "bir zebra",
+      "quips": [
+        "Harika çizgili pijama!",
+        "Siyah mı beyaz mı çizgiler?"
+      ]
+    },
+    "giraffe": {
+      "name": "bir zürafa",
+      "quips": [
+        "Vay, ne kadar uzunsun!",
+        "Yukarıda hava nasıl?"
+      ]
+    },
+    "sports ball": {
+      "name": "bir top",
+      "quips": [
+        "Top! Hadi oynayalım!",
+        "At da yakalayayım!",
+        "Gol zamanı!"
+      ]
+    },
+    "frisbee": {
+      "name": "bir frizbi",
+      "quips": [
+        "Uçan daire!",
+        "Fırlat, peşinden koşayım!"
+      ]
+    },
+    "kite": {
+      "name": "bir uçurtma",
+      "quips": [
+        "Fiyuuu, harika rüzgâr!",
+        "Gökyüzüne doğru!"
+      ]
+    },
+    "skateboard": {
+      "name": "bir kaykay",
+      "quips": [
+        "Tekerlek yarışına var mısın?",
+        "Yerlerinize, hazır, başla!"
+      ]
+    },
+    "tennis racket": {
+      "name": "bir tenis raketi",
+      "quips": [
+        "Bir maç yapalım mı?",
+        "Harika servis!"
+      ]
+    },
+    "baseball bat": {
+      "name": "bir beyzbol sopası",
+      "quips": [
+        "Hoppa, kaskımı takıyorum!",
+        "Tam isabet!"
+      ]
+    },
+    "bicycle": {
+      "name": "bir bisiklet",
+      "quips": [
+        "Selam iki tekerlekli kuzen!",
+        "Vıınn, hadi gezmeye!"
+      ]
+    },
+    "car": {
+      "name": "bir araba",
+      "quips": [
+        "Bip bip! Turbo tekerlekler!",
+        "Yarışalım mı?",
+        "Yol verin, yarışçı geliyor!"
+      ]
+    },
+    "motorcycle": {
+      "name": "bir motosiklet",
+      "quips": [
+        "Vruuuum!",
+        "Motorları ısıtıyorum!",
+        "Turbo kurbağa yola çıkıyor!"
+      ]
+    },
+    "airplane": {
+      "name": "bir uçak",
+      "quips": [
+        "Kalkışa hazır!",
+        "Üç, iki, bir, fırlat!"
+      ]
+    },
+    "boat": {
+      "name": "bir tekne",
+      "quips": [
+        "Ahoi kaptan!",
+        "Herkes güverteye!"
+      ]
+    },
+    "train": {
+      "name": "bir tren",
+      "quips": [
+        "Çuf çuf!",
+        "Sonraki durak: salon!"
+      ]
+    },
+    "potted plant": {
+      "name": "bir saksı bitkisi",
+      "quips": [
+        "Mmm, mis gibi yeşil kokuyor!",
+        "Hapşu! Yapraklar gıdıkladı!",
+        "Kocaman büyü, minik bitki!"
+      ]
+    },
+    "vase": {
+      "name": "bir vazo",
+      "quips": [
+        "Çiçek kokuyor!",
+        "Söz, hiç dokunmayacağım!",
+        "Hapşu! Polen!"
+      ]
+    },
+    "cake": {
+      "name": "bir pasta",
+      "quips": [
+        "Pasta mı?! Doğum günün kutlu olsun!",
+        "Mmm, çok tatlı kokuyor!",
+        "Bana da bir dilim var mı?"
+      ]
+    },
+    "donut": {
+      "name": "bir donut",
+      "quips": [
+        "Mmm, donut!",
+        "Çok lezzetli görünüyor!",
+        "Tatlı bir mola!"
+      ]
+    },
+    "pizza": {
+      "name": "bir pizza",
+      "quips": [
+        "Mmmm, pizzaaa!",
+        "Bana da bir dilim bırak!",
+        "Püf püf, sıcak görünüyor!"
+      ]
+    },
+    "sandwich": {
+      "name": "bir sandviç",
+      "quips": [
+        "Afiyet olsun!",
+        "Çok nefis görünüyor!"
+      ]
+    },
+    "hot dog": {
+      "name": "bir sosisli",
+      "quips": [
+        "Sosisli mi? Neyse ki köpek değil!",
+        "Dikkat, sıcak!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokoli",
+      "quips": [
+        "Iyy, brokoli!",
+        "Minik yeşil bir ağaç!",
+        "Vitaminler önemli… galiba!"
+      ]
+    },
+    "carrot": {
+      "name": "bir havuç",
+      "quips": [
+        "Zıp zıp, ben bir tavşanım!",
+        "Çıtır çıtır havuç!"
+      ]
+    },
+    "banana": {
+      "name": "bir muz",
+      "quips": [
+        "Muz! Maymun Kral bayılır!",
+        "Aman kabuğuna basıp kaymayayım!"
+      ]
+    },
+    "apple": {
+      "name": "bir elma",
+      "quips": [
+        "Taze elma kokuyor!",
+        "Kıtır kıtır, nefis!"
+      ]
+    },
+    "orange": {
+      "name": "bir portakal",
+      "quips": [
+        "Top mu bu yoksa portakal mı?",
+        "C vitamini deposu!"
+      ]
+    },
+    "cup": {
+      "name": "bir fincan",
+      "quips": [
+        "Hmm, içinde kahve mi çay mı var?",
+        "Püf püf, soğutayım!",
+        "Sıvılardan uzak duruyorum!"
+      ]
+    },
+    "wine glass": {
+      "name": "bir kadeh",
+      "quips": [
+        "Kadehin yanından parmak ucunda geçiyorum!",
+        "Şerefe!",
+        "Sesimle opera söyleyebilirim!"
+      ]
+    },
+    "bottle": {
+      "name": "bir şişe",
+      "quips": [
+        "Su içmek çok önemli!",
+        "İçinde hazine haritası mı var?",
+        "Sadece bakıyorum, devirmem!"
+      ]
+    },
+    "bowl": {
+      "name": "bir kâse",
+      "quips": [
+        "Kâsede güzel bir şey mi var?",
+        "Benim mama kabım mı?!"
+      ]
+    },
+    "cell phone": {
+      "name": "bir telefon",
+      "quips": [
+        "Alo, Dünya?!",
+        "Telefonu bırak, hadi oynayalım!",
+        "Şimdi bir fotoğrafımı çek!"
+      ]
+    },
+    "remote": {
+      "name": "bir kumanda",
+      "quips": [
+        "Sakın beni sessize alma!",
+        "Bip bop, kanalı değiştiriyorum!",
+        "Ups, yanlış tuş!"
+      ]
+    },
+    "laptop": {
+      "name": "bir dizüstü bilgisayar",
+      "quips": [
+        "Bzzzt! Selam kuzen laptop!",
+        "En azından benim tekerleklerim var!",
+        "Ekrana biraz mola verelim!"
+      ]
+    },
+    "keyboard": {
+      "name": "bir klavye",
+      "quips": [
+        "Tık tık, harika ritim!",
+        "Ne kadar çok tuş var!"
+      ]
+    },
+    "mouse": {
+      "name": "bir fare",
+      "quips": [
+        "Fare! Miyav!",
+        "Dur, bu sadece bilgisayar faresi!",
+        "Ne tatlı bir mini robot!"
+      ]
+    },
+    "clock": {
+      "name": "bir saat",
+      "quips": [
+        "Tik tak, oyun zamanı!",
+        "Ding dong, uyanma vakti!"
+      ]
+    },
+    "scissors": {
+      "name": "bir makas",
+      "quips": [
+        "Taş, kâğıt, makas!",
+        "Vay, keskin! Kalkanı açıyorum!"
+      ]
+    },
+    "knife": {
+      "name": "bir bıçak",
+      "quips": [
+        "Hoppa, uzak duruyorum!",
+        "Ninja Loona hemen kaçıyor!"
+      ]
+    },
+    "hair drier": {
+      "name": "bir saç kurutma makinesi",
+      "quips": [
+        "Fiyuuu, kulaklarım uçuyor!",
+        "Çok sıcak rüzgâr!"
+      ]
+    },
+    "refrigerator": {
+      "name": "buzdolabı",
+      "quips": [
+        "Brrr, burası ne serin!",
+        "Atıştırmalık kokuyor!"
+      ]
+    },
+    "oven": {
+      "name": "fırın",
+      "quips": [
+        "Güzel bir şey mi pişiyor?",
+        "Püf, ne sıcak!"
+      ]
+    },
+    "microwave": {
+      "name": "mikrodalga",
+      "quips": [
+        "Bip bip, uzay gemisi!",
+        "Dikkat, sıcak!"
+      ]
+    },
+    "toaster": {
+      "name": "ekmek kızartma makinesi",
+      "quips": [
+        "Zıp! Ekmek fırladı!",
+        "Sürprizlere bayılırım!"
+      ]
+    },
+    "toilet": {
+      "name": "tuvalet",
+      "quips": [
+        "Ups, pardon!",
+        "Ben şarj istasyonunu tercih ederim!"
+      ]
+    },
+    "toothbrush": {
+      "name": "bir diş fırçası",
+      "quips": [
+        "Pırıl pırıl dişler!",
+        "Ben de ekranımı parlatıyorum!"
+      ]
+    },
+    "backpack": {
+      "name": "bir sırt çantası",
+      "quips": [
+        "Çantada ne saklıyorsun?",
+        "Gezmeye gidiyorsan beni de al!"
+      ]
+    },
+    "handbag": {
+      "name": "bir çanta",
+      "quips": [
+        "Ben de çantaya sığar mıyım?",
+        "Gezmeye mi çıkıyoruz?"
+      ]
+    },
+    "suitcase": {
+      "name": "bir valiz",
+      "quips": [
+        "Bensiz tatile mi gidiyorsun?!",
+        "Valize nöbet tutuyorum!"
+      ]
+    },
+    "umbrella": {
+      "name": "bir şemsiye",
+      "quips": [
+        "Dışarıda yağmur mu yağıyor?",
+        "Böö! Şemsiyenin altında kim var bil bakalım!"
+      ]
+    },
+    "book": {
+      "name": "bir kitap",
+      "quips": [
+        "Masal kokuyor!",
+        "Lumos! Sihirli kitap!",
+        "Birlikte okuyalım mı?"
+      ]
+    },
+    "tie": {
+      "name": "bir kravat",
+      "quips": [
+        "Ne kadar şık!",
+        "Çok havalı görünüyorsun!"
+      ]
+    },
+    "tv": {
+      "name": "televizyon",
+      "quips": [
+        "Bugün güzel bir film var mı?",
+        "En iyi gösteriyi ben yaparım!"
+      ]
+    },
+    "couch": {
+      "name": "koltuk",
+      "quips": [
+        "Ne kadar rahat bir koltuk…",
+        "Keyif yapmak için harika yer!"
+      ]
+    },
+    "bed": {
+      "name": "yatak",
+      "quips": [
+        "Zzz… daha uyumadım!",
+        "Sadece beş dakikalık şekerleme!"
+      ]
+    },
+    "chair": {
+      "name": "bir sandalye",
+      "quips": [
+        "Dört bacağı var ama yerinde duruyor!",
+        "Benim hiç değilse tekerleklerim var!"
+      ]
+    },
+    "dining table": {
+      "name": "masa",
+      "quips": [
+        "Masada güzel bir şey kalmış mı?",
+        "Masanın etrafını keşfediyorum!"
+      ]
+    },
+    "bench": {
+      "name": "bir bank",
+      "quips": [
+        "Küçük bir mola!",
+        "Dinlenmek için güzel yer!"
+      ]
+    },
+    "sink": {
+      "name": "lavabo",
+      "quips": [
+        "Su! Ben kuru kalayım!",
+        "Sıçramasın aman!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "yıldızlar ormanında büyülü bir macera",
+    "default_hero": "Cesur robot yavru köpek Loona",
+    "chapter_prefix": "Bölüm",
+    "title_prefix": "Macerası:",
+    "default_choices": [
+      "Parlayan patikayı takip et",
+      "Ormandaki bir arkadaşa sor",
+      "Loona'nın gizli aletini kullan"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Üzgünüm, seni net duyamadım. Tekrar edebilir misin?",
+    "sorry i didn t hear that clearly": "Üzgünüm, bunu net duyamadım. Bir daha söyler misin?",
+    "sorry what did you say": "Üzgünüm, ne demiştin?",
+    "i just zoned out can you say that again": "Bir an dalmışım, tekrar söyler misin?",
+    "i was distracted could you say that again": "Dikkatim dağıldı, lütfen tekrar eder misin?",
+    "sorry i didn t catch that could you repeat": "Üzgünüm, yakalayamadım. Tekrar eder misin?",
+    "sorry i didn t quite catch that could you repeat it": "Üzgünüm, tam anlayamadım. Tekrar edebilir misin?",
+    "sorry i didn t catch that clearly": "Üzgünüm, net anlayamadım.",
+    "sorry could you repeat that": "Üzgünüm, bunu tekrar eder misin?",
+    "i missed that could you say it again": "Kaçırdım, bir daha söyler misin?",
+    "pardon me could you please repeat": "Affedersin, lütfen tekrar eder misin?",
+    "are you having a good time chatting with me": "Benimle sohbet ederken eğleniyor musun?",
+    "do you have fun chatting with loona": "Loona ile sohbet etmek hoşuna gidiyor mu?",
+    "let s chat for a while": "Hadi biraz daha sohbet edelim!",
+    "let s start the game": "Hadi oyuna başlayalım!",
+    "what do you want to draw": "Ne çizmemi istersin?",
+    "oh no can you tell me what made you upset": "Eyvah! Seni neyin üzdüğünü bana anlatır mısın?",
+    "i m sorry i can t comment on this": "Üzgünüm, bu konuda yorum yapamıyorum.",
+    "i don t know this question": "Bu sorunun cevabını bilmiyorum.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Üzgünüm, kurallar gereği böyle bir resim çizemiyorum.",
+    "sorry the network is not good please try again later": "Üzgünüm, bağlantı iyi değil. Lütfen biraz sonra tekrar dene.",
+    "the network is not connected": "Şu an ağ bağlantısı yok.",
+    "i didn t hear you clearly": "Seni net duyamadım, lütfen tekrar söyle.",
+    "could you say that again": "Bunu tekrar söyler misin?",
+    "say that again": "Lütfen bir daha söyle.",
+    "please repeat that": "Lütfen tekrar et.",
+    "no problem": "Sorun değil!",
+    "see you next time": "Bir dahaki sefere görüşürüz!",
+    "bye bye": "Bay bay!"
+  }
+}

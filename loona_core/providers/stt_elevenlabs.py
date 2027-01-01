@@ -18,10 +18,12 @@ import threading
 import time
 from email.parser import BytesParser
 from email.policy import default as email_default_policy
-from typing import Dict, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from ..config import LoonaConfig, resolve_secret
 from ..http_client import http_request
+from ..languages import LANGUAGE_REGISTRY, get_language, resolve_lang_code
+from ..locale_loader import get_locale_pack
 
 # ElevenLabs Scribe v2 can emit non-speech audio event tags such as
 # "[zgomot]", "[sunet de apă]", "[sunete de joc]", "(muzică)", "*cough*"
@@ -75,17 +77,94 @@ class STTProvider:
     def __init__(self, cfg: LoonaConfig):
         self.cfg = cfg.providers["stt"]
         self.lang_cfg = cfg.language
+        self._lang_override: Optional[str] = None
         self._cache_lock = threading.Lock()
         # MII_app VariableVAD often posts the exact same WAV buffer twice (~200ms apart:
         # once on small pause and once on final pause). Short-TTL SHA-256 dedup saves ~550ms
         # and keeps both ASR events 100% consistent.
         self._dedup_cache: Dict[str, Tuple[float, str]] = {}
 
+    def set_language(self, lang: Optional[str]) -> None:
+        """Update active STT language dynamically (ISO 639-1/3 or ``'auto'`` / ``None``)."""
+        raw = str(lang or "").strip().lower()
+        with self._cache_lock:
+            self._dedup_cache.clear()
+            if not raw:
+                self._lang_override = None
+            elif raw == "auto":
+                self._lang_override = "auto"
+            else:
+                code = resolve_lang_code(raw, default="")
+                if not code:
+                    raise ValueError(f"Unsupported STT language: {lang!r}")
+                self._lang_override = code
+
     def _effective_language_code(self) -> str:
-        lang = str(self.cfg.get("language_code", "")).strip()
-        if lang:
-            return lang
-        return str((self.lang_cfg or {}).get("stt_language_code", "")).strip()
+        override = self._lang_override
+        if override == "auto":
+            return ""
+        if override and override in LANGUAGE_REGISTRY:
+            return get_language(override).iso639_3
+
+        cfg_lang = str(self.cfg.get("language_code", "")).strip()
+        lang_cfg_stt = str((self.lang_cfg or {}).get("stt_language_code", "")).strip()
+        lang_cfg_def = str((self.lang_cfg or {}).get("default", "")).strip()
+
+        # Respect dynamic language_cfg updates even when providers.stt.language_code still holds default "ron"
+        if cfg_lang == "ron":
+            if lang_cfg_stt and lang_cfg_stt != "ron":
+                r = resolve_lang_code(lang_cfg_stt, default="")
+                return get_language(r).iso639_3 if (r and r in LANGUAGE_REGISTRY) else lang_cfg_stt
+            if lang_cfg_def:
+                r = resolve_lang_code(lang_cfg_def, default="ro")
+                if r != "ro" and r in LANGUAGE_REGISTRY:
+                    return get_language(r).iso639_3
+            return "ron"
+
+        if cfg_lang:
+            r = resolve_lang_code(cfg_lang, default="")
+            return get_language(r).iso639_3 if (r and r in LANGUAGE_REGISTRY) else cfg_lang
+        if lang_cfg_stt:
+            r = resolve_lang_code(lang_cfg_stt, default="")
+            return get_language(r).iso639_3 if (r and r in LANGUAGE_REGISTRY) else lang_cfg_stt
+        return ""
+
+    def _active_registry_code(self) -> str:
+        override = self._lang_override
+        if override and override != "auto" and override in LANGUAGE_REGISTRY:
+            return override
+        iso3 = self._effective_language_code()
+        if iso3:
+            r = resolve_lang_code(iso3, default="")
+            if r and r in LANGUAGE_REGISTRY:
+                return r
+        def_l = str((self.lang_cfg or {}).get("default", "")).strip()
+        if def_l:
+            return resolve_lang_code(def_l, default="ro")
+        return ""
+
+    def _effective_keyterms(self) -> List[str]:
+        cfg_terms = [str(k).strip() for k in (self.cfg.get("keyterms") or []) if str(k).strip()]
+        active_code = self._active_registry_code()
+        pack_terms: List[str] = []
+        if active_code:
+            pack = get_locale_pack(active_code)
+            if not pack.is_fallback and pack.stt_keyterms:
+                pack_terms = [str(k).strip() for k in pack.stt_keyterms if str(k).strip()]
+
+        # Prioritize active non-RO locale keyterms so they fit before the 100-term Scribe v2 limit
+        ordered = (pack_terms + cfg_terms) if (pack_terms and active_code != "ro") else (cfg_terms + pack_terms)
+        seen: set = set()
+        out: List[str] = []
+        for term in ordered:
+            key = term.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(term)
+            if len(out) >= 100:
+                break
+        return out
 
     def _transcribe_elevenlabs(self, audio_bytes: bytes, filename: str, mime: str) -> str:
         api_key = resolve_secret(str(self.cfg.get("elevenlabs_api_key_env", "ELEVENLABS_API_KEY")))
@@ -101,7 +180,7 @@ class STTProvider:
         lang = self._effective_language_code()
         if lang:
             fields["language_code"] = lang
-        keyterms = [str(k).strip() for k in (self.cfg.get("keyterms") or []) if str(k).strip()][:100]
+        keyterms = self._effective_keyterms()
         if keyterms and model_id == "scribe_v2":
             fields["keyterms"] = keyterms
 
@@ -129,7 +208,11 @@ class STTProvider:
             gen_cfg["thinkingConfig"] = (
                 {"thinkingLevel": "minimal"} if "gemini-3" in model.lower() else {"thinkingBudget": 0}
             )
-        lang_name = str((self.lang_cfg or {}).get("name", "")).strip()
+        active_code = self._active_registry_code()
+        if active_code and active_code in LANGUAGE_REGISTRY:
+            lang_name = get_language(active_code).english_name
+        else:
+            lang_name = str((self.lang_cfg or {}).get("name", "")).strip()
         lang_hint = (
             f" The speaker primarily speaks {lang_name} (with occasional English commands or the robot name 'Loona')."
             if lang_name

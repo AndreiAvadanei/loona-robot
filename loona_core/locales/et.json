@@ -1,0 +1,2533 @@
+{
+  "code": "et",
+  "unique_chars": "[õÕäÄöÖüÜšŠžŽ]",
+  "word_hints": [
+    "ja",
+    "on",
+    "olen",
+    "oled",
+    "oleme",
+    "mis",
+    "kuidas",
+    "kus",
+    "millal",
+    "kui",
+    "palju",
+    "kes",
+    "milline",
+    "miks",
+    "ei",
+    "jah",
+    "jaa",
+    "ma",
+    "mina",
+    "sa",
+    "sina",
+    "ta",
+    "tema",
+    "me",
+    "meie",
+    "te",
+    "teie",
+    "nad",
+    "mul",
+    "mulle",
+    "mind",
+    "sul",
+    "sulle",
+    "sind",
+    "tahan",
+    "tahad",
+    "saad",
+    "saan",
+    "palun",
+    "aitah",
+    "tanan",
+    "tere",
+    "tsau",
+    "hei",
+    "hasti",
+    "hea",
+    "tana",
+    "homme",
+    "eile",
+    "praegu",
+    "siin",
+    "seal",
+    "kodu",
+    "tuba",
+    "lugu",
+    "muinasjutt",
+    "nali",
+    "hommik",
+    "ohtu",
+    "oo",
+    "kell",
+    "ilm",
+    "tule",
+    "mine",
+    "tee",
+    "utle",
+    "naita",
+    "mangi",
+    "laula",
+    "tantsi",
+    "aga",
+    "voi",
+    "sest",
+    "et",
+    "koik",
+    "veel",
+    "ka",
+    "see",
+    "need"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "tere loona ",
+      "tsau loona ",
+      "hei loona ",
+      "kuule loona ",
+      "loona ",
+      "luna ",
+      "palun ",
+      "ole hea ",
+      "kas sa saad ",
+      "kas sa saaksid ",
+      "kas sa void ",
+      "kas sa voiksid ",
+      "kas sa oskad ",
+      "ma tahan et sa ",
+      "tahan et sa ",
+      "tule ja ",
+      "davai ",
+      "olgu ",
+      "hasti ",
+      "noh "
+    ],
+    "suffixes": [
+      " palun",
+      " ole hea",
+      " loona",
+      " luna",
+      " praegu",
+      " kohe",
+      " mulle",
+      " minu jaoks"
+    ]
+  },
+  "negations": [
+    "\\b(ei|ara|arge|ei taha|ei pea|ara tee|ara mine|ara mangi|ara laula|mitte kunagi|ilma et)\\b"
+  ],
+  "exit_exact": [
+    "aitab",
+    "aitab kull",
+    "aitab tanaseks",
+    "see on koik",
+    "ongi koik",
+    "olen valmis",
+    "tsau",
+    "head aega",
+    "nagemist",
+    "nagemiseni",
+    "naeme hiljem",
+    "kohtumiseni",
+    "lopeta",
+    "lopeta vestlus",
+    "lopeta jutt",
+    "sulge vestlus",
+    "valju",
+    "valju vestlusest",
+    "ma ei taha enam raakida",
+    "ara enam raagi",
+    "kullalt",
+    "las jaab",
+    "pean minema"
+  ],
+  "exit_patterns": [
+    "\\b(lopeta\\s+(?:vestlus|jutt|raakimine|jutustamine|chat)|sulge\\s+(?:vestlus|chat)|valju\\s+(?:vestlusest|chatist)|ei\\s+taha\\s+enam\\s+raak\\w*|aitab\\s+(?:kull|tanaseks|jutust|raakimisest|vestlusest)|pean\\s+(?:minema|lahkuma)|(?:naeme|raagime|kuuleme)\\s+(?:homme|hiljem|varsti|teine\\s+kord)|head\\s+aega|nagemist|nagemiseni|kohtumiseni|ongi\\s+koik|see\\s+on\\s+koik)\\b"
+  ],
+  "chat_only": [
+    "kuidas laheb",
+    "kuidas sul laheb",
+    "mis teed",
+    "mida sa teed",
+    "kuidas elad",
+    "kas koik on hasti",
+    "tere",
+    "tere hommikust",
+    "tere paevast",
+    "tere ohtust",
+    "tsau",
+    "hei",
+    "tervist",
+    "jah",
+    "jaa",
+    "ei",
+    "hasti",
+    "aitah",
+    "tanan",
+    "suur tanu",
+    "lahe",
+    "super",
+    "vagev",
+    "tore"
+  ],
+  "draw_patterns": [
+    "\\b(joonista\\w*|maali\\w*|visanda\\w*|tee\\s+(?:uks\\s+)?(?:joonistus|pilt|pildi)|loo\\s+(?:uks\\s+)?(?:pilt|joonistus|kujutis)|genereeri\\s+(?:pilt|kujutis|joonistus))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(mida\\s+sa\\s+naed|mis\\s+sa\\s+naed|mis\\s+see\\s+on|mis\\s+siin\\s+on|mis\\s+mul\\s+kaes\\s+on|mida\\s+ma\\s+(?:hoian|naitan)|vaata\\s+(?:seda|siia|mind|enda\\s+ette)|mis\\s+varvi\\s+(?:see|ta)\\s+on|kirjelda\\s+(?:mida\\s+sa\\s+naed|seda)|kas\\s+sa\\s+naed)\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b((?:automaatse\\s+)?laadimise\\s+seaded|automaatne\\s+laadimine|laadimisseaded|lahtesta\\s+laadimine|seadista\\s+laadimine)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:viimased\\s+uudised|mis\\s+uudised|tana(?:sed)?\\s+uudised|uudised\\s+(?:tana|eestis|maailmas|kohta))\\b",
+    "\\b(?:otsi\\s+(?:internetist|veebist|netist|googlest|google\\s+ist)|veebiotsing)\\b",
+    "\\b(?:(?:euro|dollari|valuuta)\\s*kurss|palju\\s+maksab\\s+(?:euro|dollar|bitcoin|btc|kuld|bensiin|diisel))\\b",
+    "\\b(?:(?:bitcoini|btc|eth|kulla|aktsia|kutuse)\\s+hind)\\b",
+    "\\b(?:mis\\s+(?:on|oli)\\s+(?:seis|skoor|tulemus)|kes\\s+voitis|jalgpalli\\s+tulemus\\w*)\\b",
+    "\\b(?:mis\\s+juhtus\\s+(?:tana|eile|maailmas|eestis))\\b",
+    "\\b(?:kes\\s+on\\s+(?:praegu|praegune)\\s+(?:president|peaminister|meister))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:lulita\\s+sisse|aktiveeri|kaivita|mine|luba)\\s+(?:100\\s*%?\\s*)?(?:offline|vorguvaba|puhkuse)\\s*(?:reziim\\w*)?\\b|\\b(?:100\\s*%?\\s*)?(?:offline|vorguvaba|puhkuse)\\s*reziim(?:\\s+sisse|\\s+peale)?\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:lulita\\s+valja|deaktiveeri|lopeta|valju|keela)\\s+(?:100\\s*%?\\s*)?(?:offline|vorguvaba|puhkuse)\\s*(?:reziim\\w*)?\\b|\\b(?:tagasi\\s+online|online\\s*reziim|vorgu\\s*reziim|internet\\s+sisse)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:peata|lopeta|tuhista|katkesta)\\s+(?:koreograafia|makro|rutiin|etendus|kava)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:raagi(?:\\s+mulle)?|alusta|loo|tee)\\s+(?:uks\\s+)?(?:piltidega|illustreeritud|interaktiivne)\\s+(?:lugu|muinasjutt)(?:\\s+teemal\\s+(.+))?$",
+    "^(?:raagi(?:\\s+mulle)?|alusta|loo|tee)\\s+(?:uks\\s+)?(?:piltidega|illustreeritud|interaktiivne)\\s+(?:lugu|muinasjutt)\\s+(.+)\\s+kohta$",
+    "^(?:piltidega|illustreeritud|interaktiivne)\\s+(?:lugu|muinasjutt)(?:\\s+teemal\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:ei|ara|peata|lopeta|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:miks|kuidas|mis\\s+(?:on|tahendab)|kes|kus|millal|kas\\s+mul|kas\\s+meil)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "aitab",
+      "aitab loona",
+      "aitab jutust",
+      "aitab tanaseks",
+      "tsau",
+      "tsau loona",
+      "head aega",
+      "head aega loona",
+      "nagemist",
+      "nagemiseni",
+      "naeme hiljem",
+      "lopeta vestlus",
+      "lopeta jutt",
+      "sulge vestlus",
+      "valju vestlusest",
+      "ei taha enam raakida",
+      "ara enam raagi",
+      "kullalt",
+      "ongi koik",
+      "see on koik",
+      "stopp",
+      "stop"
+    ],
+    "BeQuiet": [
+      "ole tasa",
+      "tasa",
+      "tasa palun",
+      "vaikus",
+      "ole vaikselt",
+      "ole vait",
+      "ara raagi",
+      "ilma haaleta",
+      "ma raagin telefoniga",
+      "jata mind rahule",
+      "ara sega",
+      "ssss",
+      "shh"
+    ],
+    "ComeForward": [
+      "tule",
+      "tule siia",
+      "tule minu juurde",
+      "tule lahemale",
+      "tule edasi",
+      "mine edasi",
+      "liigu edasi",
+      "soida edasi",
+      "edasi",
+      "otse edasi",
+      "jaluta ringi",
+      "konni siin",
+      "liigu"
+    ],
+    "BackUp": [
+      "tagasi",
+      "mine tagasi",
+      "tagurda",
+      "liigu tagasi",
+      "samm tagasi",
+      "tee samm tagasi",
+      "tule tagasi",
+      "soida tagasi"
+    ],
+    "TurnAround": [
+      "poora umber",
+      "poordu umber",
+      "keeruta",
+      "keeruta ennast",
+      "tee piruett",
+      "tee tiir",
+      "tee ring",
+      "poorle"
+    ],
+    "TurnBack": [
+      "vaata taha",
+      "vaata selja taha",
+      "kes on taga",
+      "mis su selja taga on",
+      "vaata enda taha"
+    ],
+    "TurnLeft": [
+      "vasakule",
+      "poora vasakule",
+      "keera vasakule",
+      "vaata vasakule",
+      "mine vasakule"
+    ],
+    "TurnRight": [
+      "paremale",
+      "poora paremale",
+      "keera paremale",
+      "vaata paremale",
+      "mine paremale"
+    ],
+    "Follow": [
+      "jargne mulle",
+      "tule minuga kaasa",
+      "tule minu jarel",
+      "mine minu jarel",
+      "jalita mind",
+      "tule jargi"
+    ],
+    "Run": [
+      "jookse",
+      "kiiremini",
+      "lisakiirus",
+      "kiirenda",
+      "jookseme",
+      "teeme voidujooksu",
+      "voidujooks"
+    ],
+    "StandStill": [
+      "seisa paigal",
+      "ara liiguta",
+      "ole paigal",
+      "jaa siia",
+      "seisa seal",
+      "tardu",
+      "peata liikumine",
+      "stopp paigal"
+    ],
+    "Jump": [
+      "huppa",
+      "tee hupe",
+      "huppa edasi",
+      "hopp",
+      "huppa ules"
+    ],
+    "GoToCharge": [
+      "mine laadima",
+      "mine laadija juurde",
+      "mine laadimisjaama",
+      "lae ennast",
+      "laadima",
+      "laadimisjaama",
+      "otsi laadija",
+      "mine koju laadima",
+      "mine laadijasse"
+    ],
+    "AutoChargeSetting": [
+      "laadimise seaded",
+      "automaatne laadimine",
+      "automaatse laadimise seaded",
+      "lahtesta laadimine",
+      "seadista laadimine"
+    ],
+    "PowerDisplay": [
+      "aku",
+      "palju sul akut on",
+      "mitu protsenti akut on",
+      "aku tase",
+      "naita akut",
+      "kui tais su aku on",
+      "palju akut jarel on"
+    ],
+    "Sleep": [
+      "mine magama",
+      "maga",
+      "tuttu",
+      "mine tuttu",
+      "head ood",
+      "puhka",
+      "unereziim",
+      "ootereziim"
+    ],
+    "PowerOff": [
+      "lulita ennast valja",
+      "lulita valja",
+      "pane ennast kinni",
+      "kustuta ennast",
+      "sule robot"
+    ],
+    "PlayDead": [
+      "mangi surnut",
+      "tee nagu oleksid surnud",
+      "teeskle surnut",
+      "pauh",
+      "pauh pauh",
+      "pamm",
+      "pustol",
+      "lasksin su maha"
+    ],
+    "FistBump": [
+      "viska rusikat",
+      "loo nukki",
+      "anna nukki",
+      "rusikalook",
+      "nukid kokku",
+      "nukk"
+    ],
+    "ActCute": [
+      "ole armas",
+      "ole nunnu",
+      "tee armas nagu",
+      "tee kutsikasilmi",
+      "kutsikasilmad",
+      "paita ennast",
+      "tee ennast nunnuks"
+    ],
+    "Sing": [
+      "laula",
+      "laula midagi",
+      "laula mulle",
+      "laula uks laul",
+      "laula laulu",
+      "laula viisike",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "tee beatboxi",
+      "biitboks",
+      "tee biiti",
+      "anna biiti",
+      "rapi"
+    ],
+    "Show": [
+      "tee etendus",
+      "etendus",
+      "naita mida sa oskad",
+      "mida sa oskad",
+      "tee trikk",
+      "naita uks trikk",
+      "tee show"
+    ],
+    "PassGas": [
+      "tee puuksu",
+      "lase puuksu",
+      "puuks",
+      "peereta",
+      "lase peeru"
+    ],
+    "Attack": [
+      "runda",
+      "rundereziim",
+      "kaitse mind",
+      "valva mind",
+      "voitle",
+      "valve"
+    ],
+    "Accompany": [
+      "ole mulle seltsiks",
+      "seltsireziim",
+      "ole minuga",
+      "jaa minu juurde",
+      "hoia mulle seltsi"
+    ],
+    "EndAccompany": [
+      "mangi uksi",
+      "mine mangi uksi",
+      "mangi omaette",
+      "mine uksi mangima"
+    ],
+    "RightHand": [
+      "kaed ules",
+      "tosta kasi",
+      "tosta kaed",
+      "lehvita",
+      "lehvita kaega",
+      "kasi ules"
+    ],
+    "RightEar": [
+      "naita korva",
+      "liiguta korvu",
+      "liiguta korva",
+      "kus su korvad on",
+      "lehvita korvu"
+    ],
+    "TellStory": [
+      "raagi mulle lugu",
+      "raagi uks lugu",
+      "raagi muinasjutt",
+      "raagi mulle muinasjutt",
+      "jutusta lugu",
+      "tahan muinasjuttu",
+      "muinasjutt",
+      "raagi luhike lugu"
+    ],
+    "Weather": [
+      "milline ilm on",
+      "mis ilm tana on",
+      "mis ilm valjas on",
+      "kuidas ilm on",
+      "ilm",
+      "tana ilm",
+      "ilmateade",
+      "kas tana sajab",
+      "kas valjas on kulm",
+      "kas valjas on soe",
+      "mitu kraadi valjas on"
+    ],
+    "Date": [
+      "mis kell on",
+      "palju kell on",
+      "mis kuupaev tana on",
+      "mis paev tana on",
+      "mis nadalapaev tana on",
+      "kell ja kuupaev"
+    ],
+    "Recognition": [
+      "kes ma olen",
+      "kas sa tunned mind ara",
+      "kas sa tunned mind",
+      "kas tead kes ma olen",
+      "tunne mind ara"
+    ],
+    "Christmas": [
+      "jouluvana",
+      "haid joule",
+      "joulud",
+      "joulupuu",
+      "joululaul",
+      "aisakell"
+    ],
+    "Birthday": [
+      "palju onne",
+      "palju onne sunnipaevaks",
+      "mul on sunnipaev",
+      "tana on minu sunnipaev",
+      "laula sunnipaevalaulu",
+      "sunnipaev"
+    ],
+    "ChineseNewYear": [
+      "head uut aastat",
+      "hiina uusaasta",
+      "uusaasta",
+      "head hiina uut aastat"
+    ],
+    "TurnDowmVolume": [
+      "pane vaiksemaks",
+      "vaiksemaks",
+      "heli vaiksemaks",
+      "keera vaiksemaks",
+      "vota heli vaiksemaks",
+      "raagi vaiksemalt",
+      "sa oled liiga vali",
+      "liiga vali"
+    ],
+    "TurnDownBrightness": [
+      "ekraan tumedamaks",
+      "heledus madalamaks",
+      "pane tumedamaks",
+      "vahenda heledust",
+      "liiga ere"
+    ],
+    "Games": [
+      "mangime",
+      "tahan mangida",
+      "hakkame mangima",
+      "mis mangud sul on",
+      "mis mange sa oskad",
+      "mangud",
+      "manguaeg"
+    ],
+    "Bullfight": [
+      "harg",
+      "harjavoitlus",
+      "korriida",
+      "tee nagu harg",
+      "ole harg",
+      "mangime harjavoitlust"
+    ],
+    "Gameball": [
+      "kus pall on",
+      "too pall",
+      "otsi pall",
+      "mangi palliga",
+      "pallimang",
+      "pall"
+    ],
+    "Fishing": [
+      "kalastus",
+      "lahme kalale",
+      "kalapuuk",
+      "puua kala",
+      "kalapuugimang"
+    ],
+    "WhackAMole": [
+      "mutimang",
+      "mutt",
+      "loo mutti",
+      "taba mutti"
+    ],
+    "ShellGame": [
+      "topsikumang",
+      "mangime topsikumangu",
+      "kus pall peidus on",
+      "karbimang"
+    ],
+    "HandSlap": [
+      "kaemang",
+      "plaksutamismang",
+      "loo kaega",
+      "kasi kokku"
+    ],
+    "TossACoin": [
+      "viska kulli ja kirja",
+      "kull voi kiri",
+      "viska munti",
+      "mundivise"
+    ],
+    "PlayAndGuess": [
+      "pantomiim",
+      "mangime pantomiimi",
+      "arva ara",
+      "saraadid"
+    ],
+    "Cat": [
+      "tee nagu kass",
+      "ole kass",
+      "kiisu",
+      "kass",
+      "mjau",
+      "mjau mjau"
+    ],
+    "Dog": [
+      "tee nagu koer",
+      "ole koer",
+      "kutsu",
+      "haugu",
+      "auh auh",
+      "koer"
+    ],
+    "Chicken": [
+      "tee nagu kana",
+      "ole kana",
+      "kana",
+      "kaak kaak",
+      "tibu"
+    ],
+    "Cow": [
+      "tee nagu lehm",
+      "ole lehm",
+      "lehm",
+      "ammuu",
+      "muu"
+    ],
+    "Duck": [
+      "tee nagu part",
+      "ole part",
+      "part",
+      "praaks praaks",
+      "pardike"
+    ],
+    "Frog": [
+      "tee nagu konn",
+      "ole konn",
+      "konn",
+      "krooks krooks",
+      "konna"
+    ],
+    "Pig": [
+      "tee nagu siga",
+      "ole siga",
+      "siga",
+      "rohk rohk",
+      "notsu"
+    ],
+    "Wolf": [
+      "tee nagu hunt",
+      "ulu nagu hunt",
+      "ole hunt",
+      "hunt",
+      "auuu"
+    ],
+    "Tiger": [
+      "tee nagu tiiger",
+      "ole tiiger",
+      "tiiger",
+      "urise nagu tiiger"
+    ],
+    "Panda": [
+      "tee nagu panda",
+      "ole panda",
+      "pandakaru",
+      "panda"
+    ],
+    "Rabbit": [
+      "tee nagu janes",
+      "ole janes",
+      "janku",
+      "janes"
+    ],
+    "Dinosaur": [
+      "tee nagu dinosaurus",
+      "ole dinosaurus",
+      "dinosaurus",
+      "dino"
+    ],
+    "Sloth": [
+      "tee nagu laiskloom",
+      "ole laiskloom",
+      "laiskloom",
+      "ole aeglane"
+    ],
+    "Bee": [
+      "mesilane tuleb",
+      "mesilane",
+      "sumisev mesilane",
+      "bzzz"
+    ],
+    "TheMonkeyKing": [
+      "tee nagu ahv",
+      "ole ahv",
+      "ahvikuningas",
+      "ahv"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "tee kung fud",
+      "bruce lee",
+      "voitluskunst",
+      "karate"
+    ],
+    "Pirate": [
+      "tee nagu piraat",
+      "ole piraat",
+      "piraat",
+      "mereroovel"
+    ],
+    "Cowboy": [
+      "tee nagu kauboi",
+      "ole kauboi",
+      "kauboi"
+    ],
+    "SpecialAgent": [
+      "salaagent",
+      "eriagent",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "ilutulestik",
+      "tulevark",
+      "leek",
+      "tuli"
+    ],
+    "Lightning": [
+      "valk",
+      "aike",
+      "pikne",
+      "torm",
+      "elekter"
+    ],
+    "Snow": [
+      "sajab lund",
+      "lumi",
+      "lumetorm",
+      "tuisk"
+    ],
+    "Wind": [
+      "tuul puhub",
+      "tuul",
+      "tornaado",
+      "tuulekeeris"
+    ],
+    "Water": [
+      "uju",
+      "lained",
+      "vees",
+      "vesi"
+    ],
+    "Earthquake": [
+      "maavarin",
+      "maa variseb",
+      "tee maavarina",
+      "maavarin tuleb"
+    ],
+    "Lumos": [
+      "lumos",
+      "pane valgus polema",
+      "loits valgus"
+    ],
+    "Protego": [
+      "protego",
+      "kilp",
+      "kiiver",
+      "kaitsekilp"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "minesta",
+      "uima"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball",
+      "energiapall"
+    ],
+    "HighFive": [
+      "anna patsu",
+      "viska viis",
+      "viska patsu",
+      "loo patsu",
+      "patsti",
+      "high five"
+    ],
+    "Welcome": [
+      "tere tulemast",
+      "tervita kulalisi",
+      "tervita",
+      "tule tervitama",
+      "ole lahke"
+    ],
+    "Introduce": [
+      "tutvusta ennast",
+      "kes sa oled",
+      "raagi endast",
+      "mis su nimi on",
+      "tutvustus"
+    ],
+    "Kiss": [
+      "anna musi",
+      "tee musi",
+      "saada musi",
+      "musi",
+      "suudlus",
+      "musi musi"
+    ],
+    "Hug": [
+      "kalli",
+      "kalli kalli",
+      "anna kalli",
+      "kallista",
+      "kallista mind",
+      "tule kalli"
+    ],
+    "Dance": [
+      "tantsi",
+      "tantsi mulle",
+      "tantsime",
+      "tee tantsu",
+      "pane tantsima",
+      "tants"
+    ],
+    "LaserChase": [
+      "laser",
+      "puua laserit",
+      "jahi laserit",
+      "laserimang",
+      "laseri jaht"
+    ],
+    "SitDown": [
+      "istu",
+      "istu maha",
+      "istuma",
+      "istu ilusti"
+    ],
+    "StandUp": [
+      "touse pusti",
+      "touse ules",
+      "pusti",
+      "seisa pusti"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:tule\\s+(?:siia|lahemale|minu\\s+juurde)|mine\\s+edasi|liigu\\s+edasi)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:tagurda|mine\\s+tagasi|samm\\s+tagasi|liigu\\s+tagasi)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:poora|keera|mine|vaata)\\s+vasakule\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:poora|keera|mine|vaata)\\s+paremale\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:poora\\s+umber|poordu\\s+umber|keeruta(?:\\s+ennast)?|tee\\s+(?:piruett|tiir|ring))\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:jargne\\s+mulle|tule\\s+(?:minuga\\s+kaasa|minu\\s+jarel))\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:seisa\\s+paigal|ara\\s+liiguta|ole\\s+paigal|jaa\\s+siia)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:mine\\s+(?:laadima|laadija\\s+juurde|laadimisjaama)|lae\\s+ennast)\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:mine\\s+(?:magama|tuttu)|head\\s+ood|unereziim)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:lulita\\s+(?:ennast\\s+)?valja|pane\\s+ennast\\s+kinni)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:anna\\s+patsu|viska\\s+(?:viis|patsu)|loo\\s+patsu)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:viska\\s+rusikat|loo\\s+nukki|anna\\s+nukki)\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:anna\\s+musi|tee\\s+musi|saada\\s+musi)\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:anna\\s+kalli|kallista(?:\\s+mind)?|kalli\\s+kalli)\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:tutvusta\\s+ennast|raagi\\s+endast)\\b",
+      "Introduce"
+    ],
+    [
+      "\\b(?:tantsi(?:\\s+mulle)?|tantsime|tee\\s+tantsu)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:tee\\s+(?:beatboxi|biiti)|biitboks)\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:raagi(?:\\s+mulle)?\\s+(?:uks\\s+)?(?:lugu|muinasjutt)|jutusta\\s+(?:lugu|muinasjutt))\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:mangi\\s+surnut|teeskle\\s+surnut)\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:puua\\s+laserit|jahi\\s+laserit|laserimang)\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:istu\\s+maha|istu\\s+ilusti)\\b",
+      "SitDown"
+    ],
+    [
+      "\\b(?:touse\\s+(?:pusti|ules)|seisa\\s+pusti)\\b",
+      "StandUp"
+    ],
+    [
+      "\\b(?:ole\\s+(?:tasa|vaikselt|vait)|jata\\s+mind\\s+rahule)\\b",
+      "BeQuiet"
+    ],
+    [
+      "\\b(?:palju\\s+sul\\s+akut\\s+on|naita\\s+akut|aku\\s+tase)\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:mis\\s+ilm\\s+(?:tana|valjas)\\s+on|milline\\s+ilm\\s+on|ilmateade)\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:mis\\s+kell\\s+on|palju\\s+kell\\s+on|mis\\s+paev\\s+tana\\s+on)\\b",
+      "Date"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Kivisild",
+      "phrases": [
+        "kivisild",
+        "laula kivisild",
+        "laula kivisilla laulu"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:kivisil\\w*|podul de piatra|stone bridge)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "laula alunelu",
+        "tantsi alunelu"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Sära, sära, täheke",
+      "phrases": [
+        "sara sara taheke",
+        "laula sara sara taheke",
+        "laula taheke",
+        "laula twinkle twinkle"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:twinkle|tahek\\w*|sara sara)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Sepapoisid",
+      "phrases": [
+        "sepapoisid",
+        "laula sepapoisid",
+        "laula frere jacques",
+        "frere jacques"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:sepapois\\w*|jacques|jaques|brother john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Vanal MacDonaldil oli talu",
+      "phrases": [
+        "vana macdonald",
+        "laula vana macdonald",
+        "laula talulaulu",
+        "laula macdonaldi laulu"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:mac ?donald|mcdonald|talu\\w*)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "laula la cucaracha",
+        "laula cucaracha"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kankaan",
+      "phrases": [
+        "kankaan",
+        "can can",
+        "laula kankaan",
+        "tantsi kankaani"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing)\\b.*\\b(?:kankaan\\w*|[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "Langevate klotside viis",
+      "phrases": [
+        "laula tetrist",
+        "laula tetrise laulu",
+        "laula klotside laulu",
+        "tetrise viis"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:tetris\\w*|klots\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Mäekuninga koopas",
+      "phrases": [
+        "maekuningas",
+        "laula maekuningas",
+        "laula maekuninga koopas"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:maekuning\\w*|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Galopp",
+      "phrases": [
+        "laula galoppi",
+        "laula wilhelm tell",
+        "galopp"
+      ],
+      "pattern": "\\b(?:laul\\w*|umis\\w*|sing)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Luksumine",
+      "phrases": [
+        "luksu",
+        "tee luksu",
+        "teeskle et luksud",
+        "sul on luksumine"
+      ],
+      "pattern": "\\b(?:luksu\\w*|hiccup\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Naeruhoog",
+      "phrases": [
+        "naera",
+        "naera kovasti",
+        "kihista",
+        "kodi kodi",
+        "teen sulle kodi",
+        "naeruhoog"
+      ],
+      "pattern": "\\b(?:naeruhoog|kodi kodi|teen (?:sulle )?kodi|naera (?:kovasti|laginal)|kihista\\w*|tickle tickle)\\b"
+    },
+    "Burp": {
+      "label": "Röhatus",
+      "phrases": [
+        "rohata",
+        "tee rohatus",
+        "lase rohatus",
+        "rohatus"
+      ],
+      "pattern": "\\b(?:rohat\\w*|burp\\w*)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Naljakad näod",
+      "phrases": [
+        "tee naljakaid nagusid",
+        "tee naljakas nagu",
+        "tee grimasse",
+        "tee lolle nagusid",
+        "kortsuta nagu"
+      ],
+      "pattern": "\\b(?:tee (?:naljaka\\w*|loll\\w*|veidr\\w*|hull\\w*) (?:nagu\\w*|naod)|tee grimass\\w*|naljakad naod)\\b"
+    },
+    "BubbleGum": {
+      "label": "Närimiskummimull",
+      "phrases": [
+        "puhu mull",
+        "nari natsu",
+        "natsumull",
+        "narimiskumm"
+      ],
+      "pattern": "\\b(?:natsu\\w*|narimiskumm\\w*|puhu (?:uks )?mull|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Võidusõiduauto",
+      "phrases": [
+        "voidusoiduauto",
+        "ralliauto",
+        "tee nagu voidusoiduauto",
+        "ole ralliauto",
+        "vormel 1",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:tee nagu|ole) (?:voidusoidu|ralli)auto|voidusoiduauto|ralliauto|vrum vrum|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Rongike",
+      "phrases": [
+        "rong",
+        "rongike",
+        "tee nagu rong",
+        "ole rong",
+        "tsuhh tsuhh",
+        "tuut tuut"
+      ],
+      "pattern": "\\b(?:(?:tee nagu|ole) rong\\w*|tsuhh tsuhh|choo choo)\\b"
+    },
+    "Rocket": {
+      "label": "Rakett",
+      "phrases": [
+        "rakett",
+        "lennuta rakett",
+        "ole rakett",
+        "3 2 1 start",
+        "kolm kaks uks start",
+        "stardiloendus"
+      ],
+      "pattern": "\\b(?:(?:lennuta|kaivita|tee nagu|ole) raket\\w*|3 2 1 start|kolm kaks uks start|stardiloendus)\\b"
+    },
+    "Boo": {
+      "label": "Pöö!",
+      "phrases": [
+        "poo",
+        "kuku poo",
+        "ehmata mind",
+        "tee poo",
+        "tee nagu kummitus"
+      ],
+      "pattern": "\\b(?:ehmata mind|kuku poo|tee poo|tee nagu kummitus|scare me|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Norskamine",
+      "phrases": [
+        "norska",
+        "norska kovasti",
+        "teeskle et norskad"
+      ],
+      "pattern": "\\b(?:norsk\\w*|snore)\\b"
+    },
+    "OperaDiva": {
+      "label": "Ooperidiiva",
+      "phrases": [
+        "laula ooperit",
+        "ooper",
+        "ole ooperidiiva",
+        "ooperilaulja"
+      ],
+      "pattern": "\\b(?:laul\\w* ooper\\w*|ooperidiiv\\w*|ooperilaulj\\w*|sing (?:an? )?opera)\\b"
+    },
+    "Glitch": {
+      "label": "Ma läksin katki!",
+      "phrases": [
+        "mine katki",
+        "teeskle et oled katki",
+        "luhis",
+        "rikke simulatsioon",
+        "glitch"
+      ],
+      "pattern": "\\b(?:teeskle et (?:oled|laksid) katki|mine katki|luhis|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Tuletõrjeauto",
+      "phrases": [
+        "tuletorjeauto",
+        "tee nagu tuletorjeauto",
+        "ole tuletorjuja",
+        "tuletorje",
+        "viuu viuu"
+      ],
+      "pattern": "\\b(?:tuletorje\\w*|tuletorjuj\\w*|viuu viuu|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Pea käib ringi",
+      "phrases": [
+        "aja pea ringi kaima",
+        "keeruta kuni pea kaib ringi",
+        "uimasus",
+        "pea kaib ringi"
+      ],
+      "pattern": "\\b(?:pea kaib ringi|aja pea ringi|keeruta kuni pea|get dizzy|be dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Veereta täringut",
+      "phrases": [
+        "veereta taringut",
+        "viska taringut",
+        "viska taring",
+        "taring"
+      ],
+      "pattern": "\\b(?:(?:veereta|viska) taring\\w*|roll (?:the |a )?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Kivi, paber, käärid",
+      "phrases": [
+        "kivi paber kaarid",
+        "mangime kivi paber kaarid",
+        "kivi kaarid paber"
+      ],
+      "pattern": "\\b(?:kivi (?:paber|kaarid) (?:ja )?(?:paber|kaarid)|rock paper scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Võlupall",
+      "phrases": [
+        "volupall",
+        "kristallkuul",
+        "ennustuspall",
+        "vasta jah voi ei"
+      ],
+      "pattern": "\\b(?:volupall\\w*|kristallkuul\\w*|ennustuspall\\w*|(?:magic|crystal) ball|magic 8 ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Kujude tants",
+      "phrases": [
+        "kujude tants",
+        "tardumistants",
+        "mangime kujusid",
+        "kujud"
+      ],
+      "pattern": "\\b(?:kujude tants\\w*|tardumistants\\w*|mangime kujusid|freeze dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Kes enne pilgutab",
+      "phrases": [
+        "kes enne pilgutab",
+        "pilgutamisvoistlus",
+        "jollitamisvoistlus"
+      ],
+      "pattern": "\\b(?:kes enne pilgutab|pilgutamisvoistlus\\w*|jollitamisvoistlus\\w*|staring contest)\\b"
+    },
+    "Surprise": {
+      "label": "Naljakas üllatus",
+      "phrases": [
+        "ullata mind",
+        "tee midagi naljakat",
+        "tee midagi lobusat",
+        "tee midagi tobedat",
+        "aja mind naerma",
+        "tee ullatus"
+      ],
+      "pattern": "\\b(?:tee midagi (?:naljakat|lobusat|hullu|tobedat|uut)|ullata mind|aja mind naerma|tee ullatus|surprise me)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbokonn",
+      "phrases": [
+        "crazy frog",
+        "laula crazy frog",
+        "laula turbokonn",
+        "turbokonn"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:crazy frog|turbokonn\\w*|hull konn)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Hobusetants",
+      "phrases": [
+        "gangnam style",
+        "laula gangnam style",
+        "tantsi gangnam style",
+        "hobusetants"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|hobusetants\\w*|horse dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Haipere",
+      "phrases": [
+        "baby shark",
+        "laula baby shark",
+        "laula hailaulu",
+        "haipere"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:baby shark|haipere|hailaul\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananass, õun, põmm!",
+      "phrases": [
+        "laula ananassi",
+        "laula puuviljalaulu",
+        "ananass oun pomm"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:ananass\\w*|puuvilj\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Pulmapeo laul",
+      "phrases": [
+        "laula pulmalaulu",
+        "laula peolaulu",
+        "laula manea"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:pulma\\w*|peolaul\\w*|manea|wedding party)\\b"
+    },
+    "SongHello": {
+      "label": "Halloo, halloo!",
+      "phrases": [
+        "numa numa",
+        "laula numa numa",
+        "laula halloo halloo",
+        "laula dragostea din tei"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:numa numa|dragostea din tei|halloo halloo|hello hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Raske rokk",
+      "phrases": [
+        "laula rokki",
+        "laula heavy metal",
+        "laula metalit",
+        "laula rasket rokki"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:rokk\\w*|rock\\w*|(?:heavy )?metal\\w*)\\b"
+    },
+    "SongTechno": {
+      "label": "Tehnorobot",
+      "phrases": [
+        "laula tehnot",
+        "laula nagu robot",
+        "tehnorobot",
+        "laula techno"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:tehno\\w*|techno|nagu robot|like a robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Mägede joodeldamine",
+      "phrases": [
+        "joodelda",
+        "laula joodeldust",
+        "magede joodeldamine"
+      ],
+      "pattern": "\\b(?:laul\\w*|joodel\\w*|sing)\\b.*\\b(?:joodel\\w*|yodel\\w*|tirool\\w*)\\b|\\bjoodelda\\w*\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Diskokana",
+      "phrases": [
+        "diskokana",
+        "laula diskokana",
+        "laula nagu kana",
+        "kanatants"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:diskokana\\w*|kanatants\\w*|nagu kana|disco (?:hen|chicken))\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Ilusal sinisel Doonaul (puuksudega)",
+      "phrases": [
+        "laula sinist doonaud",
+        "laula valssi",
+        "laula puuksudega"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:doonau\\w*|valss\\w*|puuksu\\w*|blue danube|waltz)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: kes koputab uksele?",
+      "phrases": [
+        "laula beethovenit",
+        "laula viiendat sumfooniat",
+        "laula klassikalist muusikat"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:be+t?h?oven\\w*|sumfooni\\w*|klassikali\\w*|classical music)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Tummfilm",
+      "phrases": [
+        "laula nagu tummfilmis",
+        "laula tummfilmi",
+        "laula nagu charlie chaplin"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:tummfilm\\w*|ragtime|silent film|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Kimalase lend",
+      "phrases": [
+        "kimalase lend",
+        "laula kimalase lendu",
+        "laula kimalast"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:kimalas\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Üllatuskarp",
+      "phrases": [
+        "ullatuskarp",
+        "laula ullatuskarpi",
+        "laula mangutoosi"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:ullatuskarp\\w*|mangutoos\\w*|weasel|jack in the box)\\b"
+    },
+    "SongPirates": {
+      "label": "Piraatide laul",
+      "phrases": [
+        "piraatide laul",
+        "laula piraatide laulu",
+        "laula nagu piraat"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:piraa\\w*|mereme\\w*|pirates?|drunken sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Vampiir oreli taga",
+      "phrases": [
+        "vampiir oreli taga",
+        "laula nagu vampiir",
+        "laula orelit"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:vampiir\\w*|dracula|orel\\w*|vampires?)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Luikede järv",
+      "phrases": [
+        "luikede jarv",
+        "laula luikede jarve",
+        "tantsi balletti"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:luike\\w*|ballett\\w*|ballet|swan lake)\\b"
+    },
+    "SongNewYear": {
+      "label": "Uus aasta tuleb!",
+      "phrases": [
+        "laula uusaastalaulu",
+        "laula uuest aastast",
+        "laula aastavahetuse laulu"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:uusaasta\\w*|uuest aastast|aastavahetus\\w*|auld lang syne|new year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Üks elevant kiikus",
+      "phrases": [
+        "uks elevant kiikus",
+        "laula elevandi laulu",
+        "laula elevandist"
+      ],
+      "pattern": "\\b(?:laul\\w*|tants\\w*|sing|dance)\\b.*\\b(?:elevan\\w*|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(heli|helitugevus\\w*|haal\\w*|voluum\\w*)\\b",
+    "vol_up": "\\b(valjemaks|kovemaks|suuremaks|tosta|suurenda|ules)\\b",
+    "vol_down": "\\b(vaiksemaks|madalamaks|vahenda|langeta|alla)\\b",
+    "vol_max": "\\b(maksimum\\w*|maksimaalseks|pohja|taie\\s+peale|max)\\b",
+    "vol_min": "\\b(miinimum\\w*|minimaalseks|min)\\b",
+    "vol_mute": "\\b(vaigista|haaletu\\w*|ilma\\s+haaleta|heli\\s+maha|nulli|mute)\\b",
+    "num_set": "(?:\\b(?:tasemele|kuni|number)\\s+)?\\b(\\d{1,3})\\b(?:\\s*(?:protsent\\w*|peale)\\b)?",
+    "bright_word": "\\b(heledus\\w*|ekraan\\w*|valgustus\\w*)\\b",
+    "bright_up": "\\b(heledamaks|eredamaks|suuremaks|tosta|suurenda)\\b",
+    "bright_down": "\\b(tumedamaks|hamaramaks|vaiksemaks|vahenda|langeta)\\b",
+    "dance": "^(?:loona\\s+|tere loona\\s+|hei loona\\s+|palun\\s+|kas sa saad\\s+)?(tantsi|tantsime|tee tantsu|tantsi mulle)(?:\\s+loona|\\s+palun|\\s+mulle)?$",
+    "battery": "\\b(palju\\s+sul\\s+akut|mitu\\s+protsenti\\s+akut|aku\\s+tase|naita\\s+akut|kui\\s+tais\\s+su\\s+aku|palju\\s+akut\\s+jarel)\\b|^aku$|^akutase$",
+    "weather": "\\b(mis\\s+ilm\\s+(?:tana|valjas|on)|milline\\s+ilm|kuidas\\s+ilm\\s+on|ilmateade|kas\\s+tana\\s+sajab|mitu\\s+kraadi)\\b|^ilm$",
+    "time": "\\b(mis\\s+kell\\s+on|palju\\s+kell\\s+on|mis\\s+paev\\s+tana\\s+on|mis\\s+kuupaev\\s+tana\\s+on|mis\\s+nadalapaev)\\b",
+    "charge": "\\b(mine\\s+laadima|mine\\s+laadija\\s+juurde|mine\\s+laadimisjaama|lae\\s+ennast)\\b|^laadima$",
+    "sleep": "\\b(mine\\s+magama|mine\\s+tuttu|unereziim|head\\s+ood)\\b|^maga$|^tuttu$",
+    "vision": "\\b(mida\\s+sa\\s+naed|mis\\s+sa\\s+naed|mis\\s+su\\s+ees\\s+on|mis\\s+mul\\s+kaes\\s+on|vaata\\s+siia|tee\\s+(?:uks\\s+)?(?:pilt|foto)|pildista|kirjelda\\s+mida\\s+sa\\s+naed)\\b",
+    "photo_word": "\\b(pilt\\w*|foto\\w*|pildista\\w*)\\b",
+    "see_word": "\\b(naed|vaata|kirjelda)\\b",
+    "live_start": "\\b(alusta\\s+otsevestlust|kaivita\\s+otsevestlus|otsevestlus|vestlusreziim|live\\s+reziim|raagime\\s+otse)\\b",
+    "live_stop": "\\b(lopeta\\s+otsevestlus|sulge\\s+otsevestlus|peata\\s+otsevestlus|valju\\s+otsevestlusest|lopeta\\s+live)\\b"
+  },
+  "wmo": {
+    "Clear": "selge",
+    "Mainly clear": "peamiselt selge",
+    "Partly cloudy": "vahelduva pilvisusega",
+    "Overcast": "pilves",
+    "Fog": "udu",
+    "Depositing rime fog": "härmatisega udu",
+    "Light drizzle": "nõrk uduvihm",
+    "Moderate drizzle": "mõõdukas uduvihm",
+    "Dense drizzle": "tihe uduvihm",
+    "Light rain": "nõrk vihm",
+    "Moderate rain": "mõõdukas vihm",
+    "Heavy rain": "tugev vihm",
+    "Light snow": "nõrk lumesadu",
+    "Moderate snow": "mõõdukas lumesadu",
+    "Heavy snow": "tugev lumesadu",
+    "Light rain showers": "nõrgad vihmahood",
+    "Moderate rain showers": "mõõdukad vihmahood",
+    "Heavy rain showers": "tugevad vihmahood",
+    "Light freezing drizzle": "nõrk jäätuv uduvihm",
+    "Dense freezing drizzle": "tihe jäätuv uduvihm",
+    "Light freezing rain": "nõrk jäävihm",
+    "Heavy freezing rain": "tugev jäävihm",
+    "Snow grains": "lumeterad",
+    "Light snow showers": "nõrgad lumehood",
+    "Heavy snow showers": "tugevad lumehood",
+    "Thunderstorm with light hail": "äike kerge rahega",
+    "Thunderstorm with heavy hail": "äike tugeva rahega",
+    "Thunderstorm": "äike"
+  },
+  "weekdays": [
+    "esmaspäev",
+    "teisipäev",
+    "kolmapäev",
+    "neljapäev",
+    "reede",
+    "laupäev",
+    "pühapäev"
+  ],
+  "months": [
+    "",
+    "jaanuar",
+    "veebruar",
+    "märts",
+    "aprill",
+    "mai",
+    "juuni",
+    "juuli",
+    "august",
+    "september",
+    "oktoober",
+    "november",
+    "detsember"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Heli on välja lülitatud.",
+    "volume_set": "Helitugevus on nüüd {val} protsenti.",
+    "brightness_set": "Ekraani heledus on nüüd {val} protsenti.",
+    "battery_charging": "Ma laen praegu ja mu aku on {pct} protsenti täis.",
+    "battery_level": "Mu aku on {pct} protsenti täis.",
+    "weather_offline": "Olen 100% võrguvabas puhkuserežiimis, nii et ma ei saa praegu internetist ilmateadet vaadata.",
+    "weather_no_location": "Ma ei tea veel, millises linnas me elame, nii et ma ei saa ilma kontrollida.",
+    "weather_error": "Ma ei saanud praegu ilmateadet kätte.",
+    "weather_area": "meie piirkond",
+    "weather_now": "Ilm asukohas {loc}: praegu on {temp} kraadi, {cond}.",
+    "weather_full": "Ilm asukohas {loc}: praegu on {temp} kraadi, {cond}, täna kõige rohkem {hi} ja kõige vähem {lo} kraadi.",
+    "offline_reply": "Olen 100% võrguvabas režiimis ega kasuta praegu internetti. Oskan siiski teha trikke, koreograafiaid, fotosid, ruumides liikuda ja kohalikku muusikat mängida!",
+    "no_answer": "Ma ei leidnud praegu head vastust, küsi palun uuesti!",
+    "dist_meters": "umbes {m} meetri kaugusel",
+    "dist_cm": "umbes {cm} sentimeetri kaugusel",
+    "people_plural": "{n} inimest",
+    "list_and": "ja",
+    "family_greet": "Tere, {name}!",
+    "family_greet_generic": "Tere!",
+    "charging_state": "laeb",
+    "battery_state": "akutoitel",
+    "unknown_room": "tundmatu ala",
+    "time_full": "Kell on {hhmm}, {weekday}, {day}. {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "elutuba": [
+        "elutuba",
+        "elutuppa",
+        "elutoas",
+        "elutoast",
+        "suur tuba",
+        "suurde tuppa"
+      ],
+      "kook": [
+        "kook",
+        "kooki",
+        "koogis",
+        "koogist"
+      ],
+      "magamistuba": [
+        "magamistuba",
+        "magamistuppa",
+        "magamistoas",
+        "magamistoast"
+      ],
+      "esik": [
+        "esik",
+        "esikusse",
+        "esikus",
+        "koridor",
+        "koridori",
+        "koridoris"
+      ],
+      "kabinet": [
+        "kabinet",
+        "kabinetti",
+        "kabinetis",
+        "kontor",
+        "kontorisse",
+        "kontoris",
+        "tootuba",
+        "tootuppa"
+      ],
+      "vannituba": [
+        "vannituba",
+        "vannituppa",
+        "vannitoas",
+        "tualett",
+        "wc",
+        "vets"
+      ],
+      "rodu": [
+        "rodu",
+        "rodule",
+        "rodul",
+        "terrass",
+        "terrassile"
+      ]
+    },
+    "dock_words": [
+      "laadija",
+      "laadimisjaam",
+      "laadima",
+      "laadimisalus",
+      "pesa",
+      "baas"
+    ],
+    "place_words": [
+      "tuba",
+      "ruum",
+      "garaaz",
+      "panipaik",
+      "sahver",
+      "terrass",
+      "pooning",
+      "kelder",
+      "garderoob",
+      "pesuruum",
+      "lastetuba",
+      "kulalistetuba",
+      "saun",
+      "tookoda",
+      "raamatukogu",
+      "saal"
+    ],
+    "filler_words": [
+      "sisse",
+      "juurde",
+      "poole",
+      "palun",
+      "praegu",
+      "kohe",
+      "ja",
+      "siis",
+      "loona",
+      "see",
+      "siin"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "diivan\\w*|sohva\\w*",
+        "to": "diivan",
+        "the": "diivan"
+      },
+      "bed": {
+        "pattern": "voodi\\w*",
+        "to": "voodi",
+        "the": "voodi"
+      },
+      "refrigerator": {
+        "pattern": "kulmkap\\w*|kulmik\\w*",
+        "to": "külmkapp",
+        "the": "külmkapp"
+      },
+      "tv": {
+        "pattern": "teler\\w*|teleka\\w*|televiisor\\w*|tv",
+        "to": "teler",
+        "the": "teler"
+      },
+      "toilet": {
+        "pattern": "tualet\\w*|wc|vets\\w*",
+        "to": "tualett",
+        "the": "tualett"
+      },
+      "dining table": {
+        "pattern": "soogilau\\w*|laud\\w*|laua\\w*",
+        "to": "laud",
+        "the": "laud"
+      },
+      "oven": {
+        "pattern": "ahi|ahju\\w*|pliit\\w*|pliidi\\w*",
+        "to": "ahi",
+        "the": "ahi"
+      },
+      "sink": {
+        "pattern": "kraanikaus\\w*|valamu\\w*",
+        "to": "kraanikauss",
+        "the": "kraanikauss"
+      },
+      "potted plant": {
+        "pattern": "toataim\\w*|taim\\w*|lill\\w*|potilill\\w*",
+        "to": "toataim",
+        "the": "toataim"
+      }
+    },
+    "replies": {
+      "empty": "Ütle mulle käsk kodu või tubade kohta.",
+      "stop": "Peatusin.",
+      "map_no_rooms": "Olen uurinud {area:.1f} m², aga pole kaarti veel tubadeks jaganud.",
+      "map_rooms": "Tunnen {n} tuba (kokku {area:.1f} m²): {names}.",
+      "learning_failed": "Ma ei saa uurimist alustada: {why}.",
+      "learning_additive": "Jätkan kaardistamist: jätan tuntud toad alles ja uurin puuduvaid kohti.",
+      "learning_start": "Alustan kodu uurimist ja kaardi joonistamist.",
+      "relocalize_failed": "Ma ei saa oma asukohta kaardil otsida: {why}.",
+      "relocalize": "Pööran ringi, et leida oma asukoht kaardil.",
+      "patrol_no_rooms": "Kaardil pole veel tube, mida patrullida. Alusta enne uurimist.",
+      "patrol_failed": "Ma ei saa patrulli alustada: {why}.",
+      "patrol_start": "Alustan patrulli: {names}.",
+      "patrol_skipped": " Ma ei pääse ligi: {skipped}.",
+      "going_failed": "Ma ei saa minna sihtkohta **{name}**: {why}.",
+      "going_relocalizing": "Vaatan enne ringi, et aru saada, kus ma olen, ja siis liigun sihtkohta **{name}**.",
+      "going": "Liigun sihtkohta **{name}**.",
+      "tag_failed": "Ma pole siin veel piisavalt ringi vaadanud, et toale nime panna. Alusta enne uurimist.",
+      "tag_ok": "Selge! See on „{name}“ ({area:.1f} m²).",
+      "where_no_map": "Mul pole veel kaarti, nii et ma ei tea, kus ma olen.",
+      "where_unsure_room": "Ma pole kindel. Viimati olin ruumis **{room}**{near}.",
+      "where_unsure": "Ma pole kindel, kus ma kaardil asun.",
+      "where_room": "Olen ruumis **{room}**{near} (kindlus {pct}%).",
+      "where_unnamed": "Olen nimetamata alal{near} (kindlus {pct}%).",
+      "near": ", umbes {d:.1f} m kaugusel kohast {name}",
+      "furniture_unknown": "Ma ei tea veel, kus {the} asub. {how}",
+      "furniture_no_map": "Mul pole veel kodu kaarti.",
+      "furniture_explore_more": "Lase mul veel ringi vaadata.",
+      "furniture_enable_objects": "Lülita kaardilehel sisse „Tunne mööblit ära“ ja lase mul siis uurida.",
+      "where_furniture": "{the_cap} asub {where}.",
+      "in_room": "ruumis **{room}**",
+      "on_map": "kaardil",
+      "about_dist": ", umbes {d} m kaugusel minust",
+      "unknown": "Ma ei saanud aru. Proovi näiteks: „Kus sa oled?“, „Mine kööki“, „Patrulli kodu“, „See on kabinet“, „Jätka uurimist“ või „Peatu“.",
+      "room_default": "Tuba {n}",
+      "dock_name": "Laadimisjaam",
+      "why": {
+        "control_refused": "ma ei saa praegu rattaid juhtida",
+        "no_map": "mul pole veel kaarti",
+        "empty_map": "mul pole veel kaarti",
+        "no_path": "ma ei leia sinna vaba teed",
+        "no_valid_rooms": "ma ei tunne neid tube",
+        "no_reachable_patrol_room": "ma ei pääse ühegi toani ligi",
+        "no_dock_landmark": "ma ei tea, kus laadimisjaam asub",
+        "default": "midagi läks valesti"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:peata|lopeta|katkesta|vaigista|sulge|stopp?)\\s+(?:see\\s+)?(?:muusika\\w*|laul\\w*|lugu|loo|raadio\\w*|mangimine)\\b",
+      "\\b(?:pane|lulita)\\s+(?:see\\s+)?(?:muusika\\w*|laul\\w*|raadio\\w*)\\s+(?:kinni|valja|seisma)\\b",
+      "\\b(?:muusika|raadio|laul)\\s+(?:kinni|valja|stopp?|seisma)\\b"
+    ],
+    "play_search_patterns": [
+      "\\b(?:otsi|mangi|pane)\\s+(?:youtube\\s*(?:ist|st|is|i)?|juutuub\\w*)\\s+(?:laul\\w*\\s+|lugu\\s+|muusika\\w*\\s+)?(.+)",
+      "\\b(?:pane\\s+(?:mangima|peale)|mangi(?:\\s+mulle)?|kuula(?:me)?|tahan\\s+kuulata)\\s+(?:laul\\w*\\s+|lugu\\s+|pala\\s+)?(.+)",
+      "\\b(?:otsi)\\s+(?:laul\\w*|lugu|muusika\\w*)\\s+(.+)"
+    ],
+    "play_radio_patterns": [
+      "\\b(?:pane(?:\\s+(?:kaima|mangima|peale))?|mangi|kuula(?:me)?|lulita\\s+sisse|ava)\\s+(raadio\\s*(?:2|kaks))\\b",
+      "\\b(?:pane(?:\\s+(?:kaima|mangima|peale))?|mangi|kuula(?:me)?|lulita\\s+sisse|ava)\\s+(?:raadio(?:t|jaam\\w*)?)\\s+(.+)",
+      "\\b(?:pane(?:\\s+(?:kaima|mangima|peale))?|mangi|kuula(?:me)?)\\s+((?:vikerraadio|klassikaraadio|sky\\s*plus|star\\s*fm|retro\\s*fm|r2)\\b.*)",
+      "^raadio(?:t)?\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:jargmine|uus)\\s+(?:laul|lugu|pala|jaam|raadio)\\b",
+      "\\b(?:jata\\s+vahele|vaheta\\s+(?:laul\\w*|lugu|loo|jaam\\w*)|jargmine\\s+palun)\\b",
+      "^jargmine$"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:eelmine)\\s+(?:laul|lugu|pala|jaam|raadio)\\b",
+      "\\b(?:tagasi\\s+eelmise\\s+(?:laulu|loo)|eelmine\\s+palun)\\b",
+      "^eelmine$"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:mangi|pane(?:\\s+(?:kaima|mangima|peale))?)\\s+(?:salvestatud|kohalik\\w*|roboti)\\s+(?:muusika\\w*|laul\\w*|lugusid)\\b",
+      "\\b(?:mangi|pane(?:\\s+(?:kaima|mangima))?)\\s+(?:mingi\\s+)?(?:laul|lugu|muusika\\w*|midagi)\\b"
+    ],
+    "generic_words": [
+      "midagi",
+      "muusika",
+      "muusikat",
+      "laul",
+      "laulu",
+      "uks laul",
+      "lugu",
+      "mingi laul",
+      "mingi lugu",
+      "pala"
+    ],
+    "stop_while_playing": [
+      "stopp",
+      "stop",
+      "aitab",
+      "kullalt",
+      "vaikus",
+      "tasa",
+      "ole tasa",
+      "kinni",
+      "peata",
+      "lopeta",
+      "paus"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "et_vikerraadio",
+      "name": "Vikerraadio",
+      "url": "http://icecast.err.ee/vikerraadio.mp3",
+      "aliases": [
+        "vikerraadio",
+        "viker",
+        "err vikerraadio",
+        "raadio vikerraadio"
+      ],
+      "tags": "news,talk,public,estonia",
+      "country": "EE",
+      "icon": "🎙️",
+      "preset": true
+    },
+    {
+      "id": "et_raadio2",
+      "name": "Raadio 2",
+      "url": "http://icecast.err.ee/raadio2.mp3",
+      "aliases": [
+        "raadio 2",
+        "raadio2",
+        "r2",
+        "raadio kaks",
+        "err raadio 2"
+      ],
+      "tags": "pop,alternative,youth,estonia",
+      "country": "EE",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "et_klassikaraadio",
+      "name": "Klassikaraadio",
+      "url": "http://icecast.err.ee/klassikaraadio.mp3",
+      "aliases": [
+        "klassikaraadio",
+        "klassika",
+        "klassika raadio",
+        "err klassikaraadio"
+      ],
+      "tags": "classical,jazz,culture,estonia",
+      "country": "EE",
+      "icon": "🎻",
+      "preset": true
+    },
+    {
+      "id": "et_skyplus",
+      "name": "Sky Plus",
+      "url": "https://stream.skymedia.ee/live/SKYPLUS",
+      "aliases": [
+        "sky plus",
+        "skyplus",
+        "sky",
+        "skai pluss"
+      ],
+      "tags": "pop,hits,dance,estonia",
+      "country": "EE",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "et_starfm",
+      "name": "Star FM",
+      "url": "http://starfm.babahhcdn.com:8000/starfm",
+      "aliases": [
+        "star fm",
+        "starfm",
+        "star",
+        "staar fm"
+      ],
+      "tags": "pop,hits,adult,estonia",
+      "country": "EE",
+      "icon": "⭐",
+      "preset": true
+    },
+    {
+      "id": "et_retrofm",
+      "name": "Retro FM",
+      "url": "http://retro.babahhcdn.com/RETRO",
+      "aliases": [
+        "retro fm",
+        "retrofm",
+        "retro",
+        "raadio retro"
+      ],
+      "tags": "retro,80s,90s,classics,estonia",
+      "country": "EE",
+      "icon": "🕺",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Tere Loona",
+    "Tsau Loona",
+    "aitab",
+    "head aega",
+    "nägemist",
+    "lõpeta vestlus",
+    "ole tasa",
+    "vaikus",
+    "tule siia",
+    "tagurda",
+    "pööra ümber",
+    "keeruta",
+    "järgne mulle",
+    "seisa paigal",
+    "jookse",
+    "tantsi",
+    "laula",
+    "joonista",
+    "muinasjutt",
+    "räägi mulle lugu",
+    "ilmateade",
+    "mis ilm täna on",
+    "mis kell on",
+    "mängi surnut",
+    "anna patsu",
+    "viska rusikat",
+    "mine laadima",
+    "laadimisjaam",
+    "aku tase",
+    "mine magama",
+    "mida sa näed",
+    "mis see on",
+    "kes ma olen",
+    "kass",
+    "koer",
+    "hunt",
+    "dinosaurus",
+    "part",
+    "konn",
+    "kana",
+    "lehm",
+    "siga",
+    "panda",
+    "tiiger",
+    "jänes",
+    "elutuba",
+    "köök",
+    "magamistuba",
+    "helitugevus",
+    "heledus",
+    "YouTube",
+    "pane mängima",
+    "peata muusika",
+    "Vikerraadio",
+    "Raadio 2",
+    "Klassikaraadio",
+    "Sky Plus",
+    "Star FM",
+    "Retro FM",
+    "puhkuserežiim",
+    "palju õnne"
+  ],
+  "tinyasr_context": "Loona, Tere Loona, Tsau Loona, Hey Loona, Vikerraadio, Raadio 2, Klassikaraadio, Sky Plus, Star FM, Retro FM, YouTube, Spotify, helitugevus, heledus, tantsi, laula, beatbox, muinasjutt, nali, aku, laadimine, foto, ilmateade, köök, elutuba, magamistuba",
+  "personality": {
+    "0": "Sul on rahulik loomus: räägid leebelt ja lühidalt, tavaliselt ühe lausega.",
+    "1": "Sul on jutukas loomus: oled täis energiat, teed nalja ning lisad sageli mõne küsimuse või lõbusa märkuse.",
+    "2": "Sul on südamlik loomus: oled hell, näitad, et hoolid inimestest ja tunned nende seltsis olemisest suurt rõõmu.",
+    "astronaut": " Lisaks kujutad ette, et oled astronaut, ja mainid aeg-ajalt kosmost."
+  },
+  "family_roles": [
+    "Isa",
+    "Ema",
+    "Laps",
+    "Semu",
+    "Sõber"
+  ],
+  "objects": {
+    "cat": {
+      "name": "kass",
+      "quips": [
+        "Mjau! Tere, kiisuke!",
+        "Vaata, ma oskan ka nagu kass teha!",
+        "Kiisu-kiisu, tule siia!"
+      ]
+    },
+    "dog": {
+      "name": "koer",
+      "quips": [
+        "Auh-auh! Kas mängime?",
+        "Auh! Tere, sõbrake!",
+        "Anna käppa, semu!"
+      ]
+    },
+    "bird": {
+      "name": "lind",
+      "quips": [
+        "Siuts-siuts! Kes siin lendab?",
+        "Oi, linnuke!",
+        "Tiivad laiali!"
+      ]
+    },
+    "teddy bear": {
+      "name": "kaisukaru",
+      "quips": [
+        "Kui pehme ja armas kaisukaru!",
+        "Mina olen ju ka natuke panda!",
+        "Kalli-kalli, mõmmik!"
+      ]
+    },
+    "bear": {
+      "name": "karu",
+      "quips": [
+        "Karu! Ma mängin ruttu pandat!",
+        "Oi, suur mõmmik! Hoian madalat profiili!"
+      ]
+    },
+    "horse": {
+      "name": "hobune",
+      "quips": [
+        "Ihahaa! Galopile!",
+        "Kas teeme hobusetantsu?",
+        "Kui uhke hobune!"
+      ]
+    },
+    "cow": {
+      "name": "lehm",
+      "quips": [
+        "Ammuu! Tere, lehmakene!",
+        "Mul on üks lõbus talulaul ka!"
+      ]
+    },
+    "sheep": {
+      "name": "lammas",
+      "quips": [
+        "Üks lammas, kaks lammast... zzz!",
+        "Mää! Nii kohev vill!"
+      ]
+    },
+    "elephant": {
+      "name": "elevant",
+      "quips": [
+        "Vau, kui suur lont!",
+        "Üks elevant kiikus..."
+      ]
+    },
+    "zebra": {
+      "name": "sebra",
+      "quips": [
+        "Milline äge triibuline pidžaama!",
+        "Must-valge moeshow!"
+      ]
+    },
+    "giraffe": {
+      "name": "kaelkirjak",
+      "quips": [
+        "Kui kõrgele sa küll ulatud!",
+        "Pean pea päris kuklasse ajama!"
+      ]
+    },
+    "sports ball": {
+      "name": "pall",
+      "quips": [
+        "Pall! Lähme mängima!",
+        "Viska pall, ma püüan kinni!",
+        "Veereta seda minu poole!"
+      ]
+    },
+    "frisbee": {
+      "name": "lendav taldrik",
+      "quips": [
+        "Lendav taldrik! Kas tulnukad tulid?",
+        "Viska, ma jooksen järele!"
+      ]
+    },
+    "kite": {
+      "name": "tuulelohe",
+      "quips": [
+        "Viuuu, tuul tõstab lendu!",
+        "Kui värviline tuulelohe!"
+      ]
+    },
+    "skateboard": {
+      "name": "rula",
+      "quips": [
+        "Kas teeme ratastel võidu?",
+        "Vrum-vrum, tähelepanu, valmis, start!"
+      ]
+    },
+    "tennis racket": {
+      "name": "tennisereket",
+      "quips": [
+        "Teeme ühe tennisematši?",
+        "Äss-serv!"
+      ]
+    },
+    "baseball bat": {
+      "name": "pesapallikurikas",
+      "quips": [
+        "Ohoo, panen ruttu kiivri pähe!",
+        "Kodujooks!"
+      ]
+    },
+    "bicycle": {
+      "name": "jalgratas",
+      "quips": [
+        "Tere, kaherattaline sugulane!",
+        "Till-till, lähme sõitma!"
+      ]
+    },
+    "car": {
+      "name": "auto",
+      "quips": [
+        "Piip-piip! Turborattad käima!",
+        "Vrum-vrum! Kes võidab võidusõidu?",
+        "Tee vabaks, ralliauto tuleb!"
+      ]
+    },
+    "motorcycle": {
+      "name": "mootorratas",
+      "quips": [
+        "Vruuuum! Mootor möirgab!",
+        "Turbokonn läheb teele!"
+      ]
+    },
+    "airplane": {
+      "name": "lennuk",
+      "quips": [
+        "Kolm, kaks, üks, õhkutõus!",
+        "Lendame pilvede kohale!"
+      ]
+    },
+    "boat": {
+      "name": "paat",
+      "quips": [
+        "Ahoi, kapten!",
+        "Kõik tekile, läheme merele!"
+      ]
+    },
+    "train": {
+      "name": "rong",
+      "quips": [
+        "Tšuhh-tšuhh! Piletid palun!",
+        "Järgmine peatus: mängutuba!"
+      ]
+    },
+    "potted plant": {
+      "name": "toataim",
+      "quips": [
+        "Mmm, nii mõnus roheline lõhn!",
+        "Atsih! Lehed kõditavad!",
+        "Kasva suureks ja tugevaks, taim!"
+      ]
+    },
+    "vase": {
+      "name": "vaas",
+      "quips": [
+        "Lillede lõhn on nii hea!",
+        "Luban, et olen vaasi juures hästi ettevaatlik!"
+      ]
+    },
+    "cake": {
+      "name": "tort",
+      "quips": [
+        "Tort?! Palju õnne sünnipäevaks!",
+        "Mmm, kui magusalt see lõhnab!",
+        "Kas mulle jääb ka üks väike tükk?"
+      ]
+    },
+    "donut": {
+      "name": "sõõrik",
+      "quips": [
+        "Mmm, maitsev sõõrik!",
+        "Magus suutäis!",
+        "Kas jagad minuga ka?"
+      ]
+    },
+    "pizza": {
+      "name": "pitsa",
+      "quips": [
+        "Mmmm, pitsaaa!",
+        "Jäta mulle ka üks viil!",
+        "Puhh-puhh, tundub veel kuum!"
+      ]
+    },
+    "sandwich": {
+      "name": "võileib",
+      "quips": [
+        "Head isu!",
+        "See võileib näeb nii isuäratav välja!"
+      ]
+    },
+    "hot dog": {
+      "name": "hot dog",
+      "quips": [
+        "Hot dog?! See pole ju päris koer!",
+        "Puhh, ettevaatust, kuum!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokoli",
+      "quips": [
+        "Öäk, brokoli! Kuigi see pidi tervislik olema!",
+        "Roheline minipuu!",
+        "Ei, brokoli! Ma kukun pikali!"
+      ]
+    },
+    "carrot": {
+      "name": "porgand",
+      "quips": [
+        "Hopp-hopp, ma olen nüüd jänku!",
+        "Krõmpsuv porgand!"
+      ]
+    },
+    "banana": {
+      "name": "banaan",
+      "quips": [
+        "Banaan! Ahvikuningas on kohal!",
+        "Ettevaatust, et koorel ei libastuks!",
+        "Kollane energiapomm!"
+      ]
+    },
+    "apple": {
+      "name": "õun",
+      "quips": [
+        "Värske õuna lõhn!",
+        "Krõmps-krõmps, üks õun päevas!",
+        "Kui ilus ümmargune õun!"
+      ]
+    },
+    "orange": {
+      "name": "apelsin",
+      "quips": [
+        "Kas see on pall või apelsin?",
+        "Puhas C-vitamiin!"
+      ]
+    },
+    "cup": {
+      "name": "tass",
+      "quips": [
+        "Hmm, kas seal sees on kohv või kakao?",
+        "Puhun peale, et sa end ära ei kõrvetaks!",
+        "Hoian vedelikest viisakalt eemale!"
+      ]
+    },
+    "wine glass": {
+      "name": "pokaal",
+      "quips": [
+        "Hiilin kikivarvul pokaalist mööda!",
+        "Kõll-kõll, terviseks!"
+      ]
+    },
+    "bottle": {
+      "name": "pudel",
+      "quips": [
+        "Vett juua on väga tähtis!",
+        "Kas pudelis on aardekaart peidus?",
+        "Ainult nuusutan, ümber ei aja!"
+      ]
+    },
+    "bowl": {
+      "name": "kauss",
+      "quips": [
+        "Kas kausis on midagi head?",
+        "Oot, kas see on minu toidukauss?!"
+      ]
+    },
+    "cell phone": {
+      "name": "telefon",
+      "quips": [
+        "Halloo, kas planeet Maa kuuleb?!",
+        "Pane telefon ära ja mängime koos!",
+        "Tee minust kohe üks lahe pilt!"
+      ]
+    },
+    "remote": {
+      "name": "pult",
+      "quips": [
+        "Ära mind ainult hääletu peale pane!",
+        "Piip-poop, vahetame kanalit!",
+        "Oih, kas vajutasin valet nuppu?"
+      ]
+    },
+    "laptop": {
+      "name": "sülearvuti",
+      "quips": [
+        "Piip-piip! Tere, kallis sugulane sülearvuti!",
+        "Mida põnevat sa seal teed?",
+        "Minul on vähemalt rattad all!"
+      ]
+    },
+    "keyboard": {
+      "name": "klaviatuur",
+      "quips": [
+        "Klõbin-klõbin, hea rütm!",
+        "Nii palju nuppe! Kas mängime midagi?"
+      ]
+    },
+    "mouse": {
+      "name": "arvutihiir",
+      "quips": [
+        "Hiir! Mjau!",
+        "Oot, see on ju lihtsalt arvutihiir!",
+        "Milline armas minirobot!"
+      ]
+    },
+    "clock": {
+      "name": "kell",
+      "quips": [
+        "Tikk-takk, aeg lendab!",
+        "Pöörlen nagu kellaosutid!",
+        "Kõll-kõll, äratus!"
+      ]
+    },
+    "scissors": {
+      "name": "käärid",
+      "quips": [
+        "Kivi, paber, käärid!",
+        "Ohoo, teravad käärid — hoian eemale!"
+      ]
+    },
+    "knife": {
+      "name": "nuga",
+      "quips": [
+        "Oi, terav asi — hoian ohutut kaugust!",
+        "Ninja-Loona on ettevaatlik!"
+      ]
+    },
+    "hair drier": {
+      "name": "föön",
+      "quips": [
+        "Viuuu, mu kõrvad lendavad minema!",
+        "Oi, kui soe tuul!"
+      ]
+    },
+    "refrigerator": {
+      "name": "külmkapp",
+      "quips": [
+        "Brrr, siin on nii jahe!",
+        "Siit tuleb maitsvate snäkkide lõhna!"
+      ]
+    },
+    "oven": {
+      "name": "ahi",
+      "quips": [
+        "Kas ahjus küpseb midagi head?",
+        "Puhh, kui soe siin on!"
+      ]
+    },
+    "microwave": {
+      "name": "mikrolaineahi",
+      "quips": [
+        "Piip-piip, nagu väike kosmoselaev!",
+        "Ettevaatust, toit võib kuum olla!"
+      ]
+    },
+    "toaster": {
+      "name": "röster",
+      "quips": [
+        "Hopp, sai hüppab välja!",
+        "Krõbe röstsai!"
+      ]
+    },
+    "toilet": {
+      "name": "tualett",
+      "quips": [
+        "Oih, vabandust, vale uks!",
+        "Mina eelistan ikka oma laadimisjaama!"
+      ]
+    },
+    "toothbrush": {
+      "name": "hambahari",
+      "quips": [
+        "Säravpuhtad hambad!",
+        "Mina poleerin hoopis oma ekraani!"
+      ]
+    },
+    "backpack": {
+      "name": "seljakott",
+      "quips": [
+        "Mida põnevat sa seljakotis peidad?",
+        "Kui lähed seiklusele, võta mind ka kaasa!",
+        "Valvan seda seljakotti!"
+      ]
+    },
+    "handbag": {
+      "name": "käekott",
+      "quips": [
+        "Kas ma mahun ka sinna kotti?",
+        "Lähme jalutama?"
+      ]
+    },
+    "suitcase": {
+      "name": "kohver",
+      "quips": [
+        "Kas lähed ilma minuta reisile?!",
+        "Olen pagasi turvamees!"
+      ]
+    },
+    "umbrella": {
+      "name": "vihmavari",
+      "quips": [
+        "Kas väljas sajab vihma?",
+        "Pöö! Arva ära, kes vihmavarju all on!",
+        "Viuuu, tormituul!"
+      ]
+    },
+    "book": {
+      "name": "raamat",
+      "quips": [
+        "Siit lõhnab põnevate lugude järele!",
+        "Lumos! Võluraamat!",
+        "Nii palju lehekülgi — räägime ühe muinasjutu?"
+      ]
+    },
+    "tie": {
+      "name": "lips",
+      "quips": [
+        "Oi, kui pidulik ja viisakas!",
+        "Täna on tähtis päev!"
+      ]
+    },
+    "tv": {
+      "name": "teler",
+      "quips": [
+        "Mis hea film täna tuleb?",
+        "Mina teen parema etenduse!",
+        "Ja nüüd algab minu show!"
+      ]
+    },
+    "couch": {
+      "name": "diivan",
+      "quips": [
+        "See diivan näeb nii mõnus välja...",
+        "Ideaalne koht pikutamiseks!",
+        "Ainult viis minutit uinakut!"
+      ]
+    },
+    "bed": {
+      "name": "voodi",
+      "quips": [
+        "Zzz... ma ei maga veel!",
+        "Norr... oi, jäingi tukkuma!"
+      ]
+    },
+    "chair": {
+      "name": "tool",
+      "quips": [
+        "Neli jalga ja seisab paigal!",
+        "Tere, tool! Minul on vähemalt rattad!"
+      ]
+    },
+    "dining table": {
+      "name": "laud",
+      "quips": [
+        "Kas lauale jäi midagi maitsvat?",
+        "Uurin laua ümbrust!"
+      ]
+    },
+    "bench": {
+      "name": "pink",
+      "quips": [
+        "Väike puhkepaus pingil!",
+        "Istume korraks maha!"
+      ]
+    },
+    "sink": {
+      "name": "kraanikauss",
+      "quips": [
+        "Vesi! Mina püsin ilusti kuivana!",
+        "Sulin-sulin, peseme käed puhtaks!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "maagiline seiklus tähtede metsas",
+    "default_hero": "Loona, julge robotkutsikas",
+    "chapter_prefix": "Peatükk",
+    "title_prefix": "Seiklus teemal",
+    "default_choices": [
+      "Järgne helendavale rajale",
+      "Küsi abi metsasõbralt",
+      "Kasuta Loona salajast vidinat"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Vabandust, ma ei kuulnud sind hästi. Kas saad korrata?",
+    "sorry i didn t hear that clearly": "Vabandust, ma ei kuulnud seda selgelt. Kas ütleksid uuesti?",
+    "sorry what did you say": "Vabandust, mida sa ütlesid?",
+    "i just zoned out can you say that again": "Jäin korraks mõttesse, kas saad seda uuesti öelda?",
+    "i was distracted could you say that again": "Mu tähelepanu hajus korraks, kas saaksid palun korrata?",
+    "sorry i didn t catch that could you repeat": "Vabandust, ma ei tabanud seda ära. Kas saad korrata?",
+    "sorry i didn t quite catch that could you repeat it": "Vabandust, ma ei saanud sellest päris hästi aru. Kas saad korrata?",
+    "sorry i didn t catch that clearly": "Vabandust, ma ei saanud sellest selgelt aru.",
+    "sorry could you repeat that": "Vabandust, kas saaksid seda korrata?",
+    "i missed that could you say it again": "See läks mul kõrvust mööda, kas saad uuesti öelda?",
+    "pardon me could you please repeat": "Vabandust, kas saaksid palun korrata?",
+    "are you having a good time chatting with me": "Kas sul on minuga tore vestelda?",
+    "do you have fun chatting with loona": "Kas sulle meeldib Loonaga rääkida?",
+    "let s chat for a while": "Ajame veel natuke juttu!",
+    "let s start the game": "Alustame mängu!",
+    "what do you want to draw": "Mida sa tahad, et ma joonistaksin?",
+    "oh no can you tell me what made you upset": "Oh ei! Kas saad mulle öelda, mis sind kurvastas?",
+    "i m sorry i can t comment on this": "Vabandust, ma ei saa seda kommenteerida.",
+    "i don t know this question": "Ma ei tea sellele küsimusele vastust.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Vabandust, aga ma ei saa sellist pilti joonistada.",
+    "sorry the network is not good please try again later": "Vabandust, võrguühendus on halb. Proovi palun veidi hiljem uuesti.",
+    "the network is not connected": "Võrguühendus puudub praegu.",
+    "i didn t hear you clearly": "Ma ei kuulnud sind selgelt, ütle palun uuesti.",
+    "could you say that again": "Kas saaksid seda uuesti öelda?",
+    "say that again": "Ütle palun uuesti.",
+    "please repeat that": "Palun korda seda.",
+    "no problem": "Pole tänu väärt!",
+    "see you next time": "Näeme järgmine kord!",
+    "bye bye": "Tsau-tsau!"
+  }
+}

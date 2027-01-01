@@ -360,7 +360,18 @@ bool RealHardwareBackend::start(EventCallback on_event) {
         std::string th_ver;
         (void)th1520_.get_version(th_ver, 250);
         size_t applied_phrases = 0;
-        const bool th_ok = th1520_.init_kws_fullspeed(kTh1520ThreshFullspeed, 250, &applied_phrases);
+        bool th_ok = th1520_.init_kws_fullspeed(kTh1520ThreshFullspeed, 250, &applied_phrases);
+        std::vector<Th1520WakePhrase> custom_boot_phrases;
+        {
+            std::lock_guard<std::mutex> lk(state_mtx_);
+            custom_boot_phrases = custom_wake_phrases_;
+        }
+        if (!custom_boot_phrases.empty()) {
+            size_t custom_applied = 0;
+            if (th1520_.set_work_param_phrases(kTh1520ThreshFullspeed, custom_boot_phrases, &custom_applied, 250)) {
+                applied_phrases = custom_applied;
+            }
+        }
         th1520_asr_inited_.store(th_ok, std::memory_order_release);
         {
             std::lock_guard<std::mutex> lk(state_mtx_);
@@ -911,10 +922,15 @@ bool RealHardwareBackend::set_pick_fall_detection(bool enable) {
 bool RealHardwareBackend::unlock_waist_motor() { return mcu_.unlock_waist_motor(15); }
 
 bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
+    std::vector<Th1520WakePhrase> active_phrases;
     {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_fullspeed = fullspeed;
         state_.th1520_thresh = thresh;
+        active_phrases = custom_wake_phrases_;
+    }
+    if (active_phrases.empty()) {
+        active_phrases = th1520_default_wake_phrases();
     }
     if (!th1520_.is_open()) return false;
     bool asr_ok = true;
@@ -923,7 +939,7 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
     }
     bool ok = fullspeed ? th1520_.set_fullspeed(250) : th1520_.set_oneway(250);
     size_t applied_phrases = 0;
-    bool wp_ok = th1520_.set_work_param_phrases(thresh, th1520_default_wake_phrases(), &applied_phrases, 250);
+    bool wp_ok = th1520_.set_work_param_phrases(thresh, active_phrases, &applied_phrases, 250);
     if (wp_ok) {
         std::lock_guard<std::mutex> lk(state_mtx_);
         state_.th1520_kws_phrases = applied_phrases;
@@ -938,6 +954,62 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
                    asr_ok ? 1 : 0, ok ? 1 : 0, wp_ok ? 1 : 0, applied_phrases);
     }
     return asr_ok && ok && wp_ok;
+}
+
+bool RealHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
+                                                  float thresh,
+                                                  size_t* out_applied) {
+    if (out_applied) *out_applied = 0;
+    std::vector<Th1520WakePhrase> sanitized;
+    sanitized.reserve(phrases.size());
+    for (const auto& p : phrases) {
+        if (!p.phonemes.empty()) {
+            sanitized.push_back(p);
+        }
+    }
+    float eff_thresh = kTh1520ThreshFullspeed;
+    std::vector<Th1520WakePhrase> active_phrases;
+    {
+        std::lock_guard<std::mutex> lk(state_mtx_);
+        custom_wake_phrases_ = sanitized;
+        if (thresh > 0.0f && std::isfinite(thresh)) {
+            eff_thresh = std::max(0.35f, std::min(0.98f, thresh));
+            state_.th1520_thresh = eff_thresh;
+        } else {
+            eff_thresh = (state_.th1520_thresh > 0.0f && std::isfinite(state_.th1520_thresh))
+                             ? state_.th1520_thresh
+                             : kTh1520ThreshFullspeed;
+        }
+        active_phrases = custom_wake_phrases_;
+    }
+    if (active_phrases.empty()) {
+        active_phrases = th1520_default_wake_phrases();
+    }
+    if (!th1520_.is_open()) {
+        LOONA_LOGW("hald.th1520", "set_th1520_wake_phrases stored %zu phrases while UART closed",
+                   active_phrases.size());
+        return false;
+    }
+    size_t applied_phrases = 0;
+    const bool wp_ok = th1520_.set_work_param_phrases(eff_thresh, active_phrases, &applied_phrases, 250);
+    if (wp_ok) {
+        std::lock_guard<std::mutex> lk(state_mtx_);
+        state_.th1520_kws_phrases = applied_phrases;
+    }
+    if (out_applied) *out_applied = applied_phrases;
+    if (wp_ok) {
+        LOONA_LOGI("hald.th1520", "set_th1520_wake_phrases(req=%zu, thresh=%.2f) ok (applied=%zu)",
+                   active_phrases.size(), static_cast<double>(eff_thresh), applied_phrases);
+    } else {
+        LOONA_LOGW("hald.th1520", "set_th1520_wake_phrases(req=%zu, thresh=%.2f) failed (applied=%zu)",
+                   active_phrases.size(), static_cast<double>(eff_thresh), applied_phrases);
+    }
+    return wp_ok;
+}
+
+std::vector<Th1520WakePhrase> RealHardwareBackend::get_th1520_wake_phrases() const {
+    std::lock_guard<std::mutex> lk(state_mtx_);
+    return custom_wake_phrases_.empty() ? th1520_default_wake_phrases() : custom_wake_phrases_;
 }
 
 bool RealHardwareBackend::set_volume(uint8_t vol) {
@@ -1330,6 +1402,7 @@ MockHardwareBackend::MockHardwareBackend(double playback_scale)
     state_.motors.ear_left_angle = 1500;
     state_.motors.ear_right_angle = 1500;
     state_.imu.az = 16384; // 1g upright
+    state_.th1520_kws_phrases = th1520_default_wake_phrases().size();
 }
 
 MockHardwareBackend::~MockHardwareBackend() {
@@ -1682,7 +1755,39 @@ bool MockHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
     std::lock_guard<std::mutex> lk(state_mtx_);
     state_.th1520_fullspeed = fullspeed;
     state_.th1520_thresh = thresh;
+    state_.th1520_kws_phrases = custom_wake_phrases_.empty()
+                                    ? th1520_default_wake_phrases().size()
+                                    : custom_wake_phrases_.size();
     return true;
+}
+
+bool MockHardwareBackend::set_th1520_wake_phrases(const std::vector<Th1520WakePhrase>& phrases,
+                                                  float thresh,
+                                                  size_t* out_applied) {
+    if (out_applied) *out_applied = 0;
+    std::vector<Th1520WakePhrase> sanitized;
+    sanitized.reserve(phrases.size());
+    for (const auto& p : phrases) {
+        if (!p.phonemes.empty()) {
+            sanitized.push_back(p);
+        }
+    }
+    std::lock_guard<std::mutex> lk(state_mtx_);
+    custom_wake_phrases_ = sanitized;
+    if (thresh > 0.0f && std::isfinite(thresh)) {
+        state_.th1520_thresh = std::max(0.35f, std::min(0.98f, thresh));
+    }
+    const size_t applied = custom_wake_phrases_.empty()
+                               ? th1520_default_wake_phrases().size()
+                               : custom_wake_phrases_.size();
+    state_.th1520_kws_phrases = applied;
+    if (out_applied) *out_applied = applied;
+    return true;
+}
+
+std::vector<Th1520WakePhrase> MockHardwareBackend::get_th1520_wake_phrases() const {
+    std::lock_guard<std::mutex> lk(state_mtx_);
+    return custom_wake_phrases_.empty() ? th1520_default_wake_phrases() : custom_wake_phrases_;
 }
 
 bool MockHardwareBackend::set_volume(uint8_t vol) {

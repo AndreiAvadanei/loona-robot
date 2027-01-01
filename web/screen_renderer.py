@@ -14,10 +14,17 @@ import pathlib
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import threading
 import unicodedata
 from typing import Dict, List, Optional, Tuple
+
+_HAL_DIR = pathlib.Path(__file__).resolve().parent.parent
+if str(_HAL_DIR) not in sys.path:
+    sys.path.insert(0, str(_HAL_DIR))
+
+from loona_core.text_norm import ascii_fold_for_lcd  # noqa: E402
 
 WIDTH = 320
 HEIGHT = 240
@@ -29,6 +36,7 @@ _FONT_5X7: Dict[str, Tuple[int, ...]] = {
     "!": (0x04, 0x04, 0x04, 0x04, 0x04, 0x00, 0x04),
     '"': (0x0A, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00),
     "#": (0x0A, 0x1F, 0x0A, 0x0A, 0x1F, 0x0A, 0x00),
+    "$": (0x04, 0x0F, 0x14, 0x0E, 0x05, 0x1E, 0x04),
     "%": (0x19, 0x19, 0x02, 0x04, 0x08, 0x13, 0x13),
     "&": (0x0C, 0x12, 0x14, 0x08, 0x15, 0x12, 0x0D),
     "'": (0x04, 0x04, 0x08, 0x00, 0x00, 0x00, 0x00),
@@ -84,11 +92,39 @@ _FONT_5X7: Dict[str, Tuple[int, ...]] = {
     "Y": (0x11, 0x11, 0x0A, 0x04, 0x04, 0x04, 0x04),
     "Z": (0x1F, 0x01, 0x02, 0x04, 0x08, 0x10, 0x1F),
     "[": (0x0E, 0x08, 0x08, 0x08, 0x08, 0x08, 0x0E),
+    "\\": (0x10, 0x08, 0x08, 0x04, 0x02, 0x02, 0x01),
     "]": (0x0E, 0x02, 0x02, 0x02, 0x02, 0x02, 0x0E),
+    "^": (0x04, 0x0A, 0x11, 0x00, 0x00, 0x00, 0x00),
     "_": (0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F),
     "|": (0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04),
+    "~": (0x00, 0x00, 0x08, 0x15, 0x02, 0x00, 0x00),
     "°": (0x06, 0x09, 0x09, 0x06, 0x00, 0x00, 0x00),
 }
+
+# Typography & non-Latin European fallback folding for 5x7 bitmap LCD display
+_LCD_EXTRA_FOLD = str.maketrans(
+    {
+        "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u00ab": '"', "\u00bb": '"',
+        "\u2013": "-", "\u2014": "-", "\u2212": "-", "\u2026": "...",
+        "\u013f": "L", "\u0140": "l",  # Catalan Ŀ/ŀ
+        "\u0166": "T", "\u0167": "t",  # Sami Ŧ/ŧ
+        "\u0132": "IJ", "\u0133": "ij",  # Dutch Ĳ/ĳ
+        "\u00a1": "!", "\u00bf": "?",  # Spanish ¡ ¿
+        "\u20ac": "EUR", "\u00a3": "GBP",
+        # Cyrillic uppercase -> readable ASCII for 5x7 LCD
+        "А": "A", "Б": "B", "В": "V", "Г": "G", "Ґ": "G", "Д": "D", "Е": "E",
+        "Ё": "E", "Є": "YE", "Ж": "ZH", "З": "Z", "И": "I", "І": "I", "Ї": "YI",
+        "Й": "Y", "К": "K", "Л": "L", "М": "M", "Н": "N", "О": "O", "П": "P",
+        "Р": "R", "С": "S", "Т": "T", "У": "U", "Ф": "F", "Х": "KH", "Ц": "TS",
+        "Ч": "CH", "Ш": "SH", "Щ": "SHCH", "Ъ": "", "Ы": "Y", "Ь": "", "Э": "E",
+        "Ю": "YU", "Я": "YA",
+        # Greek uppercase -> readable ASCII for 5x7 LCD
+        "Α": "A", "Β": "V", "Γ": "G", "Δ": "D", "Ε": "E", "Ζ": "Z", "Η": "I",
+        "Θ": "TH", "Ι": "I", "Κ": "K", "Λ": "L", "Μ": "M", "Ν": "N", "Ξ": "X",
+        "Ο": "O", "Π": "P", "Ρ": "R", "Σ": "S", "Τ": "T", "Υ": "Y", "Φ": "F",
+        "Χ": "CH", "Ψ": "PS", "Ω": "O",
+    }
+)
 
 THEMES: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = {
     # (bg_top, bg_bot, accent)
@@ -101,17 +137,10 @@ THEMES: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, i
 
 
 def _ascii_text(s: str) -> str:
-    """Fold Romanian/Latin diacritics cleanly while preserving degree sign."""
-    out: List[str] = []
-    for ch in str(s or ""):
-        if ch == "°":
-            out.append("°")
-            continue
-        decomp = unicodedata.normalize("NFD", ch)
-        base = "".join(c for c in decomp if unicodedata.category(c) != "Mn")
-        for b in base.upper():
-            out.append(b if b in _FONT_5X7 else " ")
-    return "".join(out)
+    """Fold European/Latin diacritics & strokes cleanly via ``ascii_fold_for_lcd`` while preserving ``°``."""
+    folded = ascii_fold_for_lcd(str(s or "").translate(_LCD_EXTRA_FOLD), allowed="°")
+    folded = folded.translate(_LCD_EXTRA_FOLD)
+    return "".join(ch if ch in _FONT_5X7 else " " for ch in folded)
 
 
 def _wrap_text(text: str, max_chars: int, max_lines: int) -> List[str]:

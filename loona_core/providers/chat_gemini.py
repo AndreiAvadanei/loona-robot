@@ -15,12 +15,14 @@ from __future__ import annotations
 import json
 import re
 import time
-import unicodedata
 import uuid
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from ..config import LoonaConfig, resolve_secret
 from ..http_client import http_request, iter_response_lines, open_stream_lines
+from ..languages import LANGUAGE_REGISTRY, get_language, resolve_lang_code
+from ..locale_loader import available_locale_packs, get_locale_pack, language_prompt_label
+from ..text_norm import fold_diacritics, normalize_for_match
 
 _DATA_URI_RE = re.compile(r"^data:([^;]+);base64,(.+)$", re.S)
 _STORY_LANG_RE = re.compile(r'("user\'s language"\s*:\s*)"[^"]*"', re.I)
@@ -56,8 +58,7 @@ _LIVE_SEARCH_PATTERNS = (
 
 
 def _strip_accents_lower(text: str) -> str:
-    nfd = unicodedata.normalize("NFD", text or "")
-    return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn").lower()
+    return fold_diacritics(text or "").lower()
 
 
 def _extract_last_user_text(messages: List[Dict[str, Any]]) -> str:
@@ -73,7 +74,12 @@ def _extract_last_user_text(messages: List[Dict[str, Any]]) -> str:
     return ""
 
 
-def needs_live_web_search(messages: List[Dict[str, Any]]) -> bool:
+def needs_live_web_search(
+    messages: List[Dict[str, Any]],
+    *,
+    lang: Optional[str] = None,
+    langs: Optional[List[str]] = None,
+) -> bool:
     """Detect when a user question needs real-time web grounding (news, scores, prices, live lookup)."""
     joined_preview = "\n".join(
         str(m.get("content", ""))[:1500]
@@ -90,8 +96,28 @@ def needs_live_web_search(messages: List[Dict[str, Any]]) -> bool:
         return False
     # MII_app wraps user speech inside prompt templates; focus on the tail / quoted user utterance
     tail = user_txt[-400:]
-    norm = _strip_accents_lower(tail)
-    return any(pat.search(norm) for pat in _LIVE_SEARCH_PATTERNS)
+    norm = fold_diacritics(tail).lower()
+    if any(pat.search(norm) for pat in _LIVE_SEARCH_PATTERNS):
+        return True
+
+    norm_match = normalize_for_match(tail)
+    candidate_codes: List[str] = []
+    seen: set = set()
+    for raw_c in ([lang] if lang else []) + list(langs or []) + available_locale_packs():
+        c = resolve_lang_code(raw_c, default="")
+        if not c or c in seen:
+            continue
+        seen.add(c)
+        candidate_codes.append(c)
+
+    for code in candidate_codes:
+        pack = get_locale_pack(code)
+        if pack.is_fallback or not pack.live_search_patterns:
+            continue
+        for pat in pack.live_search_patterns:
+            if pat.search(norm) or pat.search(norm_match):
+                return True
+    return False
 
 
 def _extract_grounding_sources(payload: Dict[str, Any]) -> List[Dict[str, str]]:
@@ -133,10 +159,22 @@ def apply_default_language_messages(
     """
     if not lang_cfg or not lang_cfg.get("force_chat_language", True):
         return messages or []
-    lang_code = str(lang_cfg.get("default", "")).strip().lower()
-    lang_name = str(lang_cfg.get("name", "")).strip()
-    if not lang_code or lang_code.startswith("en") or not lang_name:
+    raw_code = str(lang_cfg.get("default", "")).strip().lower()
+    if not raw_code or raw_code.startswith("en"):
         return messages or []
+    lang_code = resolve_lang_code(raw_code, default=raw_code)
+    if lang_code == "en":
+        return messages or []
+
+    if lang_code in LANGUAGE_REGISTRY:
+        prof = get_language(lang_code)
+        lang_name = prof.english_name
+        lang_label = f"{lang_name} (română)" if lang_code == "ro" else language_prompt_label(lang_code)
+    else:
+        lang_name = str(lang_cfg.get("name", "")).strip()
+        if not lang_name:
+            return messages or []
+        lang_label = lang_name
 
     # Check if this is an internal non-conversational JSON-only prompt
     joined_preview = "\n".join(
@@ -148,7 +186,6 @@ def apply_default_language_messages(
         return messages or []
 
     is_storytelling = "story_summary" in joined_preview or "user's language" in joined_preview
-    lang_label = f"{lang_name} (română)" if lang_code == "ro" else lang_name
 
     out: List[Dict[str, Any]] = []
     for msg in messages or []:
@@ -171,6 +208,11 @@ def apply_default_language_messages(
             f"while writing the values and story text in {lang_name}. Never use emojis."
         )
     else:
+        example_hint = (
+            '(for example: "{joy} Salut! Ce mai faci?")'
+            if lang_code == "ro"
+            else f'(for example: "{{joy}} <your reply in {lang_name}>")'
+        )
         directive = (
             f"IMPORTANT DEFAULT LANGUAGE RULE: Your default language is {lang_label}. "
             f"Always reply in natural, warm, colloquial {lang_name} — even if the system instructions, "
@@ -180,7 +222,7 @@ def apply_default_language_messages(
             f"(one of: {{amusement}}, {{approval}}, {{caring}}, {{excitement}}, {{joy}}, {{angry}}, {{disapproval}}, "
             f"{{sadness}}, {{confusion}}, {{curiosity}}, {{realization}}), ALWAYS keep that emotion tag strictly in "
             f"English inside curly braces, followed immediately by your reply in {lang_name} "
-            f"(for example: \"{{joy}} Salut! Ce mai faci?\"). Never translate the tag inside {{}}, and never use emojis."
+            f"{example_hint}. Never translate the tag inside {{}}, and never use emojis."
         )
 
     # Also append a brief reminder to the last user text turn so it is never overridden by MII_app's long user prompt
@@ -308,7 +350,10 @@ def _build_gemini_body(
     # Live Google Search grounding (explicit web_search=True OR auto-detected news/live query)
     explicit_ws = req_json.get("web_search")
     auto_ws = bool(cfg.get("enable_web_search", True)) and not req_json.get("response_mime_type")
-    use_search = (explicit_ws is True) or (explicit_ws is None and auto_ws and needs_live_web_search(raw_msgs))
+    active_lang = str((lang_cfg or {}).get("default") or "").strip() or None
+    use_search = (explicit_ws is True) or (
+        explicit_ws is None and auto_ws and needs_live_web_search(raw_msgs, lang=active_lang)
+    )
     if use_search:
         body["tools"] = [{"google_search": {}}]
     return body
@@ -383,9 +428,14 @@ class GeminiChatProvider:
         q = str(query or "").strip()
         if not q:
             raise ValueError("missing 'query'")
-        lang_name = str(self.lang_cfg.get("name", "Romanian")) if self.lang_cfg else "Romanian"
-        if lang == "en":
-            lang_name = "English"
+        default_code = str(self.lang_cfg.get("default", "ro")) if self.lang_cfg else "ro"
+        eff_code = resolve_lang_code(lang or default_code, default="ro")
+        if eff_code == "en":
+            lang_label = "English"
+        elif eff_code == "ro":
+            lang_label = "Romanian"
+        else:
+            lang_label = language_prompt_label(eff_code)
         req_json = {
             "web_search": True,
             "skip_language_override": True,
@@ -396,7 +446,7 @@ class GeminiChatProvider:
                     "role": "system",
                     "content": (
                         f"You are Loona, a helpful robot assistant with live web search. "
-                        f"Answer concisely, accurately, and up-to-date in natural {lang_name} "
+                        f"Answer concisely, accurately, and up-to-date in natural {lang_label} "
                         f"(3-5 short sentences or crisp bullet points suitable for reading aloud). "
                         f"Do not invent facts and do not use emojis or markdown links."
                     ),

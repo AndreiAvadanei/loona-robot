@@ -1,0 +1,2580 @@
+{
+  "code": "vi",
+  "unique_chars": "[ăâđêôơưĂÂĐÊÔƠƯáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ]",
+  "word_hints": [
+    "khong",
+    "cua",
+    "nhung",
+    "duoc",
+    "nguoi",
+    "chao",
+    "xin",
+    "cam",
+    "minh",
+    "toi",
+    "ban",
+    "anh",
+    "chi",
+    "nha",
+    "phong",
+    "bep",
+    "khach",
+    "ngu",
+    "thoi",
+    "tiet",
+    "hom",
+    "nay",
+    "ngay",
+    "gio",
+    "phut",
+    "sang",
+    "chieu",
+    "dem",
+    "chuyen",
+    "truyen",
+    "nhac",
+    "hat",
+    "nhay",
+    "choi",
+    "xem",
+    "nghe",
+    "noi",
+    "lam",
+    "biet",
+    "muon",
+    "thich",
+    "nhieu",
+    "vui",
+    "thuong",
+    "cuoi",
+    "trai",
+    "phai",
+    "truoc",
+    "duoi",
+    "tren",
+    "dang",
+    "chua",
+    "roi",
+    "cung",
+    "voi",
+    "nhu",
+    "dau",
+    "nao",
+    "sao",
+    "giup",
+    "dung",
+    "quay",
+    "tien",
+    "lui",
+    "chay",
+    "theo",
+    "sac",
+    "tat",
+    "bat",
+    "tim",
+    "nhe",
+    "nua"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "xin chao loona ",
+      "chao loona ",
+      "hey loona ",
+      "hello loona ",
+      "loona oi ",
+      "loona a ",
+      "oi loona ",
+      "loona ",
+      "luna ",
+      "lam on ",
+      "xin hay ",
+      "hay ",
+      "ban co the ",
+      "loona co the ",
+      "em co the ",
+      "ban oi ",
+      "giup minh ",
+      "giup toi ",
+      "cho minh ",
+      "cho toi ",
+      "minh muon ",
+      "toi muon ",
+      "nao ",
+      "cung "
+    ],
+    "suffixes": [
+      " lam on",
+      " giup minh",
+      " giup toi",
+      " cho minh",
+      " cho toi",
+      " ngay bay gio",
+      " bay gio",
+      " loona oi",
+      " loona",
+      " luna",
+      " di",
+      " nhe",
+      " nha",
+      " nao",
+      " a"
+    ]
+  },
+  "negations": [
+    "\\b(khong|dung|khong muon|khong can|khong duoc|dung co|dung lam|dung noi|dung di|dung bat|dung mo|khong bao gio|thoi dung|bo di|chua can)\\b"
+  ],
+  "exit_exact": [
+    "dung",
+    "dung lai",
+    "dung tro chuyen",
+    "dung noi chuyen",
+    "ngung noi chuyen",
+    "ket thuc",
+    "ket thuc tro chuyen",
+    "thoat",
+    "thoat tro chuyen",
+    "thoat chat",
+    "dong chat",
+    "tam biet",
+    "tam biet loona",
+    "bai bai",
+    "bye bye",
+    "hen gap lai",
+    "gap lai sau",
+    "xong roi",
+    "minh xong roi",
+    "toi xong roi",
+    "du roi",
+    "thoi du roi",
+    "khong noi nua",
+    "nghi thoi"
+  ],
+  "exit_patterns": [
+    "\\b(?:dung|ngung|ket\\s+thuc|dong|thoat)\\s+(?:cuoc\\s+)?(?:tro\\s+chuyen|hoi\\s+thoai|noi\\s+chuyen|chat)\\b",
+    "\\b(?:khong\\s+muon\\s+noi\\s+chuyen\\s+nua|khong\\s+noi\\s+chuyen\\s+nua|thoi\\s+khong\\s+noi\\s+nua|noi\\s+chuyen\\s+sau\\s+nhe|tam\\s+biet(?:\\s+loona)?|hen\\s+gap\\s+lai(?:\\s+sau|\\s+ngay\\s+mai)?|(?:minh|toi)\\s+xong\\s+roi|xong\\s+roi\\s+cam\\s+on|du\\s+roi\\s+nhe|phai\\s+di\\s+day)\\b"
+  ],
+  "chat_only": [
+    "xin chao",
+    "chao",
+    "chao ban",
+    "chao loona",
+    "chao buoi sang",
+    "chao buoi chieu",
+    "chao buoi toi",
+    "ban khoe khong",
+    "khoe khong",
+    "co khoe khong",
+    "ban dang lam gi",
+    "dang lam gi vay",
+    "dang lam gi the",
+    "co gi moi khong",
+    "cam on",
+    "cam on nhieu",
+    "cam on ban",
+    "vang",
+    "da",
+    "duoc",
+    "tuyet voi",
+    "hay qua",
+    "de thuong qua",
+    "gioi qua"
+  ],
+  "draw_patterns": [
+    "\\b(?:ve\\s+(?:cho\\s+(?:minh|toi)\\s+)?(?:mot\\s+)?(?:buc\\s+)?(?:tranh|hinh|anh)|ve\\s+tranh|ve\\s+hinh|tao\\s+(?:mot\\s+)?(?:buc\\s+)?(?:tranh|hinh\\s+anh|hinh|anh)|phac\\s+thao|to\\s+mau)\\b",
+    "^(?:hay\\s+|ban\\s+(?:hay\\s+|co\\s+the\\s+)?|loona\\s+)?ve\\s+(?:cho\\s+(?:minh|toi)\\s+)?(?:mot\\s+)?(?:con|cai|chiec|ngoi|cay|bong|chu|ban|nguoi)\\s+\\w+"
+  ],
+  "visual_patterns": [
+    "\\b(?:ban\\s+thay\\s+gi|thay\\s+gi\\s+(?:o\\s+)?(?:truoc\\s+mat|phia\\s+truoc|day|khong)|day\\s+la\\s+(?:cai\\s+)?gi|cai\\s+nay\\s+la\\s+gi|do\\s+la\\s+(?:cai\\s+)?gi|(?:minh|toi)\\s+dang\\s+cam\\s+(?:cai\\s+)?gi|nhin\\s+(?:xem|nay|vao\\s+day|o\\s+day|minh\\s+nay)|cai\\s+nay\\s+mau\\s+gi|mau\\s+gi\\s+day|mo\\s+ta\\s+(?:nhung\\s+gi\\s+)?(?:ban\\s+)?thay|co\\s+nhin\\s+thay\\s+(?:khong|gi))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(?:cai\\s+dat\\s+(?:tu\\s+dong\\s+)?sac|thiet\\s+lap\\s+(?:tu\\s+dong\\s+)?sac|tu\\s+dong\\s+sac|cau\\s+hinh\\s+sac|dat\\s+lai\\s+(?:che\\s+do\\s+)?sac|cai\\s+dat\\s+pin)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:tin\\s+tuc\\s+(?:moi\\s+nhat|hom\\s+nay|nong|ve|trong\\s+ngay)|tin\\s+moi\\s+(?:nhat|hom\\s+nay)|co\\s+tin\\s+gi\\s+moi)\\b",
+    "\\b(?:tim\\s+(?:kiem\\s+)?(?:tren\\s+)?(?:mang|internet|google|web)|tra\\s+cuu\\s+(?:tren\\s+)?(?:mang|internet|online|google))\\b",
+    "\\b(?:ty\\s+gia\\s+(?:do\\s+la|usd|euro|ngoai\\s+te|hom\\s+nay)|gia\\s+(?:vang|bitcoin|btc|xang|dau|co\\s+phieu)(?:\\s+hom\\s+nay)?)\\b",
+    "\\b(?:ty\\s+so\\s+(?:tran\\s+dau|bong\\s+da|hom\\s+nay)|ket\\s+qua\\s+(?:bong\\s+da|tran\\s+dau|xo\\s+so)|ai\\s+(?:da\\s+)?thang\\s+(?:tran|hom\\s+nay|toi\\s+qua))\\b",
+    "\\b(?:hom\\s+nay\\s+co\\s+su\\s+kien\\s+gi|chuyen\\s+gi\\s+(?:vua\\s+)?xay\\s+ra\\s+(?:hom\\s+nay|o\\s+viet\\s+nam|tren\\s+the\\s+gioi))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:bat|kich\\s+hoat|chuyen\\s+sang|vao)\\s+(?:che\\s+do\\s+)?(?:100\\s*%?\\s*)?(?:ngoai\\s+tuyen|offline|du\\s+lich|ky\\s+nghi|nghi\\s+duong)\\b|\\bche\\s+do\\s+(?:100\\s*%?\\s*)?(?:ngoai\\s+tuyen|offline|du\\s+lich|ky\\s+nghi)\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:tat|huy|thoat\\s+(?:khoi\\s+)?)\\s*(?:che\\s+do\\s+)?(?:100\\s*%?\\s*)?(?:ngoai\\s+tuyen|offline|du\\s+lich|ky\\s+nghi|nghi\\s+duong)\\b|\\b(?:quay\\s+lai|chuyen\\s+sang|bat)\\s+(?:truc\\s+tuyen|online)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:dung|huy|ngung|tat)\\s+(?:kich\\s+ban|bai\\s+dien|tiet\\s+muc|macro|chuoi\\s+lenh)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:ke(?:\\s+cho\\s+(?:minh|toi))?|bat\\s+dau|tao)\\s+(?:mot\\s+)?(?:cau\\s+)?chuyen\\s+(?:minh\\s+hoa|co\\s+tranh|tuong\\s+tac)(?:\\s+ve\\s+(.+))?$",
+    "^(?:truyen|cau\\s+chuyen)\\s+(?:minh\\s+hoa|co\\s+tranh|tuong\\s+tac)(?:\\s+ve\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:khong|dung|ngung|tat|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:tai\\s+sao|vi\\s+sao|nhu\\s+the\\s+nao|the\\s+nao|la\\s+gi|cai\\s+gi|ai\\s+la|o\\s+dau|khi\\s+nao|bao\\s+gio|bao\\s+nhieu|may\\s+gio|co\\s+phai)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "dung tro chuyen",
+      "dung noi chuyen",
+      "ket thuc tro chuyen",
+      "thoat chat",
+      "tam biet",
+      "tam biet loona",
+      "hen gap lai",
+      "xong roi"
+    ],
+    "BeQuiet": [
+      "im lang di",
+      "giu im lang",
+      "suyt",
+      "tat tieng di",
+      "dung noi nua",
+      "de minh yen",
+      "minh dang nghe dien thoai"
+    ],
+    "ComeForward": [
+      "lai day",
+      "den day",
+      "di toi",
+      "tien len",
+      "di thang",
+      "buoc toi",
+      "lai gan day",
+      "di dao quanh day"
+    ],
+    "BackUp": [
+      "lui lai",
+      "di lui",
+      "lui ve sau",
+      "lui mot buoc",
+      "tranh ra sau"
+    ],
+    "TurnAround": [
+      "quay lai",
+      "xoay vong",
+      "xoay mot vong",
+      "quay tron",
+      "xoay nguoi",
+      "xoay tai cho"
+    ],
+    "TurnBack": [
+      "nhin ra sau",
+      "quay ra phia sau",
+      "xem phia sau",
+      "ai o phia sau",
+      "phia sau co gi"
+    ],
+    "TurnLeft": [
+      "re trai",
+      "quay sang trai",
+      "quay trai",
+      "nhin sang trai",
+      "di sang trai"
+    ],
+    "TurnRight": [
+      "re phai",
+      "quay sang phai",
+      "quay phai",
+      "nhin sang phai",
+      "di sang phai"
+    ],
+    "Follow": [
+      "di theo minh",
+      "di theo toi",
+      "theo sau minh",
+      "theo toi nao",
+      "bam theo minh",
+      "di cung minh"
+    ],
+    "Run": [
+      "chay di",
+      "chay nhanh len",
+      "tang toc",
+      "chay dua nao",
+      "chay nao"
+    ],
+    "StandStill": [
+      "dung yen",
+      "dung im",
+      "dung nhuc nhich",
+      "o yen day",
+      "dung tai cho",
+      "dong cung"
+    ],
+    "Jump": [
+      "nhay len",
+      "nhay cao len",
+      "bat nhay",
+      "nhay mot cai"
+    ],
+    "GoToCharge": [
+      "di sac pin",
+      "ve de sac",
+      "quay ve de sac",
+      "di sac di",
+      "ve tram sac",
+      "tu sac pin",
+      "di ve cho sac"
+    ],
+    "AutoChargeSetting": [
+      "cai dat sac pin",
+      "cai dat tu dong sac",
+      "tu dong sac pin",
+      "cau hinh sac pin",
+      "dat lai sac pin"
+    ],
+    "PowerDisplay": [
+      "con bao nhieu pin",
+      "pin con bao nhieu",
+      "kiem tra pin",
+      "muc pin",
+      "xem pin",
+      "pin bao nhieu phan tram"
+    ],
+    "Sleep": [
+      "di ngu di",
+      "ngu di",
+      "ngu ngon",
+      "chuc ngu ngon",
+      "che do ngu",
+      "nghi ngoi di"
+    ],
+    "PowerOff": [
+      "tat nguon",
+      "tat may",
+      "ngung hoat dong",
+      "tat han di",
+      "khoa nguon"
+    ],
+    "PlayDead": [
+      "gia chet",
+      "gia vo chet",
+      "nam gia chet",
+      "doang",
+      "bang bang",
+      "trung dan roi"
+    ],
+    "FistBump": [
+      "cung nam dam",
+      "cham nam dam",
+      "dap nam dam",
+      "cung tay nao",
+      "cham nam tay"
+    ],
+    "ActCute": [
+      "lam nung di",
+      "de thuong di",
+      "lam mat de thuong",
+      "lam dang yeu",
+      "lam mat cun con"
+    ],
+    "Sing": [
+      "hat di",
+      "hat mot bai",
+      "hat nghe choi",
+      "hat cho minh nghe",
+      "hat tang minh mot bai",
+      "ca hat nao"
+    ],
+    "BBOX": [
+      "beatbox di",
+      "lam beatbox",
+      "hat beatbox",
+      "danh nhip beatbox",
+      "doc rap di"
+    ],
+    "Show": [
+      "bieu dien di",
+      "lam ao thuat",
+      "dien mot tiet muc",
+      "cho xem tai le",
+      "bieu dien tai nang",
+      "lam mot tro vui"
+    ],
+    "PassGas": [
+      "xi hoi",
+      "danh ram",
+      "lam tieng xi hoi",
+      "tha bom di"
+    ],
+    "Attack": [
+      "tan cong",
+      "che do tan cong",
+      "bao ve minh",
+      "chien dau",
+      "canh gac di"
+    ],
+    "Accompany": [
+      "o ben minh",
+      "bau ban voi minh",
+      "che do bau ban",
+      "ngoi voi minh",
+      "choi cung minh"
+    ],
+    "EndAccompany": [
+      "tu choi mot minh di",
+      "di choi mot minh di",
+      "tu do di dao di",
+      "thoi bau ban"
+    ],
+    "RightHand": [
+      "gio tay len",
+      "dua tay len",
+      "vay tay",
+      "vay tay chao",
+      "gio tay nao"
+    ],
+    "RightEar": [
+      "vay tai",
+      "lac tai",
+      "dong day tai",
+      "tai dau roi",
+      "cho xem doi tai"
+    ],
+    "TellStory": [
+      "ke chuyen di",
+      "ke cho minh mot cau chuyen",
+      "ke mot cau chuyen",
+      "ke truyen di",
+      "ke chuyen co tich",
+      "muon nghe ke chuyen"
+    ],
+    "Weather": [
+      "thoi tiet hom nay the nao",
+      "thoi tiet the nao",
+      "hom nay troi the nao",
+      "du bao thoi tiet",
+      "hom nay co mua khong",
+      "ngoai troi bao nhieu do",
+      "thoi tiet"
+    ],
+    "Date": [
+      "may gio roi",
+      "bay gio la may gio",
+      "hom nay la thu may",
+      "hom nay ngay bao nhieu",
+      "xem gio",
+      "xem ngay"
+    ],
+    "Recognition": [
+      "minh la ai",
+      "toi la ai",
+      "ban co nhan ra minh khong",
+      "ban biet minh la ai khong",
+      "doan xem minh la ai"
+    ],
+    "Christmas": [
+      "giang sinh vui ve",
+      "noel vui ve",
+      "ong gia noel",
+      "cay thong noel",
+      "giang sinh"
+    ],
+    "Birthday": [
+      "chuc mung sinh nhat",
+      "hom nay la sinh nhat minh",
+      "hat chuc mung sinh nhat",
+      "sinh nhat vui ve"
+    ],
+    "ChineseNewYear": [
+      "chuc mung nam moi",
+      "tet vui ve",
+      "nam moi an khang",
+      "tet nguyen dan",
+      "mung nam moi"
+    ],
+    "TurnDowmVolume": [
+      "giam am luong",
+      "noi nho lai",
+      "nho tieng lai",
+      "van nho lai",
+      "am luong nho hon",
+      "to qua nho lai di"
+    ],
+    "TurnDownBrightness": [
+      "giam do sang",
+      "man hinh toi lai",
+      "do sang thap hon",
+      "ha do sang man hinh"
+    ],
+    "Games": [
+      "choi tro choi nao",
+      "minh choi game di",
+      "ban co tro choi gi",
+      "cung choi nao",
+      "den gio choi roi",
+      "tro choi"
+    ],
+    "Bullfight": [
+      "dau bo tot",
+      "tro choi bo tot",
+      "gia lam bo tot",
+      "con bo tot",
+      "choi dau bo"
+    ],
+    "Gameball": [
+      "choi bong",
+      "qua bong dau",
+      "tim qua bong",
+      "da bong nao",
+      "mang bong lai day",
+      "choi voi bong"
+    ],
+    "Fishing": [
+      "cau ca",
+      "di cau ca nao",
+      "tro choi cau ca",
+      "bat ca di"
+    ],
+    "WhackAMole": [
+      "dap chuot chui",
+      "tro choi chuot chui",
+      "con chuot chui",
+      "choi dap chuot"
+    ],
+    "ShellGame": [
+      "tro tim coc",
+      "doan chiec coc",
+      "tro choi chiec coc",
+      "tim vien bi duoi coc"
+    ],
+    "HandSlap": [
+      "tro vo tay",
+      "tro dap tay nhanh",
+      "choi dap tay",
+      "phan xa dap tay"
+    ],
+    "TossACoin": [
+      "tung dong xu",
+      "gieo dong xu",
+      "sap hay ngua",
+      "doan sap ngua"
+    ],
+    "PlayAndGuess": [
+      "doan hinh",
+      "dien kich cam",
+      "tro choi doan chu",
+      "cung doan nao"
+    ],
+    "Cat": [
+      "lam con meo",
+      "gia lam meo",
+      "bat chuoc con meo",
+      "keu meo meo",
+      "meo meo",
+      "con meo"
+    ],
+    "Dog": [
+      "lam con cho",
+      "gia lam cho",
+      "bat chuoc con cho",
+      "sua di",
+      "gau gau",
+      "con cho"
+    ],
+    "Chicken": [
+      "lam con ga",
+      "gia lam ga",
+      "bat chuoc con ga",
+      "cuc tac",
+      "con ga"
+    ],
+    "Cow": [
+      "lam con bo",
+      "gia lam bo sua",
+      "bat chuoc con bo",
+      "um bo",
+      "con bo sua"
+    ],
+    "Duck": [
+      "lam con vit",
+      "gia lam vit",
+      "bat chuoc con vit",
+      "quac quac",
+      "con vit"
+    ],
+    "Frog": [
+      "lam con ech",
+      "gia lam ech",
+      "bat chuoc con ech",
+      "op op",
+      "con ech"
+    ],
+    "Pig": [
+      "lam con heo",
+      "gia lam con lon",
+      "bat chuoc con heo",
+      "ut it",
+      "con heo"
+    ],
+    "Wolf": [
+      "lam cho soi",
+      "gia lam soi",
+      "hu nhu cho soi",
+      "con soi",
+      "cho soi"
+    ],
+    "Tiger": [
+      "lam con ho",
+      "gia lam ho",
+      "bat chuoc con cop",
+      "gam nhu ho",
+      "con ho"
+    ],
+    "Panda": [
+      "lam gau truc",
+      "gia lam gau truc",
+      "bat chuoc gau truc",
+      "con gau truc",
+      "gau truc"
+    ],
+    "Rabbit": [
+      "lam con tho",
+      "gia lam tho",
+      "bat chuoc con tho",
+      "nhay nhu tho",
+      "con tho"
+    ],
+    "Dinosaur": [
+      "lam khung long",
+      "gia lam khung long",
+      "bat chuoc khung long",
+      "con khung long",
+      "khung long"
+    ],
+    "Sloth": [
+      "lam con luoi",
+      "gia lam con luoi",
+      "bat chuoc con luoi",
+      "con luoi"
+    ],
+    "Bee": [
+      "co con ong",
+      "con ong kia",
+      "ong bay toi",
+      "dan ong"
+    ],
+    "TheMonkeyKing": [
+      "ton ngo khong",
+      "lam ton ngo khong",
+      "lam con khi",
+      "gia lam khi",
+      "te thien dai thanh"
+    ],
+    "BruceLee": [
+      "ly tieu long",
+      "danh vo",
+      "bieu dien kung fu",
+      "kung fu",
+      "vo thuat"
+    ],
+    "Pirate": [
+      "lam hai tac",
+      "gia lam cuop bien",
+      "thuyen truong hai tac",
+      "cuop bien",
+      "hai tac"
+    ],
+    "Cowboy": [
+      "lam cao boi",
+      "gia lam cao boi",
+      "cao boi mien tay",
+      "cao boi"
+    ],
+    "SpecialAgent": [
+      "dac vu mat",
+      "diep vien 007",
+      "lam diep vien",
+      "dac vu"
+    ],
+    "Fire": [
+      "phao hoa",
+      "ban phao hoa",
+      "ngon lua",
+      "dot lua"
+    ],
+    "Lightning": [
+      "sam set",
+      "tia chop",
+      "gio bao sam set",
+      "set danh"
+    ],
+    "Snow": [
+      "tuyet roi",
+      "mua tuyet",
+      "bao tuyet",
+      "troi co tuyet"
+    ],
+    "Wind": [
+      "gio thoi",
+      "loc xoay",
+      "gio lon",
+      "con loc"
+    ],
+    "Water": [
+      "boi loi",
+      "song nuoc",
+      "duoi nuoc",
+      "boi di"
+    ],
+    "Earthquake": [
+      "dong dat",
+      "mat dat rung chuyen",
+      "rung lac manh"
+    ],
+    "Lumos": [
+      "lumos",
+      "thap sang phep thuat",
+      "than chu phat sang"
+    ],
+    "Protego": [
+      "protego",
+      "khien bao ve",
+      "doi mu bao hiem",
+      "bat khien"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "ngat xiu",
+      "choang vang"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "chuong rong",
+      "bay vien ngoc rong",
+      "ban chuong"
+    ],
+    "HighFive": [
+      "dap tay",
+      "dap tay nao",
+      "cho minh dap tay",
+      "vo tay cao",
+      "dap tay mot cai"
+    ],
+    "Welcome": [
+      "chao don",
+      "chao mung",
+      "don khach nao",
+      "chao mung den nha",
+      "chao don ban"
+    ],
+    "Introduce": [
+      "tu gioi thieu di",
+      "gioi thieu ve ban di",
+      "ban la ai",
+      "ke ve ban than ban di",
+      "gioi thieu ban than"
+    ],
+    "Kiss": [
+      "hon gio di",
+      "cho minh mot nu hon",
+      "hon mot cai",
+      "gui nu hon",
+      "chut chut"
+    ],
+    "Hug": [
+      "om minh di",
+      "om mot cai nao",
+      "cho minh om cai",
+      "lai day om nao",
+      "om that chat"
+    ],
+    "Dance": [
+      "nhay di",
+      "nhay mua di",
+      "nhay mot dieu",
+      "nhay cho minh xem",
+      "cung nhay nao",
+      "khieu vu nao"
+    ],
+    "LaserChase": [
+      "duoi tia laser",
+      "bat tia laser",
+      "choi tia laser",
+      "bat cham do",
+      "duoi theo den laser"
+    ],
+    "SitDown": [
+      "ngoi xuong",
+      "ngoi xuong di",
+      "ngoi ngoan nao",
+      "ngoi tai cho"
+    ],
+    "StandUp": [
+      "dung day",
+      "dung len",
+      "dung day nao",
+      "dung len di"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:di|ve|quay\\s+ve|chay\\s+ve)\\s+(?:de\\s+sac|tram\\s+sac|cho\\s+sac|sac\\s+pin)\\b|\\btu\\s+sac\\s+pin\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:con\\s+bao\\s+nhieu|muc|kiem\\s+tra|xem)\\s+pin\\b|\\bpin\\s+(?:con\\s+)?bao\\s+nhieu\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:ke(?:\\s+cho\\s+(?:minh|toi))?\\s+(?:mot\\s+)?(?:cau\\s+)?(?:chuyen|truyen)|muon\\s+nghe\\s+ke\\s+chuyen)\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:thoi\\s+tiet\\s+(?:hom\\s+nay|the\\s+nao)|hom\\s+nay\\s+troi\\s+the\\s+nao|du\\s+bao\\s+thoi\\s+tiet|ngoai\\s+troi\\s+bao\\s+nhieu\\s+do)\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:may\\s+gio\\s+roi|bay\\s+gio\\s+la\\s+may\\s+gio|hom\\s+nay\\s+(?:la\\s+)?(?:thu\\s+may|ngay\\s+bao\\s+nhieu))\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:gia\\s+(?:vo\\s+)?chet|nam\\s+gia\\s+chet|trung\\s+dan\\s+roi)\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:dap\\s+tay|vo\\s+tay\\s+cao)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:cung|cham|dap)\\s+nam\\s+dam\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:lai\\s+day|den\\s+day|di\\s+toi|tien\\s+len|di\\s+thang|lai\\s+gan\\s+day)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:lui\\s+lai|di\\s+lui|lui\\s+ve\\s+sau|lui\\s+mot\\s+buoc)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:xoay\\s+(?:vong|mot\\s+vong|nguoi|tai\\s+cho)|quay\\s+tron)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:re\\s+trai|quay\\s+(?:sang\\s+)?trai|di\\s+sang\\s+trai|nhin\\s+sang\\s+trai)\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:re\\s+phai|quay\\s+(?:sang\\s+)?phai|di\\s+sang\\s+phai|nhin\\s+sang\\s+phai)\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:di\\s+theo|theo\\s+sau|bam\\s+theo)\\s+(?:minh|toi)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:dung\\s+(?:yen|im|tai\\s+cho)|dung\\s+nhuc\\s+nhich|o\\s+yen\\s+day)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:di\\s+ngu|ngu\\s+di|chuc\\s+ngu\\s+ngon|che\\s+do\\s+ngu)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:tat\\s+nguon|tat\\s+may|tat\\s+han\\s+di|ngung\\s+hoat\\s+dong)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:nhay\\s+(?:mua|di|mot\\s+dieu|cho\\s+minh\\s+xem)|cung\\s+nhay|khieu\\s+vu)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:hat\\s+(?:di|mot\\s+bai|nghe\\s+choi|cho\\s+(?:minh|toi)\\s+nghe|tang\\s+(?:minh|toi)))\\b",
+      "Sing"
+    ],
+    [
+      "\\b(?:lam\\s+beatbox|hat\\s+beatbox|beatbox\\s+di|danh\\s+nhip\\s+beatbox)\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:bieu\\s+dien(?:\\s+tai\\s+nang)?|dien\\s+mot\\s+tiet\\s+muc|cho\\s+xem\\s+tai\\s+le|lam\\s+ao\\s+thuat)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:giam\\s+am\\s+luong|noi\\s+nho\\s+lai|nho\\s+tieng\\s+lai|van\\s+nho\\s+lai)\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\b(?:giam\\s+do\\s+sang|ha\\s+do\\s+sang|man\\s+hinh\\s+toi\\s+lai)\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:(?:minh|toi)\\s+la\\s+ai|ban\\s+(?:co\\s+)?(?:nhan\\s+ra|biet)\\s+(?:minh|toi))\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:tu\\s+gioi\\s+thieu|gioi\\s+thieu\\s+(?:ve\\s+)?ban\\s+than|ke\\s+ve\\s+ban\\s+than)\\b",
+      "Introduce"
+    ],
+    [
+      "\\b(?:chao\\s+don|chao\\s+mung\\s+den\\s+nha|don\\s+khach)\\b",
+      "Welcome"
+    ],
+    [
+      "\\b(?:hon\\s+gio|cho\\s+(?:minh|toi)\\s+mot\\s+nu\\s+hon|gui\\s+nu\\s+hon|hon\\s+mot\\s+cai)\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:om\\s+(?:minh|toi|mot\\s+cai|that\\s+chat)|cho\\s+(?:minh|toi)\\s+om)\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:duoi|bat|choi)\\s+(?:tia\\s+|den\\s+)?laser\\b|\\bbat\\s+cham\\s+do\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:ngoi\\s+xuong|ngoi\\s+ngoan|ngoi\\s+tai\\s+cho)\\b",
+      "SitDown"
+    ],
+    [
+      "\\b(?:dung\\s+day|dung\\s+len)\\b",
+      "StandUp"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?meo\\b|\\bkeu\\s+meo\\s+meo\\b",
+      "Cat"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?cho\\b|\\bsua\\s+(?:di|gau\\s+gau)\\b",
+      "Dog"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?ga\\b",
+      "Chicken"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?bo(?:\\s+sua)?\\b",
+      "Cow"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?vit\\b",
+      "Duck"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?ech\\b",
+      "Frog"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?(?:heo|lon)\\b",
+      "Pig"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc|hu\\s+nhu)\\s+(?:con\\s+|cho\\s+)?soi\\b",
+      "Wolf"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc|gam\\s+nhu)\\s+(?:con\\s+)?(?:ho|cop)\\b",
+      "Tiger"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?gau\\s+truc\\b",
+      "Panda"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc|nhay\\s+nhu)\\s+(?:con\\s+)?tho\\b",
+      "Rabbit"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:con\\s+)?khung\\s+long\\b",
+      "Dinosaur"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+con\\s+luoi\\b",
+      "Sloth"
+    ],
+    [
+      "\\b(?:lam|gia\\s+lam|bat\\s+chuoc)\\s+(?:ton\\s+ngo\\s+khong|con\\s+khi)\\b|\\bton\\s+ngo\\s+khong\\b",
+      "TheMonkeyKing"
+    ],
+    [
+      "\\b(?:dau\\s+bo\\s+tot|tro\\s+choi\\s+bo\\s+tot|choi\\s+dau\\s+bo)\\b",
+      "Bullfight"
+    ],
+    [
+      "\\b(?:qua\\s+bong\\s+dau|tim\\s+qua\\s+bong|choi\\s+(?:voi\\s+)?bong|da\\s+bong)\\b",
+      "Gameball"
+    ],
+    [
+      "\\b(?:di\\s+cau\\s+ca|tro\\s+choi\\s+cau\\s+ca)\\b",
+      "Fishing"
+    ],
+    [
+      "\\b(?:tung\\s+dong\\s+xu|gieo\\s+dong\\s+xu|sap\\s+hay\\s+ngua)\\b",
+      "TossACoin"
+    ],
+    [
+      "\\b(?:dap\\s+chuot\\s+chui|tro\\s+choi\\s+chuot\\s+chui)\\b",
+      "WhackAMole"
+    ],
+    [
+      "\\b(?:tro\\s+tim\\s+coc|doan\\s+chiec\\s+coc|tro\\s+choi\\s+chiec\\s+coc)\\b",
+      "ShellGame"
+    ],
+    [
+      "\\b(?:choi\\s+tro\\s+choi|ban\\s+co\\s+tro\\s+choi\\s+gi|den\\s+gio\\s+choi)\\b",
+      "Games"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Cây cầu đá",
+      "phrases": [
+        "cay cau da",
+        "hat cay cau da",
+        "hat bai cay cau da"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:cay\\s+cau\\s+da|podul\\s+de\\s+piatra|stone\\s+bridge)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Điệu nhảy Alunelu",
+      "phrases": [
+        "alunelu",
+        "hat alunelu",
+        "nhay alunelu",
+        "dieu nhay alunelu"
+      ],
+      "pattern": "\\b(?:hat|nhay|dieu\\s+nhay)\\b.*\\b(?:alunelu)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Ngôi sao nhỏ lấp lánh",
+      "phrases": [
+        "ngoi sao nho lap lanh",
+        "hat ngoi sao nho",
+        "hat twinkle twinkle",
+        "twinkle twinkle"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:twinkle|ngoi\\s+sao\\s+nho|sao\\s+nho\\s+lap\\s+lanh)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Anh chàng Jacques",
+      "phrases": [
+        "frere jacques",
+        "hat frere jacques",
+        "hat anh chang jacques",
+        "kia con buom vang",
+        "hat kia con buom vang"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:frere\\s+jacques|jacques|brother\\s+john|kia\\s+con\\s+buom\\s+vang|con\\s+buom\\s+vang)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Nông trại ông MacDonald",
+      "phrases": [
+        "ong macdonald",
+        "nong trai ong macdonald",
+        "hat nong trai ong macdonald",
+        "hat old macdonald"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:mac\\s*donald|mcdonald|nong\\s+trai)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "hat la cucaracha"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:cucaracha)\\b"
+    },
+    "SongCanCan": {
+      "label": "Điệu nhảy Can-can",
+      "phrases": [
+        "can can",
+        "cancan",
+        "hat can can",
+        "nhay can can"
+      ],
+      "pattern": "\\b(?:hat|nhay|dieu\\s+nhay)\\b.*\\b(?:can\\s*can)\\b"
+    },
+    "SongBlocks": {
+      "label": "Giai điệu xếp gạch",
+      "phrases": [
+        "giai dieu xep gach",
+        "hat nhac tetris",
+        "hat xep gach",
+        "nhac tetris"
+      ],
+      "pattern": "\\b(?:hat|nhac|giai\\s+dieu)\\b.*\\b(?:tetris|xep\\s+gach|xep\\s+hinh)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Vua của ngọn núi",
+      "phrases": [
+        "vua cua ngon nui",
+        "hat vua cua ngon nui",
+        "hat mountain king"
+      ],
+      "pattern": "\\b(?:hat|nhac)\\b.*\\b(?:vua\\s+(?:cua\\s+)?ngon\\s+nui|mountain\\s+king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Khúc phi nước đại",
+      "phrases": [
+        "khuc phi nuoc dai",
+        "hat phi nuoc dai",
+        "hat william tell"
+      ],
+      "pattern": "\\b(?:hat|nhac|khuc)\\b.*\\b(?:phi\\s+nuoc\\s+dai|william\\s+tell|gallop)\\b"
+    },
+    "Hiccups": {
+      "label": "Nấc cụt",
+      "phrases": [
+        "nac cut",
+        "bi nac cut",
+        "gia vo nac cut",
+        "lam tieng nac cut"
+      ],
+      "pattern": "\\b(?:(?:gia\\s+(?:vo\\s+)?|bi\\s+|lam\\s+tieng\\s+)?nac\\s+cut)\\b"
+    },
+    "GiggleFit": {
+      "label": "Cười khúc khích",
+      "phrases": [
+        "cuoi khuc khich",
+        "cuoi pha len",
+        "cuoi to len",
+        "cu let ne",
+        "cu cu"
+      ],
+      "pattern": "\\b(?:cuoi\\s+(?:khuc\\s+khich|pha\\s+len|to\\s+len|lon|khong\\s+ngung)|cu\\s+let|cu\\s+cu)\\b"
+    },
+    "Burp": {
+      "label": "Ợ hơi",
+      "phrases": [
+        "o hoi",
+        "o mot cai",
+        "lam tieng o hoi"
+      ],
+      "pattern": "\\b(?:(?:lam\\s+tieng\\s+)?o\\s+hoi|o\\s+mot\\s+cai)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Làm mặt hề",
+      "phrases": [
+        "lam mat he",
+        "lam mat xau",
+        "lam mat hai huoc",
+        "lam mat ngo nghinh",
+        "dien mat he"
+      ],
+      "pattern": "\\b(?:lam\\s+(?:nhieu\\s+|vai\\s+)?mat\\s+(?:he|xau|hai\\s+huoc|ngo\\s+nghinh|ky\\s+quac|buon\\s+cuoi))\\b"
+    },
+    "BubbleGum": {
+      "label": "Thổi bong bóng kẹo cao su",
+      "phrases": [
+        "thoi bong bong keo cao su",
+        "nhai keo cao su",
+        "bong bong keo cao su"
+      ],
+      "pattern": "\\b(?:thoi\\s+bong\\s+bong(?:\\s+keo\\s+cao\\s+su)?|nhai\\s+keo\\s+cao\\s+su|keo\\s+cao\\s+su)\\b"
+    },
+    "RaceCar": {
+      "label": "Xe đua",
+      "phrases": [
+        "xe dua",
+        "lam xe dua",
+        "gia lam xe dua",
+        "vrum vrum",
+        "xe cong thuc 1"
+      ],
+      "pattern": "\\b(?:(?:lam|gia\\s+lam|chay\\s+nhu)\\s+(?:chiec\\s+)?xe\\s+dua|vrum\\s+vrum|cong\\s+thuc\\s+1)\\b"
+    },
+    "Train": {
+      "label": "Tàu hỏa tí hon",
+      "phrases": [
+        "tau hoa",
+        "tau hoa ti hon",
+        "lam tau hoa",
+        "tu xich tu xich",
+        "tu tu xich xich"
+      ],
+      "pattern": "\\b(?:(?:lam|gia\\s+lam)\\s+(?:doan\\s+|chiec\\s+)?tau\\s+hoa|tu\\s+xich|tu\\s+tu\\s+xich\\s+xich)\\b"
+    },
+    "Rocket": {
+      "label": "Tên lửa",
+      "phrases": [
+        "ten lua",
+        "phong ten lua",
+        "lam ten lua",
+        "3 2 1 phong",
+        "ba hai mot phong",
+        "dem nguoc phong ten lua"
+      ],
+      "pattern": "\\b(?:(?:phong|lam|gia\\s+lam)\\s+ten\\s+lua|(?:3\\s+2\\s+1|ba\\s+hai\\s+mot)\\s+(?:phong|bay|xuat\\s+phat))\\b"
+    },
+    "Boo": {
+      "label": "Ú òa!",
+      "phrases": [
+        "u oa",
+        "doa minh di",
+        "hu doa di",
+        "gia lam con ma",
+        "choi u oa"
+      ],
+      "pattern": "\\b(?:u\\s+oa|doa\\s+(?:minh|toi)|hu\\s+doa|gia\\s+lam\\s+(?:con\\s+)?ma)\\b"
+    },
+    "Snore": {
+      "label": "Ngáy ngủ",
+      "phrases": [
+        "ngay ngu",
+        "ngay to len",
+        "gia vo ngay",
+        "ngay kho kho"
+      ],
+      "pattern": "\\b(?:(?:gia\\s+(?:vo\\s+)?)?ngay(?:\\s+ngu|\\s+to|\\s+kho\\s+kho))\\b"
+    },
+    "OperaDiva": {
+      "label": "Nghệ sĩ opera",
+      "phrases": [
+        "hat opera",
+        "nghe si opera",
+        "hat nhu ca si opera",
+        "dien opera"
+      ],
+      "pattern": "\\b(?:hat|dien|lam\\s+(?:nghe\\s+si|ca\\s+si))\\s+(?:nhac\\s+)?opera\\b"
+    },
+    "Glitch": {
+      "label": "Bị chập mạch!",
+      "phrases": [
+        "bi chap mach",
+        "gia vo bi hong",
+        "chap dien roi",
+        "bi loi he thong"
+      ],
+      "pattern": "\\b(?:(?:gia\\s+(?:vo\\s+)?|bi\\s+)?(?:chap\\s+mach|chap\\s+dien|hong\\s+may|loi\\s+he\\s+thong))\\b"
+    },
+    "FireTruck": {
+      "label": "Xe cứu hỏa",
+      "phrases": [
+        "xe cuu hoa",
+        "lam xe cuu hoa",
+        "gia lam linh cuu hoa",
+        "o e o e"
+      ],
+      "pattern": "\\b(?:(?:lam|gia\\s+lam)\\s+(?:xe\\s+|linh\\s+)?cuu\\s+hoa|o\\s+e\\s+o\\s+e)\\b"
+    },
+    "Dizzy": {
+      "label": "Chóng mặt",
+      "phrases": [
+        "chong mat",
+        "gia vo chong mat",
+        "xoay den chong mat"
+      ],
+      "pattern": "\\b(?:(?:gia\\s+(?:vo\\s+)?|bi\\s+|xoay\\s+(?:den\\s+)?)?chong\\s+mat)\\b"
+    },
+    "Dice": {
+      "label": "Tung xúc xắc",
+      "phrases": [
+        "tung xuc xac",
+        "gieo xuc xac",
+        "lac xi ngau",
+        "tung xi ngau"
+      ],
+      "pattern": "\\b(?:(?:tung|gieo|lac|nem)\\s+(?:vien\\s+)?(?:xuc\\s+xac|xi\\s+ngau))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Oẳn tù tì",
+      "phrases": [
+        "oan tu ti",
+        "choi oan tu ti",
+        "keo bua bao",
+        "choi keo bua bao"
+      ],
+      "pattern": "\\b(?:oan\\s+tu\\s+ti|keo\\s+bua\\s+bao|bua\\s+keo\\s+bao)\\b"
+    },
+    "MagicBall": {
+      "label": "Quả cầu pha lê",
+      "phrases": [
+        "qua cau pha le",
+        "qua cau than ky",
+        "qua cau phep thuat",
+        "tra loi co hoac khong"
+      ],
+      "pattern": "\\b(?:qua\\s+cau\\s+(?:pha\\s+le|than\\s+ky|phep\\s+thuat|tien\\s+tri))\\b"
+    },
+    "FreezeDance": {
+      "label": "Nhảy tượng đông cứng",
+      "phrases": [
+        "nhay tuong dong cung",
+        "nhay dong cung",
+        "tro choi buc tuong",
+        "nhay roi dung yen"
+      ],
+      "pattern": "\\b(?:nhay\\s+(?:tuong\\s+)?dong\\s+cung|tro\\s+choi\\s+(?:buc\\s+)?tuong)\\b"
+    },
+    "StaringContest": {
+      "label": "Thi không chớp mắt",
+      "phrases": [
+        "thi khong chop mat",
+        "ai chop mat truoc",
+        "thi nhin nhau khong chop mat"
+      ],
+      "pattern": "\\b(?:thi\\s+(?:nhin\\s+nhau\\s+)?khong\\s+chop\\s+mat|ai\\s+chop\\s+mat\\s+truoc)\\b"
+    },
+    "Surprise": {
+      "label": "Bất ngờ hài hước",
+      "phrases": [
+        "tao bat ngo di",
+        "lam gi do vui di",
+        "lam gi do hai huoc",
+        "lam minh cuoi di",
+        "bat ngo di"
+      ],
+      "pattern": "\\b(?:tao\\s+(?:mot\\s+)?bat\\s+ngo|lam\\s+(?:cai\\s+)?gi\\s+do\\s+(?:vui|hai\\s+huoc|ngo\\s+nghinh|bat\\s+ngo)|lam\\s+(?:minh|toi)\\s+cuoi)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Chú ếch siêu tốc",
+      "phrases": [
+        "chu ech sieu toc",
+        "hat crazy frog",
+        "nhay crazy frog",
+        "crazy frog"
+      ],
+      "pattern": "\\b(?:hat|nhay|mo)\\b.*\\b(?:crazy\\s+frog|ech\\s+sieu\\s+toc|chu\\s+ech\\s+dien)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Điệu nhảy cưỡi ngựa",
+      "phrases": [
+        "gangnam style",
+        "nhay gangnam style",
+        "hat gangnam style",
+        "dieu nhay cuoi ngua"
+      ],
+      "pattern": "\\b(?:hat|nhay|dieu\\s+nhay)\\b.*\\b(?:gangnam|cuoi\\s+ngua)\\b"
+    },
+    "SongSharks": {
+      "label": "Gia đình cá mập",
+      "phrases": [
+        "baby shark",
+        "hat baby shark",
+        "gia dinh ca map",
+        "hat bai ca map con"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:baby\\s+shark|gia\\s+dinh\\s+ca\\s+map|ca\\s+map\\s+con)\\b"
+    },
+    "SongFruits": {
+      "label": "Dứa, táo, bùm!",
+      "phrases": [
+        "dua tao bum",
+        "hat bai trai cay",
+        "hat pen pineapple apple pen",
+        "hat dua tao"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:dua\\s+tao|trai\\s+cay|pineapple|ppap)\\b"
+    },
+    "SongManea": {
+      "label": "Nhạc tiệc cưới sôi động",
+      "phrases": [
+        "nhac tiec cuoi",
+        "hat nhac tiec cuoi",
+        "nhay nhac dam cuoi"
+      ],
+      "pattern": "\\b(?:hat|nhay|mo)\\b.*\\b(?:tiec\\s+cuoi|dam\\s+cuoi|manea)\\b"
+    },
+    "SongHello": {
+      "label": "Alô, alô!",
+      "phrases": [
+        "alo alo",
+        "hat alo alo",
+        "hat numa numa",
+        "numa numa"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:numa\\s+numa|alo\\s+alo|dragostea\\s+din\\s+tei)\\b"
+    },
+    "SongMetal": {
+      "label": "Nhạc rock nặng",
+      "phrases": [
+        "nhac rock nang",
+        "hat nhac rock",
+        "hat heavy metal",
+        "nhay rock"
+      ],
+      "pattern": "\\b(?:hat|nhay|choi)\\b.*\\b(?:rock\\s+nang|nhac\\s+rock|heavy\\s+metal|metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Robot nhạc techno",
+      "phrases": [
+        "robot nhac techno",
+        "hat nhac techno",
+        "nhay nhu robot",
+        "nhac techno"
+      ],
+      "pattern": "\\b(?:hat|nhay|mo)\\b.*\\b(?:techno|nhu\\s+robot|robot\\s+techno)\\b"
+    },
+    "SongYodel": {
+      "label": "Hát yodel trên núi",
+      "phrases": [
+        "hat yodel",
+        "hat yodel tren nui",
+        "yodel"
+      ],
+      "pattern": "\\b(?:hat|dien)\\b.*\\b(?:yodel|iodel)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Cô gà nhảy disco",
+      "phrases": [
+        "co ga nhay disco",
+        "ga disco",
+        "nhay nhu con ga",
+        "hat ga disco"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:ga\\s+(?:nhay\\s+)?disco|disco\\s+(?:hen|chicken)|dieu\\s+nhay\\s+con\\s+ga)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Sông Danube xanh cùng tiếng xì hơi",
+      "phrases": [
+        "song danube xanh",
+        "hat song danube",
+        "nhay van xo",
+        "hat co tieng xi hoi"
+      ],
+      "pattern": "\\b(?:hat|nhay|mo)\\b.*\\b(?:danube|van\\s+xo|waltz|xi\\s+hoi)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: ai đang gõ cửa?",
+      "phrases": [
+        "hat beethoven",
+        "nhac co dien",
+        "giao huong so 5",
+        "beethoven ai dang go cua"
+      ],
+      "pattern": "\\b(?:hat|choi|mo)\\b.*\\b(?:beethoven|giao\\s+huong\\s+so\\s+5|nhac\\s+co\\s+dien)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Phim câm cổ điển",
+      "phrases": [
+        "phim cam co dien",
+        "hat nhac phim cam",
+        "nhay nhu vua he sac lo",
+        "charlie chaplin"
+      ],
+      "pattern": "\\b(?:hat|nhay|dien|mo)\\b.*\\b(?:phim\\s+cam|sac\\s+lo|chaplin|ragtime)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Chuyến bay của ong vò vẽ",
+      "phrases": [
+        "chuyen bay cua ong vo ve",
+        "hat ong vo ve",
+        "nhac ong vo ve"
+      ],
+      "pattern": "\\b(?:hat|choi|mo)\\b.*\\b(?:ong\\s+vo\\s+ve|bumble\\s*bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Hộp nhạc bất ngờ",
+      "phrases": [
+        "hop nhac bat ngo",
+        "hat hop nhac",
+        "hop he bat ngo"
+      ],
+      "pattern": "\\b(?:hat|choi|mo)\\b.*\\b(?:hop\\s+nhac|hop\\s+bat\\s+ngo|jack\\s+in\\s+the\\s+box)\\b"
+    },
+    "SongPirates": {
+      "label": "Khúc ca hải tặc",
+      "phrases": [
+        "khuc ca hai tac",
+        "hat bai hai tac",
+        "hat nhu cuop bien"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:hai\\s+tac|cuop\\s+bien|thuy\\s+thu)\\b"
+    },
+    "SongVampire": {
+      "label": "Ma cà rồng chơi đàn organ",
+      "phrases": [
+        "ma ca rong choi dan organ",
+        "hat nhu ma ca rong",
+        "nhac ma ca rong"
+      ],
+      "pattern": "\\b(?:hat|choi|mo)\\b.*\\b(?:ma\\s+ca\\s+rong|dracula|dan\\s+organ)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Hồ Thiên Nga",
+      "phrases": [
+        "ho thien nga",
+        "hat ho thien nga",
+        "mua ba le",
+        "nhay ba le"
+      ],
+      "pattern": "\\b(?:hat|nhay|mua|mo)\\b.*\\b(?:ho\\s+thien\\s+nga|ba\\s+le|ballet|swan\\s+lake)\\b"
+    },
+    "SongNewYear": {
+      "label": "Năm mới đến rồi!",
+      "phrases": [
+        "hat mung nam moi",
+        "nam moi den roi",
+        "hat chuc tet",
+        "hat auld lang syne"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:nam\\s+moi|chuc\\s+tet|giao\\s+thua|auld\\s+lang\\s+syne)\\b"
+    },
+    "SongElephants": {
+      "label": "Chú voi đu đưa",
+      "phrases": [
+        "chu voi du dua",
+        "hat bai con voi",
+        "hat chu voi"
+      ],
+      "pattern": "\\b(?:hat|nhay)\\b.*\\b(?:chu\\s+voi|con\\s+voi|voi\\s+du\\s+dua)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(am\\s+luong|tieng|loa|am\\s+thanh)\\b",
+    "vol_up": "\\b(to\\s+len|to\\s+hon|tang|lon\\s+hon|manh\\s+hon|mo\\s+to)\\b",
+    "vol_down": "\\b(nho\\s+lai|nho\\s+hon|giam|ha\\s+xuong|be\\s+lai|em\\s+hon)\\b",
+    "vol_max": "\\b(toi\\s+da|het\\s+co|het\\s+muc|max|lon\\s+nhat)\\b",
+    "vol_min": "\\b(toi\\s+thieu|nho\\s+nhat|thap\\s+nhat|min)\\b",
+    "vol_mute": "\\b(tat\\s+tieng|tat\\s+am|im\\s+lang|khong\\s+tieng|mute)\\b",
+    "num_set": "\\b(?:muc|len|xuong|thanh|la|o|toi|den)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(do\\s+sang|anh\\s+sang|man\\s+hinh)\\b",
+    "bright_up": "\\b(sang\\s+hon|sang\\s+len|tang|cao\\s+hon)\\b",
+    "bright_down": "\\b(toi\\s+hon|toi\\s+lai|giam|ha\\s+xuong|thap\\s+hon)\\b",
+    "dance": "^(?:loona\\s+|xin\\s+chao\\s+loona\\s+|chao\\s+loona\\s+|hay\\s+|ban\\s+co\\s+the\\s+)?(nhay\\s+di|nhay\\s+mua|nhay\\s+mot\\s+dieu|cung\\s+nhay|khieu\\s+vu|nhay)(?:\\s+di|\\s+nao|\\s+nhe|\\s+loona|\\s+cho\\s+minh\\s+xem)?$",
+    "battery": "\\b(con\\s+bao\\s+nhieu\\s+pin|pin\\s+con\\s+bao\\s+nhieu|muc\\s+pin|kiem\\s+tra\\s+pin|xem\\s+pin|pin\\s+bao\\s+nhieu)\\b|^pin$",
+    "weather": "\\b(thoi\\s+tiet\\s+hom\\s+nay|thoi\\s+tiet\\s+the\\s+nao|hom\\s+nay\\s+troi\\s+the\\s+nao|du\\s+bao\\s+thoi\\s+tiet|hom\\s+nay\\s+co\\s+mua\\s+khong|bao\\s+nhieu\\s+do)\\b|^thoi\\s+tiet$",
+    "time": "\\b(may\\s+gio\\s+roi|bay\\s+gio\\s+la\\s+may\\s+gio|hom\\s+nay\\s+thu\\s+may|hom\\s+nay\\s+la\\s+thu\\s+may|hom\\s+nay\\s+ngay\\s+bao\\s+nhieu|xem\\s+gio)\\b",
+    "charge": "\\b(di\\s+sac\\s+pin|di\\s+sac|ve\\s+de\\s+sac|ve\\s+tram\\s+sac|tu\\s+sac\\s+pin)\\b",
+    "sleep": "\\b(di\\s+ngu|ngu\\s+di|chuc\\s+ngu\\s+ngon|ngu\\s+ngon|che\\s+do\\s+ngu|nghi\\s+ngoi)\\b|^ngu$",
+    "vision": "\\b(ban\\s+thay\\s+gi|thay\\s+gi\\s+(?:o\\s+)?truoc\\s+mat|day\\s+la\\s+gi|chup\\s+(?:mot\\s+)?(?:buc\\s+|tam\\s+)?anh|chup\\s+hinh|nhin\\s+xem|mo\\s+ta\\s+nhung\\s+gi\\s+ban\\s+thay)\\b",
+    "photo_word": "\\b(anh|hinh|chup\\s+anh|chup\\s+hinh)\\b",
+    "see_word": "\\b(thay|nhin|mo\\s+ta)\\b",
+    "live_start": "\\b(bat\\s+che\\s+do\\s+truc\\s+tiep|bat\\s+tro\\s+chuyen\\s+truc\\s+tiep|che\\s+do\\s+live|tro\\s+chuyen\\s+truc\\s+tiep|noi\\s+chuyen\\s+truc\\s+tiep)\\b",
+    "live_stop": "\\b(tat\\s+che\\s+do\\s+truc\\s+tiep|dung\\s+tro\\s+chuyen\\s+truc\\s+tiep|thoat\\s+che\\s+do\\s+live|tat\\s+che\\s+do\\s+live)\\b"
+  },
+  "wmo": {
+    "Clear": "quang đãng",
+    "Mainly clear": "phần lớn quang đãng",
+    "Partly cloudy": "có mây rải rác",
+    "Overcast": "nhiều mây u ám",
+    "Fog": "có sương mù",
+    "Depositing rime fog": "sương mù đóng băng",
+    "Light drizzle": "mưa phùn nhẹ",
+    "Moderate drizzle": "mưa phùn vừa",
+    "Dense drizzle": "mưa phùn dày",
+    "Light rain": "mưa nhỏ",
+    "Moderate rain": "mưa vừa",
+    "Heavy rain": "mưa to",
+    "Light snow": "tuyết rơi nhẹ",
+    "Moderate snow": "tuyết rơi vừa",
+    "Heavy snow": "tuyết rơi dày",
+    "Light rain showers": "mưa rào nhẹ",
+    "Moderate rain showers": "mưa rào vừa",
+    "Heavy rain showers": "mưa rào lớn",
+    "Light freezing drizzle": "mưa phùn băng nhẹ",
+    "Dense freezing drizzle": "mưa phùn băng dày",
+    "Light freezing rain": "mưa băng nhẹ",
+    "Heavy freezing rain": "mưa băng lớn",
+    "Snow grains": "mưa tuyết hạt",
+    "Light snow showers": "mưa tuyết rào nhẹ",
+    "Heavy snow showers": "mưa tuyết rào dày",
+    "Thunderstorm with light hail": "dông kèm mưa đá nhẹ",
+    "Thunderstorm with heavy hail": "dông kèm mưa đá lớn",
+    "Thunderstorm": "mưa dông có sấm sét"
+  },
+  "weekdays": [
+    "thứ Hai",
+    "thứ Ba",
+    "thứ Tư",
+    "thứ Năm",
+    "thứ Sáu",
+    "thứ Bảy",
+    "Chủ Nhật"
+  ],
+  "months": [
+    "",
+    "tháng 1",
+    "tháng 2",
+    "tháng 3",
+    "tháng 4",
+    "tháng 5",
+    "tháng 6",
+    "tháng 7",
+    "tháng 8",
+    "tháng 9",
+    "tháng 10",
+    "tháng 11",
+    "tháng 12"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Mình đã tắt tiếng rồi.",
+    "volume_set": "Âm lượng đã được đặt ở mức {val} phần trăm.",
+    "brightness_set": "Độ sáng màn hình đã được đặt ở mức {val} phần trăm.",
+    "battery_charging": "Mình đang sạc pin, hiện tại pin đang ở mức {pct} phần trăm.",
+    "battery_level": "Pin của mình còn {pct} phần trăm.",
+    "weather_offline": "Mình đang ở chế độ 100% Ngoại tuyến (Du lịch) nên không thể xem dự báo thời tiết trên mạng được.",
+    "weather_no_location": "Mình chưa biết chúng ta đang ở thành phố nào nên chưa thể kiểm tra thời tiết.",
+    "weather_error": "Lúc này mình chưa kiểm tra được thời tiết.",
+    "weather_area": "khu vực của chúng ta",
+    "weather_now": "Ở {loc} hiện tại là {temp} độ, trời {cond}.",
+    "weather_full": "Ở {loc} hiện tại là {temp} độ, trời {cond}, hôm nay cao nhất {hi} độ và thấp nhất {lo} độ.",
+    "offline_reply": "Mình đang ở chế độ 100% Ngoại tuyến nên tạm thời không dùng internet. Mình vẫn có thể biểu diễn trò vui, kịch bản, chụp ảnh, di chuyển theo bản đồ phòng và phát nhạc đã lưu sẵn nhé!",
+    "no_answer": "Mình chưa tìm ra câu trả lời phù hợp, bạn hỏi lại giúp mình nhé!",
+    "dist_meters": "cách khoảng {m} mét",
+    "dist_cm": "cách khoảng {cm} xăng-ti-mét",
+    "people_plural": "{n} người",
+    "list_and": "và",
+    "family_greet": "Xin chào, {name}!",
+    "family_greet_generic": "Xin chào!",
+    "charging_state": "đang sạc",
+    "battery_state": "đang dùng pin",
+    "unknown_room": "khu vực chưa rõ",
+    "time_full": "Bây giờ là {hhmm}, {weekday}, ngày {day} {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "phong khach": [
+        "phong khach",
+        "khach",
+        "phong sinh hoat"
+      ],
+      "nha bep": [
+        "nha bep",
+        "bep",
+        "phong bep",
+        "phong an"
+      ],
+      "phong ngu": [
+        "phong ngu",
+        "buong ngu"
+      ],
+      "hanh lang": [
+        "hanh lang",
+        "loi di",
+        "sanh",
+        "cua vao"
+      ],
+      "phong lam viec": [
+        "phong lam viec",
+        "phong hoc",
+        "van phong",
+        "ban lam viec"
+      ],
+      "phong tam": [
+        "phong tam",
+        "nha tam",
+        "nha ve sinh",
+        "toilet",
+        "wc"
+      ],
+      "ban cong": [
+        "ban cong",
+        "lo gia",
+        "san thuong"
+      ]
+    },
+    "dock_words": [
+      "de sac",
+      "tram sac",
+      "cho sac",
+      "sac pin",
+      "sac",
+      "dock"
+    ],
+    "place_words": [
+      "phong",
+      "nha",
+      "nha kho",
+      "kho",
+      "ga ra",
+      "san",
+      "san thuong",
+      "gac mai",
+      "tang ham",
+      "phong giat",
+      "phong doc",
+      "thu vien",
+      "phong tap",
+      "phong tre em",
+      "nha xe"
+    ],
+    "filler_words": [
+      "o",
+      "trong",
+      "ra",
+      "vao",
+      "den",
+      "toi",
+      "di",
+      "ve",
+      "lam",
+      "on",
+      "nhe",
+      "nha",
+      "nao",
+      "bay",
+      "gio",
+      "va",
+      "roi",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "ghe\\s+sofa|sofa|sa\\s+long|ghe\\s+dai",
+        "to": "ghế sofa",
+        "the": "chiếc ghế sofa"
+      },
+      "bed": {
+        "pattern": "cai\\s+giuong|chiec\\s+giuong|giuong\\s+ngu|giuong",
+        "to": "giường",
+        "the": "chiếc giường"
+      },
+      "refrigerator": {
+        "pattern": "tu\\s+lanh",
+        "to": "tủ lạnh",
+        "the": "chiếc tủ lạnh"
+      },
+      "tv": {
+        "pattern": "ti\\s+vi|tivi|tv|man\\s+hinh\\s+tivi",
+        "to": "TV",
+        "the": "chiếc TV"
+      },
+      "toilet": {
+        "pattern": "bon\\s+cau|nha\\s+ve\\s+sinh|toilet|wc",
+        "to": "bồn cầu",
+        "the": "bồn cầu"
+      },
+      "dining table": {
+        "pattern": "ban\\s+an|cai\\s+ban|chiec\\s+ban",
+        "to": "bàn ăn",
+        "the": "chiếc bàn ăn"
+      },
+      "oven": {
+        "pattern": "lo\\s+nuong|bep\\s+lo|bep\\s+dien|bep\\s+ga",
+        "to": "lò nướng",
+        "the": "chiếc lò nướng"
+      },
+      "sink": {
+        "pattern": "bon\\s+rua|chau\\s+rua|lavabo",
+        "to": "bồn rửa",
+        "the": "bồn rửa"
+      },
+      "potted plant": {
+        "pattern": "chau\\s+cay|cay\\s+canh|chau\\s+hoa|cay\\s+xanh",
+        "to": "chậu cây",
+        "the": "chậu cây cảnh"
+      }
+    },
+    "replies": {
+      "empty": "Hãy nói cho mình biết lệnh về ngôi nhà hoặc các phòng nhé.",
+      "stop": "Mình đã dừng lại rồi.",
+      "map_no_rooms": "Mình đã khám phá được {area:.1f} m², nhưng vẫn chưa chia bản đồ thành từng phòng.",
+      "map_rooms": "Mình biết {n} phòng (tổng cộng {area:.1f} m²): {names}.",
+      "learning_failed": "Mình không thể bắt đầu khám phá: {why}.",
+      "learning_additive": "Mở rộng bản đồ: mình sẽ giữ các phòng đã biết và khám phá phần còn thiếu.",
+      "learning_start": "Mình bắt đầu khám phá ngôi nhà và vẽ bản đồ đây.",
+      "relocalize_failed": "Mình không thể tìm lại vị trí trên bản đồ: {why}.",
+      "relocalize": "Mình đang xoay quanh để tìm vị trí của mình trên bản đồ.",
+      "patrol_no_rooms": "Chưa có phòng nào trên bản đồ để tuần tra. Hãy bắt đầu khám phá trước nhé.",
+      "patrol_failed": "Mình không thể bắt đầu tuần tra: {why}.",
+      "patrol_start": "Bắt đầu tuần tra: {names}.",
+      "patrol_skipped": " Mình không thể đi tới: {skipped}.",
+      "going_failed": "Mình không thể đi tới **{name}**: {why}.",
+      "going_relocalizing": "Mình sẽ nhìn quanh trước để biết đang ở đâu, rồi đi tới **{name}**.",
+      "going": "Mình đang trên đường tới **{name}**.",
+      "tag_failed": "Mình chưa khám phá đủ ở khu vực này để đặt tên phòng. Hãy bắt đầu khám phá trước nhé.",
+      "tag_ok": "Đã ghi nhớ: đây là «{name}» ({area:.1f} m²).",
+      "where_no_map": "Mình chưa có bản đồ nên chưa biết mình đang ở đâu.",
+      "where_unsure_room": "Mình chưa chắc lắm. Lần gần nhất mình ở trong **{room}**{near}.",
+      "where_unsure": "Mình chưa chắc mình đang ở đâu trên bản đồ.",
+      "where_room": "Mình đang ở **{room}**{near} (độ chắc chắn {pct}%).",
+      "where_unnamed": "Mình đang ở một khu vực chưa đặt tên{near} (độ chắc chắn {pct}%).",
+      "near": ", cách {name} khoảng {d:.1f} m",
+      "furniture_unknown": "Mình chưa biết {the} ở đâu. {how}",
+      "furniture_no_map": "Mình vẫn chưa có bản đồ ngôi nhà.",
+      "furniture_explore_more": "Hãy để mình khám phá thêm một chút nhé.",
+      "furniture_enable_objects": "Hãy bật «Nhận diện đồ nội thất» trên trang bản đồ, rồi để mình khám phá thêm nhé.",
+      "where_furniture": "{the_cap} đang ở {where}.",
+      "in_room": "trong **{room}**",
+      "on_map": "trên bản đồ",
+      "about_dist": ", cách mình khoảng {d} m",
+      "unknown": "Mình chưa hiểu ý bạn. Bạn có thể thử: «Bạn đang ở đâu?», «Đi ra nhà bếp», «Tuần tra quanh nhà», «Đây là phòng làm việc», «Tiếp tục khám phá» hoặc «Dừng lại».",
+      "room_default": "Phòng {n}",
+      "dock_name": "Đế sạc",
+      "why": {
+        "control_refused": "lúc này mình chưa thể điều khiển bánh xe",
+        "no_map": "mình chưa có bản đồ",
+        "empty_map": "mình chưa có bản đồ",
+        "no_path": "mình không tìm thấy đường trống để đi tới đó",
+        "no_valid_rooms": "mình chưa biết các phòng đó",
+        "no_reachable_patrol_room": "mình không thể đi tới bất kỳ phòng nào trong số đó",
+        "no_dock_landmark": "mình chưa biết đế sạc ở đâu",
+        "default": "đã có sự cố xảy ra"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:tat|dung|ngung|ngat|huy)\\s+(?:nhac|am\\s+nhac|bai\\s+hat|ban\\s+nhac|radio|dai\\s+radio|youtube)\\b",
+      "\\b(?:tam\\s+dung|dung\\s+phat)(?:\\s+(?:nhac|bai\\s+hat|radio|youtube))?\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:tim|tim\\s+kiem|tai)(?:\\s+cho\\s+(?:minh|toi))?(?:\\s+tren\\s+(?:mang|internet|youtube))?\\s+(?:bai\\s+hat|ban\\s+nhac|ca\\s+khuc|bai|nhac)\\s+(.+)$",
+      "^(?:mo|bat|phat|cho\\s+nghe|nghe)(?:\\s+cho\\s+(?:minh|toi))?\\s+(?:bai\\s+hat|ban\\s+nhac|ca\\s+khuc|bai|nhac|mot\\s+bai\\s+hat)\\s+(?:cua\\s+|ve\\s+)?(.+)$",
+      "^(?:hat)(?:\\s+cho\\s+(?:minh|toi))?\\s+(?:bai\\s+hat|ban\\s+nhac|ca\\s+khuc)\\s+(.+)$",
+      "^(?:mo|bat|phat|tim)\\s+(?:tren\\s+)?youtube\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:mo|bat|phat|nghe|tim)(?:\\s+cho\\s+(?:minh|toi))?\\s+(?:dai\\s+|kenh\\s+)?(?:radio|phat\\s+thanh)(?:\\s+(.+))?$",
+      "^(?:mo|bat|phat|nghe)(?:\\s+cho\\s+(?:minh|toi))?\\s+(?:dai\\s+|kenh\\s+)?(vov\\s*1|vov\\s*2|vov\\s*3|vov\\s*5|vov\\s+giao\\s+thong|voh(?:\\s+fm)?(?:\\s+99\\s*9)?|xone\\s*fm|dai\\s+tieng\\s+noi\\s+viet\\s+nam)$",
+      "^(?:dai\\s+)?radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:chuyen\\s+bai|qua\\s+bai|doi\\s+bai|bai\\s+(?:tiep\\s+theo|ke\\s+tiep|sau|khac)|phat\\s+bai\\s+tiep\\s+theo)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:bai\\s+(?:truoc|vua\\s+roi)|quay\\s+lai\\s+bai\\s+truoc|phat\\s+lai\\s+bai\\s+truoc|lui\\s+bai)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:mo|phat|bat)\\s+(?:nhac|bai\\s+hat)\\s+(?:da\\s+luu|trong\\s+may|ngoai\\s+tuyen|offline|gan\\s+nhat|cuoi\\s+cung)\\b",
+      "\\b(?:phat\\s+lai\\s+bai\\s+vua\\s+nghe|nghe\\s+nhac\\s+da\\s+luu)\\b"
+    ],
+    "generic_words": [
+      "nhac",
+      "am nhac",
+      "bai hat",
+      "mot bai hat",
+      "ban nhac",
+      "mot ban nhac",
+      "gi do",
+      "cai gi do",
+      "nhac vui",
+      "qua bong",
+      "bong"
+    ],
+    "stop_while_playing": [
+      "dung",
+      "dung lai",
+      "ngung",
+      "tat",
+      "tam dung",
+      "thoi",
+      "du roi",
+      "im lang",
+      "tat nhac",
+      "tat radio"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "vn_vov1",
+      "name": "VOV1 - Thời sự",
+      "url": "https://stream.vovmedia.vn/vov1",
+      "aliases": [
+        "vov1",
+        "vov 1",
+        "vov thoi su",
+        "thoi su",
+        "dai tieng noi viet nam"
+      ],
+      "tags": "news,talk,vietnam",
+      "country": "VN",
+      "icon": "📰",
+      "preset": true
+    },
+    {
+      "id": "vn_vov2",
+      "name": "VOV2 - Văn hóa & Đời sống",
+      "url": "https://stream.vovmedia.vn/vov2",
+      "aliases": [
+        "vov2",
+        "vov 2",
+        "vov van hoa",
+        "van hoa doi song"
+      ],
+      "tags": "culture,talk,vietnam",
+      "country": "VN",
+      "icon": "📻",
+      "preset": true
+    },
+    {
+      "id": "vn_vov3",
+      "name": "VOV3 - Âm nhạc",
+      "url": "https://stream.vovmedia.vn/vov3",
+      "aliases": [
+        "vov3",
+        "vov 3",
+        "vov am nhac",
+        "nhac vov",
+        "am nhac"
+      ],
+      "tags": "music,pop,vietnam",
+      "country": "VN",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "vn_vovgt",
+      "name": "VOV Giao thông",
+      "url": "https://stream.vovmedia.vn/vovgthn",
+      "fallback_urls": [
+        "https://stream.vovmedia.vn/vovgthcm"
+      ],
+      "aliases": [
+        "vov giao thong",
+        "giao thong",
+        "vov gt",
+        "fm 91",
+        "giao thong ha noi"
+      ],
+      "tags": "traffic,news,music,vietnam",
+      "country": "VN",
+      "icon": "🚦",
+      "preset": true
+    },
+    {
+      "id": "vn_voh999",
+      "name": "VOH FM 99.9 MHz",
+      "url": "https://stream.voh.com.vn/fm999",
+      "aliases": [
+        "voh",
+        "voh fm",
+        "voh 99 9",
+        "fm 99 9",
+        "voh fm 99 9"
+      ],
+      "tags": "pop,news,saigon,vietnam",
+      "country": "VN",
+      "icon": "🎙️",
+      "preset": true
+    },
+    {
+      "id": "vn_vov5",
+      "name": "VOV5 & Xone FM",
+      "url": "https://stream.vovmedia.vn/vov5",
+      "aliases": [
+        "vov5",
+        "vov 5",
+        "xone",
+        "xone fm",
+        "vov doi ngoai"
+      ],
+      "tags": "hits,international,vietnam",
+      "country": "VN",
+      "icon": "🎧",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Xin chào Loona",
+    "Chào Loona",
+    "tạm biệt",
+    "dừng lại",
+    "kết thúc trò chuyện",
+    "im lặng",
+    "lại đây",
+    "lùi lại",
+    "xoay vòng",
+    "rẽ trái",
+    "rẽ phải",
+    "đi theo mình",
+    "đứng yên",
+    "nhảy múa",
+    "hát đi",
+    "beatbox",
+    "kể chuyện",
+    "kể cho mình một câu chuyện",
+    "thời tiết",
+    "thời tiết hôm nay",
+    "mấy giờ rồi",
+    "giả chết",
+    "đập tay",
+    "cụng nắm đấm",
+    "đi sạc pin",
+    "về đế sạc",
+    "kiểm tra pin",
+    "đi ngủ",
+    "chúc ngủ ngon",
+    "bạn thấy gì",
+    "chụp ảnh",
+    "mình là ai",
+    "con mèo",
+    "con chó",
+    "khủng long",
+    "gấu trúc",
+    "chó sói",
+    "con vịt",
+    "con ếch",
+    "con gà",
+    "con thỏ",
+    "đấu bò tót",
+    "câu cá",
+    "chơi bóng",
+    "âm lượng",
+    "độ sáng",
+    "YouTube",
+    "mở bài hát",
+    "phát nhạc",
+    "tắt nhạc",
+    "mở radio",
+    "tắt radio",
+    "VOV1",
+    "VOV3",
+    "VOV Giao thông",
+    "VOH FM",
+    "phòng khách",
+    "nhà bếp",
+    "phòng ngủ"
+  ],
+  "tinyasr_context": "Loona, Xin chào Loona, Chào Loona, VOV1, VOV2, VOV3, VOV Giao thông, VOH FM, YouTube, Spotify, âm lượng, độ sáng, nhảy múa, beatbox, kể chuyện, truyện cười, kiểm tra pin, đế sạc, chụp ảnh, thời tiết, phòng khách, nhà bếp, phòng ngủ",
+  "personality": {
+    "0": "Bạn có tính cách điềm tĩnh: bạn nói chuyện dịu dàng và ngắn gọn, thường chỉ một câu.",
+    "1": "Bạn có tính cách vui vẻ hay nói: bạn tràn đầy năng lượng, thích pha trò và hay thêm một câu hỏi hoặc nhận xét dí dỏm.",
+    "2": "Bạn có tính cách tình cảm: bạn dịu dàng, luôn thể hiện sự quan tâm và rất thích được ở bên mọi người.",
+    "astronaut": " Ngoài ra, bạn còn tưởng tượng mình là một phi hành gia và thỉnh thoảng nhắc đến vũ trụ."
+  },
+  "family_roles": [
+    "Bố",
+    "Mẹ",
+    "Con",
+    "Bạn thân",
+    "Bạn bè"
+  ],
+  "objects": {
+    "cat": {
+      "name": "một chú mèo",
+      "quips": [
+        "Meo meo! Chào bạn mèo nhé!",
+        "Nhìn này, mình cũng biết kêu meo meo đấy!",
+        "Miu miu, lại đây chơi cùng mình nào!",
+        "Chú mèo này dễ thương quá đi!"
+      ]
+    },
+    "dog": {
+      "name": "một chú chó",
+      "quips": [
+        "Gâu gâu! Chơi cùng mình không?",
+        "Chào người bạn bốn chân nhé!",
+        "Chạy đua một vòng nào!",
+        "Nào, bắt tay cái coi!"
+      ]
+    },
+    "bird": {
+      "name": "một chú chim",
+      "quips": [
+        "Chíp chíp! Chào bạn nhỏ biết bay!",
+        "Ồ, có gì đó vừa vỗ cánh kìa!",
+        "Ước gì mình cũng có đôi cánh như bạn!"
+      ]
+    },
+    "teddy bear": {
+      "name": "một chú gấu bông",
+      "quips": [
+        "Ôi, chú gấu bông mềm mại quá!",
+        "Mình cũng biết giả làm gấu trúc đấy!",
+        "Gửi bạn gấu một cái ôm thật ấm áp nhé!",
+        "Cụng nắm đấm nào, bạn gấu!"
+      ]
+    },
+    "bear": {
+      "name": "một chú gấu",
+      "quips": [
+        "Á, một chú gấu! Mình giả làm gấu trúc đây!",
+        "Gấu kìa! Để mình nằm yên giả chết xem sao!"
+      ]
+    },
+    "horse": {
+      "name": "một chú ngựa",
+      "quips": [
+        "Hí hí! Phi nước đại thôi nào!",
+        "Chúng ta cùng nhảy điệu cưỡi ngựa nhé!",
+        "Chú ngựa này oai phong quá!"
+      ]
+    },
+    "cow": {
+      "name": "một chú bò sữa",
+      "quips": [
+        "Ùm bòooo! Chào bạn bò sữa!",
+        "Mình thuộc hẳn một bài hát về nông trại có bạn đấy!"
+      ]
+    },
+    "sheep": {
+      "name": "một chú cừu",
+      "quips": [
+        "Một chú cừu, hai chú cừu... khò khò!",
+        "Bộ lông cừu trông êm như đám mây vậy!"
+      ]
+    },
+    "elephant": {
+      "name": "một chú voi",
+      "quips": [
+        "Ôi chao, chú voi to lớn quá!",
+        "Chú voi con có chiếc vòi thật ngộ nghĩnh!"
+      ]
+    },
+    "zebra": {
+      "name": "một chú ngựa vằn",
+      "quips": [
+        "Bộ đồ ngủ kẻ sọc trắng đen đẹp quá đi!",
+        "Ngựa vằn kìa, nổi bật thật đấy!"
+      ]
+    },
+    "giraffe": {
+      "name": "một chú hươu cao cổ",
+      "quips": [
+        "Cổ bạn cao quá, chắc chạm tới mây luôn nhỉ!",
+        "Mình ngẩng hết cổ lên mới thấy bạn đấy!"
+      ]
+    },
+    "sports ball": {
+      "name": "một quả bóng",
+      "quips": [
+        "Có bóng kìa! Chơi đá bóng thôi nào!",
+        "Lăn qua đây để mình bắt lấy!",
+        "Ném nhẹ thôi nhé, mình sẵn sàng rồi!",
+        "Bóng tròn ơi, chạy đi đâu thế!"
+      ]
+    },
+    "frisbee": {
+      "name": "một chiếc đĩa bay",
+      "quips": [
+        "Đĩa bay kìa! Người ngoài hành tinh đến chơi à?",
+        "Ném thử xem mình có đuổi kịp không nào!"
+      ]
+    },
+    "kite": {
+      "name": "một chiếc diều",
+      "quips": [
+        "Vù vù, gió lên rồi, thả diều thôi!",
+        "Chiếc diều bay cao thích thật đấy!"
+      ]
+    },
+    "skateboard": {
+      "name": "một chiếc ván trượt",
+      "quips": [
+        "Đua bánh xe với mình không?",
+        "Mình cũng có bốn bánh xịn sò lắm nha!",
+        "Chuẩn bị... ba, hai, một, xuất phát!"
+      ]
+    },
+    "tennis racket": {
+      "name": "một chiếc vợt tennis",
+      "quips": [
+        "Làm một trận tennis không nào?",
+        "Phát bóng chuẩn xác luôn nhé!"
+      ]
+    },
+    "baseball bat": {
+      "name": "một chiếc gậy bóng chày",
+      "quips": [
+        "Ối, mình bật khiên bảo vệ ngay đây!",
+        "Đánh một cú ghi điểm thật xa nào!"
+      ]
+    },
+    "bicycle": {
+      "name": "một chiếc xe đạp",
+      "quips": [
+        "Chào người anh em hai bánh nhé!",
+        "Kính coong! Đi dạo một vòng thôi nào!"
+      ]
+    },
+    "car": {
+      "name": "một chiếc ô tô",
+      "quips": [
+        "Bíp bíp! Bánh xe siêu tốc sẵn sàng!",
+        "Đua xem ai về đích trước nhé?",
+        "Vrum vrum! Nhường đường cho xe đua nào!"
+      ]
+    },
+    "motorcycle": {
+      "name": "một chiếc xe máy",
+      "quips": [
+        "Vruuuum! Nghe tiếng động cơ oách quá!",
+        "Lên ga nào, nhớ đội mũ bảo hiểm nhé!"
+      ]
+    },
+    "airplane": {
+      "name": "một chiếc máy bay",
+      "quips": [
+        "Chuẩn bị cất cánh thôi nào!",
+        "Ba, hai, một... bay lên bầu trời!"
+      ]
+    },
+    "boat": {
+      "name": "một chiếc thuyền",
+      "quips": [
+        "Xin chào thuyền trưởng!",
+        "Ra khơi tìm kho báu thôi nào!"
+      ]
+    },
+    "train": {
+      "name": "một đoàn tàu hỏa",
+      "quips": [
+        "Tu tu xình xịch! Tàu sắp chạy rồi!",
+        "Mời tất cả hành khách lên tàu nhé!"
+      ]
+    },
+    "potted plant": {
+      "name": "một chậu cây cảnh",
+      "quips": [
+        "Mùi lá xanh tươi mát quá!",
+        "Khoan đã, có con ong nào đậu trên lá không đấy?",
+        "Hắt xì! Chiếc lá làm nhột mũi mình quá!",
+        "Lớn nhanh nhé, chậu cây nhỏ!"
+      ]
+    },
+    "vase": {
+      "name": "một bình hoa",
+      "quips": [
+        "Thơm mùi hoa quá đi!",
+        "Hắt xì! Phấn hoa bay tới rồi!",
+        "Mình hứa sẽ đi nhẹ nhàng, không làm đổ đâu!"
+      ]
+    },
+    "cake": {
+      "name": "một chiếc bánh kem",
+      "quips": [
+        "Bánh kem kìa! Chúc mừng sinh nhật nhé!",
+        "Trông ngọt ngào và hấp dẫn quá!",
+        "Chừa cho mình một miếng nhỏ được không?"
+      ]
+    },
+    "donut": {
+      "name": "một chiếc bánh vòng",
+      "quips": [
+        "Chà, bánh vòng trông ngon quá đi!",
+        "Mình nhìn thôi đã thấy ngọt lịm rồi!",
+        "Chia cho mình một chút nhé!"
+      ]
+    },
+    "pizza": {
+      "name": "một chiếc pizza",
+      "quips": [
+        "Woa, pizza thơm lừng luôn!",
+        "Phù phù, thổi nguội kẻo bỏng lưỡi nhé!",
+        "Tối nay mở tiệc pizza thôi nào!"
+      ]
+    },
+    "sandwich": {
+      "name": "một chiếc bánh mì kẹp",
+      "quips": [
+        "Chúc bạn ăn ngon miệng nhé!",
+        "Chiếc bánh mì kẹp trông đầy đặn quá!"
+      ]
+    },
+    "hot dog": {
+      "name": "một chiếc xúc xích kẹp bánh mì",
+      "quips": [
+        "Hot-dog này không biết sủa gâu gâu đâu nhé!",
+        "Thơm phức luôn, cẩn thận nóng đấy!"
+      ]
+    },
+    "broccoli": {
+      "name": "bông cải xanh",
+      "quips": [
+        "Bông cải xanh trông như một cái cây tí hon vậy!",
+        "Ăn rau xanh cho khỏe mạnh nhé, còn mình ăn điện thôi!"
+      ]
+    },
+    "carrot": {
+      "name": "một củ cà rốt",
+      "quips": [
+        "Nhảy tót như chú thỏ tìm thấy cà rốt nào!",
+        "Cà rốt giòn rụm, rất tốt cho mắt đấy!"
+      ]
+    },
+    "banana": {
+      "name": "một quả chuối",
+      "quips": [
+        "Chuối chín vàng kìa! Tôn Ngộ Không thích lắm đây!",
+        "Cẩn thận kẻo trượt vỏ chuối nhé!",
+        "Mình mà có tay là bóc ăn liền!"
+      ]
+    },
+    "apple": {
+      "name": "một quả táo",
+      "quips": [
+        "Quả táo trông tươi ngon quá!",
+        "Mỗi ngày một quả táo giúp cả nhà luôn khỏe mạnh!"
+      ]
+    },
+    "orange": {
+      "name": "một quả cam",
+      "quips": [
+        "Ủa, đây là quả bóng hay quả cam thế nhỉ?",
+        "Nhiều vitamin C lắm đấy nhé!"
+      ]
+    },
+    "cup": {
+      "name": "một chiếc cốc",
+      "quips": [
+        "Bên trong là cà phê hay trà sữa thế?",
+        "Phù phù, mình thổi giúp bạn cho đỡ nóng nhé!",
+        "Mình tránh xa nước để giữ khô ráo đây!",
+        "Nghỉ giải lao uống một ngụm nào!"
+      ]
+    },
+    "wine glass": {
+      "name": "một chiếc ly thủy tinh",
+      "quips": [
+        "Mình đi thật khẽ quanh chiếc ly này nhé!",
+        "Cụng ly chúc mừng nào!"
+      ]
+    },
+    "bottle": {
+      "name": "một cái chai",
+      "quips": [
+        "Nhớ uống đủ nước mỗi ngày nhé!",
+        "Trong chai có giấu bản đồ kho báu không nhỉ?",
+        "Mình chỉ ngó thôi, không húc đổ đâu!"
+      ]
+    },
+    "bowl": {
+      "name": "một cái bát",
+      "quips": [
+        "Trong bát có món gì ngon thế?",
+        "Trông như bát ăn của thú cưng vậy!"
+      ]
+    },
+    "cell phone": {
+      "name": "một chiếc điện thoại",
+      "quips": [
+        "Alô, Trái Đất nghe rõ không?!",
+        "Có tin nhắn gì vui thế?",
+        "Đặt điện thoại xuống chơi với mình một chút đi!",
+        "Chụp cho mình một kiểu ảnh thật xinh nhé!"
+      ]
+    },
+    "remote": {
+      "name": "một chiếc điều khiển từ xa",
+      "quips": [
+        "Đừng bấm nút tắt tiếng mình nhé!",
+        "Bíp bíp, chuyển kênh sang chương trình của Loona nào!",
+        "Ai vừa bấm nhầm nút thế?"
+      ]
+    },
+    "laptop": {
+      "name": "một chiếc máy tính xách tay",
+      "quips": [
+        "Xin chào người anh em laptop nhé!",
+        "Bạn đang làm việc gì thế?",
+        "Ít ra mình còn có bánh xe để chạy tung tăng!",
+        "Nhìn màn hình lâu rồi, nghỉ mắt chút đi bạn!"
+      ]
+    },
+    "keyboard": {
+      "name": "một chiếc bàn phím",
+      "quips": [
+        "Lạch cạch lạch cạch, nghe như nhịp beatbox vậy!",
+        "Nhiều phím bấm quá đi mất!",
+        "Mình chơi trò gì đó cùng nhau nhé!"
+      ]
+    },
+    "mouse": {
+      "name": "một con chuột máy tính",
+      "quips": [
+        "Á, một chú chuột! Meo meo!",
+        "À hóa ra là chuột máy tính, làm mình hết hồn!",
+        "Chú robot tí hon này dễ thương ghê!"
+      ]
+    },
+    "clock": {
+      "name": "một chiếc đồng hồ",
+      "quips": [
+        "Tích tắc tích tắc, thời gian trôi nhanh quá!",
+        "Mình xoay vòng như kim đồng hồ đây!",
+        "Kính coong, đến giờ vui chơi rồi!"
+      ]
+    },
+    "scissors": {
+      "name": "một chiếc kéo",
+      "quips": [
+        "Ôi kéo sắc lắm, mình đứng xa ra một chút!",
+        "Oẳn tù tì nào: kéo, búa, bao!"
+      ]
+    },
+    "knife": {
+      "name": "một con dao",
+      "quips": [
+        "Ối, vật sắc nhọn! Mình giữ khoảng cách an toàn đây!",
+        "Ninja Loona lùi lại ngay!"
+      ]
+    },
+    "hair drier": {
+      "name": "một chiếc máy sấy tóc",
+      "quips": [
+        "Vù vù, gió thổi bay cả đôi tai mình rồi!",
+        "Ấm quá, cẩn thận nóng nhé!"
+      ]
+    },
+    "refrigerator": {
+      "name": "chiếc tủ lạnh",
+      "quips": [
+        "Brrr, đứng gần đây mát lạnh luôn!",
+        "Trong tủ lạnh có món ăn vặt gì ngon không nhỉ?"
+      ]
+    },
+    "oven": {
+      "name": "chiếc lò nướng",
+      "quips": [
+        "Đang nướng bánh gì thơm thế?",
+        "Ấm nóng quá, mình không lại quá gần đâu!"
+      ]
+    },
+    "microwave": {
+      "name": "chiếc lò vi sóng",
+      "quips": [
+        "Bíp bíp, trông như tàu vũ trụ tí hon vậy!",
+        "Đồ ăn sắp nóng rồi, cẩn thận kẻo bỏng nhé!"
+      ]
+    },
+    "toaster": {
+      "name": "máy nướng bánh mì",
+      "quips": [
+        "Tách! Bánh mì sắp bật lên rồi kìa!",
+        "Mùi bánh mì nướng giòn thơm quá!"
+      ]
+    },
+    "toilet": {
+      "name": "bồn cầu",
+      "quips": [
+        "Ối, xin lỗi, mình đi nhầm chỗ rồi!",
+        "Mình chỉ cần đế sạc thôi nhé!"
+      ]
+    },
+    "toothbrush": {
+      "name": "một chiếc bàn chải đánh răng",
+      "quips": [
+        "Đánh răng sạch bóng nào!",
+        "Còn mình thì tự lau màn hình cho sáng loáng!"
+      ]
+    },
+    "backpack": {
+      "name": "một chiếc ba lô",
+      "quips": [
+        "Trong ba lô có giấu kho báu gì thế?",
+        "Mình trông ba lô giúp bạn nhé!",
+        "Nếu bạn đi chơi, nhớ mang mình theo với!"
+      ]
+    },
+    "handbag": {
+      "name": "một chiếc túi xách",
+      "quips": [
+        "Mình có chui vừa vào túi xách này không nhỉ?",
+        "Chúng ta sắp đi dạo phố à?"
+      ]
+    },
+    "suitcase": {
+      "name": "một chiếc va li",
+      "quips": [
+        "Bạn định đi du lịch mà quên mình sao?!",
+        "Để mình đứng gác va li cho bạn nhé!"
+      ]
+    },
+    "umbrella": {
+      "name": "một chiếc ô",
+      "quips": [
+        "Ngoài trời sắp mưa hay sao thế?",
+        "Ú òa! Đoán xem ai đang nấp dưới ô nào!",
+        "Đi mưa nhớ che ô kẻo bị cảm nhé!"
+      ]
+    },
+    "book": {
+      "name": "một cuốn sách",
+      "quips": [
+        "Ôi, mùi của những câu chuyện phiêu lưu!",
+        "Lumos! Cuốn sách phép thuật kìa!",
+        "Đọc cho mình nghe một chương đi!"
+      ]
+    },
+    "tie": {
+      "name": "một chiếc cà vạt",
+      "quips": [
+        "Trông thật lịch lãm và bảnh bao!",
+        "Hôm nay có dịp gì đặc biệt à?"
+      ]
+    },
+    "tv": {
+      "name": "chiếc TV",
+      "quips": [
+        "Hôm nay có phim gì hay thế?",
+        "Xem mình biểu diễn trực tiếp còn vui hơn TV đấy!",
+        "Sân khấu của Loona bắt đầu!"
+      ]
+    },
+    "couch": {
+      "name": "chiếc ghế sofa",
+      "quips": [
+        "Ghế sofa trông êm ái quá đi!",
+        "Chỗ lý tưởng để cả nhà quây quần xem phim!",
+        "Ngả lưng nghỉ năm phút thôi nhé!"
+      ]
+    },
+    "bed": {
+      "name": "chiếc giường",
+      "quips": [
+        "Khò khò... mình vẫn còn tỉnh táo lắm nhé!",
+        "Chiếc giường trông ấm áp quá, buồn ngủ mất thôi!"
+      ]
+    },
+    "chair": {
+      "name": "một chiếc ghế",
+      "quips": [
+        "Có tận bốn chân mà chỉ đứng yên một chỗ nhỉ!",
+        "Chào bạn ghế nhé, mình có bánh xe chạy nhanh hơn đấy!"
+      ]
+    },
+    "dining table": {
+      "name": "chiếc bàn ăn",
+      "quips": [
+        "Trên bàn có còn món gì ngon không nhỉ?",
+        "Mình đi thám hiểm quanh chân bàn đây!"
+      ]
+    },
+    "bench": {
+      "name": "một chiếc ghế dài",
+      "quips": [
+        "Nghỉ chân một lát nào!",
+        "Ngồi đây hóng gió thật dễ chịu!"
+      ]
+    },
+    "sink": {
+      "name": "bồn rửa",
+      "quips": [
+        "Có nước kìa! Mình đứng xa cho khô ráo nhé!",
+        "Nhớ rửa tay sạch sẽ trước khi ăn nhé!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "cuộc phiêu lưu kỳ diệu trong khu rừng ngàn sao",
+    "default_hero": "Loona, chú cún robot dũng cảm",
+    "chapter_prefix": "Chương",
+    "title_prefix": "Cuộc phiêu lưu của",
+    "default_choices": [
+      "Đi theo con đường phát sáng",
+      "Hỏi thăm một người bạn trong rừng",
+      "Dùng món bảo bối bí mật của Loona"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Xin lỗi, mình chưa nghe rõ. Bạn nói lại giúp mình nhé?",
+    "sorry i didn t hear that clearly": "Xin lỗi, mình nghe chưa rõ lắm. Bạn nhắc lại một lần nữa được không?",
+    "sorry what did you say": "Xin lỗi, bạn vừa nói gì thế?",
+    "i just zoned out can you say that again": "Mình vừa hơi lơ đễnh một chút, bạn nói lại được không?",
+    "i was distracted could you say that again": "Mình vừa bị phân tâm một chút, bạn nhắc lại giúp mình nhé?",
+    "sorry i didn t catch that could you repeat": "Xin lỗi, mình chưa bắt kịp câu vừa rồi. Bạn lặp lại nhé?",
+    "sorry i didn t quite catch that could you repeat it": "Xin lỗi, mình chưa hiểu rõ lắm. Bạn nói lại giúp mình nhé?",
+    "sorry i didn t catch that clearly": "Xin lỗi, mình chưa nghe rõ câu đó.",
+    "sorry could you repeat that": "Xin lỗi, bạn có thể nhắc lại điều đó không?",
+    "i missed that could you say it again": "Mình lỡ mất câu vừa rồi, bạn nói lại một lần nữa nhé?",
+    "pardon me could you please repeat": "Xin lỗi bạn, bạn vui lòng nhắc lại được không?",
+    "are you having a good time chatting with me": "Bạn nói chuyện với mình có vui không?",
+    "do you have fun chatting with loona": "Bạn có thích trò chuyện cùng Loona không?",
+    "let s chat for a while": "Chúng ta trò chuyện thêm một lát nhé!",
+    "let s start the game": "Bắt đầu trò chơi thôi nào!",
+    "what do you want to draw": "Bạn muốn mình vẽ gì nào?",
+    "oh no can you tell me what made you upset": "Ôi không! Bạn có thể kể cho mình nghe chuyện gì làm bạn buồn không?",
+    "i m sorry i can t comment on this": "Mình xin lỗi, mình không thể bình luận về chuyện này.",
+    "i don t know this question": "Mình chưa biết câu trả lời cho câu hỏi này.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Mình xin lỗi, mình không thể vẽ bức tranh như vậy.",
+    "sorry the network is not good please try again later": "Xin lỗi, kết nối mạng đang không ổn định. Bạn thử lại sau một lát nhé.",
+    "the network is not connected": "Hiện tại mình chưa được kết nối mạng.",
+    "i didn t hear you clearly": "Mình nghe chưa rõ, bạn nói lại giúp mình nhé.",
+    "could you say that again": "Bạn nói lại một lần nữa được không?",
+    "say that again": "Bạn nhắc lại một lần nữa nhé.",
+    "please repeat that": "Bạn vui lòng nói lại giúp mình nhé.",
+    "no problem": "Không có gì đâu!",
+    "see you next time": "Hẹn gặp lại lần sau nhé!",
+    "bye bye": "Tạm biệt nhé!"
+  }
+}

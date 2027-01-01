@@ -101,6 +101,9 @@ def _pcm16_rms(buf: bytes) -> float:
 from ..config import ROBOT_HOME, LoonaConfig, resolve_secret
 from ..http_client import http_request
 from ..json_store import load_json, save_json
+from ..languages import get_language, resolve_lang_code
+from ..locale_loader import get_locale_pack, loaded_packs_for_languages
+from ..text_norm import normalize_for_match
 from .radio_service import (
     LocalHTTPRadioRelay,
     resolve_radio_station,
@@ -189,11 +192,7 @@ DEFAULT_GESTURE_ACTIONS: Dict[str, List[str]] = {
 
 
 def _fold(text: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", text or "")
-    s = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
-    s = re.sub(r"[^\w\s-]+", " ", s.lower())
-    s = s.replace("-", " ")
-    return re.sub(r"\s+", " ", s).strip()
+    return normalize_for_match(text)
 
 
 def _slugify(text: str, max_len: int = 48) -> str:
@@ -442,17 +441,21 @@ _STOP_WHILE_PLAYING_EXACT = {
 }
 
 
-def _strip_voice_wrappers(folded: str) -> str:
+def _strip_voice_wrappers(
+    folded: str,
+    prefixes: Tuple[str, ...] = _VOICE_PREFIXES,
+    suffixes: Tuple[str, ...] = _VOICE_SUFFIXES,
+) -> str:
     cur = folded.strip()
     changed = True
     while changed and cur:
         changed = False
-        for pref in _VOICE_PREFIXES:
+        for pref in prefixes:
             if cur.startswith(pref):
                 cur = cur[len(pref) :].strip()
                 changed = True
                 break
-        for suff in _VOICE_SUFFIXES:
+        for suff in suffixes:
             if cur.endswith(suff):
                 cur = cur[: -len(suff)].strip()
                 changed = True
@@ -460,36 +463,99 @@ def _strip_voice_wrappers(folded: str) -> str:
     return cur
 
 
-def parse_music_command(raw_text: str, *, is_playing: bool = False) -> Optional[Tuple[str, str]]:
-    """Parse a Romanian or English voice utterance into a music action.
+def _compile_loc_pats(raw_list: Any) -> Tuple[re.Pattern, ...]:
+    out: List[re.Pattern] = []
+    for p in raw_list or []:
+        if not p:
+            continue
+        try:
+            out.append(re.compile(str(p), re.UNICODE))
+        except re.error:
+            continue
+    return tuple(out)
+
+
+def parse_music_command(
+    raw_text: str,
+    *,
+    is_playing: bool = False,
+    langs: Optional[List[str]] = None,
+) -> Optional[Tuple[str, str]]:
+    """Parse a multilingual voice utterance into a music action.
 
     Returns:
       - ``("stop", "")`` to stop playback
       - ``("play_cached", "")`` to play from local saved library
       - ``("play_next", "")`` to skip to next locally saved track
+      - ``("play_prev", "")`` to return to previous locally saved track
       - ``("play", "<song query>")`` to search/cache-lookup/download & play
       - ``None`` if NOT a music command (so normal ``Sing`` / intents / chat run untouched)
     """
     folded = _fold(raw_text)
     if not folded:
         return None
-    stripped = _strip_voice_wrappers(folded)
+
+    extra_packs = [p for p in loaded_packs_for_languages(langs or []) if p.code not in ("ro", "en")] if langs else []
+    prefixes = _VOICE_PREFIXES
+    suffixes = _VOICE_SUFFIXES
+    generic_words = set(_GENERIC_MUSIC_WORDS)
+    stop_while = set(_STOP_WHILE_PLAYING_EXACT)
+    if extra_packs:
+        pref_set = set(_VOICE_PREFIXES)
+        suff_set = set(_VOICE_SUFFIXES)
+        for pack in extra_packs:
+            for pf in pack.prefix_wrappers:
+                nf = _fold(pf)
+                if nf:
+                    pref_set.add(nf + " ")
+            for sf in pack.suffix_wrappers:
+                nf = _fold(sf)
+                if nf:
+                    suff_set.add(" " + nf)
+            mcfg = pack.music or {}
+            for gw in mcfg.get("generic_words") or []:
+                nf = _fold(str(gw))
+                if nf:
+                    generic_words.add(nf)
+            for sw in mcfg.get("stop_while_playing") or []:
+                nf = _fold(str(sw))
+                if nf:
+                    stop_while.add(nf)
+        prefixes = tuple(sorted(pref_set, key=len, reverse=True))
+        suffixes = tuple(sorted(suff_set, key=len, reverse=True))
+
+    stripped = _strip_voice_wrappers(folded, prefixes, suffixes)
     if not stripped:
         return None
 
     # 1. Explicit music stop commands (always recognized, even if user says it preemptively)
     if _STOP_MUSIC_RE.search(folded) or _STOP_MUSIC_RE.search(stripped):
         return ("stop", "")
+    for pack in extra_packs:
+        for pat in _compile_loc_pats((pack.music or {}).get("stop_patterns")):
+            if pat.search(folded) or pat.search(stripped):
+                return ("stop", "")
 
     # 2. Short stop/quiet words ONLY while music is actively playing/downloading
-    if is_playing and (folded in _STOP_WHILE_PLAYING_EXACT or stripped in _STOP_WHILE_PLAYING_EXACT):
+    if is_playing and (folded in stop_while or stripped in stop_while):
         return ("stop", "")
 
-    # 3. Cached / next song shortcuts
+    # 3. Cached / next / prev song shortcuts
     if _PLAY_CACHED_RE.search(folded) or _PLAY_CACHED_RE.search(stripped):
         return ("play_cached", "")
     if _PLAY_NEXT_RE.search(folded) or _PLAY_NEXT_RE.search(stripped):
         return ("play_next", "")
+    for pack in extra_packs:
+        mcfg = pack.music or {}
+        for pat in _compile_loc_pats(mcfg.get("play_cached_patterns")):
+            if pat.search(folded) or pat.search(stripped):
+                return ("play_cached", "")
+        for pat in _compile_loc_pats(mcfg.get("play_next_patterns")):
+            if pat.search(folded) or pat.search(stripped):
+                return ("play_next", "")
+        for pat in _compile_loc_pats(mcfg.get("play_prev_patterns")):
+            if pat.search(folded) or pat.search(stripped):
+                return ("play_prev", "")
 
     # 3.5 Direct YouTube URL anywhere in utterance
     yt_url = extract_youtube_url(raw_text)
@@ -500,8 +566,15 @@ def parse_music_command(raw_text: str, *, is_playing: bool = False) -> Optional[
     for rpat in _PLAY_RADIO_PATTERNS:
         rm = rpat.match(stripped)
         if rm:
-            rq = _strip_voice_wrappers((rm.group(1) or "").strip())
+            rq = _strip_voice_wrappers((rm.group(1) or "").strip(), prefixes, suffixes)
             return ("play_radio", rq or "radio")
+    for pack in extra_packs:
+        for rpat in _compile_loc_pats((pack.music or {}).get("play_radio_patterns")):
+            rm = rpat.match(stripped) or rpat.search(stripped)
+            if rm:
+                rq_raw = (rm.group(1) or "").strip() if rm.lastindex else ""
+                rq = _strip_voice_wrappers(rq_raw, prefixes, suffixes)
+                return ("play_radio", rq or "radio")
 
     # 3.7 Explicit YouTube search triggers (any natural RO/EN phrasing mentioning YouTube!)
     yt_voice_q = _extract_youtube_voice_query(stripped)
@@ -527,13 +600,24 @@ def parse_music_command(raw_text: str, *, is_playing: bool = False) -> Optional[
         query = m.group(1).strip()
         # Strip trailing/leading filler words left over from spoken phrasing
         query = re.sub(r"^(?:cu|de\s+la|de|lui|pe|despre|called|by)\s+", "", query).strip()
-        query = _strip_voice_wrappers(query)
-        if not query or query in _GENERIC_MUSIC_WORDS:
+        query = _strip_voice_wrappers(query, prefixes, suffixes)
+        if not query or query in generic_words:
             continue
         first_tok = query.split()[0]
         if first_tok in _NON_MUSIC_SEARCH_WORDS and len(query.split()) <= 2:
             continue
         return ("play", query)
+
+    # 5. Active non-RO/EN locale pack search triggers
+    for pack in extra_packs:
+        for pat in _compile_loc_pats((pack.music or {}).get("play_search_patterns")):
+            m = pat.match(stripped) or pat.search(stripped)
+            if not m or not m.lastindex:
+                continue
+            query = _strip_voice_wrappers((m.group(1) or "").strip(), prefixes, suffixes)
+            if not query or query in generic_words:
+                continue
+            return ("play", query)
 
     return None
 
@@ -1556,6 +1640,15 @@ class MusicService:
             return None
         return self.play_track_id(prv["id"], trigger=trigger)
 
+    def set_languages(self, langs: List[str]) -> None:
+        self._languages = [resolve_lang_code(x, default="ro") for x in (langs or ["ro"]) if x]
+
+    def _active_langs(self) -> List[str]:
+        langs = getattr(self, "_languages", None)
+        if langs:
+            return list(langs)
+        return [resolve_lang_code((self.cfg.language or {}).get("default") or "ro", default="ro")]
+
     # ---------------- Voice Interception ----------------
 
     def intercept_voice_text(self, raw_text: str) -> Optional[Dict[str, Any]]:
@@ -1565,7 +1658,7 @@ class MusicService:
         """
         if not self.enabled:
             return None
-        parsed = parse_music_command(raw_text, is_playing=self.is_active())
+        parsed = parse_music_command(raw_text, is_playing=self.is_active(), langs=self._active_langs())
         if parsed is None:
             return None
         action, query = parsed
@@ -1585,14 +1678,39 @@ class MusicService:
                 if tracks:
                     self.play_track_id(tracks[0]["id"], trigger="voice")
                 else:
-                    self._announce_notice_async("Nu am încă nicio melodie salvată. Spune-mi ce melodie vrei să caut.")
+                    self._announce_notice_async(
+                        self._notice_text(
+                            "music_no_saved_ask",
+                            ro="Nu am încă nicio melodie salvată. Spune-mi ce melodie vrei să caut.",
+                            en="I don't have any saved songs yet. Tell me which song to search for.",
+                        )
+                    )
             elif action == "play_next":
                 cur_id = (self._current_track or {}).get("id")
                 nxt = self.library.pick_next(cur_id)
                 if nxt:
                     self.play_track_id(nxt["id"], trigger="voice")
                 else:
-                    self._announce_notice_async("Nu am melodii salvate în bibliotecă.")
+                    self._announce_notice_async(
+                        self._notice_text(
+                            "music_no_library",
+                            ro="Nu am melodii salvate în bibliotecă.",
+                            en="There are no saved songs in the library.",
+                        )
+                    )
+            elif action == "play_prev":
+                cur_id = (self._current_track or {}).get("id")
+                prv = self.library.pick_prev(cur_id)
+                if prv:
+                    self.play_track_id(prv["id"], trigger="voice")
+                else:
+                    self._announce_notice_async(
+                        self._notice_text(
+                            "music_no_library",
+                            ro="Nu am melodii salvate în bibliotecă.",
+                            en="There are no saved songs in the library.",
+                        )
+                    )
             elif action == "play_youtube":
                 self.play_query(query, prefer_source="youtube", trigger="voice")
             elif action == "play_radio":
@@ -1712,7 +1830,8 @@ class MusicService:
         blocking: bool = False,
     ) -> Dict[str, Any]:
         raw = (query_or_url or "").strip() or "radio"
-        station = resolve_radio_station(raw, name=name)
+        active_lang = self._active_langs()[0]
+        station = resolve_radio_station(raw, name=name, lang=active_lang)
         self.stop(reason="superseded")
         with self._lock:
             self._generation += 1
@@ -1868,11 +1987,32 @@ class MusicService:
             else:
                 if trigger == "voice":
                     # Immediate friendly spoken confirmation so user knows Loona got it during 6-8s download!
-                    short_q = (search_q if not yt_direct else "melodia de pe YouTube")[:48]
+                    yt_fallback = self._notice_text(
+                        "music_youtube_song",
+                        ro="melodia de pe YouTube",
+                        en="the YouTube song",
+                    )
+                    short_q = (search_q if not yt_direct else yt_fallback)[:48]
                     if prefer_source == "youtube" and not yt_direct:
-                        self._announce_notice_async(f"Caut acum pe YouTube {short_q}.", expected_gen=gen)
+                        self._announce_notice_async(
+                            self._notice_text(
+                                "music_searching_yt",
+                                ro="Caut acum pe YouTube {query}.",
+                                en="Searching YouTube for {query} now.",
+                                query=short_q,
+                            ),
+                            expected_gen=gen,
+                        )
                     else:
-                        self._announce_notice_async(f"Caut acum {short_q}.", expected_gen=gen)
+                        self._announce_notice_async(
+                            self._notice_text(
+                                "music_searching",
+                                ro="Caut acum {query}.",
+                                en="Searching for {query} now.",
+                                query=short_q,
+                            ),
+                            expected_gen=gen,
+                        )
                 elif self.mcfg.get("play_chimes", True):
                     # Soft rising chime while searching/downloading from web app
                     self._play_pcm_oneshot(_build_chime_pcm([(440.0, 0.10), (587.33, 0.14)], amplitude=3200))
@@ -1917,7 +2057,14 @@ class MusicService:
                 pass
             self._emit_audit("play_error", query=query, error=str(exc))
             if self.mcfg.get("announce_errors", True) and trigger == "voice":
-                self._announce_notice_async(f"Îmi pare rău, nu am reușit să găsesc melodia {query}.")
+                self._announce_notice_async(
+                    self._notice_text(
+                        "music_not_found",
+                        ro="Îmi pare rău, nu am reușit să găsesc melodia {query}.",
+                        en="Sorry, I couldn't find the song {query}.",
+                        query=query,
+                    )
+                )
 
     def _play_radio_stream(self, gen: int, station: Dict[str, Any], stop_ev: threading.Event) -> None:
         """Stream live HTTP/HTTPS radio through local loopback relay -> ffmpeg -> loop2jack."""
@@ -2256,12 +2403,14 @@ class MusicService:
         if not self.tts_provider:
             raise RuntimeError("TTS provider not configured")
         escaped = clean.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        eff_lang = resolve_lang_code(lang or self._active_langs()[0], default="ro")
+        bcp47 = get_language(eff_lang).bcp47
         ssml = (
-            "<speak version='1.0' xml:lang='ro-RO'>"
+            f"<speak version='1.0' xml:lang='{bcp47}'>"
             f"<voice name='ro-RO-AlinaNeural'>{escaped}</voice></speak>"
         ).encode("utf-8")
-        # The provider speaks Romanian unless a sentence asks for something else
-        asked = {"asked_lang": lang} if lang and lang != "ro" else {}
+        # The provider speaks the configured language unless a sentence asks for something else
+        asked = {"asked_lang": eff_lang} if eff_lang != "ro" else {}
         pcm, meta = self.tts_provider.synthesize_ssml(ssml, **asked)
         if not pcm:
             raise RuntimeError("TTS returned empty audio")
@@ -2275,18 +2424,39 @@ class MusicService:
         self._emit_audit("speak", text=clean[:180], pcm_bytes=len(pcm), backend=backend)
         return {"ok": True, "text": clean, "pcm_bytes": len(pcm), "backend": backend, "tts": meta}
 
-    def _announce_notice_async(self, text_ro: str, *, expected_gen: Optional[int] = None) -> None:
+    def _notice_text(self, key: str, *, ro: str, en: str, **kwargs: Any) -> str:
+        eff_lang = resolve_lang_code(self._active_langs()[0], default="ro")
+        if eff_lang == "ro":
+            return ro.format(**kwargs) if kwargs else ro
+        if eff_lang == "en":
+            return en.format(**kwargs) if kwargs else en
+        fb = en.format(**kwargs) if kwargs else en
+        try:
+            return get_locale_pack(eff_lang).msg(key, default=fb, **kwargs)
+        except Exception:
+            return fb
+
+    def _announce_notice_async(
+        self,
+        text_ro: str,
+        *,
+        expected_gen: Optional[int] = None,
+        lang: Optional[str] = None,
+    ) -> None:
         if not self.tts_provider or self._resolve_backend() != "alsa_loop2jack":
             return
+        eff_lang = resolve_lang_code(lang or self._active_langs()[0], default="ro")
+        bcp47 = get_language(eff_lang).bcp47
 
         def _run():
             try:
                 escaped = (text_ro or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 ssml = (
-                    "<speak version='1.0' xml:lang='ro-RO'>"
+                    f"<speak version='1.0' xml:lang='{bcp47}'>"
                     f"<voice name='ro-RO-AlinaNeural'>{escaped}</voice></speak>"
                 ).encode("utf-8")
-                pcm, _ = self.tts_provider.synthesize_ssml(ssml)
+                asked = {"asked_lang": eff_lang} if eff_lang != "ro" else {}
+                pcm, _ = self.tts_provider.synthesize_ssml(ssml, **asked)
                 if expected_gen is not None:
                     with self._lock:
                         if self._generation != expected_gen or self._state == "playing":

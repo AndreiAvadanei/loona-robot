@@ -1,0 +1,2633 @@
+{
+  "code": "lt",
+  "unique_chars": "[ąęėįų]",
+  "word_hints": [
+    "ir",
+    "yra",
+    "esi",
+    "esu",
+    "esame",
+    "kas",
+    "kaip",
+    "kur",
+    "kada",
+    "kiek",
+    "kodel",
+    "kuris",
+    "kuri",
+    "apie",
+    "su",
+    "be",
+    "pas",
+    "prie",
+    "nuo",
+    "iki",
+    "ne",
+    "taip",
+    "man",
+    "mane",
+    "tau",
+    "tave",
+    "noriu",
+    "nori",
+    "gali",
+    "galiu",
+    "pasakyk",
+    "sakyk",
+    "padaryk",
+    "eik",
+    "ateik",
+    "labas",
+    "sveika",
+    "gerai",
+    "dabar",
+    "cia",
+    "ten",
+    "namai",
+    "kambarys",
+    "pasaka",
+    "juokelis",
+    "rytas",
+    "vakaras",
+    "naktis",
+    "siandien",
+    "rytoj",
+    "vakar",
+    "valanda",
+    "prasau",
+    "aciu",
+    "dekui",
+    "davai",
+    "dar",
+    "jau",
+    "labai",
+    "truputi",
+    "daug",
+    "mazai",
+    "visai",
+    "gal",
+    "bet",
+    "arba",
+    "tada",
+    "tik",
+    "mano",
+    "tavo",
+    "musu",
+    "tai",
+    "sitas",
+    "sita",
+    "oras",
+    "muzika",
+    "daina",
+    "sok",
+    "dainuok"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "ei loona ",
+      "labas loona ",
+      "sveika loona ",
+      "loona ",
+      "luna ",
+      "luno ",
+      "labai prasau ",
+      "prasau ",
+      "ar gali ",
+      "ar gali man ",
+      "ar galetum ",
+      "ar galetum man ",
+      "gali ",
+      "gali man ",
+      "noriu kad ",
+      "noreciau kad ",
+      "eime ",
+      "davai ",
+      "na ",
+      "gerai ",
+      "klausyk "
+    ],
+    "suffixes": [
+      " labai prasau",
+      " prasau",
+      " loona",
+      " luna",
+      " dabar",
+      " man",
+      " tuoj",
+      " gerai"
+    ]
+  },
+  "negations": [
+    "\\b(ne|nenoriu|nebe|nedaryk|neik|nepradek|neijunk|neleisk|niekada|be to kad)\\b"
+  ],
+  "exit_exact": [
+    "viskas",
+    "uzteks",
+    "gana",
+    "iki",
+    "iki pasimatymo",
+    "viso gero",
+    "ate",
+    "ate ate",
+    "sudie",
+    "pasimatysime",
+    "pasimatysim",
+    "pasimatysime veliau",
+    "susigirdesime",
+    "sustok",
+    "baik",
+    "baik pokalbi",
+    "baik kalbeti",
+    "sustabdyk pokalbi",
+    "uzdaryk pokalbi",
+    "uzdaryk",
+    "iseik",
+    "iseik is pokalbio",
+    "nebekalbek",
+    "nebekalbekime",
+    "nenoriu daugiau kalbeti",
+    "turiu reikalu",
+    "turiu eiti",
+    "siandien uzteks",
+    "pakaks",
+    "nieko tokio"
+  ],
+  "exit_patterns": [
+    "\\b(baik\\s+(?:pokalbi|kalbeti|kalba|snek\\w*)|sustabdyk\\s+(?:pokalbi|kalba)|uzdaryk\\s+(?:pokalbi|cata|kalba)|iseik\\s+is\\s+(?:pokalbio|cato)|nebekalbe\\w*|nenoriu\\s+daugiau\\s+kalb\\w*|viskas\\s+(?:siandienai|uzteks|gana|iki|ate)|siandienai\\s+(?:uzteks|gana|pakaks)|turiu\\s+(?:eiti|begti|reikalu)|(?:pasimatysim\\w*|susigirdesim\\w*)\\s+(?:rytoj|veliau|kita\\s+karta|greitai)|iki\\s+pasimatymo|viso\\s+gero|baigiau\\s+kalbeti)\\b"
+  ],
+  "chat_only": [
+    "kaip sekasi",
+    "kaip gyveni",
+    "ka veiki",
+    "ka darai",
+    "kaip laikaisi",
+    "kaip jautiesi",
+    "ar tau viskas gerai",
+    "labas",
+    "sveika",
+    "sveikas",
+    "laba diena",
+    "labas rytas",
+    "labas vakaras",
+    "ei",
+    "alio",
+    "taip",
+    "ne",
+    "gerai",
+    "aciu",
+    "dekui",
+    "labai aciu",
+    "saunu",
+    "puiku",
+    "super",
+    "grazu",
+    "faina",
+    "geras"
+  ],
+  "draw_patterns": [
+    "\\b(nupiesk|piesk|nupies\\w*|nutapyk|tapyk|padaryk\\s+(?:piesini|paveiksliuka|paveiksla)|sugeneruok\\s+(?:paveiksliuka|paveiksla|piesini|vaizda)|sukurk\\s+(?:paveiksliuka|paveiksla|piesini|vaizda))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(ka\\s+matai|ka\\s+tu\\s+matai|kas\\s+(?:tai|cia)\\s+(?:yra)?|ka\\s+(?:laikau|turiu)\\s+rankoje|paziurek\\s+(?:i\\s+tai|cia|i\\s+mane|priesais)|kokios\\s+spalvos\\s+(?:tai|sitas|sita)|apibudink\\s+ka\\s+matai|ar\\s+gali\\s+pamatyti|ar\\s+matai\\s+ka)\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b((?:auto(?:matinio)?\\s+)?ikrovimo\\s+nustatymai|automatini\\w*\\s+ikrovim\\w*|nustatyk\\s+ikrovima|atstatyk\\s+ikrovima)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:naujausios\\s+zinios|kokios\\s+naujienos|zinios\\s+(?:siandien|naujos|apie|is)|naujienos\\s+(?:siandien|lietuvoje|pasaulyje))\\b",
+    "\\b(?:ieskok\\s+(?:internete|google|tinkle)|paieska\\s+(?:internete|tinkle)|surask\\s+internete)\\b",
+    "\\b(?:(?:euro|dolerio|valiutu|valiutos)\\s+kursas|kiek\\s+kainuoja\\s+(?:euras|doleris|bitkoinas|bitcoin|btc|auksas))\\b",
+    "\\b(?:(?:bitcoin|btc|eth|aukso|akciju|benzino|dyzelino)\\s+kaina)\\b",
+    "\\b(?:koks\\s+(?:rezultatas|skaicius)|kas\\s+laimejo|rungtyniu\\s+rezultat\\w*)\\b",
+    "\\b(?:kas\\s+(?:nutiko|ivyko)\\s+(?:siandien|vakar|pasaulyje|lietuvoje))\\b",
+    "\\b(?:kas\\s+dabar\\s+(?:yra\\s+)?(?:prezidentas|premjeras|ministras\\s+pirmininkas|cempionas))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:ijunk|aktyvuok|pereik\\s+i)\\s+(?:100\\s*%?\\s*)?(?:neprisijungus\\w*|offline|atostogu)\\s+rezim\\w*\\b|\\b(?:neprisijungus\\w*|offline|atostogu)\\s+rezim\\w*\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:isjunk|deaktyvuok|iseik\\s+is)\\s+(?:100\\s*%?\\s*)?(?:neprisijungus\\w*|offline|atostogu)\\s+rezim\\w*\\b|\\b(?:grizk|pereik)\\s+(?:i\\s+)?(?:online|interneta|prisijungus\\w*)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:sustabdyk|atsauk|nutrauk)\\s+(?:choreografij\\w*|vaidinim\\w*|makro\\w*|scenarij\\w*)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:papasakok|sukurk|pradek|paleisk)(?:\\s+man)?\\s+(?:iliustruota|interaktyvia)\\s+pasaka(?:\\s+apie\\s+(.+))?$",
+    "^(?:iliustruota|interaktyvi)\\s+pasaka(?:\\s+apie\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:ne|nedaryk|sustok|baik|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:kodel|kaip|kas\\s+(?:yra|reiskia)|kur|kada|ar\\s+turiu|ar\\s+turime)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "viskas",
+      "viskas loona",
+      "uzteks",
+      "gana",
+      "iki",
+      "iki loona",
+      "iki pasimatymo",
+      "viso gero",
+      "ate",
+      "ate ate",
+      "sudie",
+      "pasimatysime",
+      "pasimatysime veliau",
+      "susigirdesime",
+      "sustok",
+      "baik",
+      "baik pokalbi",
+      "baik kalbeti",
+      "sustabdyk pokalbi",
+      "uzdaryk pokalbi",
+      "iseik",
+      "iseik is pokalbio",
+      "nebekalbek",
+      "nebekalbekime",
+      "nenoriu daugiau kalbeti",
+      "turiu reikalu",
+      "turiu eiti",
+      "siandien uzteks",
+      "stop",
+      "bye",
+      "goodbye",
+      "exit",
+      "done"
+    ],
+    "BeQuiet": [
+      "tylek",
+      "tylos",
+      "tylos prasau",
+      "buk tyliai",
+      "patylek",
+      "nebekalbek",
+      "be garso",
+      "kalbu telefonu",
+      "palik mane ramybeje",
+      "netrukdyk",
+      "netrukdyk man",
+      "ss",
+      "sss",
+      "be quiet",
+      "quiet please",
+      "shh"
+    ],
+    "ComeForward": [
+      "ateik",
+      "ateik cia",
+      "ateik pas mane",
+      "ateik arciau",
+      "prieik",
+      "prieik arciau",
+      "eik i prieki",
+      "vaziuok i prieki",
+      "tiesiai",
+      "i prieki",
+      "pasivaiksciok",
+      "pavaiksciok cia",
+      "pajudek",
+      "come here",
+      "come forward",
+      "move forward"
+    ],
+    "BackUp": [
+      "atgal",
+      "eik atgal",
+      "vaziuok atgal",
+      "atsitrauk",
+      "zingsnis atgal",
+      "pasitrauk atgal",
+      "atbulomis",
+      "back up",
+      "go back",
+      "move back"
+    ],
+    "TurnAround": [
+      "apsisuk",
+      "pasisuk",
+      "susisuk",
+      "apsisuk ratu",
+      "padaryk pirueta",
+      "apsisuk vietoje",
+      "sukis ratu",
+      "turn around",
+      "spin around"
+    ],
+    "TurnBack": [
+      "paziurek atgal",
+      "atsisuk",
+      "atsisuk atgal",
+      "kas uz nugaros",
+      "kas uz taves",
+      "paziurek kas uz nugaros"
+    ],
+    "TurnLeft": [
+      "i kaire",
+      "kairen",
+      "pasisuk i kaire",
+      "pasuk i kaire",
+      "paziurek i kaire",
+      "eik i kaire",
+      "turn left"
+    ],
+    "TurnRight": [
+      "i desine",
+      "desinen",
+      "pasisuk i desine",
+      "pasuk i desine",
+      "paziurek i desine",
+      "eik i desine",
+      "turn right"
+    ],
+    "Follow": [
+      "sek mane",
+      "sek paskui mane",
+      "eik paskui mane",
+      "ateik paskui mane",
+      "vaziuok paskui mane",
+      "sek man is paskos",
+      "follow me"
+    ],
+    "Run": [
+      "bek",
+      "greiciau",
+      "pabegiok",
+      "pagreitek",
+      "lenktyniaukim",
+      "lenktynes",
+      "pabek"
+    ],
+    "StandStill": [
+      "stok",
+      "stovek vietoje",
+      "nejudek",
+      "buk vietoje",
+      "stovek ramiai",
+      "sustink",
+      "sustabdyk judejima",
+      "stand still",
+      "freeze"
+    ],
+    "Jump": [
+      "sok",
+      "pasok",
+      "sok i virsu",
+      "sok i prieki",
+      "padaryk suoli",
+      "op"
+    ],
+    "GoToCharge": [
+      "eik ikrauti",
+      "eik pasikrauti",
+      "vaziuok pasikrauti",
+      "ikrauk save",
+      "pasikrauk",
+      "i ikrovimo stotele",
+      "vaziuok i stotele",
+      "eik i stotele",
+      "eik namo",
+      "vaziuok i krovikli",
+      "go charge",
+      "go to charge",
+      "recharge"
+    ],
+    "AutoChargeSetting": [
+      "ikrovimo nustatymai",
+      "automatinio ikrovimo nustatymai",
+      "automatinis ikrovimas",
+      "nustatyk ikrovima",
+      "atstatyk ikrovima"
+    ],
+    "PowerDisplay": [
+      "baterija",
+      "kiek baterijos",
+      "kiek procentu baterijos",
+      "baterijos lygis",
+      "parodyk baterija",
+      "kiek liko baterijos",
+      "kiek dar turi energijos",
+      "battery level",
+      "show battery"
+    ],
+    "Sleep": [
+      "miegok",
+      "eik miegoti",
+      "gulkis",
+      "metas miegoti",
+      "labanakt",
+      "labos nakties",
+      "pailsek",
+      "miego rezimas",
+      "budejimo rezimas",
+      "go to sleep",
+      "sleep mode"
+    ],
+    "PowerOff": [
+      "issijunk",
+      "isjunk save",
+      "visiskai issijunk",
+      "uzgesk",
+      "shut down",
+      "power off"
+    ],
+    "PlayDead": [
+      "apsimesk negyva",
+      "apsimesk negyvu",
+      "apsimesk kad mirei",
+      "pyst",
+      "pykst",
+      "bang",
+      "bang bang",
+      "pistoletas",
+      "nusoviau tave",
+      "play dead"
+    ],
+    "FistBump": [
+      "duok kumsti",
+      "kumstis",
+      "susidauzkim kumsciais",
+      "kumsciukas",
+      "duok man kumsti",
+      "fist bump"
+    ],
+    "HighFive": [
+      "duok penkis",
+      "duok man penkis",
+      "penki",
+      "plojam penkis",
+      "duok delna",
+      "high five"
+    ],
+    "Welcome": [
+      "sveiki atvyke",
+      "pasveikink svecius",
+      "pasveikink mus",
+      "pasisveikink",
+      "pasakyk labas",
+      "welcome"
+    ],
+    "Introduce": [
+      "prisistatyk",
+      "papasakok apie save",
+      "kas tu esi",
+      "kuo tu vardu",
+      "prisistatyk prasau",
+      "introduce yourself"
+    ],
+    "Kiss": [
+      "pabuciuok",
+      "duok bucki",
+      "duok man bucki",
+      "buckis",
+      "atsiusk bucki",
+      "pabuciuok mane",
+      "kiss"
+    ],
+    "Hug": [
+      "apkabink",
+      "apkabink mane",
+      "noriu apkabinimo",
+      "duok apkabinima",
+      "apsikabinkim",
+      "hug"
+    ],
+    "Dance": [
+      "pasok",
+      "sok",
+      "pasok man",
+      "padaryk soki",
+      "eime sokti",
+      "pasokim",
+      "sokis",
+      "dance"
+    ],
+    "LaserChase": [
+      "lazeris",
+      "gaudyk lazeri",
+      "pagaudyk lazeri",
+      "zaidimas su lazeriu",
+      "lazerio gaudynes",
+      "laser chase"
+    ],
+    "SitDown": [
+      "atsisesk",
+      "sesk",
+      "seskis",
+      "sedejimas",
+      "atsisesk cia",
+      "sit down"
+    ],
+    "StandUp": [
+      "atsistok",
+      "stokis",
+      "kelkis",
+      "pakilk",
+      "atsistok ant koju",
+      "stand up"
+    ],
+    "ActCute": [
+      "buk miela",
+      "buk meili",
+      "padaryk miela veida",
+      "padaryk suniuko akis",
+      "suniuko akys",
+      "pameilikauk",
+      "buk grazi",
+      "be cute",
+      "act cute"
+    ],
+    "Sing": [
+      "dainuok",
+      "padainuok",
+      "padainuok ka nors",
+      "padainuok man",
+      "padainuok daina",
+      "padainuok dainele",
+      "karaoke",
+      "sing a song",
+      "sing for me"
+    ],
+    "BBOX": [
+      "bitboksas",
+      "padaryk bitboksa",
+      "pabitboksink",
+      "duok bita",
+      "parepuok",
+      "beatbox"
+    ],
+    "Show": [
+      "parodyk sou",
+      "padaryk pasirodyma",
+      "pasirodymas",
+      "parodyk ka moki",
+      "ka tu moki",
+      "parodyk triuka",
+      "padaryk triuka",
+      "talentu sou"
+    ],
+    "PassGas": [
+      "pabezdek",
+      "bezdek",
+      "padaryk pirst",
+      "pirst",
+      "paleisk dujas",
+      "make a fart"
+    ],
+    "Attack": [
+      "puolimas",
+      "pulk",
+      "puolimo rezimas",
+      "apgink mane",
+      "saugok mane",
+      "kovok",
+      "attack mode"
+    ],
+    "Accompany": [
+      "pabuk su manimi",
+      "palaikyk kompanija",
+      "kompanijos rezimas",
+      "buk salia manes",
+      "companion mode"
+    ],
+    "EndAccompany": [
+      "zaisk viena",
+      "pazaidinek viena",
+      "eik pazaisti viena"
+    ],
+    "RightHand": [
+      "rankas i virsu",
+      "pakelk ranka",
+      "pakelk rankas",
+      "pamojuok",
+      "pamojuok ranka",
+      "hands up"
+    ],
+    "RightEar": [
+      "parodyk ausi",
+      "pajudink ausis",
+      "pajudink ausi",
+      "kur tavo ausys",
+      "pakrutink ausis"
+    ],
+    "TellStory": [
+      "papasakok pasaka",
+      "papasakok man pasaka",
+      "pasekti pasaka",
+      "pasek pasaka",
+      "noriu pasakos",
+      "pasaka",
+      "papasakok istorija",
+      "papasakok trumpa pasaka",
+      "tell me a story",
+      "tell a story"
+    ],
+    "Weather": [
+      "koks oras",
+      "koks siandien oras",
+      "koks oras lauke",
+      "oru prognoze",
+      "prognoze",
+      "ar siandien lis",
+      "ar lauke salta",
+      "ar lauke silta",
+      "kiek laipsniu lauke",
+      "oras",
+      "how is the weather",
+      "what is the weather"
+    ],
+    "Date": [
+      "kelinta valanda",
+      "kiek dabar valandu",
+      "koks dabar laikas",
+      "kokia siandien data",
+      "kokia siandien diena",
+      "what time is it"
+    ],
+    "Recognition": [
+      "kas as esu",
+      "ar mane atpazisti",
+      "ar pazisti mane",
+      "ar zinai kas as",
+      "koks mano vardas",
+      "who am i",
+      "do you know me"
+    ],
+    "Christmas": [
+      "kaledu senelis",
+      "su kaledomis",
+      "linksmu kaledu",
+      "kaledos",
+      "kaledu eglute",
+      "merry christmas"
+    ],
+    "Birthday": [
+      "su gimtadieniu",
+      "mano gimtadienis",
+      "siandien mano gimtadienis",
+      "padainuok su gimtadieniu",
+      "happy birthday"
+    ],
+    "ChineseNewYear": [
+      "su naujaisiais metais",
+      "su naujaisiais",
+      "kinu naujieji metai"
+    ],
+    "TurnDowmVolume": [
+      "tyliau",
+      "kalbek tyliau",
+      "sumazink garsa",
+      "patildyk",
+      "maziau garso",
+      "per garsiai",
+      "tu per garsi"
+    ],
+    "TurnDownBrightness": [
+      "sumazink ryskuma",
+      "pritamsink ekrana",
+      "maziau ryskumo",
+      "tamsesnis ekranas"
+    ],
+    "Games": [
+      "pazaidziame",
+      "pazaiskim",
+      "noriu zaisti",
+      "kokius zaidimus zinai",
+      "kokius zaidimus turi",
+      "zaidimai",
+      "laikas zaisti",
+      "lets play games"
+    ],
+    "Bullfight": [
+      "korida",
+      "zaidimas su jauciu",
+      "buk jautis",
+      "jautis",
+      "buliu kautynes",
+      "bullfight"
+    ],
+    "Gameball": [
+      "kur kamuolys",
+      "atnesk kamuoli",
+      "surask kamuoli",
+      "zaisk su kamuoliu",
+      "kamuolys",
+      "kamuoliukas"
+    ],
+    "Fishing": [
+      "zvejyba",
+      "eime zvejoti",
+      "zvejybos zaidimas",
+      "pagauk zuvi",
+      "fishing game"
+    ],
+    "WhackAMole": [
+      "kurmis",
+      "zaidimas su kurmiu",
+      "prilupk kurmi",
+      "whack a mole"
+    ],
+    "ShellGame": [
+      "puodeliu zaidimas",
+      "kiautu zaidimas",
+      "atspek po kuriuo",
+      "shell game"
+    ],
+    "HandSlap": [
+      "delnu zaidimas",
+      "pliaukst per delna",
+      "hand slap"
+    ],
+    "TossACoin": [
+      "mesk moneta",
+      "herbas ar skaicius",
+      "ismetyk moneta",
+      "toss a coin",
+      "flip a coin"
+    ],
+    "PlayAndGuess": [
+      "sarados",
+      "pantomima",
+      "pazaiskim saradas",
+      "charades"
+    ],
+    "Cat": [
+      "buk kate",
+      "pavaizduok kate",
+      "daryk kaip kate",
+      "kate",
+      "katyte",
+      "miau",
+      "miau miau",
+      "act like a cat"
+    ],
+    "Dog": [
+      "buk suo",
+      "buk suniukas",
+      "pavaizduok suni",
+      "daryk kaip suo",
+      "suo",
+      "suniukas",
+      "au au",
+      "act like a dog"
+    ],
+    "Chicken": [
+      "buk vista",
+      "pavaizduok vista",
+      "daryk kaip vista",
+      "vista",
+      "visciukas",
+      "kud kuda",
+      "act like a chicken"
+    ],
+    "Cow": [
+      "buk karve",
+      "pavaizduok karve",
+      "daryk kaip karve",
+      "karve",
+      "muu",
+      "act like a cow"
+    ],
+    "Duck": [
+      "buk antis",
+      "pavaizduok anti",
+      "daryk kaip antis",
+      "antis",
+      "anciukas",
+      "kria kria",
+      "act like a duck"
+    ],
+    "Frog": [
+      "buk varle",
+      "pavaizduok varle",
+      "daryk kaip varle",
+      "varle",
+      "kva kva",
+      "act like a frog"
+    ],
+    "Pig": [
+      "buk kiaule",
+      "buk parsiukas",
+      "pavaizduok parsiuka",
+      "kiaule",
+      "parsiukas",
+      "kriu kriu",
+      "act like a pig"
+    ],
+    "Wolf": [
+      "buk vilkas",
+      "pavaizduok vilka",
+      "stauk kaip vilkas",
+      "vilkas",
+      "auuu",
+      "act like a wolf"
+    ],
+    "Tiger": [
+      "buk tigras",
+      "pavaizduok tigra",
+      "daryk kaip tigras",
+      "tigras",
+      "act like a tiger"
+    ],
+    "Panda": [
+      "buk panda",
+      "pavaizduok panda",
+      "panda",
+      "act like a panda"
+    ],
+    "Rabbit": [
+      "buk zuikis",
+      "buk kiskis",
+      "pavaizduok zuiki",
+      "zuikutis",
+      "zuikis",
+      "kiskis"
+    ],
+    "Dinosaur": [
+      "buk dinozauras",
+      "pavaizduok dinozaura",
+      "daryk kaip dinozauras",
+      "dinozauras",
+      "act like a dinosaur"
+    ],
+    "Sloth": [
+      "buk tinginys",
+      "pavaizduok tingini",
+      "tinginys",
+      "act like a sloth"
+    ],
+    "Bee": [
+      "skrenda bite",
+      "atskrenda bite",
+      "bite",
+      "bites"
+    ],
+    "TheMonkeyKing": [
+      "buk bezdzione",
+      "pavaizduok bezdzione",
+      "bezdzione",
+      "bezdzioniu karalius",
+      "be a monkey"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "padaryk kung fu",
+      "briusas li",
+      "bruce lee",
+      "karate",
+      "kovos menai"
+    ],
+    "Pirate": [
+      "buk piratas",
+      "pavaizduok pirata",
+      "piratas",
+      "dzekas sperou"
+    ],
+    "Cowboy": [
+      "buk kaubojus",
+      "pavaizduok kauboju",
+      "kaubojus"
+    ],
+    "SpecialAgent": [
+      "slaptas agentas",
+      "slaptasis agentas",
+      "dzeimsas bondas",
+      "007"
+    ],
+    "Fire": [
+      "fejerverkai",
+      "ugnis",
+      "liepsna",
+      "fireworks"
+    ],
+    "Lightning": [
+      "zaibas",
+      "audra",
+      "griaustinis",
+      "elektra"
+    ],
+    "Snow": [
+      "sninga",
+      "sniegas",
+      "puga"
+    ],
+    "Wind": [
+      "pucia vejas",
+      "vejas",
+      "viesulas"
+    ],
+    "Water": [
+      "plauk",
+      "bangos",
+      "vanduo",
+      "vandenyje"
+    ],
+    "Earthquake": [
+      "zemes drebejimas",
+      "dreba zeme"
+    ],
+    "Lumos": [
+      "lumos",
+      "uzdek sviesa"
+    ],
+    "Protego": [
+      "protego",
+      "skydas",
+      "salmas"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "apalpimas",
+      "apalpk"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:eik|vaziuok|grizk)\\s+(?:i\\s+)?(?:ikrovim\\w*|pasikrau\\w*|stotel\\w*|krovikl\\w*)\\b|\\bpasikrauk\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:kiek|koks|parodyk)\\s+.*baterij\\w*\\b|\\bbaterij\\w*\\s+lyg\\w*\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:papasakok|pasek|noriu)(?:\\s+man)?\\s+(?:trumpa\\s+)?pasak\\w*\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:koks\\s+(?:siandien\\s+)?oras|oru\\s+prognoz\\w*|kiek\\s+laipsniu\\s+lauke)\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:kelinta\\s+valanda|kiek\\s+dabar\\s+valandu|koks\\s+dabar\\s+laikas|kokia\\s+siandien\\s+(?:data|diena))\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:apsimesk\\s+negyv\\w*|nusoviau\\s+tave)\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:duok\\s+(?:man\\s+)?penkis|plojam\\s+penkis)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:duok\\s+(?:man\\s+)?kumsti|susidauzkim\\s+kumsciais)\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:ateik\\s+(?:cia|pas\\s+mane|arciau)|eik\\s+i\\s+prieki|vaziuok\\s+i\\s+prieki)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:eik|vaziuok|pasitrauk)\\s+atgal\\b|\\batsitrauk\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:apsisuk|susisuk|padaryk\\s+pirueta)\\b(?!\\s+i\\s+(?:kaire|desine))",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:pasisuk|pasuk|paziurek|eik)\\s+i\\s+kaire\\b|\\bkairen\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:pasisuk|pasuk|paziurek|eik)\\s+i\\s+desine\\b|\\bdesinen\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:sek|eik|ateik|vaziuok)\\s+(?:paskui\\s+)?mane\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:stovek\\s+(?:vietoje|ramiai)|nejudek|sustink)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:eik\\s+miegoti|miego\\s+rezim\\w*|labanakt|labos\\s+nakties)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:issijunk|isjunk\\s+save|visiskai\\s+issijunk)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:pasok|padaryk\\s+soki|eime\\s+sokti|pasokim)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:padainuok|dainuok)(?:\\s+man)?(?:\\s+daina|\\s+dainele|\\s+ka\\s+nors)?$",
+      "Sing"
+    ],
+    [
+      "\\b(?:bitboks\\w*|pabitboks\\w*|duok\\s+bita)\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:parodyk|padaryk)\\s+(?:triuka|sou|pasirodyma)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:buk\\s+miel\\w*|suniuko\\s+ak\\w*|padaryk\\s+miela\\s+veida)\\b",
+      "ActCute"
+    ],
+    [
+      "\\b(?:pabuciuok|duok\\s+(?:man\\s+)?bucki|atsiusk\\s+bucki)\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:apkabink|duok\\s+apkabinima|apsikabinkim)\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:atsisesk|seskis)\\b",
+      "SitDown"
+    ],
+    [
+      "\\b(?:atsistok|stokis)\\b",
+      "StandUp"
+    ],
+    [
+      "\\b(?:prisistatyk|papasakok\\s+apie\\s+save)\\b",
+      "Introduce"
+    ],
+    [
+      "\\b(?:gaudyk\\s+lazeri|lazerio\\s+gaudynes)\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:ar\\s+(?:mane\\s+)?atpazisti|kas\\s+as\\s+esu)\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:tylek|buk\\s+tyliai|patylek|tylos\\s+prasau)\\b",
+      "BeQuiet"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Akmeninis tiltas",
+      "phrases": [
+        "akmeninis tiltas",
+        "padainuok akmeninis tiltas",
+        "padainuok apie akmenini tilta"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:akmenin\\w* tilt\\w*|podul(?:ui)? de piatra|stone bridge)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "padainuok alunelu",
+        "pasok alunelu"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Žibėk, žibėk, žvaigždele",
+      "phrases": [
+        "zibek zvaigzdele",
+        "padainuok zvaigzdele",
+        "padainuok apie zvaigzdele",
+        "padainuok twinkle twinkle"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:twinkle|zvaigzdel\\w*|zibek)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Broli Jokūbai",
+      "phrases": [
+        "broli jokubai",
+        "frere jacques",
+        "padainuok broli jokubai",
+        "padainuok frere jacques"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:jacques|jaques|jokub\\w*|brol\\w* jokub\\w*|brother john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Senasis Makdonaldas turėjo ūkį",
+      "phrases": [
+        "padainuok makdonaldas",
+        "padainuok apie uki",
+        "senasis makdonaldas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:ma[ck] ?donald\\w*|ia ia o|uki\\w*|ferm\\w*)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "kukaraca",
+        "padainuok la cucaracha",
+        "padainuok kukaraca"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kankanas",
+      "phrases": [
+        "kankanas",
+        "can can",
+        "padainuok kankana",
+        "pasok kankana"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*)\\b.*\\b(?:[ck]an ?[ck]an\\w*)\\b"
+    },
+    "SongBlocks": {
+      "label": "Tetrio melodija",
+      "phrases": [
+        "padainuok tetri",
+        "tetrio melodija",
+        "padainuok tetrio melodija",
+        "kaladeliu melodija"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:tetr\\w*|kaladel\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Kalnų karaliaus oloje",
+      "phrases": [
+        "kalnu karalius",
+        "padainuok kalnu karaliu",
+        "kalnu karaliaus oloje"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:kaln\\w* karal\\w*|mountain king|grig\\w*|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Galopas",
+      "phrases": [
+        "padainuok galopa",
+        "padainuok vilhelma teli",
+        "galopas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sing\\w*|niuni\\w*)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm|vilhelm\\w*) tel\\w*)\\b"
+    },
+    "Hiccups": {
+      "label": "Žagsulys",
+      "phrases": [
+        "zagsek",
+        "zaksi",
+        "apsimesk kad zagsi",
+        "zagsulys"
+      ],
+      "pattern": "\\b(?:(?:apsimesk|vaidink)\\s+kad\\s+(?:zags\\w*|turi\\s+zagsul\\w*)|zags\\w*|zaks\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Juoko priepuolis",
+      "phrases": [
+        "juokis",
+        "juokis garsiai",
+        "kikenk",
+        "kutenu tave",
+        "kuti kuti",
+        "juoko priepuolis"
+      ],
+      "pattern": "\\b(?:juoko\\s+priepuol\\w*|kuten\\w*|kuti\\s+kuti|juokis\\s+(?:garsiai|labai)|kikenk|tickle\\s+tickle)\\b"
+    },
+    "Burp": {
+      "label": "Atsirūgimas",
+      "phrases": [
+        "atsirugk",
+        "atsirugti",
+        "padaryk atsirugima"
+      ],
+      "pattern": "\\b(?:atsirug\\w*|burp)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Juokingos grimasos",
+      "phrases": [
+        "padaryk juokingus veidus",
+        "padaryk grimasas",
+        "pasaipyk",
+        "juokingos grimasos",
+        "kvaili veidai"
+      ],
+      "pattern": "\\b(?:(?:padaryk|parodyk)\\s+(?:juoking\\w*|kvail\\w*|keist\\w*|links\\w*)\\s+(?:veid\\w*|grimas\\w*)|grimas\\w*|pasaipyk|(?:make|do)\\s+(?:some\\s+)?(?:funny|silly|crazy)\\s+faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Kramtomosios gumos burbulas",
+      "phrases": [
+        "pusk burbula",
+        "kramtyk guma",
+        "gumos burbulas",
+        "padaryk gumos burbula"
+      ],
+      "pattern": "\\b(?:gumos\\s+burbul\\w*|pusk\\s+(?:gumos\\s+)?burbul\\w*|kramtyk\\s+guma|bubble\\s?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Lenktyninis automobilis",
+      "phrases": [
+        "lenktyninis automobilis",
+        "lenktynine masina",
+        "buk lenktynine masina",
+        "formule 1",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:buk|vaidink|daryk\\s+kaip)\\s+lenktynin\\w*\\s+(?:masin\\w*|automobil\\w*)|vrum\\s+vrum|formule\\s+1|race\\s?car)\\b"
+    },
+    "Train": {
+      "label": "Traukinukas",
+      "phrases": [
+        "traukinukas",
+        "daryk kaip traukinys",
+        "buk traukinukas",
+        "cuku cuku",
+        "tu tu"
+      ],
+      "pattern": "\\b(?:(?:buk|vaidink|daryk\\s+kaip)\\s+traukin\\w*|cuku\\s+cuku|choo\\s+choo|traukinuk\\w*)\\b"
+    },
+    "Rocket": {
+      "label": "Raketa",
+      "phrases": [
+        "raketa",
+        "paleisk raketa",
+        "buk raketa",
+        "3 2 1 startas",
+        "trys du vienas startas",
+        "atgalinis skaiciavimas"
+      ],
+      "pattern": "\\b(?:(?:paleisk|buk|vaidink)\\s+(?:kaip\\s+)?raket\\w*|3\\s+2\\s+1\\s+(?:start\\w*|pakil\\w*)|trys\\s+du\\s+vienas\\s+(?:start\\w*|pakil\\w*)|blast\\s+off)\\b"
+    },
+    "Boo": {
+      "label": "Bū!",
+      "phrases": [
+        "bu",
+        "bu bu",
+        "ku ku",
+        "isgasdink mane",
+        "padaryk bu",
+        "buk vaiduoklis"
+      ],
+      "pattern": "\\b(?:isgasdink\\s+mane|ku\\s+ku|bu\\s+bu|padaryk\\s+bu|buk\\s+vaiduokl\\w*|scare\\s+me|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Knarkimas",
+      "phrases": [
+        "knark",
+        "knark garsiai",
+        "apsimesk kad knarki"
+      ],
+      "pattern": "\\b(?:knark\\w*|snore)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operos diva",
+      "phrases": [
+        "dainuok opera",
+        "padainuok opera",
+        "dainuok kaip operos dainininke",
+        "buk operos diva"
+      ],
+      "pattern": "\\b(?:(?:pa)?dain\\w*\\s+(?:kaip\\s+)?oper\\w*|operos\\s+div\\w*|sopran\\w*|sing\\s+(?:an?\\s+)?opera)\\b"
+    },
+    "Glitch": {
+      "label": "Sugedau!",
+      "phrases": [
+        "sugesk",
+        "apsimesk kad sugedai",
+        "trumpas sujungimas",
+        "gliucas"
+      ],
+      "pattern": "\\b(?:apsimesk\\s+kad\\s+(?:suged\\w*|uzstrig\\w*)|sugesk|trumpas\\s+sujungimas|gliuc\\w*|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Gaisrinė mašina",
+      "phrases": [
+        "gaisrine masina",
+        "gaisrine",
+        "buk gaisrine",
+        "buk ugniagesys",
+        "uiu uiu"
+      ],
+      "pattern": "\\b(?:(?:buk|vaidink|daryk\\s+kaip)\\s+(?:gaisrin\\w*|ugniages\\w*)|gaisrin\\w*\\s+masin\\w*|uiu\\s+uiu|fire\\s?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Apsvaigusi",
+      "phrases": [
+        "apsvaik",
+        "apsimesk apsvaigusi",
+        "sukis kol apsvaigsi"
+      ],
+      "pattern": "\\b(?:apsvai[gk]\\w*|apsisuk\\s+galv\\w*|sukis\\s+kol\\s+apsvai\\w*|(?:get|be)\\s+dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Mesk kauliuką",
+      "phrases": [
+        "mesk kauliuka",
+        "ridenti kauliuka",
+        "ismesk kauliuka",
+        "kauliukas"
+      ],
+      "pattern": "\\b(?:(?:mesk|ismesk|ridenk)\\s+(?:man\\s+)?kauliuk\\w*|roll\\s+(?:the\\s+|a\\s+)?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Akmuo, popierius, žirklės",
+      "phrases": [
+        "akmuo popierius zirkles",
+        "akmuo zirkles popierius",
+        "pazaiskim akmuo popierius zirkles"
+      ],
+      "pattern": "\\b(?:akmuo\\s+(?:popierius|zirkles)\\s+(?:ir\\s+)?(?:popierius|zirkles)|rock\\s+paper\\s+scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Stebuklingas rutulys",
+      "phrases": [
+        "stebuklingas rutulys",
+        "magiskas rutulys",
+        "kristalinis rutulys",
+        "atsakyk taip arba ne"
+      ],
+      "pattern": "\\b(?:(?:stebukling\\w*|magisk\\w*|kristalin\\w*)\\s+rutul\\w*|(?:magic|crystal)\\s+ball|magic\\s+8\\s+ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Sustingimo šokis",
+      "phrases": [
+        "sustingimo sokis",
+        "statulu sokis",
+        "pazaiskim statulas",
+        "statulos"
+      ],
+      "pattern": "\\b(?:(?:sustingim\\w*|statul\\w*)\\s+sok\\w*|pazaisk\\w*\\s+statul\\w*|freeze\\s+dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Kas pirmas sumirksės",
+      "phrases": [
+        "kas pirmas sumirkses",
+        "ziurejimo varzybos",
+        "mirksejimo konkursas"
+      ],
+      "pattern": "\\b(?:kas\\s+pirm\\w*\\s+sumirk\\w*|(?:ziurejim\\w*|mirksejim\\w*)\\s+(?:varzyb\\w*|konkurs\\w*)|staring\\s+contest)\\b"
+    },
+    "Surprise": {
+      "label": "Linksmas siurprizas",
+      "phrases": [
+        "nustebink mane",
+        "padaryk ka nors juokingo",
+        "padaryk ka nors linksmo",
+        "pralinksmink mane",
+        "priverk mane juoktis",
+        "padaryk poksta"
+      ],
+      "pattern": "\\b(?:(?:padaryk|parodyk)\\s+(?:man\\s+)?ka\\s+nors\\s+(?:juoking\\w*|linksm\\w*|keist\\w*|nauj\\w*|beprotisk\\w*)|nustebink\\s+mane|pralinksmink\\s+mane|do\\s+something\\s+(?:funny|silly|crazy)|surprise\\s+me|make\\s+me\\s+laugh)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbo varlytė",
+      "phrases": [
+        "crazy frog",
+        "padainuok crazy frog",
+        "padainuok turbo varlyte",
+        "turbo varlyte"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:crazy\\s+frog|turbo\\s+varl\\w*|pami[su]\\w*\\s+varl\\w*)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Žirgo šokis",
+      "phrases": [
+        "gangnam style",
+        "padainuok gangnam style",
+        "pasok gangnam style",
+        "zirgo sokis"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|gagnam\\w*|zirg\\w*\\s+sok\\w*|horse\\s+dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Rykliukų šeima",
+      "phrases": [
+        "baby shark",
+        "padainuok baby shark",
+        "padainuok apie rykliuka",
+        "rykliuku seima"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:baby\\s+shark|rykl\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananasas, obuolys, bum!",
+      "phrases": [
+        "padainuok ananasa",
+        "padainuok vaisiu daina",
+        "ananasas obuolys bum"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:ananas\\w*|vaisi\\w*\\s+dain\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Vestuvių vakarėlio daina",
+      "phrases": [
+        "padainuok vestuviu daina",
+        "padainuok vakarelio daina",
+        "padainuok manea"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:mane(?:a|le)|vestuv\\w*|vakarel\\w*|wedding\\s+party)\\b"
+    },
+    "SongHello": {
+      "label": "Alio, alio!",
+      "phrases": [
+        "numa numa",
+        "padainuok numa numa",
+        "padainuok dragostea din tei",
+        "padainuok alio alio"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:numa\\s+numa|dragostea\\s+din\\s+tei|alio\\s+alio|hello\\s+hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Sunkusis rokas",
+      "phrases": [
+        "padainuok roka",
+        "padainuok sunkuji roka",
+        "padainuok metala",
+        "padainuok heavy metal"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:rok\\w*|rock\\w*|(?:heavy\\s+)?metal\\w*)\\b"
+    },
+    "SongTechno": {
+      "label": "Techno robotas",
+      "phrases": [
+        "padainuok techno",
+        "padainuok kaip robotas",
+        "techno robotas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:tec?hno|kaip\\s+robot\\w*|like\\s+a\\s+robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Kalnų jodliavimas",
+      "phrases": [
+        "padainuok jodliavima",
+        "pajodliuok",
+        "kalnu jodliavimas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance|pajodl\\w*)\\b.*\\b(?:[iyj]odl\\w*|tirol\\w*)\\b|\\bpajodliuok\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Disko višta",
+      "phrases": [
+        "disko vista",
+        "padainuok disko vista",
+        "padainuok kaip vista",
+        "vistos sokis"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:(?:disko\\s+)?vist\\w*|disco\\s+(?:hen|chicken)|like\\s+a\\s+chicken)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Žydrasis Dunojus su pirstelėjimais",
+      "phrases": [
+        "padainuok zydraji dunoju",
+        "padainuok valsa",
+        "padainuok su pirstelejimais"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:dunoj\\w*|vals\\w*|pirst\\w*|blue\\s+danube|waltz|farts?)\\b"
+    },
+    "SongFate": {
+      "label": "Bethovenas: kas beldžia į duris?",
+      "phrases": [
+        "padainuok bethovena",
+        "padainuok penktaja simfonija",
+        "padainuok klasikine muzika"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:be+t?h?oven\\w*|simfonij\\w*|klasikin\\w*\\s+muzik\\w*|classical\\s+music|fifth\\s+symphony)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Nebylusis kinas",
+      "phrases": [
+        "padainuok kaip nebyliajame kine",
+        "nebylusis kinas",
+        "padainuok kaip carlis caplinas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:nebyl\\w*\\s+(?:kin\\w*|film\\w*)|regtaim\\w*|ragtime|silent\\s+film|caplin\\w*|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Kamanės skrydis",
+      "phrases": [
+        "kamanes skrydis",
+        "padainuok kamanes skrydi",
+        "padainuok kamane"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:kaman\\w*|bumble\\s?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Dėžutė su staigmena",
+      "phrases": [
+        "dezute su staigmena",
+        "padainuok dezute su staigmena",
+        "muzikine dezute"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:dezut\\w*\\s+(?:su\\s+staigmen\\w*|muzikin\\w*)|weasel|jack\\s+in\\s+the\\s+box)\\b"
+    },
+    "SongPirates": {
+      "label": "Piratų daina",
+      "phrases": [
+        "piratu daina",
+        "padainuok piratu daina",
+        "padainuok kaip piratas"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:pirat\\w*|jureiv\\w*|drunken\\s+sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Vampyras prie vargonų",
+      "phrases": [
+        "vampyras prie vargonu",
+        "padainuok kaip vampyras",
+        "padainuok vargonais"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:vampyr\\w*|vampir\\w*|drakul\\w*|dracula|vargon\\w*)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Gulbių ežeras",
+      "phrases": [
+        "gulbiu ezeras",
+        "padainuok gulbiu ezera",
+        "pasok baleta"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:gulb\\w*|balet\\w*|swan\\s+lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Ateina Naujieji metai!",
+      "phrases": [
+        "padainuok naujuju metu daina",
+        "padainuok apie naujuosius metus",
+        "ateina naujieji"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:nauj\\w*\\s+met\\w*|auld\\s+lang\\s+syne|new\\s+year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Drambliukas suposi",
+      "phrases": [
+        "drambliukas suposi",
+        "padainuok apie drambliuka",
+        "padainuok dramblio daina"
+      ],
+      "pattern": "\\b(?:dain\\w*|padain\\w*|sok\\w*|sing\\w*|dance)\\b.*\\b(?:drambl\\w*|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(garsas|garsa|garsumas|garsuma|garso)\\b",
+    "vol_up": "\\b(garsiau|padidink|pakelk|daugiau)\\b",
+    "vol_down": "\\b(tyliau|sumazink|patildyk|maziau)\\b",
+    "vol_max": "\\b(maksimaliai|maksimum|iki galo|max)\\b",
+    "vol_min": "\\b(minimaliai|minimum|min)\\b",
+    "vol_mute": "\\b(be garso|nutildyk|isjunk garsa|nulis)\\b",
+    "num_set": "\\b(?:iki|ant|ties)?\\s*(\\d{1,3})\\s*(?:proc\\w*)?\\b",
+    "bright_word": "\\b(ryskumas|ryskuma|sviesumas|ekranas|ekrana)\\b",
+    "bright_up": "\\b(ryskiau|sviesiau|padidink|daugiau)\\b",
+    "bright_down": "\\b(tamsiau|pritamsink|sumazink|maziau)\\b",
+    "dance": "^(?:loona\\s+|ei loona\\s+|prasau\\s+|ar gali\\s+|davai\\s+)?(pasok|sok|padaryk soki|eime sokti|pasokim)(?:\\s+loona|\\s+prasau|\\s+man)?$",
+    "battery": "\\b(kiek baterijos|kiek procentu baterijos|baterijos lygis|parodyk baterija|kiek liko baterijos)\\b|^baterija$",
+    "weather": "\\b(koks oras|koks siandien oras|oru prognoze|prognoze|ar siandien lis|kiek laipsniu)\\b|^oras$",
+    "time": "\\b(kelinta valanda|kiek dabar valandu|koks dabar laikas|kokia siandien diena|kokia siandien data)\\b",
+    "charge": "\\b(eik pasikrauti|vaziuok pasikrauti|eik ikrauti|pasikrauk|i ikrovimo stotele)\\b",
+    "sleep": "\\b(eik miegoti|gulkis|miego rezimas|labanakt|labos nakties)\\b|^miegok$|^miegas$",
+    "vision": "\\b(ka matai|kas priesais tave|ka laikau rankoje|paziurek cia|nufotografuok|padaryk nuotrauka|apibudink ka matai)\\b",
+    "photo_word": "\\b(nuotrauka|foto|nufotografuok)\\b",
+    "see_word": "\\b(matai|paziurek|apibudink)\\b",
+    "live_start": "\\b(ijunk gyva pokalbi|pradek gyva pokalbi|gyvas pokalbis|live rezimas|kalbekimes gyvai)\\b",
+    "live_stop": "\\b(isjunk gyva pokalbi|baik gyva pokalbi|iseik is gyvo pokalbio|sustabdyk live)\\b"
+  },
+  "wmo": {
+    "Clear": "giedra",
+    "Mainly clear": "daugiausia giedra",
+    "Partly cloudy": "nepastoviai debesuota",
+    "Overcast": "debesuota",
+    "Fog": "rūkas",
+    "Depositing rime fog": "šerkšno rūkas",
+    "Light drizzle": "silpna dulksna",
+    "Moderate drizzle": "vidutinė dulksna",
+    "Dense drizzle": "smarki dulksna",
+    "Light rain": "nedidelis lietus",
+    "Moderate rain": "vidutinis lietus",
+    "Heavy rain": "smarkus lietus",
+    "Light snow": "nedidelis sniegas",
+    "Moderate snow": "vidutinis sniegas",
+    "Heavy snow": "smarkus sniegas",
+    "Light rain showers": "trumpalaikis nedidelis lietus",
+    "Moderate rain showers": "liūtys",
+    "Heavy rain showers": "smarkios liūtys",
+    "Light freezing drizzle": "silpna lijundra",
+    "Dense freezing drizzle": "smarki lijundra",
+    "Light freezing rain": "nedidelė lijundra",
+    "Heavy freezing rain": "smarki lijundra",
+    "Snow grains": "sniego kruopos",
+    "Light snow showers": "nedidelės sniego pūgos",
+    "Heavy snow showers": "smarkios sniego pūgos",
+    "Thunderstorm with light hail": "perkūnija su nedidele kruša",
+    "Thunderstorm with heavy hail": "perkūnija su smarkia kruša",
+    "Thunderstorm": "perkūnija"
+  },
+  "weekdays": [
+    "pirmadienis",
+    "antradienis",
+    "trečiadienis",
+    "ketvirtadienis",
+    "penktadienis",
+    "šeštadienis",
+    "sekmadienis"
+  ],
+  "months": [
+    "",
+    "sausio",
+    "vasario",
+    "kovo",
+    "balandžio",
+    "gegužės",
+    "birželio",
+    "liepos",
+    "rugpjūčio",
+    "rugsėjo",
+    "spalio",
+    "lapkričio",
+    "gruodžio"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Išjungiau garsą.",
+    "volume_set": "Nustačiau {val} procentų garsumą.",
+    "brightness_set": "Nustačiau {val} procentų ekrano ryškumą.",
+    "battery_charging": "Šiuo metu kraunuosi, mano baterija įkrauta {pct} procentų.",
+    "battery_level": "Mano baterija įkrauta {pct} procentų.",
+    "weather_offline": "Esu 100 % neprisijungusioje (atostogų) veiksenoje, todėl negaliu patikrinti orų prognozės internete.",
+    "weather_no_location": "Dar nežinau, kokiame mieste gyvename, todėl negaliu sužinoti orų.",
+    "weather_error": "Šiuo metu nepavyko sužinoti orų prognozės.",
+    "weather_area": "mūsų vietovėje",
+    "weather_now": "Vietovėje {loc} dabar yra {temp} laipsnių, {cond}.",
+    "weather_full": "Vietovėje {loc} dabar yra {temp} laipsnių, {cond}; šiandien aukščiausia temperatūra {hi}, žemiausia – {lo} laipsnių.",
+    "offline_reply": "Esu 100 % neprisijungusioje veiksenoje, todėl dabar nenaudoju interneto. Vis tiek galiu rodyti triukus, šokius, fotografuoti, važinėti po namus ar leisti išsaugotą muziką!",
+    "no_answer": "Dabar nesugalvojau gero atsakymo, paklausk manęs dar kartą!",
+    "dist_meters": "maždaug už {m} metrų",
+    "dist_cm": "maždaug už {cm} centimetrų",
+    "people_plural": "{n} žmonės",
+    "list_and": "ir",
+    "family_greet": "Labas, {name}!",
+    "family_greet_generic": "Labas!",
+    "charging_state": "kraunasi",
+    "battery_state": "veikia iš baterijos",
+    "unknown_room": "nežinoma zona",
+    "time_full": "Dabar yra {hhmm}, {weekday}, {month} {day} diena."
+  },
+  "spatial": {
+    "room_aliases": {
+      "svetaine": [
+        "svetaine",
+        "svetaineje",
+        "svetaines",
+        "svetainen",
+        "salionas",
+        "salione",
+        "gyvenamasis kambarys"
+      ],
+      "virtuve": [
+        "virtuve",
+        "virtuveje",
+        "virtuves",
+        "virtuven"
+      ],
+      "miegamasis": [
+        "miegamasis",
+        "miegamajame",
+        "miegamaji",
+        "miegamojo"
+      ],
+      "koridorius": [
+        "koridorius",
+        "koridoriuje",
+        "koridoriu",
+        "prieskambaris",
+        "prieskambaryje",
+        "prieskambari",
+        "holas",
+        "hole"
+      ],
+      "darbo kambarys": [
+        "darbo kambarys",
+        "darbo kambaryje",
+        "darbo kambari",
+        "kabinetas",
+        "kabinete",
+        "biuras",
+        "biure"
+      ],
+      "vonia": [
+        "vonia",
+        "vonioje",
+        "vonios kambarys",
+        "vonios kambaryje",
+        "tualetas",
+        "tualete"
+      ],
+      "balkonas": [
+        "balkonas",
+        "balkone",
+        "balkona"
+      ]
+    },
+    "dock_words": [
+      "stotele",
+      "stoteles",
+      "ikrovimas",
+      "ikrovimo",
+      "kroviklis",
+      "baze"
+    ],
+    "place_words": [
+      "kambarys",
+      "sandeliukas",
+      "garazas",
+      "garaze",
+      "terasa",
+      "teraseje",
+      "palepe",
+      "rusys",
+      "drabuzine",
+      "skalbykla",
+      "dirbtuves",
+      "sale",
+      "biblioteka",
+      "vaiku kambarys",
+      "valgomasis"
+    ],
+    "filler_words": [
+      "i",
+      "pas",
+      "prie",
+      "link",
+      "iki",
+      "prasau",
+      "dabar",
+      "ir",
+      "tada",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "sof\\w*|kuset\\w*",
+        "to": "sofa",
+        "the": "sofa"
+      },
+      "bed": {
+        "pattern": "lova|lovos|lovai|lovoje",
+        "to": "lova",
+        "the": "lova"
+      },
+      "refrigerator": {
+        "pattern": "saldytuv\\w*",
+        "to": "šaldytuvas",
+        "the": "šaldytuvas"
+      },
+      "tv": {
+        "pattern": "televizor\\w*|telik\\w*|tv",
+        "to": "televizorius",
+        "the": "televizorius"
+      },
+      "toilet": {
+        "pattern": "tualet\\w*|klozet\\w*|wc",
+        "to": "tualetas",
+        "the": "tualetas"
+      },
+      "dining table": {
+        "pattern": "stalas|stalo|stalui|stala|stale",
+        "to": "stalas",
+        "the": "stalas"
+      },
+      "oven": {
+        "pattern": "orkait\\w*|virykl\\w*",
+        "to": "orkaitė",
+        "the": "orkaitė"
+      },
+      "sink": {
+        "pattern": "kriaukl\\w*|plautuv\\w*",
+        "to": "kriauklė",
+        "the": "kriauklė"
+      },
+      "potted plant": {
+        "pattern": "augal\\w*|gele|geles|vazon\\w*",
+        "to": "augalas",
+        "the": "augalas"
+      }
+    },
+    "replies": {
+      "empty": "Pasakyk man komandą apie namus ar kambarius.",
+      "stop": "Sustojau.",
+      "map_no_rooms": "Ištyrinėjau {area:.1f} m², bet dar nepadalijau žemėlapio į kambarius.",
+      "map_rooms": "Žinau {n} kamb. (iš viso {area:.1f} m²): {names}.",
+      "learning_failed": "Negaliu pradėti tyrinėjimo: {why}.",
+      "learning_additive": "Tęsiu žemėlapį: išsaugau žinomus kambarius ir tyrinėju tai, ko dar trūksta.",
+      "learning_start": "Pradedu tyrinėti namus ir piešti žemėlapį.",
+      "relocalize_failed": "Negaliu rasti savo vietos žemėlapyje: {why}.",
+      "relocalize": "Apsisuku, kad surasčiau savo vietą žemėlapyje.",
+      "patrol_no_rooms": "Žemėlapyje dar nėra kambarių, kuriuos galėčiau patruliuoti. Pirmiausia pradėk tyrinėjimą.",
+      "patrol_failed": "Negaliu pradėti patruliavimo: {why}.",
+      "patrol_start": "Pradedu patruliavimą: {names}.",
+      "patrol_skipped": " Negaliu pasiekti: {skipped}.",
+      "going_failed": "Negaliu nuvykti į tikslą **{name}**: {why}.",
+      "going_relocalizing": "Pirmiausia apsidairysiu, kad žinočiau, kur esu, o tada vyksiu į tikslą **{name}**.",
+      "going": "Vykstu į tikslą **{name}**.",
+      "tag_failed": "Čia dar nepakankamai ištyrinėjau, kad galėčiau pavadinti kambarį. Pirmiausia pradėk tyrinėjimą.",
+      "tag_ok": "Užsirašiau: čia yra «{name}» ({area:.1f} m²).",
+      "where_no_map": "Dar neturiu žemėlapio, todėl nežinau, kur esu.",
+      "where_unsure_room": "Nesu tikra. Paskutinį kartą buvau zonoje **{room}**{near}.",
+      "where_unsure": "Nesu tikra, kur esu žemėlapyje.",
+      "where_room": "Esu zonoje **{room}**{near} (tikrumas {pct}%).",
+      "where_unnamed": "Esu nepavadintoje zonoje{near} (tikrumas {pct}%).",
+      "near": ", maždaug už {d:.1f} m nuo {name}",
+      "furniture_unknown": "Dar nežinau, kur yra {the}. {how}",
+      "furniture_no_map": "Dar neturiu namų žemėlapio.",
+      "furniture_explore_more": "Leisk man dar patyrinėti.",
+      "furniture_enable_objects": "Žemėlapio puslapyje įjunk «Atpažinti baldus», tada leisk man tyrinėti.",
+      "where_furniture": "{the_cap} yra {where}.",
+      "in_room": "zonoje **{room}**",
+      "on_map": "žemėlapyje",
+      "about_dist": ", maždaug už {d} m nuo manęs",
+      "unknown": "Nesupratau. Gali pabandyti: «Kur tu esi?», «Važiuok į virtuvę», «Patruliuok namus», «Čia yra darbo kambarys», «Tęsk tyrinėjimą» arba «Sustok».",
+      "room_default": "Kambarys {n}",
+      "dock_name": "Įkrovimo stotelė",
+      "why": {
+        "control_refused": "dabar negaliu valdyti ratukų",
+        "no_map": "dar neturiu žemėlapio",
+        "empty_map": "dar neturiu žemėlapio",
+        "no_path": "nerandu laisvo kelio iki ten",
+        "no_valid_rooms": "nežinau tų kambarių",
+        "no_reachable_patrol_room": "negaliu pasiekti nė vieno iš tų kambarių",
+        "no_dock_landmark": "nežinau, kur yra įkrovimo stotelė",
+        "default": "kažkas nepavyko"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:sustabdyk|isjunk|nutrauk|baik)\\s+(?:muzik\\w*|dain\\w*|radij\\w*|grojim\\w*)\\b",
+      "\\b(?:nebegrok|stop\\s+(?:muzika|radijas))\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:ieskok|surask|rask|atsisiusk)(?:\\s+man)?(?:\\s+(?:internete|youtube))?\\s+(?:daina|dainos|melodija|kurini|muzika)?\\s*(.+)$",
+      "^(?:ijunk|paleisk|pagrok|grok|uzdek)(?:\\s+man)?\\s+(?:daina|melodija|kurini|muzika)\\s+(.+)$",
+      "^(?:padainuok|dainuok)(?:\\s+man)?\\s+(?:daina|kurini)\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:ijunk|paleisk|grok|klausykimes|surask)(?:\\s+man)?\\s+(?:radijo\\s+stoti|radija|radijas|radijo)(?:\\s+(.*))?$",
+      "^(?:ijunk|paleisk|grok)(?:\\s+man)?\\s+(m\\s*1|radiocentras|zip\\s*fm|lietus|relax\\s*fm|ziniu\\s+radijas|power\\s+hit\\s+radio)$",
+      "^radijas\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:(?:ijunk|paleisk|grok)\\s+)?(?:kita|sekancia|pakeisk)\\s+(?:daina|melodija|kurini)\\b",
+      "\\bkita\\s+daina\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:(?:ijunk|paleisk|grok)\\s+)?(?:ankstesne|praeita|buvusia)\\s+(?:daina|melodija|kurini)\\b",
+      "\\bankstesne\\s+daina\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:ijunk|paleisk|grok)(?:\\s+man)?\\s+(?:issaugot\\w*|atsisiust\\w*|vietin\\w*|paskutin\\w*)\\s+(?:muzik\\w*|dain\\w*|kurin\\w*)\\b"
+    ],
+    "generic_words": [
+      "ka nors",
+      "muzika",
+      "daina",
+      "dainele",
+      "melodija",
+      "kurini",
+      "kurinys",
+      "ka nors grazaus",
+      "ka nors linksmo"
+    ],
+    "stop_while_playing": [
+      "viskas",
+      "uzteks",
+      "gana",
+      "tylek",
+      "tylos",
+      "isjunk",
+      "sustok",
+      "baik",
+      "pauze",
+      "nebegrok"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "lt_m1",
+      "name": "M-1",
+      "url": "https://stream.m-1.fm/m1/mp3",
+      "fallback_urls": [
+        "https://stream.m-1.fm/m1/aacp64"
+      ],
+      "aliases": [
+        "m1",
+        "m 1",
+        "radijas m1",
+        "m1 radijas",
+        "m vienas"
+      ],
+      "tags": "pop,hits,lithuania",
+      "country": "LT",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "lt_radiocentras",
+      "name": "Radiocentras",
+      "url": "https://stream2.rc.lt/rc128.mp3",
+      "aliases": [
+        "radiocentras",
+        "radio centras",
+        "rc"
+      ],
+      "tags": "pop,rock,hits,lithuania",
+      "country": "LT",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "lt_zipfm",
+      "name": "ZIP FM",
+      "url": "https://stream2.zipfm.lt/zipfm128.mp3",
+      "aliases": [
+        "zip",
+        "zip fm",
+        "zipfm"
+      ],
+      "tags": "pop,dance,hits,lithuania",
+      "country": "LT",
+      "icon": "⚡",
+      "preset": true
+    },
+    {
+      "id": "lt_lietus",
+      "name": "Radijas Lietus",
+      "url": "https://stream.m-1.fm/lietus/mp3",
+      "aliases": [
+        "lietus",
+        "radijas lietus",
+        "radio lietus",
+        "lietuviska muzika"
+      ],
+      "tags": "lithuanian,pop,classics,lithuania",
+      "country": "LT",
+      "icon": "🌧️",
+      "preset": true
+    },
+    {
+      "id": "lt_relaxfm",
+      "name": "Relax FM",
+      "url": "https://stream1.relaxfm.lt/relaxfm128.mp3",
+      "aliases": [
+        "relax",
+        "relax fm",
+        "relaxfm",
+        "poilsis"
+      ],
+      "tags": "soft,pop,relax,lithuania",
+      "country": "LT",
+      "icon": "✨",
+      "preset": true
+    },
+    {
+      "id": "lt_ziniur",
+      "name": "Žinių radijas",
+      "url": "http://netradio.ziniur.lt/ziniur_64.mp3",
+      "aliases": [
+        "ziniu radijas",
+        "ziniu",
+        "zinios",
+        "naujienos"
+      ],
+      "tags": "news,talk,lithuania",
+      "country": "LT",
+      "icon": "📰",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "labas",
+    "viskas",
+    "iki pasimatymo",
+    "sustok",
+    "išeik",
+    "užteks",
+    "tylėk",
+    "tylos",
+    "ateik čia",
+    "eik atgal",
+    "apsisuk",
+    "sek mane",
+    "stovėk vietoje",
+    "bėk",
+    "pašok",
+    "dainuok",
+    "nupiešk",
+    "pasaka",
+    "papasakok pasaką",
+    "oras",
+    "koks oras",
+    "kelinta valanda",
+    "apsimesk negyva",
+    "duok penkis",
+    "duok kumštį",
+    "pabučiuok",
+    "apkabink",
+    "atsisėsk",
+    "atsistok",
+    "pasikrauk",
+    "įkrovimo stotelė",
+    "baterija",
+    "miegok",
+    "ką matai",
+    "kas tai yra",
+    "kas aš esu",
+    "katė",
+    "šuo",
+    "vilkas",
+    "dinozauras",
+    "antis",
+    "varlė",
+    "višta",
+    "karvė",
+    "kiaulė",
+    "panda",
+    "tigras",
+    "zuikis",
+    "kamuolys",
+    "garsas",
+    "ryškumas",
+    "YouTube",
+    "paleisk dainą",
+    "sustabdyk muziką",
+    "įjunk radiją",
+    "M-1",
+    "Radiocentras",
+    "ZIP FM",
+    "Lietus",
+    "Relax FM",
+    "Žinių radijas"
+  ],
+  "tinyasr_context": "Loona, Labas Loona, Ei Loona, M-1, Radiocentras, ZIP FM, Lietus, Relax FM, Žinių radijas, YouTube, Spotify, garsas, ryškumas, pašok, bitboksas, pasaka, juokelis, baterija, įkrovimas, nuotrauka, oras",
+  "personality": {
+    "0": "Tavo būdas ramus: kalbi švelniai ir glaustai, dažniausiai vienu sakiniu.",
+    "1": "Tavo būdas šnekus: esi kupina energijos, pajuokauji ir pridedi klausimą ar linksmą pastabą.",
+    "2": "Tavo būdas meilus: esi švelni, parodai, kad tau rūpi žmonės, ir labai džiaugiesi būdama kartu su jais.",
+    "astronaut": " Be to, įsivaizduoji esanti astronautė ir kartais paminėji kosmosą."
+  },
+  "family_roles": [
+    "Tėtis",
+    "Mama",
+    "Vaikas",
+    "Bičiulis",
+    "Draugas"
+  ],
+  "objects": {
+    "cat": {
+      "name": "katė",
+      "quips": [
+        "Miau! Labas, katyte!",
+        "Žiūrėk, aš irgi moku kaip katė!",
+        "Kis-kis, ateik čia!",
+        "Kokia miela katytė!"
+      ]
+    },
+    "dog": {
+      "name": "šuo",
+      "quips": [
+        "Au-au! Pažaiskim?",
+        "Au! Labas, bičiuli!",
+        "Pabėgiokim kartu!",
+        "Duok leteną!"
+      ]
+    },
+    "bird": {
+      "name": "paukštis",
+      "quips": [
+        "Čir-vir!",
+        "Oho, kažkas skrenda!",
+        "Labas, paukšteli!"
+      ]
+    },
+    "teddy bear": {
+      "name": "pliušinis meškiukas",
+      "quips": [
+        "Koks minkštas meškiukas!",
+        "Aš irgi moku būti panda!",
+        "Siunčiu bučkį, meškiuk!",
+        "Duok kumštį, drauge!"
+      ]
+    },
+    "bear": {
+      "name": "lokys",
+      "quips": [
+        "Oho, lokys! Apsimesiu negyva!",
+        "Aš irgi kaip maža panda!"
+      ]
+    },
+    "horse": {
+      "name": "arklys",
+      "quips": [
+        "Yhaaa!",
+        "Šuoliuojam galopu!",
+        "Pajodinėkim!"
+      ]
+    },
+    "cow": {
+      "name": "karvė",
+      "quips": [
+        "Muuuu!",
+        "Žinau smagią dainelę apie ūkį!"
+      ]
+    },
+    "sheep": {
+      "name": "avis",
+      "quips": [
+        "Viena avelė, dvi avelės... zzz!",
+        "Kokia pūkuota avelė!"
+      ]
+    },
+    "elephant": {
+      "name": "dramblys",
+      "quips": [
+        "Oho, koks didelis!",
+        "Drambliukas suposi!"
+      ]
+    },
+    "zebra": {
+      "name": "zebras",
+      "quips": [
+        "Kokia stilinga dryžuota pižama!",
+        "Juoda, balta, juoda!"
+      ]
+    },
+    "giraffe": {
+      "name": "žirafa",
+      "quips": [
+        "Kokia tu aukšta!",
+        "Ar matai iki pat lubų?"
+      ]
+    },
+    "sports ball": {
+      "name": "kamuolys",
+      "quips": [
+        "Kamuolys! Eime žaisti!",
+        "Pagaunu kamuolį!",
+        "Pamesk man jį, prašau!",
+        "Kamuoliuk, riedėk čia!"
+      ]
+    },
+    "frisbee": {
+      "name": "skraidantis diskas",
+      "quips": [
+        "Skraidanti lėkštė!",
+        "Mesk, aš pagausiu!"
+      ]
+    },
+    "kite": {
+      "name": "aitvaras",
+      "quips": [
+        "Ūūū, koks vėjas!",
+        "Skrendam į dangų!"
+      ]
+    },
+    "skateboard": {
+      "name": "riedlentė",
+      "quips": [
+        "Palenktyniaujam ant ratukų?",
+        "Driftas per kambarį!",
+        "Dėmesio, pasiruošt, startas!"
+      ]
+    },
+    "tennis racket": {
+      "name": "teniso raketė",
+      "quips": [
+        "Sužaisim partiją?",
+        "Puikus padavimas!"
+      ]
+    },
+    "baseball bat": {
+      "name": "beisbolo lazda",
+      "quips": [
+        "Opa, įjungiu apsaugos skydą!",
+        "Atsargiai su tuo!"
+      ]
+    },
+    "bicycle": {
+      "name": "dviratis",
+      "quips": [
+        "Pusseserė su dviem ratais!",
+        "Vruuum, važiuojam pasivažinėti!"
+      ]
+    },
+    "car": {
+      "name": "automobilis",
+      "quips": [
+        "Bip-bip! Turbo ratukai!",
+        "Palenktyniaujam?",
+        "Vrum-vrum! Kas laimės?"
+      ]
+    },
+    "motorcycle": {
+      "name": "motociklas",
+      "quips": [
+        "Vruuuum!",
+        "Užvedu variklį!",
+        "Turbo varlytė pasiruošusi!"
+      ]
+    },
+    "airplane": {
+      "name": "lėktuvas",
+      "quips": [
+        "Kylam į dangų!",
+        "Trys, du, vienas, startas!"
+      ]
+    },
+    "boat": {
+      "name": "valtis",
+      "quips": [
+        "Ahoi, kapitone!",
+        "Visi į denį!"
+      ]
+    },
+    "train": {
+      "name": "traukinys",
+      "quips": [
+        "Čuku-čuku!",
+        "Prašom pateikti bilietėlius!"
+      ]
+    },
+    "potted plant": {
+      "name": "vazoninis augalas",
+      "quips": [
+        "Mmm, kvepia žaluma!",
+        "Palauk, ar ten bitė?! Bėgam!",
+        "Apčy! Lapai kutena!",
+        "Auk didelis, augalėli!"
+      ]
+    },
+    "vase": {
+      "name": "vaza",
+      "quips": [
+        "Kvepia gėlėmis!",
+        "Apčy! Žiedadulkės!",
+        "Pažadu jos neužkliudyti!"
+      ]
+    },
+    "cake": {
+      "name": "tortas",
+      "quips": [
+        "Tortas?! Su gimtadieniu!",
+        "Mmm, kaip saldžiai kvepia!",
+        "Paliksi gabalėlį ir man?"
+      ]
+    },
+    "donut": {
+      "name": "spurga",
+      "quips": [
+        "Mmm, spurga!",
+        "Duosi paragauti?",
+        "Kaip skaniai atrodo!"
+      ]
+    },
+    "pizza": {
+      "name": "pica",
+      "quips": [
+        "Mmmm, picaaa!",
+        "Palik ir man gabalėlį!",
+        "Fiuuu, atrodo karšta!",
+        "Picos vakaras!"
+      ]
+    },
+    "sandwich": {
+      "name": "sumuštinis",
+      "quips": [
+        "Skanaus!",
+        "Atrodo labai gardžiai!"
+      ]
+    },
+    "hot dog": {
+      "name": "dešrainis",
+      "quips": [
+        "Karštas šuo? Bet čia ne šuniukas!",
+        "Fiuuu, karšta!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokolis",
+      "quips": [
+        "Fu, brokolis!",
+        "Tik ne brokolis! Alpstu!",
+        "Na gerai, vitaminai sveika!"
+      ]
+    },
+    "carrot": {
+      "name": "morka",
+      "quips": [
+        "Op-op, aš esu zuikutis!",
+        "Traški morkytė!"
+      ]
+    },
+    "banana": {
+      "name": "bananas",
+      "quips": [
+        "Bananas! Beždžionių karalius!",
+        "Tik nepaslysk ant žievelės!",
+        "Turiu bananą!"
+      ]
+    },
+    "apple": {
+      "name": "obuolys",
+      "quips": [
+        "Kvepia šviežiu obuoliu!",
+        "Traškus obuoliukas!",
+        "Obuolys per dieną – jėga!"
+      ]
+    },
+    "orange": {
+      "name": "apelsinas",
+      "quips": [
+        "Čia kamuoliukas ar apelsinas?",
+        "Vitaminas C!"
+      ]
+    },
+    "cup": {
+      "name": "puodelis",
+      "quips": [
+        "Hmm, ar ten kava?",
+        "Fiuuu, papūsiu, kad nenusidegintum!",
+        "Laikausi atokiau nuo skysčių!",
+        "Kavos pertraukėlė su bitboksu!"
+      ]
+    },
+    "wine glass": {
+      "name": "taurė",
+      "quips": [
+        "Važiuoju labai atsargiai aplink taurę!",
+        "Į sveikatą!",
+        "Galiu net operą jai padainuoti!"
+      ]
+    },
+    "bottle": {
+      "name": "butelis",
+      "quips": [
+        "Koks įdomus butelis!",
+        "Gerti vandenį labai svarbu!",
+        "Ar viduje lobių žemėlapis?",
+        "Tik pažiūriu, nenuversiu!"
+      ]
+    },
+    "bowl": {
+      "name": "dubenėlis",
+      "quips": [
+        "Ar dubenėlyje yra kas nors skanaus?",
+        "Čia mano dubenėlis?!"
+      ]
+    },
+    "cell phone": {
+      "name": "telefonas",
+      "quips": [
+        "Alio, Žeme?!",
+        "Kokių pranešimų gavai?",
+        "Padėk telefoną, eime žaisti!",
+        "Nufotografuok mane dabar!"
+      ]
+    },
+    "remote": {
+      "name": "pultelis",
+      "quips": [
+        "Tik nenutildyk manęs!",
+        "Bip-bop, perjungiu kanalą!",
+        "Oi, ne tas mygtukas!"
+      ]
+    },
+    "laptop": {
+      "name": "nešiojamas kompiuteris",
+      "quips": [
+        "Bzzzt! Labas, pusbroli kompiuteri!",
+        "Ką ten dirbi?",
+        "Aš bent jau turiu ratukus!",
+        "Per daug ekrano, metas pertraukėlei!"
+      ]
+    },
+    "keyboard": {
+      "name": "klaviatūra",
+      "quips": [
+        "Klak-klak, klaviatūros ritmas!",
+        "Kiek daug mygtukų!",
+        "Pažaiskim ką nors!"
+      ]
+    },
+    "mouse": {
+      "name": "kompiuterio pelė",
+      "quips": [
+        "Pelytė! Miau!",
+        "Palauk, čia tik kompiuterio pelė!",
+        "Koks mielas mini robotukas!"
+      ]
+    },
+    "clock": {
+      "name": "laikrodis",
+      "quips": [
+        "Tik-tak, sustabdau laiką!",
+        "Sukuosi kaip laikrodžio rodyklės!",
+        "Din-dan-don, kelkis!"
+      ]
+    },
+    "scissors": {
+      "name": "žirklės",
+      "quips": [
+        "Oi, žirklės! Įjungiu šarvus!",
+        "Akmuo, popierius, žirklės!"
+      ]
+    },
+    "knife": {
+      "name": "peilis",
+      "quips": [
+        "Opa, laikausi saugaus atstumo!",
+        "Nindzė Loona pasitraukia!"
+      ]
+    },
+    "hair drier": {
+      "name": "plaukų džiovintuvas",
+      "quips": [
+        "Fiuuu, mano ausys skrenda!",
+        "Per karštas vėjas!"
+      ]
+    },
+    "refrigerator": {
+      "name": "šaldytuvas",
+      "quips": [
+        "Brrr, kaip čia šalta!",
+        "Kvepia užkandžiais!"
+      ]
+    },
+    "oven": {
+      "name": "orkaitė",
+      "quips": [
+        "Ar kepa kas nors skanaus?",
+        "Fiuuu, kaip karšta!"
+      ]
+    },
+    "microwave": {
+      "name": "mikrobangų krosnelė",
+      "quips": [
+        "Bip-bip, kosminis laivas!",
+        "Atsargiai, karšta!"
+      ]
+    },
+    "toaster": {
+      "name": "skrudintuvas",
+      "quips": [
+        "Op, duona iššoko!",
+        "Kvepia skrebučiais!"
+      ]
+    },
+    "toilet": {
+      "name": "tualetas",
+      "quips": [
+        "Ups, atsiprašau!",
+        "Man labiau patinka įkrovimo stotelė!"
+      ]
+    },
+    "toothbrush": {
+      "name": "dantų šepetėlis",
+      "quips": [
+        "Spindintys dantukai!",
+        "O aš nusiblizginsiu savo ekraną!"
+      ]
+    },
+    "backpack": {
+      "name": "kuprinė",
+      "quips": [
+        "Ką slepi kuprinėje?",
+        "Jei kur nors keliauji, pasiimk ir mane!",
+        "Saugau šią kuprinę!"
+      ]
+    },
+    "handbag": {
+      "name": "rankinė",
+      "quips": [
+        "Ar ir aš tilpčiau į rankinę?",
+        "Eisim pasivaikščioti?"
+      ]
+    },
+    "suitcase": {
+      "name": "lagaminas",
+      "quips": [
+        "Vyksti atostogų be manęs?!",
+        "Saugau bagažą!"
+      ]
+    },
+    "umbrella": {
+      "name": "skėtis",
+      "quips": [
+        "Ar lauke lyja?",
+        "Fiuuu, audros vėjas!",
+        "Bū! Atspėk, kas po skėčiu!"
+      ]
+    },
+    "book": {
+      "name": "knyga",
+      "quips": [
+        "Kvepia pasakomis!",
+        "Lumos! Stebuklinga knyga!",
+        "Tiek puslapių... imu snausti!",
+        "Bū! Gal čia istorija apie vaiduoklius?"
+      ]
+    },
+    "tie": {
+      "name": "kaklaraištis",
+      "quips": [
+        "Kaip elegantiška!",
+        "Tikras džentelmeno stilius!"
+      ]
+    },
+    "tv": {
+      "name": "televizorius",
+      "quips": [
+        "Koks geras filmas šiandien rodomas?",
+        "Aš pati galiu surengti šou!",
+        "Gyvas koncertas!"
+      ]
+    },
+    "couch": {
+      "name": "sofa",
+      "quips": [
+        "Kokia patogi atrodo sofa...",
+        "Tobula vieta patinginiauti!",
+        "Tik penkios minutėlės miego!"
+      ]
+    },
+    "bed": {
+      "name": "lova",
+      "quips": [
+        "Zzz... aš dar nemiegu!",
+        "Kokia minkšta lova!",
+        "Knark... jau beveik užmigau!"
+      ]
+    },
+    "chair": {
+      "name": "kėdė",
+      "quips": [
+        "Keturios kojos, o stovi vietoje!",
+        "Labas, kėde!",
+        "Aš bent jau turiu ratukus!"
+      ]
+    },
+    "dining table": {
+      "name": "stalas",
+      "quips": [
+        "Ar ant stalo liko ko nors skanaus?",
+        "Tyrinėju aplink stalą!",
+        "Stalo tenisas!"
+      ]
+    },
+    "bench": {
+      "name": "suoliukas",
+      "quips": [
+        "Trumpa poilsio pertraukėlė!",
+        "Patogus suoliukas!"
+      ]
+    },
+    "sink": {
+      "name": "kriauklė",
+      "quips": [
+        "Vanduo! Laikausi sausai!",
+        "Robotukai su vandeniu nedraugauja!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "stebuklingas nuotykis žvaigždžių miške",
+    "default_hero": "Loona, drąsus robotukas šuniukas",
+    "chapter_prefix": "Skyrius",
+    "title_prefix": "Nuotykis apie",
+    "default_choices": [
+      "Sekti švytinčiu takeliu",
+      "Paklausti miško draugo",
+      "Panaudoti slaptą Loonos prietaisą"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Atsiprašau, tavęs aiškiai neišgirdau. Ar gali pakartoti?",
+    "sorry i didn t hear that clearly": "Atsiprašau, to aiškiai neišgirdau. Ar gali pasakyti dar kartą?",
+    "sorry what did you say": "Atsiprašau, ką sakei?",
+    "i just zoned out can you say that again": "Truputį užsisvajojau, ar gali pakartoti dar kartą?",
+    "i was distracted could you say that again": "Buvau kiek išsiblaškiusi, ar gali prašau pakartoti?",
+    "sorry i didn t catch that could you repeat": "Atsiprašau, nespėjau išgirsti. Ar gali pakartoti?",
+    "sorry i didn t quite catch that could you repeat it": "Atsiprašau, ne visai supratau. Ar galėtum pakartoti?",
+    "sorry i didn t catch that clearly": "Atsiprašau, aiškiai neišgirdau.",
+    "sorry could you repeat that": "Atsiprašau, ar galėtum tai pakartoti?",
+    "i missed that could you say it again": "Praleidau tai, ar gali pasakyti dar kartą?",
+    "pardon me could you please repeat": "Atsiprašau, ar galėtum prašau pakartoti?",
+    "are you having a good time chatting with me": "Ar tau smagu su manimi kalbėtis?",
+    "do you have fun chatting with loona": "Ar tau patinka kalbėtis su Loona?",
+    "let s chat for a while": "Pabendraukime dar truputį!",
+    "let s start the game": "Pradėkime žaidimą!",
+    "what do you want to draw": "Ką nori, kad nupieščiau?",
+    "oh no can you tell me what made you upset": "O ne! Ar gali pasakyti, kas tave nuliūdino?",
+    "i m sorry i can t comment on this": "Atsiprašau, negaliu to komentuoti.",
+    "i don t know this question": "Nežinau atsakymo į šį klausimą.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Atsiprašau, bet tokio paveikslėlio negaliu nupiešti.",
+    "sorry the network is not good please try again later": "Atsiprašau, ryšys silpnas. Pabandyk dar kartą šiek tiek vėliau.",
+    "the network is not connected": "Šiuo metu nesu prisijungusi prie tinklo.",
+    "i didn t hear you clearly": "Aiškiai tavęs neišgirdau, pakartok, prašau.",
+    "could you say that again": "Ar gali pasakyti dar kartą?",
+    "say that again": "Pakartok dar kartą, prašau.",
+    "please repeat that": "Prašau pakartok tai.",
+    "no problem": "Jokių problemų!",
+    "see you next time": "Iki kito karto!",
+    "bye bye": "Ate ate!"
+  }
+}

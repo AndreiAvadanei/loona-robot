@@ -1,0 +1,2514 @@
+{
+  "code": "da",
+  "unique_chars": "",
+  "word_hints": [
+    "jeg",
+    "du",
+    "han",
+    "hun",
+    "vi",
+    "i",
+    "de",
+    "mig",
+    "dig",
+    "ham",
+    "hende",
+    "os",
+    "jer",
+    "dem",
+    "min",
+    "mit",
+    "mine",
+    "din",
+    "dit",
+    "dine",
+    "hvad",
+    "hvem",
+    "hvor",
+    "hvorfor",
+    "hvordan",
+    "hvornar",
+    "hvilken",
+    "hvilket",
+    "hvilke",
+    "er",
+    "var",
+    "vaere",
+    "bliver",
+    "har",
+    "havde",
+    "kan",
+    "kunne",
+    "vil",
+    "ville",
+    "skal",
+    "skulle",
+    "gor",
+    "gore",
+    "ved",
+    "siger",
+    "sige",
+    "fortael",
+    "fortaelle",
+    "kom",
+    "komme",
+    "ga",
+    "gar",
+    "ikke",
+    "ogsa",
+    "men",
+    "eller",
+    "og",
+    "pa",
+    "til",
+    "fra",
+    "med",
+    "om",
+    "for",
+    "af",
+    "her",
+    "der",
+    "nu",
+    "i dag",
+    "i morgen",
+    "hej",
+    "goddag",
+    "godmorgen",
+    "godnat",
+    "farvel",
+    "tak",
+    "undskyld",
+    "vaer",
+    "sod",
+    "historie",
+    "vejret",
+    "klokken",
+    "musik",
+    "sang",
+    "spil",
+    "leg",
+    "kokken",
+    "stue",
+    "sovevaerelse"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hej loona ",
+      "hallo loona ",
+      "hey loona ",
+      "hello loona ",
+      "loona ",
+      "luna ",
+      "vaer sa sod at ",
+      "vaer sod at ",
+      "vil du vaere sod at ",
+      "kan du vaere sod at ",
+      "kan du ikke ",
+      "kan du ",
+      "kunne du ",
+      "vil du ",
+      "gad du ",
+      "jeg vil gerne ",
+      "lad os ",
+      "kom sa ",
+      "okay ",
+      "ok "
+    ],
+    "suffixes": [
+      " vaer sa sod",
+      " vaer sod",
+      " tak",
+      " loona",
+      " luna",
+      " lige nu",
+      " nu",
+      " for mig"
+    ]
+  },
+  "negations": [
+    "\\b(ikke|lad vaere|lad vaere med|aldrig|stop med at|hold op med at|uden at)\\b"
+  ],
+  "exit_exact": [
+    "stop",
+    "stop nu",
+    "stop snakken",
+    "stop chatten",
+    "afslut",
+    "afslut chat",
+    "afslut samtale",
+    "luk chat",
+    "luk chatten",
+    "farvel",
+    "hej hej",
+    "vi ses",
+    "vi ses senere",
+    "vi tales ved",
+    "pa gensyn",
+    "faerdig",
+    "jeg er faerdig",
+    "det var alt",
+    "det er alt",
+    "ikke mere",
+    "nok for i dag",
+    "jeg skal ga",
+    "jeg ma ga",
+    "glem det",
+    "lige meget"
+  ],
+  "exit_patterns": [
+    "\\b(stop\\s+(?:chatten|samtalen|snakken|med\\s+at\\s+snakke|med\\s+at\\s+tale)|afslut\\s+(?:chat\\w*|samtal\\w*)|luk\\s+(?:chat\\w*|samtal\\w*)|jeg\\s+er\\s+faerdig(?:\\s+med\\s+at\\s+(?:snakke|tale|chatte))?|det\\s+var\\s+alt(?:\\s+for\\s+i\\s+dag)?|nok\\s+for\\s+i\\s+dag|vi\\s+(?:ses|tales\\s+ved)(?:\\s+(?:senere|i\\s+morgen|snart))?|farvel|pa\\s+gensyn)\\b"
+  ],
+  "chat_only": [
+    "hej",
+    "hallo",
+    "goddag",
+    "godmorgen",
+    "godaften",
+    "hvordan har du det",
+    "hvordan gar det",
+    "hvad laver du",
+    "hvad sa",
+    "alt godt",
+    "ja",
+    "nej",
+    "okay",
+    "ok",
+    "fint",
+    "godt",
+    "fedt",
+    "sejt",
+    "super",
+    "tak",
+    "mange tak",
+    "tusind tak",
+    "selv tak"
+  ],
+  "draw_patterns": [
+    "\\b(tegn\\w*|mal\\s+(?:et\\s+billede|en\\s+tegning)|skitser\\w*|lav\\s+(?:en\\s+tegning|et\\s+billede)|generer\\s+(?:et\\s+billede|en\\s+tegning)|skab\\s+(?:et\\s+billede|en\\s+tegning)|billede\\s+af)\\b"
+  ],
+  "visual_patterns": [
+    "\\b(hvad\\s+ser\\s+du|hvad\\s+er\\s+(?:det|dette|det\\s+her)|hvad\\s+holder\\s+jeg(?:\\s+i\\s+handen)?|kig\\s+(?:pa\\s+(?:det|dette|det\\s+her|mig)|her)|se\\s+(?:pa\\s+(?:det|det\\s+her|mig)|her)|hvilken\\s+farve\\s+(?:er|har)\\s+(?:det|den|det\\s+her)|beskriv\\s+hvad\\s+du\\s+ser|kan\\s+du\\s+se\\s+(?:det|mig|hvad))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(indstillinger\\s+for\\s+(?:auto\\s*)?opladning|automatisk\\s+opladning|opladningsindstillinger|nulstil\\s+opladning|opladningsstation\\w*|batteriindstillinger)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:seneste\\s+nyheder|dagens\\s+nyheder|nyheder\\s+(?:i\\s+dag|om|fra)|breaking\\s+news)\\b",
+    "\\b(?:sog\\s+pa\\s+(?:nettet|internettet|google|web)|sla\\s+op\\s+pa\\s+(?:nettet|internettet)|online\\s+sogning)\\b",
+    "\\b(?:valutakurs|kurs\\w*\\s+pa\\s+(?:euro|dollar|bitcoin|btc|guld)|hvad\\s+koster\\s+(?:euro|dollar|bitcoin|btc|guld))\\b",
+    "\\b(?:hvem\\s+vandt|resultat(?:et|er)?\\s+(?:af\\s+kampen|i\\s+fodbold)|stillingen\\s+i)\\b",
+    "\\b(?:hvad\\s+skete\\s+der\\s+(?:i\\s+dag|i\\s+gar|i\\s+danmark|i\\s+verden))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:aktiver|sla\\s+til|taend|start|ga\\s+i)\\s+(?:100\\s*%?\\s*)?(?:offline|ferie)(?:\\s*-?\\s*tilstand)?\\b|\\b(?:offline|ferie)\\s*tilstand\\s+(?:til|pa)\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:deaktiver|sla\\s+fra|sluk|stop|afslut)\\s+(?:100\\s*%?\\s*)?(?:offline|ferie)(?:\\s*-?\\s*tilstand)?\\b|\\b(?:tilbage\\s+til\\s+online|ga\\s+online)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:stop|afbryd|annuller)\\s+(?:koreografi\\w*|rutin\\w*|makro\\w*)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:fortael(?:\\s+mig)?|lav|start|begynd|skab)\\s+en\\s+(?:illustreret|interaktiv)\\s+historie(?:\\s+om\\s+(.+))?$",
+    "^(?:illustreret|interaktiv)\\s+historie(?:\\s+om\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:ikke|lad vaere|aldrig|stop|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:hvorfor|hvordan|hvad|hvem|hvor|hvornar|har\\s+vi|har\\s+du)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "stop",
+      "stop chatten",
+      "stop samtalen",
+      "afslut",
+      "afslut chat",
+      "farvel",
+      "hej hej",
+      "vi ses",
+      "vi ses senere",
+      "jeg er faerdig",
+      "det var alt",
+      "nok for i dag"
+    ],
+    "BeQuiet": [
+      "vaer stille",
+      "stille",
+      "stille tak",
+      "ti stille",
+      "hold mund",
+      "lad mig vaere",
+      "forstyr mig ikke",
+      "uden lyd",
+      "jeg taler i telefon",
+      "shh"
+    ],
+    "ComeForward": [
+      "kom her",
+      "kom herhen",
+      "kom til mig",
+      "kom taettere pa",
+      "kom frem",
+      "ga frem",
+      "ga fremad",
+      "fremad",
+      "ga en tur",
+      "kom"
+    ],
+    "BackUp": [
+      "bak",
+      "ga tilbage",
+      "traed tilbage",
+      "ryg tilbage",
+      "tilbage",
+      "et skridt tilbage",
+      "kor baglaens"
+    ],
+    "TurnLeft": [
+      "venstre",
+      "til venstre",
+      "drej til venstre",
+      "vend dig til venstre",
+      "kig til venstre",
+      "ga til venstre"
+    ],
+    "TurnRight": [
+      "hojre",
+      "til hojre",
+      "drej til hojre",
+      "vend dig til hojre",
+      "kig til hojre",
+      "ga til hojre"
+    ],
+    "TurnAround": [
+      "vend dig om",
+      "drej rundt",
+      "snur rundt",
+      "lav en piruet",
+      "vend om",
+      "rundt om dig selv"
+    ],
+    "TurnBack": [
+      "kig bagud",
+      "se bag dig",
+      "hvem er bag dig",
+      "hvad er bag dig"
+    ],
+    "Follow": [
+      "folg mig",
+      "folg efter mig",
+      "kom med mig",
+      "ga efter mig",
+      "bliv hos mig"
+    ],
+    "StandStill": [
+      "sta stille",
+      "bliv staende",
+      "ror dig ikke",
+      "bevaeg dig ikke",
+      "bliv her",
+      "frys",
+      "stop bevaegelsen"
+    ],
+    "Jump": [
+      "hop",
+      "spring",
+      "lav et hop",
+      "hop op"
+    ],
+    "Run": [
+      "lob",
+      "hurtigere",
+      "saet farten op",
+      "lad os lobe om kap",
+      "kaplob"
+    ],
+    "SitDown": [
+      "saet dig",
+      "saet dig ned",
+      "sid ned",
+      "sit"
+    ],
+    "StandUp": [
+      "rejs dig",
+      "rejs dig op",
+      "sta op"
+    ],
+    "GoToCharge": [
+      "ga til opladning",
+      "oplad dig selv",
+      "lad op",
+      "ga hen til opladeren",
+      "kor til opladeren",
+      "til opladeren",
+      "til ladestationen",
+      "ga hjem"
+    ],
+    "AutoChargeSetting": [
+      "opladningsindstillinger",
+      "automatisk opladning",
+      "indstillinger for opladning"
+    ],
+    "PowerDisplay": [
+      "batteri",
+      "batteriniveau",
+      "hvor meget batteri har du",
+      "vis batteri",
+      "hvor mange procent batteri",
+      "strom tilbage"
+    ],
+    "Sleep": [
+      "ga i seng",
+      "sov",
+      "sovetid",
+      "godnat",
+      "hvil dig",
+      "dvaletilstand",
+      "sovetilstand",
+      "tag en lur"
+    ],
+    "PowerOff": [
+      "sluk",
+      "sluk dig selv",
+      "luk ned",
+      "sluk helt"
+    ],
+    "PlayDead": [
+      "spil dod",
+      "lad som om du er dod",
+      "bang",
+      "bang bang",
+      "pif paf",
+      "jeg skod dig"
+    ],
+    "FistBump": [
+      "giv knytnaeve",
+      "knytnaeve",
+      "fist bump",
+      "dask",
+      "giv mig en knytnaeve"
+    ],
+    "HighFive": [
+      "high five",
+      "giv mig fem",
+      "giv fem",
+      "klask handen"
+    ],
+    "Sing": [
+      "syng",
+      "syng en sang",
+      "syng noget",
+      "syng for mig",
+      "syng en melodi",
+      "karaoke"
+    ],
+    "BBOX": [
+      "beatbox",
+      "lav beatbox",
+      "lav et beat",
+      "giv et beat",
+      "rap"
+    ],
+    "Show": [
+      "lav et show",
+      "lav et trick",
+      "vis mig et trick",
+      "vis hvad du kan",
+      "optraed"
+    ],
+    "ActCute": [
+      "vaer sod",
+      "vaer nuttet",
+      "se nuttet ud",
+      "lav hundeojne",
+      "charmer mig"
+    ],
+    "Welcome": [
+      "sig hej",
+      "hils",
+      "byd velkommen",
+      "vink",
+      "velkommen"
+    ],
+    "Introduce": [
+      "praesenter dig",
+      "hvem er du",
+      "fortael om dig selv",
+      "hvad hedder du"
+    ],
+    "Kiss": [
+      "kys",
+      "giv et kys",
+      "giv mig et kys",
+      "send et kys",
+      "mows"
+    ],
+    "Hug": [
+      "kram",
+      "giv et kram",
+      "giv mig et kram",
+      "krammer"
+    ],
+    "Dance": [
+      "dans",
+      "lad os danse",
+      "dans for mig",
+      "lav en dans",
+      "boogie"
+    ],
+    "PassGas": [
+      "prut",
+      "sla en prut",
+      "lav en prut",
+      "fis"
+    ],
+    "Attack": [
+      "angrib",
+      "angrebstilstand",
+      "beskyt mig",
+      "forsvar mig",
+      "vagttilstand"
+    ],
+    "Accompany": [
+      "hold mig med selskab",
+      "vaer sammen med mig",
+      "bliv hos mig"
+    ],
+    "EndAccompany": [
+      "leg selv",
+      "leg alene",
+      "ga ud og leg selv"
+    ],
+    "RightHand": [
+      "haenderne op",
+      "loft handen",
+      "loft poten",
+      "vink med handen"
+    ],
+    "RightEar": [
+      "bevaeg orene",
+      "vrik med orene",
+      "vis dit ore",
+      "hvor er dine orer"
+    ],
+    "Cat": [
+      "vaer en kat",
+      "efterlign en kat",
+      "gor som en kat",
+      "kat",
+      "killing",
+      "miav",
+      "miav miav"
+    ],
+    "Dog": [
+      "vaer en hund",
+      "efterlign en hund",
+      "gor som en hund",
+      "hund",
+      "hvalp",
+      "go som en hund",
+      "vov",
+      "vov vov"
+    ],
+    "Chicken": [
+      "vaer en hone",
+      "vaer en kylling",
+      "gor som en hone",
+      "kylling",
+      "hone",
+      "gok gok",
+      "kykkeliky"
+    ],
+    "Cow": [
+      "vaer en ko",
+      "efterlign en ko",
+      "gor som en ko",
+      "ko",
+      "muh"
+    ],
+    "Duck": [
+      "vaer en and",
+      "efterlign en and",
+      "gor som en and",
+      "and",
+      "rap rap"
+    ],
+    "Frog": [
+      "vaer en fro",
+      "efterlign en fro",
+      "gor som en fro",
+      "fro",
+      "kvaek",
+      "kvaek kvaek"
+    ],
+    "Pig": [
+      "vaer en gris",
+      "efterlign en gris",
+      "gor som en gris",
+      "gris",
+      "of of",
+      "grynt"
+    ],
+    "Wolf": [
+      "vaer en ulv",
+      "efterlign en ulv",
+      "gor som en ulv",
+      "hyl som en ulv",
+      "ulv"
+    ],
+    "Tiger": [
+      "vaer en tiger",
+      "efterlign en tiger",
+      "gor som en tiger",
+      "tiger",
+      "brol som en tiger"
+    ],
+    "Panda": [
+      "vaer en panda",
+      "efterlign en panda",
+      "gor som en panda",
+      "panda",
+      "pandabjorn"
+    ],
+    "Rabbit": [
+      "vaer en kanin",
+      "efterlign en kanin",
+      "gor som en kanin",
+      "kanin",
+      "hare"
+    ],
+    "Dinosaur": [
+      "vaer en dinosaur",
+      "efterlign en dinosaur",
+      "gor som en dinosaur",
+      "dinosaur",
+      "dino",
+      "t rex"
+    ],
+    "Sloth": [
+      "vaer et dovendyr",
+      "efterlign et dovendyr",
+      "gor som et dovendyr",
+      "dovendyr"
+    ],
+    "Bee": [
+      "der kommer en bi",
+      "en bi",
+      "bi",
+      "bier"
+    ],
+    "TheMonkeyKing": [
+      "vaer en abe",
+      "efterlign en abe",
+      "gor som en abe",
+      "abe",
+      "abekongen"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "lav kung fu",
+      "bruce lee",
+      "karate",
+      "kampsport"
+    ],
+    "Pirate": [
+      "vaer en pirat",
+      "gor som en pirat",
+      "pirat",
+      "sorover"
+    ],
+    "Cowboy": [
+      "vaer en cowboy",
+      "gor som en cowboy",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "hemmelig agent",
+      "specialagent",
+      "james bond",
+      "007"
+    ],
+    "Bullfight": [
+      "tyrefaegtning",
+      "tyr",
+      "vaer en tyr",
+      "spil tyrefaegtning",
+      "leg tyrefaegtning"
+    ],
+    "Gameball": [
+      "hvor er bolden",
+      "hent bolden",
+      "find bolden",
+      "leg med bolden",
+      "spil bold",
+      "bold"
+    ],
+    "Fishing": [
+      "fiskeri",
+      "lad os fiske",
+      "fiskespil",
+      "fang en fisk",
+      "fiske"
+    ],
+    "WhackAMole": [
+      "muldvarp",
+      "muldvarpespil",
+      "sla muldvarpen",
+      "fang muldvarpen"
+    ],
+    "ShellGame": [
+      "baegerspil",
+      "find kuglen",
+      "muslingespil",
+      "kopspil"
+    ],
+    "LaserChase": [
+      "laserjagt",
+      "fang laseren",
+      "jag laseren",
+      "leg med laser",
+      "laser"
+    ],
+    "TossACoin": [
+      "slar plat eller krone",
+      "plat eller krone",
+      "kast en mont",
+      "sla mont"
+    ],
+    "HandSlap": [
+      "handklask",
+      "klaskespil",
+      "sla pa handen"
+    ],
+    "PlayAndGuess": [
+      "gaet og grimasser",
+      "mimeri",
+      "lad os lege gaet og grimasser"
+    ],
+    "Games": [
+      "lad os lege",
+      "lad os spille",
+      "spil et spil",
+      "hvilke spil har du",
+      "legetid",
+      "skal vi lege",
+      "spil"
+    ],
+    "TellStory": [
+      "fortael mig en historie",
+      "fortael en historie",
+      "en godnathistorie",
+      "historietid",
+      "jeg vil hore en historie",
+      "fortael et eventyr"
+    ],
+    "Weather": [
+      "hvordan er vejret",
+      "hvordan er vejret i dag",
+      "hvad er vejret",
+      "vejrudsigt",
+      "vejret",
+      "regner det i dag",
+      "er det koldt udenfor",
+      "hvor mange grader er det"
+    ],
+    "Date": [
+      "hvad er klokken",
+      "hvor meget er klokken",
+      "hvilken dag er det i dag",
+      "hvad dato er det",
+      "hvad er datoen"
+    ],
+    "Recognition": [
+      "hvem er jeg",
+      "kan du kende mig",
+      "kender du mig",
+      "ved du hvem jeg er"
+    ],
+    "Christmas": [
+      "glaedelig jul",
+      "julemanden",
+      "jul",
+      "juletrae"
+    ],
+    "Birthday": [
+      "tillykke med fodselsdagen",
+      "det er min fodselsdag",
+      "syng fodselsdagssang"
+    ],
+    "ChineseNewYear": [
+      "godt nytar",
+      "kinesisk nytar",
+      "godt nyt ar"
+    ],
+    "TurnDowmVolume": [
+      "skru ned",
+      "skru ned for lyden",
+      "lavere lydstyrke",
+      "lavere volumen",
+      "tal lavere",
+      "du er for hoj",
+      "for hojt"
+    ],
+    "TurnDownBrightness": [
+      "lavere lysstyrke",
+      "skru ned for lysstyrken",
+      "morkere skaerm",
+      "daemp skaermen"
+    ],
+    "Fire": [
+      "fyrvaerkeri",
+      "ild",
+      "flamme"
+    ],
+    "Lightning": [
+      "lyn",
+      "torden",
+      "tordenvejr",
+      "elektricitet"
+    ],
+    "Snow": [
+      "sne",
+      "det sner",
+      "snestorm"
+    ],
+    "Wind": [
+      "det blaeser",
+      "vind",
+      "tornado"
+    ],
+    "Water": [
+      "svom",
+      "bolger",
+      "i vandet"
+    ],
+    "Earthquake": [
+      "jordskaelv",
+      "jorden ryster"
+    ],
+    "Lumos": [
+      "lumos",
+      "taend lyset"
+    ],
+    "Protego": [
+      "protego",
+      "skjold",
+      "hjelm"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "besvim"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:ga|kor)\\s+(?:til|hen\\s+til)\\s+(?:oplad\\w*|ladestation\\w*)\\b|\\boplad\\s+dig\\s+selv\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:hvor\\s+meget|vis|tjek)\\s+.*batteri\\w*\\b|\\bbatteriniveau\\b",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:fortael|giv)(?:\\s+mig)?\\s+en\\s+(?:godnat)?historie\\b|\\bfortael\\s+et\\s+eventyr\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:hvordan\\s+er|hvad\\s+er)\\s+vejret\\b|\\bvejrudsigt\\w*\\b|\\bhvor\\s+mange\\s+grader\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:hvad|hvor\\s+meget)\\s+er\\s+klokken\\b|\\bhvilken\\s+(?:dag|dato)\\s+er\\s+det\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:spil|lad\\s+som\\s+om\\s+du\\s+er)\\s+dod\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:high\\s+five|giv\\s+(?:mig\\s+)?fem)\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:knytnaeve|fist\\s+bump)\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:kom\\s+(?:her|herhen|til\\s+mig|frem|taettere)|ga\\s+frem\\w*)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:bak|ga\\s+tilbage|kor\\s+baglaens|ryg\\s+tilbage)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:vend\\s+dig\\s+om|drej\\s+rundt|snur\\s+rundt|lav\\s+en\\s+piruet)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:drej|vend\\s+dig|kig|ga)\\s+til\\s+venstre\\b",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:drej|vend\\s+dig|kig|ga)\\s+til\\s+hojre\\b",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:folg(?:\\s+efter)?\\s+mig|kom\\s+med\\s+mig)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:sta\\s+stille|bliv\\s+staende|bevaeg\\s+dig\\s+ikke)\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:ga\\s+i\\s+seng|sovetilstand|dvaletilstand|godnat)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:sluk\\s+dig\\s+selv|sluk\\s+helt|luk\\s+ned)\\b",
+      "PowerOff"
+    ],
+    [
+      "\\b(?:lav\\s+et\\s+(?:show|trick)|vis\\s+(?:mig\\s+)?et\\s+trick)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:syng(?:\\s+mig)?(?:\\s+(?:en\\s+sang|en\\s+melodi|noget))?)\\b",
+      "Sing"
+    ],
+    [
+      "\\b(?:lav\\s+beatbox|beatbox|giv\\s+et\\s+beat)\\b",
+      "BBOX"
+    ],
+    [
+      "\\b(?:skru\\s+ned\\s+for\\s+(?:lyden|lydstyrken|volumen)|lavere\\s+(?:lyd\\w*|volumen))\\b",
+      "TurnDowmVolume"
+    ],
+    [
+      "\\b(?:skru\\s+ned\\s+for\\s+lysstyrken|lavere\\s+lysstyrke|morkere\\s+skaerm)\\b",
+      "TurnDownBrightness"
+    ],
+    [
+      "\\b(?:hvem\\s+er\\s+jeg|kan\\s+du\\s+kende\\s+mig|kender\\s+du\\s+mig)\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+kat\\b",
+      "Cat"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+hund\\b",
+      "Dog"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+(?:hone|kylling)\\b",
+      "Chicken"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+ko\\b",
+      "Cow"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+and\\b",
+      "Duck"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+fro\\b",
+      "Frog"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+gris\\b",
+      "Pig"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som|hyl\\s+som)\\s+en\\s+ulv\\b",
+      "Wolf"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+tiger\\b",
+      "Tiger"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+panda\\b",
+      "Panda"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+kanin\\b",
+      "Rabbit"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+en\\s+dinosaur\\b",
+      "Dinosaur"
+    ],
+    [
+      "\\b(?:vaer|efterlign|gor\\s+som)\\s+et\\s+dovendyr\\b",
+      "Sloth"
+    ],
+    [
+      "\\b(?:tyrefaegtning|spil\\s+tyr)\\b",
+      "Bullfight"
+    ],
+    [
+      "\\b(?:hent|find|leg\\s+med|spil)\\s+(?:med\\s+)?bold\\w*\\b",
+      "Gameball"
+    ],
+    [
+      "\\b(?:lad\\s+os\\s+fiske|fiskespil)\\b",
+      "Fishing"
+    ],
+    [
+      "\\b(?:plat\\s+eller\\s+krone|kast\\s+en\\s+mont)\\b",
+      "TossACoin"
+    ],
+    [
+      "\\b(?:muldvarpespil|sla\\s+muldvarpen)\\b",
+      "WhackAMole"
+    ],
+    [
+      "\\b(?:baegerspil|muslingespil)\\b",
+      "ShellGame"
+    ],
+    [
+      "\\b(?:laserjagt|fang\\s+laseren|jag\\s+laseren)\\b",
+      "LaserChase"
+    ],
+    [
+      "\\b(?:lad\\s+os\\s+(?:lege|spille)|hvilke\\s+spil\\s+har\\s+du)\\b",
+      "Games"
+    ],
+    [
+      "\\b(?:giv(?:\\s+mig)?\\s+et\\s+kys|send\\s+et\\s+kys)\\b",
+      "Kiss"
+    ],
+    [
+      "\\b(?:giv(?:\\s+mig)?\\s+et\\s+kram)\\b",
+      "Hug"
+    ],
+    [
+      "\\b(?:lad\\s+os\\s+danse|lav\\s+en\\s+dans)\\b",
+      "Dance"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Stenbroen",
+      "phrases": [
+        "stenbroen",
+        "syng stenbroen",
+        "podul de piatra"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:stenbro\\w*|podul de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "syng alunelu"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Lille stjerne",
+      "phrases": [
+        "lille stjerne",
+        "syng lille stjerne",
+        "blinke blinke lille stjerne",
+        "twinkle twinkle"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:twinkle|lille stjerne|blinke)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Mester Jakob",
+      "phrases": [
+        "mester jakob",
+        "syng mester jakob",
+        "frere jacques"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:mester jakob|jacques|jaques|jacob)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Jens Hansen havde en bondegård",
+      "phrases": [
+        "jens hansen",
+        "jens hansen havde en bondegard",
+        "syng jens hansen",
+        "old macdonald"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:jens hansen|bondegard\\w*|mac ?donald|mcdonald)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "syng la cucaracha"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "can can",
+        "cancan",
+        "syng can can"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing|dans\\w*)\\b.*\\b(?:[ck]an ?[ck]an)\\b"
+    },
+    "SongBlocks": {
+      "label": "Klodsmelodien",
+      "phrases": [
+        "syng tetris",
+        "tetris melodien",
+        "klodsmelodien"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:tetris\\w*|klods\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "I Dovregubbens hal",
+      "phrases": [
+        "dovregubbens hal",
+        "i dovregubbens hal",
+        "syng dovregubbens hal",
+        "bjergekongen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:dovregubbe\\w*|bjergekong\\w*|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Galoppen",
+      "phrases": [
+        "syng galoppen",
+        "galoppen",
+        "wilhelm tell"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|sing)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Hikke",
+      "phrases": [
+        "hik",
+        "hikke",
+        "lad som om du har hikke",
+        "fa hikke"
+      ],
+      "pattern": "\\b(?:(?:lad som om du har|fa) hikke|hikke\\w*|hik)\\b"
+    },
+    "GiggleFit": {
+      "label": "Grineflip",
+      "phrases": [
+        "grin",
+        "fnis",
+        "grineflip",
+        "kilde kilde",
+        "jeg kilder dig",
+        "grin hojt"
+      ],
+      "pattern": "\\b(?:grineflip|kilde kilde|jeg kilder dig|grin(?:er)? hojt|fnis\\w*)\\b"
+    },
+    "Burp": {
+      "label": "Bøvs",
+      "phrases": [
+        "bovs",
+        "sla en bovs",
+        "lav en bovs"
+      ],
+      "pattern": "\\b(?:(?:sla|lav) en bovs|bovs\\w*)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Skøre grimasser",
+      "phrases": [
+        "lav grimasser",
+        "skore grimasser",
+        "sjove ansigter",
+        "skaer ansigt"
+      ],
+      "pattern": "\\b(?:(?:lav|skaer) (?:sjove |skore )?(?:grimasser|ansigt\\w*)|skore grimasser)\\b"
+    },
+    "BubbleGum": {
+      "label": "Tyggegummiboble",
+      "phrases": [
+        "tyggegummi",
+        "blaes en boble",
+        "tyggegummiboble",
+        "tyg tyggegummi"
+      ],
+      "pattern": "\\b(?:tyggegummi\\w*|blaes en boble|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Racerbil",
+      "phrases": [
+        "racerbil",
+        "vaer en racerbil",
+        "gor som en racerbil",
+        "formel 1",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:vaer|gor som) (?:en )?racerbil|vrum vrum|formel 1|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Lille tog",
+      "phrases": [
+        "tog",
+        "lille tog",
+        "vaer et tog",
+        "gor som et tog",
+        "fut fut",
+        "tuf tuf"
+      ],
+      "pattern": "\\b(?:(?:vaer|gor som) (?:et )?(?:lille )?tog|fut fut|tuf tuf|choo choo)\\b"
+    },
+    "Rocket": {
+      "label": "Raket",
+      "phrases": [
+        "raket",
+        "send raketten op",
+        "vaer en raket",
+        "3 2 1 start",
+        "tre to en start",
+        "nedtaelling"
+      ],
+      "pattern": "\\b(?:(?:send|affyr|vaer|gor som) (?:en )?raket\\w*|3 2 1 (?:start|affyring)|tre to en start|nedtaelling)\\b"
+    },
+    "Boo": {
+      "label": "Bøh!",
+      "phrases": [
+        "boh",
+        "buh",
+        "borte tit tit",
+        "skraem mig",
+        "sig boh",
+        "gor som et spogelse"
+      ],
+      "pattern": "\\b(?:skraem mig|borte tit tit|sig boh|boh|buh|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Snork",
+      "phrases": [
+        "snork",
+        "snork hojt",
+        "lad som om du snorker"
+      ],
+      "pattern": "\\b(?:snork\\w*)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operadiva",
+      "phrases": [
+        "syng opera",
+        "opera",
+        "operadiva",
+        "syng som en operasanger"
+      ],
+      "pattern": "\\b(?:syng\\w* (?:som en )?(?:opera\\w*|sopran|diva)|operadiva)\\b"
+    },
+    "Glitch": {
+      "label": "Jeg gik i stykker!",
+      "phrases": [
+        "ga i stykker",
+        "lad som om du er i stykker",
+        "kortslutning",
+        "glitch",
+        "fejl"
+      ],
+      "pattern": "\\b(?:lad som om du (?:er i stykker|gik i stykker)|kortslutning|ga i stykker|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Brandbil",
+      "phrases": [
+        "brandbil",
+        "vaer en brandbil",
+        "gor som en brandbil",
+        "ba bu",
+        "babu"
+      ],
+      "pattern": "\\b(?:(?:vaer|gor som) (?:en )?brandbil|ba bu|babu|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Svimmel",
+      "phrases": [
+        "bliv svimmel",
+        "vaer svimmel",
+        "drej rundt til du bliver svimmel",
+        "svimmel"
+      ],
+      "pattern": "\\b(?:(?:bliv|vaer) svimmel|svimmel|drej rundt til du bliver svimmel)\\b"
+    },
+    "Dice": {
+      "label": "Slå med terningen",
+      "phrases": [
+        "sla med terningen",
+        "kast en terning",
+        "kast terningen",
+        "terning"
+      ],
+      "pattern": "\\b(?:(?:sla|kast) (?:med )?(?:en )?terning\\w*|terning)\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Sten, saks, papir",
+      "phrases": [
+        "sten saks papir",
+        "lad os spille sten saks papir",
+        "spil sten saks papir"
+      ],
+      "pattern": "\\b(?:sten saks papir|rock paper scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Magisk kugle",
+      "phrases": [
+        "magisk kugle",
+        "krystalkugle",
+        "svar ja eller nej",
+        "spakugle"
+      ],
+      "pattern": "\\b(?:magisk\\w* kugle|krystalkugle|spakugle|magic (?:8 )?ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Stopdans",
+      "phrases": [
+        "stopdans",
+        "lad os lege stopdans",
+        "spil stopdans",
+        "statuedans"
+      ],
+      "pattern": "\\b(?:stopdans|statuedans|freeze dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Hvem blinker først",
+      "phrases": [
+        "hvem blinker forst",
+        "stirrekamp",
+        "blinkekonkurrence"
+      ],
+      "pattern": "\\b(?:hvem blinker forst|stirrekamp|blinkekonkurrence|staring contest)\\b"
+    },
+    "Surprise": {
+      "label": "Sjov overraskelse",
+      "phrases": [
+        "overrask mig",
+        "gor noget sjovt",
+        "gor noget skort",
+        "fa mig til at grine",
+        "lav sjov"
+      ],
+      "pattern": "\\b(?:(?:gor|lav|vis) noget (?:sjovt|skort|tosset|nyt)|overrask mig|fa mig til at grine)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbofrøen",
+      "phrases": [
+        "crazy frog",
+        "syng crazy frog",
+        "turbofroen",
+        "syng turbofroen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:crazy frog|turbofro\\w*|skore fro)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Hestedansen",
+      "phrases": [
+        "gangnam style",
+        "syng gangnam style",
+        "dans gangnam style",
+        "hestedansen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:gan?gn[ae]m\\w*|hestedans\\w*|horse dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Hajfamilien",
+      "phrases": [
+        "baby shark",
+        "syng baby shark",
+        "hajfamilien",
+        "hajsangen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:baby shark|haj\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananas, æble, bum!",
+      "phrases": [
+        "ananas aeble bum",
+        "syng ananassangen",
+        "frugtsangen",
+        "pen pineapple apple pen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:ananas\\w*|frugt\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Bryllupsfest-sangen",
+      "phrases": [
+        "syng en festsang",
+        "bryllupsfest sangen",
+        "syng manea"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:manea\\w*|bryllupsfest\\w*|festsang\\w*)\\b"
+    },
+    "SongHello": {
+      "label": "Hallo, hallo!",
+      "phrases": [
+        "numa numa",
+        "syng numa numa",
+        "dragostea din tei",
+        "syng hallo hallo"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:numa numa|dragostea din tei|hallo hallo)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "syng rock",
+        "syng heavy metal",
+        "syng metal",
+        "hard rock"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:rock\\w*|(?:heavy )?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Technorobotten",
+      "phrases": [
+        "syng techno",
+        "syng som en robot",
+        "technorobotten"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:tec?hno|som en robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Bjergjodlen",
+      "phrases": [
+        "jodl",
+        "syng jodlen",
+        "jodle",
+        "bjergjodlen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|lav|sing)\\b.*\\b(?:[jy]odl\\w*|tyrol\\w*)\\b|\\bjodl\\w*\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Diskohønen",
+      "phrases": [
+        "diskohonen",
+        "syng diskohonen",
+        "syng som en hone",
+        "kyllingedansen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:diskohon\\w*|som en hone|kyllingedans\\w*|disco (?:hen|chicken))\\b"
+    },
+    "SongBlueDanube": {
+      "label": "An der schönen blauen Donau, med prutter",
+      "phrases": [
+        "syng en vals",
+        "bla donau",
+        "syng med prutter"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:donau|vals\\w*|prut\\w*|blue danube|waltz)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: hvem banker på?",
+      "phrases": [
+        "syng beethoven",
+        "syng klassisk musik",
+        "femte symfoni"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:be+t?h?oven|symfoni\\w*|klassisk musik)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Stumfilmen",
+      "phrases": [
+        "stumfilmen",
+        "syng stumfilm",
+        "syng ragtime",
+        "charlie chaplin"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:stumfilm\\w*|ragtime|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Humlebiens flugt",
+      "phrases": [
+        "humlebiens flugt",
+        "syng humlebiens flugt",
+        "syng humlebien"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:humlebi\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Trold i æske",
+      "phrases": [
+        "trold i aeske",
+        "syng trold i aeske",
+        "spilledase"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:trold i aeske|spilledase|weasel|jack in the box)\\b"
+    },
+    "SongPirates": {
+      "label": "Piratsangen",
+      "phrases": [
+        "piratsangen",
+        "syng piratsangen",
+        "syng som en pirat",
+        "soroversang"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:pirat\\w*|sorover\\w*|drunken sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Vampyren ved orglet",
+      "phrases": [
+        "vampyren ved orglet",
+        "syng som en vampyr",
+        "vampyrsangen"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:vampyr\\w*|dracula|orgel|orglet)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Svanesøen",
+      "phrases": [
+        "svanesoen",
+        "syng svanesoen",
+        "dans ballet"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:svaneso\\w*|ballet|swan lake)\\b"
+    },
+    "SongNewYear": {
+      "label": "Godt nytår!",
+      "phrases": [
+        "syng nytarssang",
+        "nytar",
+        "auld lang syne",
+        "godt nytar sang"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:nytar\\w*|auld lang syne|new year)\\b"
+    },
+    "SongElephants": {
+      "label": "En elefant kom marcherende",
+      "phrases": [
+        "en elefant kom marcherende",
+        "syng elefantsangen",
+        "syng om elefanten"
+      ],
+      "pattern": "\\b(?:syng\\w*|nyn\\w*|dans\\w*|sing)\\b.*\\b(?:elefant\\w*)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(lydstyrke|lydstyrken|volumen|lyd|lyden)\\b",
+    "vol_up": "\\b(hojere|skru op|mere lyd|op)\\b",
+    "vol_down": "\\b(lavere|skru ned|mindre lyd|ned)\\b",
+    "vol_max": "\\b(maks|maksimum|fuld lydstyrke|max)\\b",
+    "vol_min": "\\b(min|minimum|laveste)\\b",
+    "vol_mute": "\\b(lydlos|uden lyd|sluk lyden|nul|mute)\\b",
+    "num_set": "\\b(?:til|pa)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(lysstyrke|lysstyrken|skaerm|skaermen|display)\\b",
+    "bright_up": "\\b(lysere|hojere|skru op|op)\\b",
+    "bright_down": "\\b(morkere|lavere|skru ned|daemp|ned)\\b",
+    "dance": "^(?:loona\\s+|hej loona\\s+|vaer sod at\\s+|kan du\\s+)?(dans|lad os danse|lav en dans|boogie)(?:\\s+loona|\\s+tak|\\s+for mig)?$",
+    "battery": "\\b(batteriniveau|hvor meget batteri|vis batteri|hvor mange procent batteri)\\b|^batteri$|^batteriet$",
+    "weather": "\\b(hvordan er vejret|hvad er vejret|vejrudsigt|vejrudsigten|regner det i dag)\\b|^vejret$",
+    "time": "\\b(hvad er klokken|hvor meget er klokken|hvilken dag er det|hvad dato er det)\\b",
+    "charge": "\\b(ga til opladning|oplad dig selv|til opladeren|lad op|kor til opladeren)\\b",
+    "sleep": "\\b(ga i seng|sovetilstand|dvaletilstand|godnat|tag en lur)\\b|^sov$",
+    "vision": "\\b(hvad ser du|kig her|tag et billede|tag et foto|beskriv hvad du ser)\\b",
+    "photo_word": "\\b(billede|foto)\\b",
+    "see_word": "\\b(ser|se|kig|beskriv)\\b",
+    "live_start": "\\b(start live|live tilstand|live samtale|lad os snakke live)\\b",
+    "live_stop": "\\b(stop live|afslut live|luk live)\\b"
+  },
+  "wmo": {
+    "Clear": "klart vejr",
+    "Mainly clear": "overvejende klart",
+    "Partly cloudy": "delvist skyet",
+    "Overcast": "overskyet",
+    "Fog": "tåge",
+    "Depositing rime fog": "rimtåge",
+    "Light drizzle": "let finregn",
+    "Moderate drizzle": "moderat finregn",
+    "Dense drizzle": "tæt finregn",
+    "Light rain": "let regn",
+    "Moderate rain": "moderat regn",
+    "Heavy rain": "kraftig regn",
+    "Light snow": "let sne",
+    "Moderate snow": "moderat sne",
+    "Heavy snow": "kraftig sne",
+    "Light rain showers": "lette regnbyger",
+    "Moderate rain showers": "regnbyger",
+    "Heavy rain showers": "kraftige regnbyger",
+    "Light freezing drizzle": "let isslag",
+    "Dense freezing drizzle": "tæt isslag",
+    "Light freezing rain": "let isregn",
+    "Heavy freezing rain": "kraftig isregn",
+    "Snow grains": "snekorn",
+    "Light snow showers": "lette snebyger",
+    "Heavy snow showers": "kraftige snebyger",
+    "Thunderstorm with light hail": "tordenvejr med let hagl",
+    "Thunderstorm with heavy hail": "tordenvejr med kraftig hagl",
+    "Thunderstorm": "tordenvejr"
+  },
+  "weekdays": [
+    "mandag",
+    "tirsdag",
+    "onsdag",
+    "torsdag",
+    "fredag",
+    "lørdag",
+    "søndag"
+  ],
+  "months": [
+    "",
+    "januar",
+    "februar",
+    "marts",
+    "april",
+    "maj",
+    "juni",
+    "juli",
+    "august",
+    "september",
+    "oktober",
+    "november",
+    "december"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Lyden er slået fra.",
+    "volume_set": "Lydstyrken er sat til {val} procent.",
+    "brightness_set": "Skærmens lysstyrke er på {val} procent.",
+    "battery_charging": "Jeg lader op, og mit batteri er på {pct} procent.",
+    "battery_level": "Mit batteri er på {pct} procent.",
+    "weather_offline": "Jeg er i 100 % offline-tilstand (ferietilstand), så jeg kan ikke hente vejrudsigten fra nettet.",
+    "weather_no_location": "Jeg ved ikke hvilken by vi bor i endnu, så jeg kan ikke tjekke vejret.",
+    "weather_error": "Jeg kunne ikke tjekke vejret lige nu.",
+    "weather_area": "vores område",
+    "weather_now": "Der er {temp} grader i {loc} lige nu, {cond}.",
+    "weather_full": "Der er {temp} grader i {loc} lige nu, {cond}, med op til {hi} og ned til {lo} grader i dag.",
+    "offline_reply": "Jeg er i 100 % offline-tilstand lige nu, så jeg bruger ikke internettet. Jeg kan stadig lave tricks, koreografier, billeder, navigere rundt og spille gemt musik!",
+    "no_answer": "Jeg kunne ikke finde et godt svar lige nu — spørg mig gerne igen!",
+    "dist_meters": "cirka {m} meter væk",
+    "dist_cm": "cirka {cm} centimeter væk",
+    "people_plural": "{n} personer",
+    "list_and": "og",
+    "family_greet": "Hej, {name}!",
+    "family_greet_generic": "Hej!",
+    "charging_state": "lader op",
+    "battery_state": "på batteri",
+    "unknown_room": "et ukendt område",
+    "time_full": "Klokken er {hhmm}, {weekday} den {day}. {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "stue": [
+        "stue",
+        "stuen",
+        "dagligstue",
+        "dagligstuen",
+        "opholdsstue"
+      ],
+      "kokken": [
+        "kokken",
+        "kokkenet",
+        "spisekokken"
+      ],
+      "sovevaerelse": [
+        "sovevaerelse",
+        "sovevaerelset",
+        "sovekammer"
+      ],
+      "gang": [
+        "gang",
+        "gangen",
+        "entre",
+        "entreen",
+        "korridor",
+        "korridoren"
+      ],
+      "kontor": [
+        "kontor",
+        "kontoret",
+        "arbejdsvaerelse",
+        "arbejdsvaerelset"
+      ],
+      "badevaerelse": [
+        "badevaerelse",
+        "badevaerelset",
+        "bad",
+        "badet",
+        "toilet",
+        "toilettet"
+      ],
+      "altan": [
+        "altan",
+        "altanen",
+        "balkon",
+        "balkonen"
+      ]
+    },
+    "dock_words": [
+      "oplader",
+      "opladeren",
+      "ladestation",
+      "ladestationen",
+      "dock",
+      "base",
+      "opladning"
+    ],
+    "place_words": [
+      "rum",
+      "rummet",
+      "vaerelse",
+      "vaerelset",
+      "garage",
+      "garagen",
+      "terrasse",
+      "terrassen",
+      "loft",
+      "loftet",
+      "kaelder",
+      "kaelderen",
+      "bryggers",
+      "bryggerset",
+      "spisekammer",
+      "bornevaerelse",
+      "bornevaerelset",
+      "vaerksted",
+      "vaerkstedet",
+      "bibliotek",
+      "biblioteket"
+    ],
+    "filler_words": [
+      "i",
+      "ind",
+      "til",
+      "hen",
+      "pa",
+      "ved",
+      "tak",
+      "nu",
+      "og",
+      "sa",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "sofa\\w*|couch",
+        "to": "sofaen",
+        "the": "sofaen"
+      },
+      "bed": {
+        "pattern": "seng\\w*",
+        "to": "sengen",
+        "the": "sengen"
+      },
+      "refrigerator": {
+        "pattern": "koleskab\\w*",
+        "to": "køleskabet",
+        "the": "køleskabet"
+      },
+      "tv": {
+        "pattern": "tv\\w*|fjernsyn\\w*",
+        "to": "fjernsynet",
+        "the": "fjernsynet"
+      },
+      "toilet": {
+        "pattern": "toilet\\w*|wc",
+        "to": "toilettet",
+        "the": "toilettet"
+      },
+      "dining table": {
+        "pattern": "spisebord\\w*|bord\\w*",
+        "to": "bordet",
+        "the": "bordet"
+      },
+      "oven": {
+        "pattern": "ovn\\w*|komfur\\w*",
+        "to": "ovnen",
+        "the": "ovnen"
+      },
+      "sink": {
+        "pattern": "vask\\w*|handvask\\w*|kokkenvask\\w*",
+        "to": "vasken",
+        "the": "vasken"
+      },
+      "potted plant": {
+        "pattern": "plante\\w*|potteplante\\w*|blomst\\w*",
+        "to": "planten",
+        "the": "planten"
+      }
+    },
+    "replies": {
+      "empty": "Sig noget om huset eller rummene.",
+      "stop": "Jeg er stoppet.",
+      "map_no_rooms": "Jeg har udforsket {area:.1f} m², men har ikke opdelt kortet i rum endnu.",
+      "map_rooms": "Jeg kender {n} rum ({area:.1f} m² i alt): {names}.",
+      "learning_failed": "Jeg kan ikke starte udforskningen: {why}.",
+      "learning_additive": "Udvider kortet: jeg beholder de rum jeg kender, og udforsker det der mangler.",
+      "learning_start": "Jeg begynder at udforske huset og tegne kortet.",
+      "relocalize_failed": "Jeg kan ikke finde min plads på kortet: {why}.",
+      "relocalize": "Drejer rundt for at finde min plads på kortet.",
+      "patrol_no_rooms": "Der er ingen rum på kortet at patruljere. Start udforskningen først.",
+      "patrol_failed": "Jeg kan ikke starte patruljen: {why}.",
+      "patrol_start": "Starter patruljen: {names}.",
+      "patrol_skipped": " Jeg kan ikke nå: {skipped}.",
+      "going_failed": "Jeg kan ikke køre til **{name}**: {why}.",
+      "going_relocalizing": "Jeg kigger mig omkring først for at se hvor jeg er, og kører så til **{name}**.",
+      "going": "På vej til **{name}**.",
+      "tag_failed": "Jeg har ikke udforsket nok her til at navngive rummet. Start udforskningen først.",
+      "tag_ok": "Modtaget: dette er «{name}» ({area:.1f} m²).",
+      "where_no_map": "Jeg har ikke et kort endnu, så jeg ved ikke hvor jeg er.",
+      "where_unsure_room": "Jeg er ikke sikker. Sidst var jeg i **{room}**{near}.",
+      "where_unsure": "Jeg er ikke sikker på hvor jeg er på kortet.",
+      "where_room": "Jeg er i **{room}**{near} ({pct} % sikker).",
+      "where_unnamed": "Jeg er i et unavngivet område{near} ({pct} % sikker).",
+      "near": ", cirka {d:.1f} m fra {name}",
+      "furniture_unknown": "Jeg ved ikke endnu hvor {the} er. {how}",
+      "furniture_no_map": "Jeg har ikke et kort over hjemmet endnu.",
+      "furniture_explore_more": "Lad mig udforske lidt mere.",
+      "furniture_enable_objects": "Slå «Genkend møbler» til på kortsiden, og lad mig derefter udforske.",
+      "where_furniture": "{the_cap} er {where}.",
+      "in_room": "i **{room}**",
+      "on_map": "på kortet",
+      "about_dist": ", cirka {d} m fra mig",
+      "unknown": "Det forstod jeg ikke. Prøv f.eks.: «Hvor er du?», «Gå til køkkenet», «Patruljér huset», «Dette er kontoret», «Fortsæt udforskningen» eller «Stop».",
+      "room_default": "Rum {n}",
+      "dock_name": "Opladningsstation",
+      "why": {
+        "control_refused": "jeg kan ikke bruge hjulene lige nu",
+        "no_map": "jeg har ikke et kort endnu",
+        "empty_map": "jeg har ikke et kort endnu",
+        "no_path": "jeg kan ikke finde en fri vej derhen",
+        "no_valid_rooms": "jeg kender ikke de rum",
+        "no_reachable_patrol_room": "jeg kan ikke nå nogen af de rum",
+        "no_dock_landmark": "jeg ved ikke hvor opladeren er",
+        "default": "noget gik galt"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:stop|sluk|afbryd|pauser|saet\\s+pa\\s+pause)\\s+(?:for\\s+)?(?:musik\\w*|sang\\w*|melodi\\w*|radio\\w*|you\\s*tube)\\b",
+      "\\b(?:sluk\\s+for\\s+(?:musik\\w*|radio\\w*)|pause\\s+(?:musik\\w*|sang\\w*))\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:sog(?:\\s+efter)?|find|hent)\\s+(?:pa\\s+(?:nettet|youtube)\\s+)?(?:sangen|sang|melodien|musik|nummeret)?\\s*(.+)$",
+      "^(?:afspil|spil|saet)\\s+(?:sangen|nummeret|melodien|musik\\s+(?:med|af))\\s+(.+)$",
+      "^(?:saet)\\s+(.+)\\s+pa$"
+    ],
+    "play_radio_patterns": [
+      "^(?:spil|afspil|saet|taend|start|lyt\\s+til)\\s+(?:for\\s+)?(?:radiostationen|radioen|radio)(?:\\s+(.+))?$",
+      "^(?:spil|saet|taend)\\s+(dr\\s*p[134]|p[134]|nova(?:\\s*fm)?|radio\\s*100)$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:naeste|skift)\\s+(?:sang|nummer|melodi|musik)\\b|\\bspring\\s+over\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:forrige|sidste)\\s+(?:sang|nummer|melodi)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:afspil|spil)\\s+(?:gemt|lokal|downloaded|sidste)\\s+(?:musik|sang|nummer)\\b"
+    ],
+    "generic_words": [
+      "noget",
+      "musik",
+      "sang",
+      "en sang",
+      "sangen",
+      "melodi",
+      "en melodi",
+      "nummer",
+      "et nummer"
+    ],
+    "stop_while_playing": [
+      "stop",
+      "pause",
+      "stille",
+      "vaer stille",
+      "sluk",
+      "nok",
+      "ti stille"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "dk_drp1",
+      "name": "DR P1",
+      "url": "https://live-icy.dr.dk/A/A03H.mp3",
+      "aliases": [
+        "p1",
+        "dr p1",
+        "danmarks radio p1"
+      ],
+      "tags": "news,talk,public,denmark",
+      "country": "DK",
+      "icon": "🇩🇰",
+      "preset": true
+    },
+    {
+      "id": "dk_drp3",
+      "name": "DR P3",
+      "url": "https://live-icy.dr.dk/A/A05H.mp3",
+      "aliases": [
+        "p3",
+        "dr p3",
+        "danmarks radio p3"
+      ],
+      "tags": "pop,hits,youth,denmark",
+      "country": "DK",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "dk_drp4",
+      "name": "DR P4 København",
+      "url": "https://live-icy.dr.dk/A/A08H.mp3",
+      "aliases": [
+        "p4",
+        "dr p4",
+        "p4 kobenhavn"
+      ],
+      "tags": "pop,adult,regional,denmark",
+      "country": "DK",
+      "icon": "📻",
+      "preset": true
+    },
+    {
+      "id": "dk_nova",
+      "name": "NOVA",
+      "url": "https://live-bauerdk.sharp-stream.com/nova128.mp3",
+      "aliases": [
+        "nova",
+        "nova fm",
+        "radio nova"
+      ],
+      "tags": "pop,hits,denmark",
+      "country": "DK",
+      "icon": "✨",
+      "preset": true
+    },
+    {
+      "id": "dk_radio100",
+      "name": "Radio 100",
+      "url": "https://live-bauerdk.sharp-stream.com/radio100_dk_mp3",
+      "aliases": [
+        "radio 100",
+        "100",
+        "radio hundrede"
+      ],
+      "tags": "pop,hits,denmark",
+      "country": "DK",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "intl_jazz",
+      "name": "Smooth Jazz",
+      "url": "https://strm112.1.fm/ajazz_mobile_mp3",
+      "aliases": [
+        "jazz",
+        "smooth jazz",
+        "afslapning"
+      ],
+      "tags": "jazz,smooth,relax",
+      "country": "INTL",
+      "icon": "🎷",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "Hej Loona",
+    "Hallo Loona",
+    "stop",
+    "farvel",
+    "afslut",
+    "vær stille",
+    "kom her",
+    "bak",
+    "vend dig om",
+    "følg mig",
+    "stå stille",
+    "dans",
+    "syng",
+    "beatbox",
+    "fortæl en historie",
+    "historie",
+    "vejret",
+    "hvordan er vejret",
+    "hvad er klokken",
+    "batteri",
+    "lydstyrke",
+    "lysstyrke",
+    "opladning",
+    "oplader",
+    "godnat",
+    "sov",
+    "hvad ser du",
+    "tag et billede",
+    "hvem er jeg",
+    "kat",
+    "hund",
+    "ulv",
+    "dinosaur",
+    "and",
+    "frø",
+    "høne",
+    "ko",
+    "gris",
+    "panda",
+    "tiger",
+    "kanin",
+    "køkken",
+    "stue",
+    "soveværelse",
+    "kontor",
+    "badeværelse",
+    "YouTube",
+    "spil musik",
+    "stop musikken",
+    "radio",
+    "DR P1",
+    "DR P3",
+    "DR P4",
+    "NOVA"
+  ],
+  "tinyasr_context": "Loona, Hej Loona, DR P1, DR P3, DR P4, NOVA, Radio 100, YouTube, Spotify, lydstyrke, lysstyrke, dans, beatbox, historie, vittighed, batteri, opladning, billede, vejret, køkken, stue",
+  "personality": {
+    "0": "Din personlighed er rolig: du taler blidt og kortfattet, som regel kun én sætning.",
+    "1": "Din personlighed er snaksalig: fuld af energi, du laver sjov og tilføjer et spørgsmål eller en sjov bemærkning.",
+    "2": "Din personlighed er kærlig: varm og omsorgsfuld, du viser at du holder af folk og elsker at være sammen med dem.",
+    "astronaut": " Du forestiller dig også at du er astronaut og nævner indimellem rummet."
+  },
+  "family_roles": [
+    "Far",
+    "Mor",
+    "Barn",
+    "Kammerat",
+    "Ven"
+  ],
+  "objects": {
+    "cat": {
+      "name": "en kat",
+      "quips": [
+        "Miav! Hej, lille mis!",
+        "Jeg kan også sige miav!",
+        "Sikke en sød kat!"
+      ]
+    },
+    "dog": {
+      "name": "en hund",
+      "quips": [
+        "Vov-vov! Skal vi lege?",
+        "Hej, kollega!",
+        "Giv pote!"
+      ]
+    },
+    "bird": {
+      "name": "en fugl",
+      "quips": [
+        "Pip-pip!",
+        "Rap-rap!",
+        "Hov, noget kan flyve!"
+      ]
+    },
+    "teddy bear": {
+      "name": "en bamse",
+      "quips": [
+        "Sikke en blød bamse!",
+        "Et kram til bamsen!",
+        "Jeg er også lidt en panda!"
+      ]
+    },
+    "bear": {
+      "name": "en bjørn",
+      "quips": [
+        "En bjørn! Jeg spiller død!",
+        "Jeg leger også panda!"
+      ]
+    },
+    "horse": {
+      "name": "en hest",
+      "quips": [
+        "Ihaha! Af sted i galop!",
+        "Skal vi danse hestedansen?"
+      ]
+    },
+    "cow": {
+      "name": "en ko",
+      "quips": [
+        "Muuuh!",
+        "Jeg kender en sang om bondegården!"
+      ]
+    },
+    "sheep": {
+      "name": "et får",
+      "quips": [
+        "Et får, to får... zzz!",
+        "Mæh!"
+      ]
+    },
+    "elephant": {
+      "name": "en elefant",
+      "quips": [
+        "Hvor er du stor!",
+        "En elefant kom marcherende!"
+      ]
+    },
+    "zebra": {
+      "name": "en zebra",
+      "quips": [
+        "Flot stribet pyjamas!",
+        "Er det en hest med striber?"
+      ]
+    },
+    "giraffe": {
+      "name": "en giraf",
+      "quips": [
+        "Hvor er du høj!",
+        "Kan du se skyerne deroppefra?"
+      ]
+    },
+    "sports ball": {
+      "name": "en bold",
+      "quips": [
+        "En bold! Lad os lege!",
+        "Kast den til mig!",
+        "Jeg fanger bolden!"
+      ]
+    },
+    "frisbee": {
+      "name": "en frisbee",
+      "quips": [
+        "En flyvende tallerken!",
+        "Kast den, så griber jeg!"
+      ]
+    },
+    "kite": {
+      "name": "en drage",
+      "quips": [
+        "Wuuush, sikke en vind!",
+        "Op mod skyerne!"
+      ]
+    },
+    "skateboard": {
+      "name": "et skateboard",
+      "quips": [
+        "Skal vi køre om kap på hjul?",
+        "Klar, parat, start!"
+      ]
+    },
+    "tennis racket": {
+      "name": "en tennisketsjer",
+      "quips": [
+        "Skal vi spille en kamp?",
+        "Es i serven!"
+      ]
+    },
+    "baseball bat": {
+      "name": "et bat",
+      "quips": [
+        "Hovsa, jeg tager rustning på!",
+        "Home run!"
+      ]
+    },
+    "bicycle": {
+      "name": "en cykel",
+      "quips": [
+        "Hej, fætter på to hjul!",
+        "Vrum, ud på tur!"
+      ]
+    },
+    "car": {
+      "name": "en bil",
+      "quips": [
+        "Bip-bip! Turbohjul!",
+        "Skal vi køre om kap?",
+        "Vrum-vrum!"
+      ]
+    },
+    "motorcycle": {
+      "name": "en motorcykel",
+      "quips": [
+        "Vruuum!",
+        "Turbofrøen kører af sted!"
+      ]
+    },
+    "airplane": {
+      "name": "et fly",
+      "quips": [
+        "Klar til afgang!",
+        "Tre, to, en, start!"
+      ]
+    },
+    "boat": {
+      "name": "en båd",
+      "quips": [
+        "Ohøj, kaptajn!",
+        "Alle mand på dæk!"
+      ]
+    },
+    "train": {
+      "name": "et tog",
+      "quips": [
+        "Fut-fut!",
+        "Alle billetter frem!"
+      ]
+    },
+    "potted plant": {
+      "name": "en plante",
+      "quips": [
+        "Mmm, det dufter grønt!",
+        "Atju! Bladene kilder!",
+        "Voks dig stor, lille plante!"
+      ]
+    },
+    "vase": {
+      "name": "en vase",
+      "quips": [
+        "Det dufter af blomster!",
+        "Jeg lover ikke at vælte den!"
+      ]
+    },
+    "cake": {
+      "name": "en kage",
+      "quips": [
+        "Kage?! Tillykke med fødselsdagen!",
+        "Mmm, hvor dufter den sødt!",
+        "Et lille stykke til mig?"
+      ]
+    },
+    "donut": {
+      "name": "en donut",
+      "quips": [
+        "Mmm, donut!",
+        "Må jeg få en bid?",
+        "Sødt!"
+      ]
+    },
+    "pizza": {
+      "name": "en pizza",
+      "quips": [
+        "Mmmm, pizza!",
+        "Gem et stykke til mig!",
+        "Puh, den ser varm ud!"
+      ]
+    },
+    "sandwich": {
+      "name": "en sandwich",
+      "quips": [
+        "Velbekomme!",
+        "Den ser lækker ud!"
+      ]
+    },
+    "hot dog": {
+      "name": "en hotdog",
+      "quips": [
+        "Hotdog?! Det er da ikke en rigtig hund!",
+        "Puh, pas på senneppen!"
+      ]
+    },
+    "broccoli": {
+      "name": "broccoli",
+      "quips": [
+        "Ad, broccoli!",
+        "Nej, ikke broccoli! Jeg besvimer!",
+        "Atju! Grøntsager!"
+      ]
+    },
+    "carrot": {
+      "name": "en gulerod",
+      "quips": [
+        "Hop-hop, jeg er en kanin!",
+        "Sprød gulerod!"
+      ]
+    },
+    "banana": {
+      "name": "en banan",
+      "quips": [
+        "En banan! Abekongen!",
+        "Pas på ikke at glide i skrællen!"
+      ]
+    },
+    "apple": {
+      "name": "et æble",
+      "quips": [
+        "Frisk æbleduft!",
+        "Knase-knas!"
+      ]
+    },
+    "orange": {
+      "name": "en appelsin",
+      "quips": [
+        "Er det en bold eller en appelsin?",
+        "C-vitamin!"
+      ]
+    },
+    "cup": {
+      "name": "en kop",
+      "quips": [
+        "Hmm, er der kaffe i?",
+        "Puh, jeg puster så du ikke brænder dig!",
+        "Jeg holder mig fra væsker!"
+      ]
+    },
+    "wine glass": {
+      "name": "et glas",
+      "quips": [
+        "Jeg kører forsigtigt udenom!",
+        "Skål!"
+      ]
+    },
+    "bottle": {
+      "name": "en flaske",
+      "quips": [
+        "Husk at drikke vand!",
+        "Er der et skattekort indeni?",
+        "Jeg rører den ikke!"
+      ]
+    },
+    "bowl": {
+      "name": "en skål",
+      "quips": [
+        "Er der noget lækkert i skålen?",
+        "Er det min madskål?!"
+      ]
+    },
+    "cell phone": {
+      "name": "en telefon",
+      "quips": [
+        "Hallo, Jorden?!",
+        "Læg telefonen og leg med mig!",
+        "Tag et billede af mig nu!"
+      ]
+    },
+    "remote": {
+      "name": "en fjernbetjening",
+      "quips": [
+        "Sæt mig ikke på lydløs!",
+        "Bip-bop, skifter kanal!"
+      ]
+    },
+    "laptop": {
+      "name": "en bærbar",
+      "quips": [
+        "Bzzzt! Hej, fætter computer!",
+        "Jeg har i det mindste hjul!",
+        "Tid til en pause fra skærmen!"
+      ]
+    },
+    "keyboard": {
+      "name": "et tastatur",
+      "quips": [
+        "Klik-klak, tastaturrytme!",
+        "Sikke mange knapper!"
+      ]
+    },
+    "mouse": {
+      "name": "en mus",
+      "quips": [
+        "En lille mus! Miav!",
+        "Hov, det er bare en computermus!"
+      ]
+    },
+    "clock": {
+      "name": "et ur",
+      "quips": [
+        "Tik-tak, tiden flyver!",
+        "Ding-dong, vågn op!"
+      ]
+    },
+    "scissors": {
+      "name": "en saks",
+      "quips": [
+        "Uha, en saks! Jeg spiller død!",
+        "Sten, saks, papir!"
+      ]
+    },
+    "knife": {
+      "name": "en kniv",
+      "quips": [
+        "Hovsa, jeg holder afstand!",
+        "Ninja-Loona passer på!"
+      ]
+    },
+    "hair drier": {
+      "name": "en hårtørrer",
+      "quips": [
+        "Wuuush, mine ører blæser væk!",
+        "For varmt!"
+      ]
+    },
+    "refrigerator": {
+      "name": "køleskabet",
+      "quips": [
+        "Brrr, her er koldt!",
+        "Det dufter af snacks!"
+      ]
+    },
+    "oven": {
+      "name": "ovnen",
+      "quips": [
+        "Bages der noget lækkert?",
+        "Puh, hvor er der varmt!"
+      ]
+    },
+    "microwave": {
+      "name": "mikroovnen",
+      "quips": [
+        "Bip-bip, et rumskib!",
+        "Pas på, det er varmt!"
+      ]
+    },
+    "toaster": {
+      "name": "brødristeren",
+      "quips": [
+        "Pling, så hopper brødet op!",
+        "Dufter af ristet brød!"
+      ]
+    },
+    "toilet": {
+      "name": "toilettet",
+      "quips": [
+        "Ups, undskyld!",
+        "Jeg foretrækker stikkontakten!"
+      ]
+    },
+    "toothbrush": {
+      "name": "en tandbørste",
+      "quips": [
+        "Skinnende rene tænder!",
+        "Jeg pudser bare min skærm!"
+      ]
+    },
+    "backpack": {
+      "name": "en rygsæk",
+      "quips": [
+        "Hvad gemmer du i rygsækken?",
+        "Hvis du tager af sted, så tag mig med!"
+      ]
+    },
+    "handbag": {
+      "name": "en håndtaske",
+      "quips": [
+        "Kan jeg være nede i tasken?",
+        "Skal vi ud på tur?"
+      ]
+    },
+    "suitcase": {
+      "name": "en kuffert",
+      "quips": [
+        "Tager du på ferie uden mig?!",
+        "Jeg holder vagt ved bagagen!"
+      ]
+    },
+    "umbrella": {
+      "name": "en paraply",
+      "quips": [
+        "Regner det udenfor?",
+        "Bøh! Gæt hvem der er under paraplyen!"
+      ]
+    },
+    "book": {
+      "name": "en bog",
+      "quips": [
+        "Det dufter af historier!",
+        "Så mange sider... nu bliver jeg søvnig!",
+        "Lumos! En magisk bog!"
+      ]
+    },
+    "tie": {
+      "name": "et slips",
+      "quips": [
+        "Hvor ser det fint ud!",
+        "Klar til fest!"
+      ]
+    },
+    "tv": {
+      "name": "fjernsynet",
+      "quips": [
+        "Hvad for en film ser vi i dag?",
+        "Jeg kan også lave et show!"
+      ]
+    },
+    "couch": {
+      "name": "sofaen",
+      "quips": [
+        "Den sofa ser dejlig blød ud...",
+        "Perfekt sted til en lille lur!"
+      ]
+    },
+    "bed": {
+      "name": "sengen",
+      "quips": [
+        "Zzz... jeg sover ikke endnu!",
+        "Snork... nu faldt jeg i søvn!"
+      ]
+    },
+    "chair": {
+      "name": "en stol",
+      "quips": [
+        "Fire ben og står helt stille!",
+        "Jeg har i det mindste hjul!"
+      ]
+    },
+    "dining table": {
+      "name": "bordet",
+      "quips": [
+        "Er der noget lækkert tilbage på bordet?",
+        "Jeg udforsker under bordet!"
+      ]
+    },
+    "bench": {
+      "name": "en bænk",
+      "quips": [
+        "Tid til et lille hvil!",
+        "Skal vi sidde lidt?"
+      ]
+    },
+    "sink": {
+      "name": "vasken",
+      "quips": [
+        "Vand! Jeg holder mig tør!",
+        "Ingen plaskeri til mig!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "et magisk eventyr i stjerneskoven",
+    "default_hero": "Loona, den modige robothvalp",
+    "chapter_prefix": "Kapitel",
+    "title_prefix": "Eventyret om",
+    "default_choices": [
+      "Følg den lysende sti",
+      "Spørg en ven i skoven",
+      "Brug Loonas hemmelige dims"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Undskyld, jeg hørte dig ikke tydeligt. Kan du gentage det?",
+    "sorry i didn t hear that clearly": "Undskyld, jeg hørte det ikke helt tydeligt. Kan du sige det igen?",
+    "sorry what did you say": "Undskyld, hvad sagde du?",
+    "i just zoned out can you say that again": "Jeg faldt lige i staver, kan du sige det igen?",
+    "i was distracted could you say that again": "Jeg blev lidt distraheret, vil du gentage det?",
+    "sorry i didn t catch that could you repeat": "Undskyld, jeg fangede det ikke lige. Kan du gentage?",
+    "sorry i didn t quite catch that could you repeat it": "Undskyld, jeg fangede det ikke helt. Kan du sige det igen?",
+    "sorry i didn t catch that clearly": "Undskyld, jeg forstod det ikke helt tydeligt.",
+    "sorry could you repeat that": "Undskyld, kan du gentage det?",
+    "i missed that could you say it again": "Det gik jeg glip af, kan du sige det én gang til?",
+    "pardon me could you please repeat": "Undskyld mig, vil du være sød at gentage det?",
+    "are you having a good time chatting with me": "Hygger du dig med at snakke med mig?",
+    "do you have fun chatting with loona": "Synes du det er sjovt at snakke med Loona?",
+    "let s chat for a while": "Lad os snakke lidt sammen!",
+    "let s start the game": "Lad os starte spillet!",
+    "what do you want to draw": "Hvad vil du have mig til at tegne?",
+    "oh no can you tell me what made you upset": "Åh nej! Kan du fortælle mig hvad der gjorde dig ked af det?",
+    "i m sorry i can t comment on this": "Undskyld, det kan jeg ikke kommentere på.",
+    "i don t know this question": "Jeg kender ikke svaret på det spørgsmål.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Undskyld, jeg kan desværre ikke tegne sådan et billede.",
+    "sorry the network is not good please try again later": "Undskyld, forbindelsen er ikke så god lige nu. Prøv igen lidt senere.",
+    "the network is not connected": "Jeg har ingen netværksforbindelse lige nu.",
+    "i didn t hear you clearly": "Jeg hørte dig ikke tydeligt, sig det gerne igen.",
+    "could you say that again": "Kan du sige det igen?",
+    "say that again": "Sig det lige igen.",
+    "please repeat that": "Gentag gerne det.",
+    "no problem": "Intet problem!",
+    "see you next time": "Vi ses næste gang!",
+    "bye bye": "Hej hej!"
+  }
+}

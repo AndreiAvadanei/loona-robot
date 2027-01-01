@@ -1,0 +1,2577 @@
+{
+  "code": "hr",
+  "unique_chars": "",
+  "word_hints": [
+    "i",
+    "je",
+    "su",
+    "si",
+    "smo",
+    "ste",
+    "sam",
+    "sto",
+    "sta",
+    "kako",
+    "gdje",
+    "kada",
+    "kad",
+    "koliko",
+    "tko",
+    "koji",
+    "koja",
+    "koje",
+    "od",
+    "sa",
+    "na",
+    "za",
+    "ne",
+    "da",
+    "me",
+    "te",
+    "mi",
+    "ti",
+    "zelim",
+    "hocu",
+    "mozes",
+    "mogu",
+    "reci",
+    "napravi",
+    "dodi",
+    "idi",
+    "bok",
+    "zdravo",
+    "dobro",
+    "vise",
+    "iz",
+    "danas",
+    "sutra",
+    "jucer",
+    "sat",
+    "sati",
+    "molim",
+    "hvala",
+    "hajde",
+    "ajde",
+    "se",
+    "ovo",
+    "sada",
+    "sad",
+    "ovdje",
+    "kuca",
+    "soba",
+    "prica",
+    "sala",
+    "jutro",
+    "vecer",
+    "noc",
+    "ali",
+    "ili",
+    "jos",
+    "samo",
+    "sve",
+    "puno",
+    "jako",
+    "zasto",
+    "budi",
+    "idemo",
+    "pusti",
+    "pjevaj",
+    "plesi",
+    "vrijeme",
+    "baterija",
+    "glazba",
+    "pjesma",
+    "prijatelj"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hej loona ",
+      "bok loona ",
+      "zdravo loona ",
+      "cao loona ",
+      "loona ",
+      "luna ",
+      "luno ",
+      "molim te ",
+      "molim te lijepo ",
+      "ajde molim te ",
+      "mozes li ",
+      "mozes li mi ",
+      "mozes li se ",
+      "bi li mogla ",
+      "bi li mi mogla ",
+      "zelim da ",
+      "zelim da mi ",
+      "hocu da ",
+      "hocu da mi ",
+      "ajde ",
+      "hajde ",
+      "hajdemo ",
+      "idemo ",
+      "dobro ",
+      "u redu "
+    ],
+    "suffixes": [
+      " molim te lijepo",
+      " molim te",
+      " molim",
+      " loona",
+      " luna",
+      " sada",
+      " sad",
+      " za mene"
+    ]
+  },
+  "negations": [
+    "\\b(ne|nemoj|ne zelim|necu|ne mogu|nemoj se|ne radi|ne idi|ne pustaj|ne pjevaj|nikad|nikada|bez da)\\b"
+  ],
+  "exit_exact": [
+    "gotovo",
+    "gotovo je",
+    "gotovo za danas",
+    "dosta",
+    "dosta je",
+    "dosta price",
+    "dosta za danas",
+    "bok",
+    "bok bok",
+    "cao",
+    "dovidenja",
+    "vidimo se",
+    "vidimo se kasnije",
+    "cujemo se",
+    "cujemo se kasnije",
+    "prestani",
+    "stani",
+    "zaustavi razgovor",
+    "zaustavi chat",
+    "zatvori razgovor",
+    "zatvori chat",
+    "zavrsi razgovor",
+    "prekini razgovor",
+    "izadi",
+    "izadi iz razgovora",
+    "izadi iz chata",
+    "ne pricamo vise",
+    "ne zelim vise pricati",
+    "nemoj vise pricati",
+    "to je sve",
+    "toliko",
+    "toliko za danas",
+    "moram ici",
+    "idem sad",
+    "pusti sad",
+    "nema veze"
+  ],
+  "exit_patterns": [
+    "\\b(zaustavi\\s+(?:razgovor|chat|pricu)|zatvori\\s+(?:razgovor|chat)|zavrsi\\s+(?:razgovor|chat)|prekini\\s+(?:razgovor|chat)|izadi\\s+iz\\s+(?:razgovora|chata)|prestani\\s+(?:pricati|govoriti|razgovarati)|ne\\s+(?:zelim|hocu)\\s+vise\\s+(?:pricati|razgovarati)|ne\\s+pricamo\\s+vise|dosta\\s+(?:price|razgovora|za\\s+danas|je\\s+bilo)|gotovo\\s+(?:je|za\\s+danas|s\\s+pricom|s\\s+razgovorom)|moram\\s+ici|(?:vidimo|cujemo)\\s+se\\s+(?:kasnije|sutra|uskoro|drugi\\s+put)|dovidenja)\\b"
+  ],
+  "chat_only": [
+    "kako si",
+    "kako si danas",
+    "sto radis",
+    "sta radis",
+    "sto ima",
+    "sta ima",
+    "kako ide",
+    "jesi dobro",
+    "kako se osjecas",
+    "bok",
+    "zdravo",
+    "dobar dan",
+    "dobra vecer",
+    "dobro jutro",
+    "hej",
+    "ej",
+    "cao",
+    "pozdrav",
+    "halo",
+    "da",
+    "ne",
+    "dobro",
+    "hvala",
+    "hvala ti",
+    "super",
+    "odlicno",
+    "sjajno",
+    "lijepo",
+    "kul",
+    "u redu"
+  ],
+  "draw_patterns": [
+    "\\b(nacrtaj|crtaj|naslikaj|slikaj|skiciraj|napravi\\s+(?:crtez|sliku|ilustraciju)|generiraj\\s+(?:sliku|crtez)|stvori\\s+(?:sliku|crtez))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(sto\\s+vidis|sta\\s+vidis|sto\\s+(?:je|to\\s+je)\\s+(?:ovo|ovdje|to)|sta\\s+je\\s+(?:ovo|ovdje|to)|sto\\s+(?:drzim|imam)\\s+u\\s+ruci|sta\\s+(?:drzim|imam)\\s+u\\s+ruci|pogledaj\\s+(?:ovo|ovdje|mene|ispred\\s+sebe)|koje\\s+je\\s+boje\\s+(?:ovo|to)|opisi\\s+(?:sto|sta)\\s+vidis|mozes\\s+li\\s+vidjeti|vidis\\s+li\\s+(?:sto|sta|ovo))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(postavke\\s+(?:za\\s+)?(?:automatsko\\s+)?punjenje|automatsko\\s+punjenje|resetiraj\\s+punjenje|podesi\\s+punjenje)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:najnovije\\s+vijesti|koje\\s+su\\s+vijesti|vijesti\\s+(?:danas|nove|iz|o)|novosti\\s+(?:danas|iz|u))\\b",
+    "\\b(?:pretrazi\\s+(?:internet|net|web|google)|potrazi\\s+na\\s+(?:internetu|netu|webu|googleu)|trazi\\s+na\\s+internetu)\\b",
+    "\\b(?:tecaj\\s+(?:eura|dolara|valuta)|koliko\\s+(?:je|kosta)\\s+(?:euro|dolar|bitcoin|btc|zlato))\\b",
+    "\\b(?:cijena\\s+(?:bitcoina|btc|eth|zlata|goriva|benzina|dizela|dionica))\\b",
+    "\\b(?:koliki\\s+je\\s+rezultat|tko\\s+je\\s+pobijedio|rezultat(?:i)?\\s+(?:utakmice|meca|nogometa))\\b",
+    "\\b(?:sto\\s+se\\s+dogodilo\\s+(?:danas|jucer|u\\s+svijetu|u\\s+hrvatskoj)|sta\\s+se\\s+desilo\\s+(?:danas|jucer))\\b",
+    "\\b(?:tko\\s+je\\s+(?:sada|trenutno|novi)\\s+(?:predsjednik|premijer|prvak))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:ukljuci|aktiviraj|pokreni|prijedi\\s+(?:na|u))\\s+(?:100\\s*%?\\s*)?(?:izvanmrezni|offline|odmor\\w*)\\s*(?:nacin|mod)?\\b|\\b(?:100\\s*%?\\s*)?(?:izvanmrezni|offline)\\s+(?:nacin|mod)\\b|\\bnacin\\s+odmora\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:iskljuci|deaktiviraj|zaustavi|izadi\\s+iz)\\s+(?:100\\s*%?\\s*)?(?:izvanmrezn\\w*|offline|odmor\\w*)\\s*(?:nacin\\w*|mod\\w*)?\\b|\\b(?:vrati\\s+se|prijedi)\\s+(?:na\\s+)?(?:online|mrezu|internet)\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:zaustavi|prekini|otkazi)\\s+(?:koreografij\\w*|makro\\w*|rutin\\w*|predstav\\w*)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:ispricaj(?:\\s+mi)?|napravi|zapocni|pokreni|stvori)\\s+(?:ilustriranu|interaktivnu)\\s+pricu(?:\\s+o\\s+(.+))?$",
+    "^(?:ilustrirana|interaktivna)\\s+prica(?:\\s+o\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:ne|nemoj|zaustavi|prestani|youtube|spotify)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:zasto|kako|sto\\s+(?:je|znaci)|sta\\s+(?:je|znaci)|tko|gdje|kada|imam|imamo)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "gotovo",
+      "gotovo loona",
+      "dosta",
+      "dosta price",
+      "dosta za danas",
+      "bok loona",
+      "dovidenja",
+      "dovidenja loona",
+      "vidimo se",
+      "vidimo se kasnije",
+      "cujemo se",
+      "zaustavi razgovor",
+      "zatvori razgovor",
+      "zavrsi razgovor",
+      "izadi iz razgovora",
+      "ne pricamo vise",
+      "moram ici",
+      "stop",
+      "exit",
+      "bye",
+      "goodbye"
+    ],
+    "BeQuiet": [
+      "suti",
+      "tisina",
+      "tisina molim",
+      "budi tiha",
+      "budi mirna",
+      "bez zvuka",
+      "na telefonu sam",
+      "razgovaram na telefon",
+      "pusti me na miru",
+      "ne smetaj mi",
+      "pst",
+      "shh",
+      "be quiet"
+    ],
+    "ComeForward": [
+      "dodi",
+      "dodi ovamo",
+      "dodi k meni",
+      "dodi blize",
+      "priblizi se",
+      "idi naprijed",
+      "idi ravno",
+      "kreni naprijed",
+      "naprijed",
+      "prosetaj se",
+      "prosetaj ovuda",
+      "come here",
+      "come forward"
+    ],
+    "BackUp": [
+      "natrag",
+      "unatrag",
+      "idi natrag",
+      "idi unatrag",
+      "kreni natrag",
+      "odmakni se",
+      "korak unatrag",
+      "rikverc",
+      "back up"
+    ],
+    "TurnLeft": [
+      "lijevo",
+      "ulijevo",
+      "skreni lijevo",
+      "okreni se lijevo",
+      "pogledaj lijevo",
+      "idi lijevo",
+      "turn left"
+    ],
+    "TurnRight": [
+      "desno",
+      "udesno",
+      "skreni desno",
+      "okreni se desno",
+      "pogledaj desno",
+      "idi desno",
+      "turn right"
+    ],
+    "TurnBack": [
+      "pogledaj iza sebe",
+      "pogledaj natrag",
+      "tko je iza tebe",
+      "sto je iza tebe",
+      "osvrni se",
+      "okreni glavu unatrag"
+    ],
+    "TurnAround": [
+      "okreni se",
+      "zavrti se",
+      "napravi krug",
+      "napravi piruetu",
+      "vrti se u krug",
+      "okreni se na mjestu",
+      "turn around",
+      "spin around"
+    ],
+    "Follow": [
+      "prati me",
+      "dodi za mnom",
+      "idi za mnom",
+      "kreni za mnom",
+      "slijedi me",
+      "follow me"
+    ],
+    "Run": [
+      "trci",
+      "potrci",
+      "brze",
+      "ubrzaj",
+      "hajdemo trcati",
+      "utrkujmo se",
+      "utrka"
+    ],
+    "StandStill": [
+      "stoj na mjestu",
+      "stoj mirno",
+      "ne mici se",
+      "ostani ovdje",
+      "ostani na mjestu",
+      "zaledi se",
+      "nemoj se micati",
+      "stand still",
+      "freeze"
+    ],
+    "Jump": [
+      "skoci",
+      "skok",
+      "poskoci",
+      "napravi skok",
+      "hop",
+      "jump"
+    ],
+    "GoToCharge": [
+      "idi na punjenje",
+      "idi na punjac",
+      "odi na punjenje",
+      "napuni se",
+      "na punjenje",
+      "na punjac",
+      "idi do stanice za punjenje",
+      "idi doma",
+      "go to charge",
+      "go charge"
+    ],
+    "AutoChargeSetting": [
+      "postavke punjenja",
+      "postavke automatskog punjenja",
+      "automatsko punjenje",
+      "podesi punjenje",
+      "resetiraj punjenje"
+    ],
+    "PowerDisplay": [
+      "baterija",
+      "koliko imas baterije",
+      "koliko posto baterije imas",
+      "razina baterije",
+      "stanje baterije",
+      "pokazi bateriju",
+      "koliko ti je ostalo baterije",
+      "battery level"
+    ],
+    "Sleep": [
+      "idi spavati",
+      "spavaj",
+      "na spavanje",
+      "spavanje",
+      "laku noc",
+      "odmori se",
+      "nacin spavanja",
+      "go to sleep"
+    ],
+    "PowerOff": [
+      "iskljuci se",
+      "ugasi se",
+      "potpuno se iskljuci",
+      "power off",
+      "shut down"
+    ],
+    "PlayDead": [
+      "pravi se mrtva",
+      "glumi da si mrtva",
+      "bum",
+      "bum bum",
+      "paf paf",
+      "pistolj",
+      "upucao sam te",
+      "play dead"
+    ],
+    "FistBump": [
+      "saka o saku",
+      "daj saku",
+      "udari saku",
+      "baci saku",
+      "fist bump"
+    ],
+    "HighFive": [
+      "daj pet",
+      "baci pet",
+      "petica",
+      "pljesni dlan",
+      "high five"
+    ],
+    "ActCute": [
+      "budi slatka",
+      "budi umiljata",
+      "napravi slatku facu",
+      "napravi stenece oci",
+      "mazi se",
+      "act cute",
+      "be cute"
+    ],
+    "Welcome": [
+      "dobrodosao",
+      "dobrodosla",
+      "pozeljeti dobrodoslicu",
+      "pozdravi goste",
+      "dobrodoslica",
+      "welcome"
+    ],
+    "Introduce": [
+      "predstavi se",
+      "tko si ti",
+      "kako se zoves",
+      "reci nesto o sebi",
+      "introduce yourself"
+    ],
+    "Kiss": [
+      "pusa",
+      "daj pusu",
+      "posalji pusu",
+      "poljubac",
+      "poljubi me",
+      "kiss"
+    ],
+    "Hug": [
+      "zagrljaj",
+      "zagrli me",
+      "daj zagrljaj",
+      "zelim zagrljaj",
+      "hug"
+    ],
+    "Dance": [
+      "plesi",
+      "zaplesi",
+      "otplesi nesto",
+      "hajdemo plesati",
+      "napravi ples",
+      "dance"
+    ],
+    "Sing": [
+      "pjevaj",
+      "zapjevaj",
+      "otpjevaj nesto",
+      "otpjevaj mi pjesmu",
+      "pjevaj pjesmu",
+      "karaoke",
+      "sing",
+      "sing a song"
+    ],
+    "BBOX": [
+      "beatbox",
+      "napravi beatbox",
+      "baci ritam",
+      "repaj",
+      "baci beat"
+    ],
+    "Show": [
+      "napravi predstavu",
+      "predstava",
+      "pokazi sto znas",
+      "sto znas raditi",
+      "napravi trik",
+      "pokazi mi trik",
+      "napravi show"
+    ],
+    "PassGas": [
+      "prdni",
+      "napravi prdez",
+      "pusti vjetar",
+      "prdez",
+      "pass gas"
+    ],
+    "Attack": [
+      "napad",
+      "napadni",
+      "nacin napada",
+      "brani me",
+      "zastiti me",
+      "cuvar",
+      "attack"
+    ],
+    "Accompany": [
+      "pravi mi drustvo",
+      "ostani sa mnom",
+      "budi uz mene",
+      "nacin drustva",
+      "keep me company"
+    ],
+    "EndAccompany": [
+      "igraj se sama",
+      "idi se igrati sama",
+      "slobodno se igraj",
+      "mozes ici"
+    ],
+    "RightHand": [
+      "ruke gore",
+      "podigni ruku",
+      "ruka gore",
+      "mahni rukom",
+      "pozdravi rukom",
+      "hands up"
+    ],
+    "RightEar": [
+      "pokazi mi uho",
+      "pomakni uho",
+      "pomakni usi",
+      "masi usima",
+      "gdje su ti usi"
+    ],
+    "TellStory": [
+      "ispricaj mi pricu",
+      "ispricaj pricu",
+      "reci mi pricu",
+      "zelim pricu",
+      "prica",
+      "ispricaj mi bajku",
+      "tell me a story"
+    ],
+    "Weather": [
+      "kakvo je vrijeme",
+      "kakvo je danas vrijeme",
+      "kakvo je vrijeme vani",
+      "vremenska prognoza",
+      "prognoza vremena",
+      "vrijeme danas",
+      "hoce li padati kisa",
+      "koliko je stupnjeva vani",
+      "weather"
+    ],
+    "Date": [
+      "koliko je sati",
+      "koje je vrijeme",
+      "koji je danas datum",
+      "koji je danas dan",
+      "what time is it"
+    ],
+    "Recognition": [
+      "tko sam ja",
+      "prepoznajes li me",
+      "znas li tko sam",
+      "poznajes li me",
+      "who am i"
+    ],
+    "Christmas": [
+      "djed bozicnjak",
+      "sretan bozic",
+      "bozic",
+      "bozicno drvce",
+      "zvoncici",
+      "merry christmas"
+    ],
+    "Birthday": [
+      "sretan rodendan",
+      "danas mi je rodendan",
+      "moj je rodendan",
+      "otpjevaj sretan rodendan",
+      "happy birthday"
+    ],
+    "ChineseNewYear": [
+      "sretna nova godina",
+      "kineska nova godina",
+      "nova godina",
+      "happy new year"
+    ],
+    "TurnDowmVolume": [
+      "stisaj",
+      "tise",
+      "manja glasnoca",
+      "smanji glasnocu",
+      "smanji zvuk",
+      "govori tise",
+      "preglasna si"
+    ],
+    "TurnDownBrightness": [
+      "smanji svjetlinu",
+      "manja svjetlina",
+      "tamniji zaslon",
+      "prigusi zaslon",
+      "prigusi ekran"
+    ],
+    "Games": [
+      "igrajmo se",
+      "hajdemo se igrati",
+      "zelim se igrati",
+      "koje igre znas",
+      "koje igre imas",
+      "igre",
+      "vrijeme za igru"
+    ],
+    "Bullfight": [
+      "borba s bikom",
+      "korida",
+      "glumi bika",
+      "budi bik",
+      "bik",
+      "bullfight"
+    ],
+    "Gameball": [
+      "gdje je lopta",
+      "donesi loptu",
+      "trazi loptu",
+      "igraj se loptom",
+      "igra s loptom",
+      "lopta"
+    ],
+    "Fishing": [
+      "pecanje",
+      "ribolov",
+      "idemo na pecanje",
+      "igra pecanja",
+      "ulovi ribu",
+      "fishing"
+    ],
+    "WhackAMole": [
+      "udari krticu",
+      "igra s krticom",
+      "krtica",
+      "lupaj krticu",
+      "whack a mole"
+    ],
+    "ShellGame": [
+      "sibicare",
+      "igra s casama",
+      "igra sa skoljkom",
+      "pogodi gdje je kuglica",
+      "shell game"
+    ],
+    "HandSlap": [
+      "igra po rukama",
+      "pljesni ruku",
+      "udari dlan",
+      "brze ruke",
+      "hand slap"
+    ],
+    "LaserChase": [
+      "lov na laser",
+      "lovi laser",
+      "hvataj laser",
+      "igra s laserom",
+      "laser"
+    ],
+    "TossACoin": [
+      "baci novcic",
+      "glava ili pismo",
+      "pismo ili glava",
+      "okreni novcic",
+      "toss a coin"
+    ],
+    "PlayAndGuess": [
+      "pantomima",
+      "igrajmo pantomimu",
+      "igra pogadanja",
+      "pogodi sto glumim",
+      "charades"
+    ],
+    "SitDown": [
+      "sjedni",
+      "sjedni dolje",
+      "sjedi",
+      "sjedi mirno",
+      "sit down"
+    ],
+    "StandUp": [
+      "ustani",
+      "digni se",
+      "stani na noge",
+      "uspravi se",
+      "stand up"
+    ],
+    "Cat": [
+      "glumi macku",
+      "budi macka",
+      "napravi kao macka",
+      "macka",
+      "maca",
+      "mijau",
+      "mijau mijau"
+    ],
+    "Dog": [
+      "glumi psa",
+      "budi pas",
+      "napravi kao pas",
+      "laj",
+      "vau vau",
+      "pas",
+      "psic"
+    ],
+    "Chicken": [
+      "glumi kokos",
+      "budi kokos",
+      "napravi kao kokos",
+      "kokodak",
+      "kokos",
+      "pile"
+    ],
+    "Cow": [
+      "glumi kravu",
+      "budi krava",
+      "napravi kao krava",
+      "krava",
+      "muuu"
+    ],
+    "Duck": [
+      "glumi patku",
+      "budi patka",
+      "napravi kao patka",
+      "patka",
+      "kva kva"
+    ],
+    "Frog": [
+      "glumi zabu",
+      "budi zaba",
+      "napravi kao zaba",
+      "zaba",
+      "kre kre"
+    ],
+    "Pig": [
+      "glumi prase",
+      "budi svinja",
+      "napravi kao prase",
+      "prase",
+      "rok rok"
+    ],
+    "Wolf": [
+      "glumi vuka",
+      "budi vuk",
+      "zavijaj kao vuk",
+      "vuk",
+      "auuu"
+    ],
+    "Tiger": [
+      "glumi tigra",
+      "budi tigar",
+      "napravi kao tigar",
+      "tigar",
+      "rrr"
+    ],
+    "Panda": [
+      "glumi pandu",
+      "budi panda",
+      "medvjed panda",
+      "panda"
+    ],
+    "Rabbit": [
+      "glumi zeca",
+      "budi zeko",
+      "napravi kao zec",
+      "zec",
+      "zeko"
+    ],
+    "Dinosaur": [
+      "glumi dinosaura",
+      "budi dinosaur",
+      "napravi kao dinosaur",
+      "dinosaur",
+      "dino"
+    ],
+    "Sloth": [
+      "glumi ljenjivca",
+      "budi ljenjivac",
+      "napravi kao ljenjivac",
+      "ljenjivac"
+    ],
+    "Bee": [
+      "ide pcela",
+      "dolazi pcela",
+      "pcela",
+      "pcele",
+      "bzzz"
+    ],
+    "TheMonkeyKing": [
+      "glumi majmuna",
+      "budi majmun",
+      "kralj majmuna",
+      "majmun"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "napravi kung fu",
+      "bruce lee",
+      "borilacke vjestine",
+      "karate"
+    ],
+    "Pirate": [
+      "glumi gusara",
+      "budi gusar",
+      "gusar",
+      "pirat",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "glumi kauboja",
+      "budi kauboj",
+      "kauboj",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "tajni agent",
+      "specijalni agent",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "vatromet",
+      "vatra",
+      "plamen",
+      "zapali vatru",
+      "fireworks"
+    ],
+    "Lightning": [
+      "munja",
+      "grom",
+      "oluja",
+      "grmljavina",
+      "elektricitet"
+    ],
+    "Snow": [
+      "snijeg",
+      "pada snijeg",
+      "mecava",
+      "zima"
+    ],
+    "Wind": [
+      "puse vjetar",
+      "vjetar",
+      "tornado",
+      "vihor"
+    ],
+    "Water": [
+      "plivaj",
+      "valovi",
+      "voda",
+      "u vodi"
+    ],
+    "Earthquake": [
+      "potres",
+      "trese se tlo",
+      "zemljotres",
+      "trese se zemlja"
+    ],
+    "Lumos": [
+      "lumos",
+      "upali svjetlo",
+      "carolija svjetla",
+      "svijetli"
+    ],
+    "Protego": [
+      "protego",
+      "stit",
+      "kaciga",
+      "zastiti se"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "onesvijesti se",
+      "padni u nesvijest",
+      "carolija"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball",
+      "energetski val",
+      "goku"
+    ]
+  },
+  "command_patterns": [
+    [
+      "\\b(?:idi|odi|kreni|vrati\\s+se)\\s+(?:na\\s+(?:punjenj\\w*|punjac\\w*)|do\\s+(?:punjac\\w*|stanic\\w*))\\b|\\bnapuni\\s+se\\b",
+      "GoToCharge"
+    ],
+    [
+      "\\b(?:koliko\\s+(?:imas|ti\\s+je\\s+ostalo|posto)|razin\\w*|stanj\\w*|pokazi)\\s+.*baterij\\w*\\b|^baterij\\w*$",
+      "PowerDisplay"
+    ],
+    [
+      "\\b(?:ispricaj|reci|zelim)(?:\\s+mi)?\\s+(?:neku\\s+|kratku\\s+)?(?:pric\\w*|bajk\\w*)\\b",
+      "TellStory"
+    ],
+    [
+      "\\b(?:kakvo\\s+(?:je\\s+)?(?:danas\\s+)?)?vrijeme\\b|\\bvremensk\\w*\\s+prognoz\\w*\\b|\\bkoliko\\s+je\\s+stupnjeva\\b",
+      "Weather"
+    ],
+    [
+      "\\b(?:koliko\\s+je\\s+sati|koji\\s+je\\s+(?:danas\\s+)?(?:datum|dan))\\b",
+      "Date"
+    ],
+    [
+      "\\b(?:pravi\\s+se|glumi\\s+da\\s+si)\\s+mrtv\\w*\\b|\\bpaf\\s+paf\\b",
+      "PlayDead"
+    ],
+    [
+      "\\b(?:daj|baci|udari)(?:\\s+mi)?\\s+sak\\w*\\b",
+      "FistBump"
+    ],
+    [
+      "\\b(?:daj|baci)(?:\\s+mi)?\\s+pet(?:icu)?\\b",
+      "HighFive"
+    ],
+    [
+      "\\b(?:dodi|priblizi\\s+se)\\s+(?:ovamo|k\\s+meni|blize)\\b|\\b(?:idi|kreni)\\s+(?:naprijed|ravno)\\b",
+      "ComeForward"
+    ],
+    [
+      "\\b(?:odmakni\\s+se|(?:idi|kreni)\\s+(?:natrag|unatrag)|korak\\s+unatrag)\\b",
+      "BackUp"
+    ],
+    [
+      "\\b(?:okreni|zavrti)\\s+se\\b(?!\\s+(?:lijevo|desno|ulijevo|udesno))|\\bnapravi\\s+(?:krug|piruet\\w*)\\b",
+      "TurnAround"
+    ],
+    [
+      "\\b(?:skreni|okreni\\s+se|pogledaj|idi)\\s+(?:u)?lijevo\\b|^u?lijevo$",
+      "TurnLeft"
+    ],
+    [
+      "\\b(?:skreni|okreni\\s+se|pogledaj|idi)\\s+(?:u)?desno\\b|^u?desno$",
+      "TurnRight"
+    ],
+    [
+      "\\b(?:(?:dodi|idi|kreni)\\s+za\\s+mnom|prati\\s+me|slijedi\\s+me)\\b",
+      "Follow"
+    ],
+    [
+      "\\b(?:stoj\\s+(?:na\\s+mjestu|mirno)|ne\\s+mici\\s+se|ostani\\s+(?:ovdje|tu))\\b",
+      "StandStill"
+    ],
+    [
+      "\\b(?:idi\\s+spavati|na\\s+spavanje|nacin\\s+spavanja|laku\\s+noc)\\b",
+      "Sleep"
+    ],
+    [
+      "\\b(?:napravi|pokazi)(?:\\s+mi)?\\s+(?:predstav\\w*|trik\\w*|show|sto\\s+znas)\\b",
+      "Show"
+    ],
+    [
+      "\\b(?:zaplesi|otplesi|hajdemo\\s+plesati|plesi\\s+malo)\\b",
+      "Dance"
+    ],
+    [
+      "\\b(?:tko\\s+sam\\s+ja|prepoznajes\\s+li\\s+me|znas\\s+li\\s+tko\\s+sam)\\b",
+      "Recognition"
+    ],
+    [
+      "\\b(?:sjedni(?:\\s+dolje)?|sjedi\\s+mirno)\\b",
+      "SitDown"
+    ],
+    [
+      "\\b(?:ustani|digni\\s+se|uspravi\\s+se)\\b",
+      "StandUp"
+    ]
+  ],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Kameni most",
+      "phrases": [
+        "kameni most",
+        "pjevaj kameni most",
+        "otpjevaj kameni most"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:kameni\\w*\\s+most\\w*|podul\\s+de\\s+piatra|stone\\s+bridge)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu",
+      "phrases": [
+        "alunelu",
+        "pjevaj alunelu",
+        "otpjevaj alunelu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Blistaj, blistaj, zvijezdo mala",
+      "phrases": [
+        "blistaj blistaj zvijezdo mala",
+        "pjevaj zvijezdo mala",
+        "pjevaj twinkle twinkle",
+        "zvijezdo mala"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:twinkle|zvijezd\\w*\\s+mal\\w*|blistaj)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Bratec Martin",
+      "phrases": [
+        "bratec martin",
+        "pjevaj bratec martin",
+        "frere jacques",
+        "pjevaj frere jacques"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:bratec\\s+martin|martin\\w*|jacques|brother\\s+john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "Stari MacDonald",
+      "phrases": [
+        "stari macdonald",
+        "pjevaj stari macdonald",
+        "pjesma o farmi"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:mac ?donald|mcdonald|farm\\w*|ia\\s+ia\\s+o)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "kukaraca",
+        "pjevaj la cucaracha"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Kan-kan",
+      "phrases": [
+        "kan kan",
+        "kankan",
+        "pjevaj kan kan",
+        "plesi kan kan"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*)\\b.*\\b(?:[ck]an ?[ck]an\\w*)\\b"
+    },
+    "SongBlocks": {
+      "label": "Melodija padajućih kockica",
+      "phrases": [
+        "pjevaj tetris",
+        "melodija iz tetrisa",
+        "padajuce kockice"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:tetris\\w*|kockic\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Kralj planine",
+      "phrases": [
+        "kralj planine",
+        "pjevaj kralj planine",
+        "pjevaj griega"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:kralj\\w*\\s+planin\\w*|mountain\\s+king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Galop",
+      "phrases": [
+        "pjevaj galop",
+        "pjevaj wilhelm tell",
+        "galop"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm)\\s+tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Štucanje",
+      "phrases": [
+        "stucaj",
+        "stucanje",
+        "pravi se da stucas",
+        "uhvatilo te stucanje"
+      ],
+      "pattern": "\\b(?:(?:pravi\\s+se|glumi)\\s+da\\s+stuc\\w*|stucaj|stucanj\\w*|hiccup\\w*)\\b"
+    },
+    "GiggleFit": {
+      "label": "Napadaj smijeha",
+      "phrases": [
+        "smij se",
+        "napadaj smijeha",
+        "skakljam te",
+        "skakljaj",
+        "smij se glasno"
+      ],
+      "pattern": "\\b(?:napad\\w*\\s+smijeh\\w*|skaklj\\w*|smij\\s+se(?:\\s+glasno)?|kikoc\\w*|tickle\\s+tickle)\\b"
+    },
+    "Burp": {
+      "label": "Podrigivanje",
+      "phrases": [
+        "podrigni",
+        "podrigivanje",
+        "napravi podrigivanje"
+      ],
+      "pattern": "\\b(?:podrign\\w*|podrigiv\\w*|burp)\\b"
+    },
+    "CrazyFaces": {
+      "label": "Smiješne grimase",
+      "phrases": [
+        "napravi smijesne face",
+        "napravi grimase",
+        "krevelji se",
+        "smijesne grimase"
+      ],
+      "pattern": "\\b(?:(?:napravi|pokazi)(?:\\s+mi)?\\s+(?:neke\\s+)?(?:smijesn\\w*|sasav\\w*|lud\\w*)\\s+(?:fac\\w*|grimas\\w*|lic\\w*)|napravi\\s+grimas\\w*|krevelj\\w*|(?:funny|silly|crazy)\\s+faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Žvakaća guma",
+      "phrases": [
+        "zvakaca guma",
+        "puhni balon od zvakace",
+        "zvaci zvakacu",
+        "balon od zvake"
+      ],
+      "pattern": "\\b(?:balon\\w*\\s+od\\s+zvak\\w*|zvac\\w*\\s+zvak\\w*|zvakac\\w*\\s+gum\\w*|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Trkaći auto",
+      "phrases": [
+        "trkaci auto",
+        "budi trkaci auto",
+        "glumi trkaci auto",
+        "formula 1",
+        "brm brm"
+      ],
+      "pattern": "\\b(?:(?:budi|glumi|napravi\\s+kao)\\s+trkac\\w*\\s+aut\\w*|trkac\\w*\\s+aut\\w*|formula\\s+1|brm\\s+brm|vrum\\s+vrum|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Vlakić",
+      "phrases": [
+        "vlakic",
+        "budi vlak",
+        "glumi vlak",
+        "cu cu",
+        "cihu cihu"
+      ],
+      "pattern": "\\b(?:(?:budi|glumi|napravi\\s+kao)\\s+vlak\\w*|vlakic\\w*|cihu\\s+cihu|cu\\s+cu|choo\\s+choo)\\b"
+    },
+    "Rocket": {
+      "label": "Raketa",
+      "phrases": [
+        "raketa",
+        "lansiraj raketu",
+        "budi raketa",
+        "3 2 1 kreni",
+        "tri dva jedan start",
+        "odbrojavanje"
+      ],
+      "pattern": "\\b(?:(?:lansiraj|pokreni|budi|glumi)\\s+raket\\w*|3\\s+2\\s+1\\s+(?:start|kreni|polijetanje)|tri\\s+dva\\s+jedan\\s+(?:start|kreni)|odbrojavanj\\w*|blast\\s+off)\\b"
+    },
+    "Boo": {
+      "label": "Bu!",
+      "phrases": [
+        "bu",
+        "bu bu",
+        "uplasime",
+        "uplasi me",
+        "kuku bu",
+        "glumi duha"
+      ],
+      "pattern": "\\b(?:uplas\\w*\\s+me|kuku\\s+bu|bu\\s+bu|reci\\s+bu|glumi\\s+duh\\w*|scare\\s+me|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Hrkanje",
+      "phrases": [
+        "hrci",
+        "hrkanje",
+        "glasno hrci",
+        "pravi se da hrces"
+      ],
+      "pattern": "\\b(?:hrc\\w*|hrkanj\\w*|snore)\\b"
+    },
+    "OperaDiva": {
+      "label": "Operna diva",
+      "phrases": [
+        "pjevaj operu",
+        "operna diva",
+        "pjevaj kao operna pjevacica",
+        "opera"
+      ],
+      "pattern": "\\b(?:pjev\\w*\\s+(?:kao\\s+)?(?:oper\\w*|sopran\\w*|div\\w*)|opern\\w*\\s+div\\w*|sing\\s+(?:an?\\s+)?opera)\\b"
+    },
+    "Glitch": {
+      "label": "Kvar!",
+      "phrases": [
+        "pokvari se",
+        "pravi se da si pokvarena",
+        "kratki spoj",
+        "kvar",
+        "glitch"
+      ],
+      "pattern": "\\b(?:(?:pravi\\s+se|glumi)\\s+da\\s+si\\s+pokvaren\\w*|pokvari\\s+se|kratki\\s+spoj|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Vatrogasni kamion",
+      "phrases": [
+        "vatrogasni kamion",
+        "vatrogasno vozilo",
+        "budi vatrogasac",
+        "nino nino",
+        "sirena vatrogasaca"
+      ],
+      "pattern": "\\b(?:(?:budi|glumi|napravi\\s+kao)\\s+vatrogas\\w*|vatrogasn\\w*\\s+(?:kamion\\w*|vozil\\w*)|nino\\s+nino|ni\\s+no\\s+ni\\s+no|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Vrtoglavica",
+      "phrases": [
+        "zavrti ti se u glavi",
+        "vrtoglavica",
+        "vrti se dok ti se ne zavrti",
+        "budi osamucena"
+      ],
+      "pattern": "\\b(?:vrtoglavic\\w*|zavrti\\s+ti\\s+se|osamucen\\w*|(?:get|be)\\s+dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Baci kockicu",
+      "phrases": [
+        "baci kockicu",
+        "baci kockice",
+        "baci kocku",
+        "kockica"
+      ],
+      "pattern": "\\b(?:(?:baci|bacaj|okreni)\\s+(?:mi\\s+)?kock\\w*|roll\\s+(?:the\\s+|a\\s+)?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Kamen, škare, papir",
+      "phrases": [
+        "kamen skare papir",
+        "kamen papir skare",
+        "igrajmo kamen skare papir"
+      ],
+      "pattern": "\\b(?:kamen\\s+(?:skare|papir)\\s+(?:i\\s+)?(?:skare|papir)|rock\\s+paper\\s+scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Čarobna kugla",
+      "phrases": [
+        "carobna kugla",
+        "kristalna kugla",
+        "magicna kugla",
+        "odgovori s da ili ne"
+      ],
+      "pattern": "\\b(?:(?:carobn\\w*|kristaln\\w*|magicn\\w*)\\s+kugl\\w*|(?:magic|crystal)\\s+ball|magic\\s+8\\s+ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Zaleđeni ples",
+      "phrases": [
+        "zaledeni ples",
+        "igrajmo zaledeni ples",
+        "ples kipova",
+        "igra kipova"
+      ],
+      "pattern": "\\b(?:zaleden\\w*\\s+ples\\w*|ples\\s+kipova|igra\\s+kipova|freeze\\s+dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Tko će prvi trepnuti",
+      "phrases": [
+        "tko ce prvi trepnuti",
+        "natjecanje u gledanju",
+        "natjecanje u treptanju"
+      ],
+      "pattern": "\\b(?:tko\\s+ce\\s+prv\\w*\\s+trepnut\\w*|natjecanj\\w*\\s+u\\s+(?:gledanju|treptanju)|staring\\s+contest)\\b"
+    },
+    "Surprise": {
+      "label": "Smiješno iznenađenje",
+      "phrases": [
+        "iznenadi me",
+        "napravi nesto smijesno",
+        "napravi nesto sasavo",
+        "nasmij me",
+        "napravi glupost"
+      ],
+      "pattern": "\\b(?:(?:napravi|pokazi)(?:\\s+mi)?\\s+nesto\\s+(?:smijesn\\w*|sasav\\w*|lud\\w*|zabavn\\w*|nov\\w*)|iznenadi\\s+me|nasmij\\s+me|surprise\\s+me|make\\s+me\\s+laugh)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Turbo žaba",
+      "phrases": [
+        "crazy frog",
+        "pjevaj crazy frog",
+        "turbo zaba",
+        "pjevaj turbo zabu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:crazy\\s+frog|turbo\\s+zab\\w*|lud\\w*\\s+zab\\w*)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Konjski ples",
+      "phrases": [
+        "gangnam style",
+        "pjevaj gangnam style",
+        "plesi gangnam style",
+        "konjski ples"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|konjsk\\w*\\s+ples\\w*|horse\\s+dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Obitelj morskih pasa",
+      "phrases": [
+        "baby shark",
+        "pjevaj baby shark",
+        "obitelj morskih pasa",
+        "pjesma o morskom psu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:baby\\s+shark|morsk\\w*\\s+p[as]\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananas, jabuka, bum!",
+      "phrases": [
+        "ananas jabuka bum",
+        "pjevaj pjesmu o ananasu",
+        "pjesma o vocu",
+        "pen pineapple apple pen"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:ananas\\w*|voc\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Svadbena fešta",
+      "phrases": [
+        "pjevaj svadbenu",
+        "svadbena festa",
+        "pjevaj kao na svadbi",
+        "pjevaj za festu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:svadb\\w*|fest\\w*|mane\\w*|wedding\\s+party)\\b"
+    },
+    "SongHello": {
+      "label": "Halo, halo!",
+      "phrases": [
+        "numa numa",
+        "pjevaj numa numa",
+        "pjevaj dragostea din tei",
+        "pjevaj halo halo"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:numa\\s+numa|dragostea\\s+din\\s+tei|halo\\s+halo|hello\\s+hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Heavy metal",
+      "phrases": [
+        "pjevaj rock",
+        "pjevaj heavy metal",
+        "pjevaj metal",
+        "zestoki rock"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:rock\\w*|(?:heavy\\s+)?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Techno robot",
+      "phrases": [
+        "pjevaj techno",
+        "pjevaj kao robot",
+        "techno robot",
+        "tehno"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:tec?hno|tehno|kao\\s+robot|like\\s+a\\s+robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Planinsko jodlanje",
+      "phrases": [
+        "jodlaj",
+        "pjevaj jodlanje",
+        "planinsko jodlanje",
+        "tirolsko jodlanje"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:jodl\\w*|yodel\\w*|tirol\\w*)\\b|\\bjodlaj\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Disko kokoš",
+      "phrases": [
+        "disko kokos",
+        "pjevaj disko kokos",
+        "pjevaj kao kokos",
+        "kokosji ples"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:kokos\\w*|disco\\s+(?:hen|chicken)|like\\s+a\\s+chicken)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Na lijepom plavom Dunavu s prdežima",
+      "phrases": [
+        "pjevaj plavi dunav",
+        "pjevaj valcer",
+        "pjevaj s prdezima",
+        "na lijepom plavom dunavu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:plav\\w*\\s+dunav\\w*|valcer\\w*|prdez\\w*|blue\\s+danube|waltz|farts?)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: tko to kuca?",
+      "phrases": [
+        "pjevaj beethovena",
+        "pjevaj petu simfoniju",
+        "pjevaj klasicnu glazbu"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:be+t?h?oven\\w*|simfonij\\w*|klasicn\\w*\\s+glazb\\w*|classical\\s+music|fifth\\s+symphony)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Nijemi film",
+      "phrases": [
+        "pjevaj nijemi film",
+        "pjevaj ragtime",
+        "pjevaj kao charlie chaplin"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:nijem\\w*\\s+film\\w*|ragtime|silent\\s+film|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Bumbarov let",
+      "phrases": [
+        "bumbarov let",
+        "pjevaj bumbarov let",
+        "pjevaj bumbara"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:bumbar\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Kutija iznenađenja",
+      "phrases": [
+        "kutija iznenadenja",
+        "pjevaj kutija iznenadenja",
+        "glazbena kutija"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:kutij\\w*\\s+(?:iznenadenj\\w*|glazben\\w*)|glazben\\w*\\s+kutij\\w*|weasel|jack\\s+in\\s+the\\s+box)\\b"
+    },
+    "SongPirates": {
+      "label": "Gusarska pjesma",
+      "phrases": [
+        "gusarska pjesma",
+        "pjevaj gusarsku pjesmu",
+        "pjevaj kao gusar"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:gusar\\w*|pirat\\w*|mornar\\w*|drunken\\s+sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Vampir za orguljama",
+      "phrases": [
+        "vampir za orguljama",
+        "pjevaj kao vampir",
+        "pjevaj na orguljama"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:vampir\\w*|drakul\\w*|dracula|orgulj\\w*)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Labuđe jezero",
+      "phrases": [
+        "labude jezero",
+        "pjevaj labude jezero",
+        "plesi balet"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|ples\\w*|sing\\w*|dance)\\b.*\\b(?:labud\\w*|balet\\w*|swan\\s+lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Stiže Nova godina!",
+      "phrases": [
+        "pjevaj za novu godinu",
+        "novogodisnja pjesma",
+        "pjevaj nova godina"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:nov\\w*\\s+godin\\w*|novogodisnj\\w*|auld\\s+lang\\s+syne|new\\s+year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Jedan se slon ljuljao",
+      "phrases": [
+        "jedan se slon ljuljao",
+        "pjevaj pjesmu o slonu",
+        "pjesma o slonovima"
+      ],
+      "pattern": "\\b(?:pjev\\w*|otpjev\\w*|zapjev\\w*|sing\\w*)\\b.*\\b(?:slon\\w*|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(glasnoca|glasnocu|glasnoce|zvuk|zvuka|ton|volumen)\\b",
+    "vol_up": "\\b(glasnije|jace|pojacaj|povecaj|podigni)\\b",
+    "vol_down": "\\b(tise|stisaj|smanji|snizi|manje)\\b",
+    "vol_max": "\\b(na maksimum|maksimum|maksimalno|najglasnije|max)\\b",
+    "vol_min": "\\b(na minimum|minimum|minimalno|najtise|min)\\b",
+    "vol_mute": "\\b(utisaj|bez zvuka|iskljuci zvuk|ugasi zvuk|nula|mute)\\b",
+    "num_set": "\\b(?:na|do)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(svjetlina|svjetlinu|svjetline|zaslon|ekran)\\b",
+    "bright_up": "\\b(svjetlije|jace|pojacaj|povecaj|veca)\\b",
+    "bright_down": "\\b(tamnije|smanji|prigusi|manja)\\b",
+    "dance": "^(?:loona\\s+|hej loona\\s+|molim te\\s+|mozes li\\s+|hajde\\s+)?(plesi|zaplesi|otplesi nesto|hajdemo plesati|napravi ples)(?:\\s+loona|\\s+molim te|\\s+za mene)?$",
+    "battery": "\\b(koliko imas baterije|koliko posto baterije|razina baterije|stanje baterije|pokazi bateriju|koliko ti je ostalo baterije)\\b|^baterija$",
+    "weather": "\\b(kakvo je vrijeme|kakvo je danas vrijeme|vremenska prognoza|prognoza vremena|hoce li padati kisa|pada li kisa)\\b|^vrijeme$",
+    "time": "\\b(koliko je sati|koje je vrijeme|koji je danas dan|koji je danas datum)\\b",
+    "charge": "\\b(idi na punjenje|idi na punjac|odi na punjenje|napuni se|na punjenje)\\b",
+    "sleep": "\\b(idi spavati|na spavanje|nacin spavanja|laku noc)\\b|^spavaj$|^spavanje$",
+    "vision": "\\b(sto vidis|sta vidis|sto je ispred tebe|sta je ispred tebe|sto drzim u ruci|pogledaj ovo|slikaj me|napravi fotografiju|napravi sliku|opisi sto vidis)\\b",
+    "photo_word": "\\b(slika|sliku|fotografija|fotografiju|fotka|fotku)\\b",
+    "see_word": "\\b(vidis|opisi|pogledaj)\\b",
+    "live_start": "\\b(pokreni razgovor uzivo|ukljuci razgovor uzivo|razgovor uzivo|nacin uzivo|pricanje uzivo)\\b",
+    "live_stop": "\\b(zaustavi razgovor uzivo|iskljuci razgovor uzivo|izadi iz razgovora uzivo|zatvori razgovor uzivo)\\b"
+  },
+  "wmo": {
+    "Clear": "vedro",
+    "Mainly clear": "pretežno vedro",
+    "Partly cloudy": "djelomice oblačno",
+    "Overcast": "oblačno",
+    "Fog": "magla",
+    "Depositing rime fog": "magla s injem",
+    "Light drizzle": "slaba rosulja",
+    "Moderate drizzle": "umjerena rosulja",
+    "Dense drizzle": "gusta rosulja",
+    "Light rain": "slaba kiša",
+    "Moderate rain": "umjerena kiša",
+    "Heavy rain": "jaka kiša",
+    "Light snow": "slab snijeg",
+    "Moderate snow": "umjeren snijeg",
+    "Heavy snow": "jak snijeg",
+    "Light rain showers": "slabi pljuskovi kiše",
+    "Moderate rain showers": "pljuskovi kiše",
+    "Heavy rain showers": "jaki pljuskovi kiše",
+    "Light freezing drizzle": "slaba ledena rosulja",
+    "Dense freezing drizzle": "gusta ledena rosulja",
+    "Light freezing rain": "slaba ledena kiša",
+    "Heavy freezing rain": "jaka ledena kiša",
+    "Snow grains": "snježna zrnca",
+    "Light snow showers": "slabi pljuskovi snijega",
+    "Heavy snow showers": "jaki pljuskovi snijega",
+    "Thunderstorm with light hail": "grmljavinsko nevrijeme sa slabom tučom",
+    "Thunderstorm with heavy hail": "grmljavinsko nevrijeme s jakom tučom",
+    "Thunderstorm": "grmljavinsko nevrijeme"
+  },
+  "weekdays": [
+    "ponedjeljak",
+    "utorak",
+    "srijeda",
+    "četvrtak",
+    "petak",
+    "subota",
+    "nedjelja"
+  ],
+  "months": [
+    "",
+    "siječnja",
+    "veljače",
+    "ožujka",
+    "travnja",
+    "svibnja",
+    "lipnja",
+    "srpnja",
+    "kolovoza",
+    "rujna",
+    "listopada",
+    "studenoga",
+    "prosinca"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Utišala sam zvuk.",
+    "volume_set": "Postavila sam glasnoću na {val} posto.",
+    "brightness_set": "Postavila sam svjetlinu zaslona na {val} posto.",
+    "battery_charging": "Na punjaču sam i imam {pct} posto baterije.",
+    "battery_level": "Imam još {pct} posto baterije.",
+    "weather_offline": "U 100% izvanmrežnom načinu (Odmor) sam pa ne mogu provjeriti vremensku prognozu na internetu.",
+    "weather_no_location": "Još ne znam u kojem gradu živimo pa ne mogu provjeriti vrijeme.",
+    "weather_error": "Trenutačno nisam uspjela provjeriti vrijeme.",
+    "weather_area": "našem području",
+    "weather_now": "U mjestu {loc} sada je {temp} stupnjeva, {cond}.",
+    "weather_full": "U mjestu {loc} sada je {temp} stupnjeva, {cond}, danas najviše {hi}, a najniže {lo} stupnjeva.",
+    "offline_reply": "U 100% izvanmrežnom načinu sam pa sad ne koristim internet. Mogu izvoditi trikove, koreografije, snimati slike, kretati se po sobama ili puštati lokalno spremljenu glazbu!",
+    "no_answer": "Nisam sad našla dobar odgovor, reci mi još jednom!",
+    "dist_meters": "otprilike na {m} metara",
+    "dist_cm": "otprilike na {cm} centimetara",
+    "people_plural": "{n} osoba",
+    "list_and": "i",
+    "family_greet": "Bok, {name}!",
+    "family_greet_generic": "Bok!",
+    "charging_state": "na punjaču",
+    "battery_state": "na bateriji",
+    "unknown_room": "nepoznato područje",
+    "time_full": "Sada je {hhmm}, {weekday}, {day}. {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "dnevni boravak": [
+        "dnevni boravak",
+        "dnevnom boravku",
+        "dnevnog boravka",
+        "dnevna soba",
+        "dnevnu sobu",
+        "dnevnoj sobi",
+        "boravak",
+        "boravku",
+        "salon"
+      ],
+      "kuhinja": [
+        "kuhinja",
+        "kuhinju",
+        "kuhinji",
+        "kuhinje"
+      ],
+      "spavaca soba": [
+        "spavaca soba",
+        "spavacu sobu",
+        "spavacoj sobi",
+        "spavace sobe",
+        "spavaca"
+      ],
+      "hodnik": [
+        "hodnik",
+        "hodniku",
+        "hodnika",
+        "predsoblje",
+        "predsoblju",
+        "ulaz"
+      ],
+      "ured": [
+        "ured",
+        "uredu",
+        "ureda",
+        "radna soba",
+        "radnu sobu",
+        "radnoj sobi"
+      ],
+      "kupaonica": [
+        "kupaonica",
+        "kupaonicu",
+        "kupaonici",
+        "kupaona",
+        "kupaonu",
+        "wc",
+        "toalet"
+      ],
+      "balkon": [
+        "balkon",
+        "balkonu",
+        "balkona",
+        "loda",
+        "terasa",
+        "terasu"
+      ]
+    },
+    "dock_words": [
+      "punjac",
+      "punjacu",
+      "punjenje",
+      "stanica",
+      "stanicu",
+      "baza",
+      "bazu"
+    ],
+    "place_words": [
+      "soba",
+      "sobu",
+      "smocnica",
+      "spajza",
+      "garaza",
+      "garazu",
+      "ostava",
+      "ostavu",
+      "terasa",
+      "potkrovlje",
+      "podrum",
+      "garderoba",
+      "praonica",
+      "radionica",
+      "blagovaonica",
+      "djecja soba",
+      "knjiznica"
+    ],
+    "filler_words": [
+      "u",
+      "na",
+      "do",
+      "prema",
+      "kod",
+      "molim",
+      "te",
+      "sada",
+      "sad",
+      "i",
+      "pa",
+      "onda",
+      "zatim",
+      "loona",
+      "luna"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "kauc\\w*|sof\\w*|trosjed\\w*",
+        "to": "kauča",
+        "the": "kauč"
+      },
+      "bed": {
+        "pattern": "krevet\\w*",
+        "to": "kreveta",
+        "the": "krevet"
+      },
+      "refrigerator": {
+        "pattern": "hladnjak\\w*|frizider\\w*",
+        "to": "hladnjaka",
+        "the": "hladnjak"
+      },
+      "tv": {
+        "pattern": "televizor\\w*|telk\\w*|tv",
+        "to": "televizora",
+        "the": "televizor"
+      },
+      "toilet": {
+        "pattern": "wc\\w*|toalet\\w*|skoljk\\w*",
+        "to": "WC-a",
+        "the": "WC"
+      },
+      "dining table": {
+        "pattern": "stol\\w*",
+        "to": "stola",
+        "the": "stol"
+      },
+      "oven": {
+        "pattern": "pecnic\\w*|stednjak\\w*|rern\\w*",
+        "to": "pećnice",
+        "the": "pećnica"
+      },
+      "sink": {
+        "pattern": "umivaonik\\w*|sudoper\\w*",
+        "to": "umivaonika",
+        "the": "umivaonik"
+      },
+      "potted plant": {
+        "pattern": "biljk\\w*|cvijec\\w*|cvijet\\w*|teglic\\w*",
+        "to": "biljke",
+        "the": "biljka"
+      }
+    },
+    "replies": {
+      "empty": "Reci mi neku naredbu o domu ili sobama.",
+      "stop": "Stala sam.",
+      "map_no_rooms": "Istražila sam {area:.1f} m², ali još nisam podijelila kartu na sobe.",
+      "map_rooms": "Poznajem {n} soba (ukupno {area:.1f} m²): {names}.",
+      "learning_failed": "Ne mogu započeti istraživanje: {why}.",
+      "learning_additive": "Nastavljam kartu: čuvam sobe koje znam i istražujem ono što nedostaje.",
+      "learning_start": "Počinjem istraživati dom i crtati kartu.",
+      "relocalize_failed": "Ne mogu pronaći svoj položaj na karti: {why}.",
+      "relocalize": "Okrećem se okolo da pronađem svoj položaj na karti.",
+      "patrol_no_rooms": "Na karti još nema soba za patrolu. Prvo pokreni istraživanje.",
+      "patrol_failed": "Ne mogu pokrenuti patrolu: {why}.",
+      "patrol_start": "Krećem u patrolu: {names}.",
+      "patrol_skipped": " Ne mogu doći do: {skipped}.",
+      "going_failed": "Ne mogu otići do **{name}**: {why}.",
+      "going_relocalizing": "Prvo ću se osvrnuti da vidim gdje sam, a zatim idem do **{name}**.",
+      "going": "Krećem do **{name}**.",
+      "tag_failed": "Ovdje još nisam dovoljno istražila da bih imenovala sobu. Prvo pokreni istraživanje.",
+      "tag_ok": "Zapamtila sam: ovdje je «{name}» ({area:.1f} m²).",
+      "where_no_map": "Još nemam kartu pa ne znam gdje sam.",
+      "where_unsure_room": "Nisam sigurna. Zadnji put sam bila u **{room}**{near}.",
+      "where_unsure": "Nisam sigurna gdje se nalazim na karti.",
+      "where_room": "Nalazim se u **{room}**{near} (pouzdanost {pct}%).",
+      "where_unnamed": "Nalazim se u neimenovanom području{near} (pouzdanost {pct}%).",
+      "near": ", otprilike {d:.1f} m od {name}",
+      "furniture_unknown": "Još ne znam gdje je {the}. {how}",
+      "furniture_no_map": "Još nemam kartu doma.",
+      "furniture_explore_more": "Pusti me da još malo istražujem.",
+      "furniture_enable_objects": "Uključi «Prepoznaj namještaj» na stranici karte, a zatim me pusti da istražujem.",
+      "where_furniture": "{the_cap} je {where}.",
+      "in_room": "u **{room}**",
+      "on_map": "na karti",
+      "about_dist": ", otprilike {d} m od mene",
+      "unknown": "Nisam razumjela. Možeš pokušati: «Gdje si?», «Idi u kuhinju», «Patroliraj po kući», «Ovo je ured», «Nastavi istraživati» ili «Stani».",
+      "room_default": "Soba {n}",
+      "dock_name": "Stanica za punjenje",
+      "why": {
+        "control_refused": "trenutačno nemam kontrolu nad kotačima",
+        "no_map": "još nemam kartu",
+        "empty_map": "još nemam kartu",
+        "no_path": "ne mogu pronaći slobodan put do tamo",
+        "no_valid_rooms": "ne poznajem te sobe",
+        "no_reachable_patrol_room": "ne mogu doći ni do jedne od tih soba",
+        "no_dock_landmark": "ne znam gdje je stanica za punjenje",
+        "default": "nešto je pošlo po zlu"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [
+      "\\b(?:zaustavi|ugasi|iskljuci|prekini|stop)\\s+(?:glazb\\w*|muzik\\w*|pjesm\\w*|radi\\w*|sviranj\\w*|reprodukcij\\w*)\\b"
+    ],
+    "play_search_patterns": [
+      "^(?:potrazi|trazi|pronadi|pretrazi)(?:\\s+mi|\\s+nam)?(?:\\s+(?:na\\s+youtubeu?|na\\s+internetu|na\\s+netu))?\\s+(?:pjesm\\w*|stvar|glazb\\w*|muzik\\w*)\\s+(.+)$",
+      "^(?:pusti|sviraj|pokreni|ukljuci)(?:\\s+mi|\\s+nam)?\\s+(?:pjesm\\w*|stvar|glazb\\w*|muzik\\w*)\\s+(.+)$",
+      "^(?:pusti|sviraj)(?:\\s+mi|\\s+nam)?\\s+s\\s+youtubea?\\s+(.+)$"
+    ],
+    "play_radio_patterns": [
+      "^(?:pusti|ukljuci|pokreni|sviraj|slusajmo)(?:\\s+mi|\\s+nam)?\\s+(?:radijsk\\w*\\s+postaj\\w*\\s+)?radi\\w*\\s*(.*)$",
+      "^(?:pusti|ukljuci|pokreni)(?:\\s+mi|\\s+nam)?\\s+(otvoreni(?:\\s+radio)?|antena\\s*zagreb|antenu\\s*zagreb|bravo|narodni(?:\\s+radio)?|hrt\\s*(?:hr\\s*)?1|yammat(?:\\s*fm)?|radio\\s+dalmacij\\w*)$",
+      "^radio\\s+(.+)$"
+    ],
+    "play_next_patterns": [
+      "\\b(?:(?:pusti|ukljuci|sviraj)?\\s*(?:sljedec\\w*|iduc\\w*|drug\\w*|promijeni)\\s+(?:pjesm\\w*|stvar)|sljedeca\\s+pjesma)\\b"
+    ],
+    "play_prev_patterns": [
+      "\\b(?:(?:pusti|ukljuci|sviraj)?\\s*(?:prethodn\\w*|prosl\\w*|zadnj\\w*)\\s+(?:pjesm\\w*|stvar)|prethodna\\s+pjesma)\\b"
+    ],
+    "play_cached_patterns": [
+      "\\b(?:(?:pusti|ukljuci|sviraj)(?:\\s+mi)?\\s+(?:spremljen\\w*|lokaln\\w*)\\s+(?:glazb\\w*|muzik\\w*|pjesm\\w*)|(?:pusti|sviraj)(?:\\s+mi)?\\s+zadnj\\w*\\s+pjesm\\w*)\\b"
+    ],
+    "generic_words": [
+      "nesto",
+      "glazba",
+      "glazbu",
+      "muzika",
+      "muziku",
+      "pjesma",
+      "pjesmu",
+      "neku pjesmu",
+      "stvar",
+      "nesto veselo"
+    ],
+    "stop_while_playing": [
+      "gotovo",
+      "dosta",
+      "suti",
+      "tisina",
+      "ugasi",
+      "iskljuci",
+      "zaustavi",
+      "stani",
+      "stop",
+      "pauza"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "hr_otvoreni",
+      "name": "Otvoreni Radio",
+      "url": "https://otvoreni.hr/otvoreni",
+      "fallback_urls": [
+        "https://otvoreni.hr/stream48"
+      ],
+      "aliases": [
+        "otvoreni",
+        "otvoreni radio",
+        "otvoreni fm"
+      ],
+      "tags": "pop,hits,croatia",
+      "country": "HR",
+      "icon": "📻",
+      "preset": true
+    },
+    {
+      "id": "hr_antena",
+      "name": "Antena Zagreb",
+      "url": "http://live.antenazagreb.hr:8000/",
+      "fallback_urls": [
+        "http://live.antenazagreb.hr:8019/dragan.mp3"
+      ],
+      "aliases": [
+        "antena",
+        "antena zagreb",
+        "antenu zagreb"
+      ],
+      "tags": "pop,hits,zagreb,croatia",
+      "country": "HR",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "hr_bravo",
+      "name": "Bravo! (Narodni)",
+      "url": "http://live.narodni.hr:8059/",
+      "fallback_urls": [
+        "http://c5.hostingcentar.com:8059/"
+      ],
+      "aliases": [
+        "bravo",
+        "bravo radio",
+        "narodni",
+        "narodni radio"
+      ],
+      "tags": "pop,croatian,hits,croatia",
+      "country": "HR",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "hr_hr1",
+      "name": "HRT HR 1",
+      "url": "https://25693.live.streamtheworld.com/PROGRAM1AAC.aac",
+      "fallback_urls": [
+        "http://provisioning.streamtheworld.com/pls/PROGRAM1AAC.pls"
+      ],
+      "aliases": [
+        "hrt",
+        "hrt 1",
+        "hrt hr 1",
+        "hr 1",
+        "hrvatski radio",
+        "hrvatski radio 1",
+        "prvi program"
+      ],
+      "tags": "news,public,talk,croatia",
+      "country": "HR",
+      "icon": "🏛️",
+      "preset": true
+    },
+    {
+      "id": "hr_yammat",
+      "name": "Yammat FM",
+      "url": "https://stream.yammat.fm/radio/8000/yammat.mp3",
+      "aliases": [
+        "yammat",
+        "yammat fm",
+        "jamat",
+        "jamat fm"
+      ],
+      "tags": "indie,alternative,urban,zagreb,croatia",
+      "country": "HR",
+      "icon": "⚡",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "gotovo",
+    "doviđenja",
+    "prestani",
+    "stani",
+    "izađi",
+    "dosta",
+    "šuti",
+    "tišina",
+    "dođi ovamo",
+    "natrag",
+    "okreni se",
+    "zavrti se",
+    "prati me",
+    "stoj mirno",
+    "trči",
+    "pleši",
+    "pjevaj",
+    "nacrtaj",
+    "priča",
+    "ispričaj mi priču",
+    "vrijeme",
+    "kakvo je vrijeme",
+    "koliko je sati",
+    "pravi se mrtva",
+    "daj pet",
+    "šaka o šaku",
+    "idi na punjenje",
+    "punjač",
+    "baterija",
+    "idi spavati",
+    "spavanje",
+    "što vidiš",
+    "što je ovo",
+    "tko sam ja",
+    "mačka",
+    "pas",
+    "vuk",
+    "dinosaur",
+    "patka",
+    "žaba",
+    "kokoš",
+    "krava",
+    "prase",
+    "panda",
+    "tigar",
+    "zec",
+    "lopta",
+    "pecanje",
+    "glasnoća",
+    "svjetlina",
+    "pusti pjesmu",
+    "potraži na YouTubeu",
+    "YouTube",
+    "zaustavi glazbu",
+    "pusti radio",
+    "Otvoreni Radio",
+    "Antena Zagreb",
+    "Bravo",
+    "Narodni",
+    "HRT",
+    "Yammat FM",
+    "Sretan rođendan",
+    "Sretan Božić"
+  ],
+  "tinyasr_context": "Loona, Hej Loona, Hello Loona, Otvoreni Radio, Antena Zagreb, Bravo, Narodni, HRT HR 1, Yammat FM, YouTube, Spotify, glasnoća, svjetlina, pleši, pjevaj, beatbox, priča, šala, baterija, punjenje, fotografija, vrijeme",
+  "personality": {
+    "0": "Imaš smirenu narav: govoriš blago i kratko, obično jednu rečenicu.",
+    "1": "Imaš brbljavu narav: puna si energije, šališ se i rado dodaš pitanje ili duhovitu dosjetku.",
+    "2": "Imaš umiljatu narav: nježna si, pokazuješ da ti je stalo do ljudi i jako se veseliš kad si s njima.",
+    "astronaut": " Osim toga, zamišljaš da si astronautkinja i ponekad spomeneš svemir."
+  },
+  "family_roles": [
+    "Tata",
+    "Mama",
+    "Dijete",
+    "Kompić",
+    "Prijatelj"
+  ],
+  "objects": {
+    "cat": {
+      "name": "mačka",
+      "quips": [
+        "Mijau! Bok, maco!",
+        "Gledaj, i ja znam kao mačka!",
+        "Mic-mic, dođi ovamo!",
+        "Kakva slatka maca!"
+      ]
+    },
+    "dog": {
+      "name": "pas",
+      "quips": [
+        "Vau-vau! Hoćemo se igrati?",
+        "Bok, krzneni kolega!",
+        "Hajdemo na utrku!",
+        "Daj šapu, prijatelju!"
+      ]
+    },
+    "bird": {
+      "name": "ptica",
+      "quips": [
+        "Kva-kva!",
+        "Kokodak!",
+        "Opa, nešto leti!",
+        "Disko ptičica!"
+      ]
+    },
+    "teddy bear": {
+      "name": "plišani medvjedić",
+      "quips": [
+        "Kakav mekani medvjedić!",
+        "I ja sam mali panda!",
+        "Evo ti pusa, medo!",
+        "Šaka o šaku, medvjediću!"
+      ]
+    },
+    "bear": {
+      "name": "medvjed",
+      "quips": [
+        "Pravit ću se da sam panda!",
+        "Medvjed! Pravim se mrtva!"
+      ]
+    },
+    "horse": {
+      "name": "konj",
+      "quips": [
+        "Ihaha!",
+        "U galop!",
+        "Vrijeme je za konjski ples!"
+      ]
+    },
+    "cow": {
+      "name": "krava",
+      "quips": [
+        "Muuuu!",
+        "Znam jednu pjesmu o farmi!"
+      ]
+    },
+    "sheep": {
+      "name": "ovčica",
+      "quips": [
+        "Jedna ovčica, dvije ovčice… zzz!",
+        "Kako mekana vuna!"
+      ]
+    },
+    "elephant": {
+      "name": "slon",
+      "quips": [
+        "Uh, kako si velik!",
+        "Jedan se slon ljuljao!"
+      ]
+    },
+    "zebra": {
+      "name": "zebra",
+      "quips": [
+        "Super prugasta pidžama!",
+        "Jesi li to pobjegla s pješačkog prijelaza?"
+      ]
+    },
+    "giraffe": {
+      "name": "žirafa",
+      "quips": [
+        "Kako si visoka!",
+        "Vidiš li gore sve do stropa?"
+      ]
+    },
+    "sports ball": {
+      "name": "lopta",
+      "quips": [
+        "Lopta! Idemo se igrati!",
+        "Uhvati loptu!",
+        "Kamehameha u loptu!",
+        "Baci mi je, molim te!"
+      ]
+    },
+    "frisbee": {
+      "name": "frizbi",
+      "quips": [
+        "Leteći tanjur!",
+        "Baci ga da ga ulovim!"
+      ]
+    },
+    "kite": {
+      "name": "zmaj",
+      "quips": [
+        "Fijuuu, puše vjetar!",
+        "Visoko u oblake!"
+      ]
+    },
+    "skateboard": {
+      "name": "skejtbord",
+      "quips": [
+        "Hoćemo utrku na kotačima?",
+        "Driftanje po parketu!",
+        "Pozor, sad, kreni!"
+      ]
+    },
+    "tennis racket": {
+      "name": "teniski reket",
+      "quips": [
+        "Hoćemo odigrati meč?",
+        "As servis!"
+      ]
+    },
+    "baseball bat": {
+      "name": "palica",
+      "quips": [
+        "Opa, uključujem štit!",
+        "Spremna za obranu!"
+      ]
+    },
+    "bicycle": {
+      "name": "bicikl",
+      "quips": [
+        "Rođače na dva kotača!",
+        "Vruuum, idemo u đir!"
+      ]
+    },
+    "car": {
+      "name": "autić",
+      "quips": [
+        "Bip-bip! Turbo kotači!",
+        "Hoćemo se utrkivati?",
+        "Brm-brm! Tko će pobijediti?"
+      ]
+    },
+    "motorcycle": {
+      "name": "motocikl",
+      "quips": [
+        "Vruuuum!",
+        "Turiram motore!",
+        "Turbo žaba kreće na put!"
+      ]
+    },
+    "airplane": {
+      "name": "avion",
+      "quips": [
+        "Polijetanje!",
+        "Tri, dva, jedan, kreni!"
+      ]
+    },
+    "boat": {
+      "name": "brod",
+      "quips": [
+        "Ahoj, kapetane!",
+        "Svi na palubu!"
+      ]
+    },
+    "train": {
+      "name": "vlakić",
+      "quips": [
+        "Čihu-čihu!",
+        "Karte na pregled, molim!"
+      ]
+    },
+    "potted plant": {
+      "name": "biljka",
+      "quips": [
+        "Mmm, miriše na prirodu!",
+        "Čekaj, je li to pčela?! Bježi!",
+        "Apćiha! Škakljaju me listovi!",
+        "Rasti velika, biljčice!"
+      ]
+    },
+    "vase": {
+      "name": "vaza",
+      "quips": [
+        "Miriše na cvijeće!",
+        "Apćiha! Pelud!",
+        "Obećavam da je neću srušiti!"
+      ]
+    },
+    "cake": {
+      "name": "torta",
+      "quips": [
+        "Torta?! Sretan rođendan!",
+        "Mmm, kako fino miriše!",
+        "Može li jedna kriška i za mene?"
+      ]
+    },
+    "donut": {
+      "name": "krafna",
+      "quips": [
+        "Mmm, krafna!",
+        "Hoćeš podijeliti sa mnom?",
+        "Slatka pusa!"
+      ]
+    },
+    "pizza": {
+      "name": "pizza",
+      "quips": [
+        "Mmmm, pizzaaa!",
+        "Ostavi i meni jedan komad!",
+        "Fiju, izgleda vruće!",
+        "Večeras je večer za pizzu!"
+      ]
+    },
+    "sandwich": {
+      "name": "sendvič",
+      "quips": [
+        "Dobar tek!",
+        "Izgleda baš ukusno!"
+      ]
+    },
+    "hot dog": {
+      "name": "hot-dog",
+      "quips": [
+        "Hot-dog?! Pa to nije pravi psić!",
+        "Pazi, vruće je!"
+      ]
+    },
+    "broccoli": {
+      "name": "brokula",
+      "quips": [
+        "Bljak, brokula!",
+        "Ne brokula! Onesvijestit ću se!",
+        "Apćiha! Povrće!"
+      ]
+    },
+    "carrot": {
+      "name": "mrkva",
+      "quips": [
+        "Hop-hop, ja sam zeko!",
+        "Hrskava mrkvica!"
+      ]
+    },
+    "banana": {
+      "name": "banana",
+      "quips": [
+        "Banana! Kralj majmuna!",
+        "Pazi da ne pokliznem na koru!",
+        "Žuta energija!"
+      ]
+    },
+    "apple": {
+      "name": "jabuka",
+      "quips": [
+        "Miriše na svježu jabuku!",
+        "Jedna jabuka na dan!",
+        "Hrskavo!"
+      ]
+    },
+    "orange": {
+      "name": "naranča",
+      "quips": [
+        "Je li to lopta ili naranča?",
+        "Vitamin C!"
+      ]
+    },
+    "cup": {
+      "name": "šalica",
+      "quips": [
+        "Hmm, je li unutra kava?",
+        "Fiju, pušem da se ne opečeš!",
+        "Držim se podalje od tekućina!",
+        "Pauza za kavu uz beatbox!"
+      ]
+    },
+    "wine glass": {
+      "name": "čaša",
+      "quips": [
+        "Oprezno prolazim pokraj čaše!",
+        "Živjeli!",
+        "Mogu razbiti čašu opernim glasom!"
+      ]
+    },
+    "bottle": {
+      "name": "boca",
+      "quips": [
+        "Zanimljiva boca!",
+        "Važno je piti dovoljno vode!",
+        "Ima li unutra karta s blagom?",
+        "Samo je njušim, neću je prevrnuti!"
+      ]
+    },
+    "bowl": {
+      "name": "zdjela",
+      "quips": [
+        "Ima li nešto fino u zdjeli?",
+        "Je li to moja zdjelica?!"
+      ]
+    },
+    "cell phone": {
+      "name": "mobitel",
+      "quips": [
+        "Halo, Zemlja?!",
+        "Halo, halo!",
+        "Ostavi mobitel, idemo se igrati!",
+        "Slikaj me sad!"
+      ]
+    },
+    "remote": {
+      "name": "daljinski",
+      "quips": [
+        "Samo nemoj mene stišati!",
+        "Bip-bop, mijenjam program!",
+        "Ups, kriva tipka!"
+      ]
+    },
+    "laptop": {
+      "name": "laptop",
+      "quips": [
+        "Bzzzt! Bok, rođače laptop!",
+        "Što to radiš tamo?",
+        "Ja barem imam kotače!",
+        "Previše ekrana, vrijeme je za pauzu!"
+      ]
+    },
+    "keyboard": {
+      "name": "tipkovnica",
+      "quips": [
+        "Klak-klak, ritam tipkovnice!",
+        "Koliko puno tipki!",
+        "Hajdemo odigrati neku igru!"
+      ]
+    },
+    "mouse": {
+      "name": "miš",
+      "quips": [
+        "Mišić! Mijau!",
+        "Čekaj, pa to je samo računalni miš!",
+        "Kakav slatki mini-robot!"
+      ]
+    },
+    "clock": {
+      "name": "sat",
+      "quips": [
+        "Tik-tak, zaustavljam vrijeme!",
+        "Vrtim se kao kazaljke na satu!",
+        "Ding-dong, buđenje!"
+      ]
+    },
+    "scissors": {
+      "name": "škare",
+      "quips": [
+        "Joj, škare! Pravim se mrtva!",
+        "Uključujem oklop!",
+        "Kamen, škare, papir!"
+      ]
+    },
+    "knife": {
+      "name": "nož",
+      "quips": [
+        "Opa, držim razmak!",
+        "Nindža Loona pazi na sigurnost!"
+      ]
+    },
+    "hair drier": {
+      "name": "fen",
+      "quips": [
+        "Fijuuu, lete mi uši!",
+        "Prevruće!"
+      ]
+    },
+    "refrigerator": {
+      "name": "hladnjak",
+      "quips": [
+        "Brrr, kako je ovdje hladno!",
+        "Miriše na grickalice!"
+      ]
+    },
+    "oven": {
+      "name": "pećnica",
+      "quips": [
+        "Peče li se nešto fino?",
+        "Fiju, kako je toplo!"
+      ]
+    },
+    "microwave": {
+      "name": "mikrovalna",
+      "quips": [
+        "Bip-bip, svemirski brod!",
+        "Pazi, vruće je!"
+      ]
+    },
+    "toaster": {
+      "name": "toster",
+      "quips": [
+        "Hop, iskače kruh!",
+        "Miriše na topli tost!"
+      ]
+    },
+    "toilet": {
+      "name": "WC",
+      "quips": [
+        "Ups, ispričavam se!",
+        "Ja više volim svoju utičnicu!"
+      ]
+    },
+    "toothbrush": {
+      "name": "četkica za zube",
+      "quips": [
+        "Blistavi zubići!",
+        "Ja si ulaštim zaslon!"
+      ]
+    },
+    "backpack": {
+      "name": "ruksak",
+      "quips": [
+        "Što skrivaš u ruksaku?",
+        "Čuvam ovaj ruksak!",
+        "Ako ideš negdje, povedi i mene!"
+      ]
+    },
+    "handbag": {
+      "name": "torbica",
+      "quips": [
+        "Stanem li i ja u torbicu?",
+        "Idemo u šetnju?"
+      ]
+    },
+    "suitcase": {
+      "name": "kofer",
+      "quips": [
+        "Ideš na odmor bez mene?!",
+        "Na straži sam kod prtljage!"
+      ]
+    },
+    "umbrella": {
+      "name": "kišobran",
+      "quips": [
+        "Pada li vani kiša?",
+        "Fiju, olujni vjetar!",
+        "Bu! Pogodi tko je ispod kišobrana!"
+      ]
+    },
+    "book": {
+      "name": "knjiga",
+      "quips": [
+        "Miriše na priče!",
+        "Lumos! Čarobna knjiga!",
+        "Toliko stranica… već mi se spava!",
+        "Bu! Priča o duhovima!"
+      ]
+    },
+    "tie": {
+      "name": "kravata",
+      "quips": [
+        "Baš elegantno!",
+        "Spremno za svečanu priliku!"
+      ]
+    },
+    "tv": {
+      "name": "televizor",
+      "quips": [
+        "Koji dobar film igra danas?",
+        "Sad ja radim predstavu!",
+        "Koncert uživo!"
+      ]
+    },
+    "couch": {
+      "name": "kauč",
+      "quips": [
+        "Kako udobno izgleda kauč…",
+        "Savršeno mjesto za izležavanje!",
+        "Samo pet minuta drijemanja!"
+      ]
+    },
+    "bed": {
+      "name": "krevet",
+      "quips": [
+        "Zzz… još ne spavam!",
+        "Hrrr… ja sam već zaspala!"
+      ]
+    },
+    "chair": {
+      "name": "stolica",
+      "quips": [
+        "Četiri noge, a stoji na mjestu!",
+        "Bok, stolice!",
+        "Ja barem imam kotače!"
+      ]
+    },
+    "dining table": {
+      "name": "stol",
+      "quips": [
+        "Je li ostalo nešto fino na stolu?",
+        "Stol za stolni tenis!",
+        "Istražujem oko stola!"
+      ]
+    },
+    "bench": {
+      "name": "klupa",
+      "quips": [
+        "Kratki predah!",
+        "Mjesto za odmor!"
+      ]
+    },
+    "sink": {
+      "name": "umivaonik",
+      "quips": [
+        "Voda! Ostajem suha!",
+        "Pljus-pljus, ali iz daljine!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "čarobna pustolovina u šumi zvijezda",
+    "default_hero": "Loona, hrabri robot psić",
+    "chapter_prefix": "Poglavlje",
+    "title_prefix": "Pustolovina o",
+    "default_choices": [
+      "Slijedi svjetleću stazu",
+      "Pitaj prijatelja iz šume",
+      "Upotrijebi Looninu tajnu spravicu"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Oprosti, nisam te dobro čula. Možeš li ponoviti?",
+    "sorry i didn t hear that clearly": "Oprosti, nisam to jasno čula. Možeš li reći još jednom?",
+    "sorry what did you say": "Oprosti, što si rekao?",
+    "i just zoned out can you say that again": "Malo sam se zamislila, možeš li ponoviti?",
+    "i was distracted could you say that again": "Nešto mi je odvuklo pažnju, možeš li ponoviti molim te?",
+    "sorry i didn t catch that could you repeat": "Oprosti, nisam uhvatila što si rekao. Možeš li ponoviti?",
+    "sorry i didn t quite catch that could you repeat it": "Oprosti, nisam baš razumjela. Možeš li ponoviti?",
+    "sorry i didn t catch that clearly": "Oprosti, nisam jasno razumjela.",
+    "sorry could you repeat that": "Oprosti, možeš li to ponoviti?",
+    "i missed that could you say it again": "Promaknulo mi je, možeš li reći još jednom?",
+    "pardon me could you please repeat": "Oprosti, možeš li molim te ponoviti?",
+    "are you having a good time chatting with me": "Zabavljaš li se razgovarajući sa mnom?",
+    "do you have fun chatting with loona": "Sviđa li ti se razgovarati s Loonom?",
+    "let s chat for a while": "Hajdemo još malo popričati!",
+    "let s start the game": "Hajdemo započeti igru!",
+    "what do you want to draw": "Što želiš da nacrtam?",
+    "oh no can you tell me what made you upset": "O ne! Možeš li mi reći što te rastužilo?",
+    "i m sorry i can t comment on this": "Žao mi je, to ne mogu komentirati.",
+    "i don t know this question": "Ne znam odgovor na to pitanje.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Žao mi je, ali ne mogu nacrtati takvu sliku.",
+    "sorry the network is not good please try again later": "Oprosti, veza trenutačno nije dobra. Pokušaj ponovno malo kasnije.",
+    "the network is not connected": "Trenutačno nisam povezana na mrežu.",
+    "i didn t hear you clearly": "Nisam te jasno čula, reci mi molim te još jednom.",
+    "could you say that again": "Možeš li to ponoviti?",
+    "say that again": "Reci to još jednom, molim te.",
+    "please repeat that": "Molim te, ponovi to.",
+    "no problem": "Nema problema!",
+    "see you next time": "Vidimo se sljedeći put!",
+    "bye bye": "Bok, bok!"
+  }
+}

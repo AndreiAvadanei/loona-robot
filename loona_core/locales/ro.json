@@ -1,0 +1,2597 @@
+{
+  "code": "ro",
+  "unique_chars": "[ăâîșşțţ]",
+  "word_hints": [
+    "si",
+    "este",
+    "sunt",
+    "esti",
+    "suntem",
+    "ce",
+    "cum",
+    "unde",
+    "cand",
+    "cat",
+    "cati",
+    "cate",
+    "cine",
+    "care",
+    "de",
+    "cu",
+    "pe",
+    "un",
+    "unei",
+    "unui",
+    "nu",
+    "da",
+    "ma",
+    "te",
+    "imi",
+    "iti",
+    "vreau",
+    "vrei",
+    "poti",
+    "pot",
+    "spune",
+    "spunemi",
+    "zi",
+    "zimi",
+    "fa",
+    "du",
+    "mi",
+    "ti",
+    "ne",
+    "va",
+    "le",
+    "lui",
+    "ei",
+    "salut",
+    "buna",
+    "bine",
+    "mai",
+    "din",
+    "pentru",
+    "despre",
+    "azi",
+    "maine",
+    "ieri",
+    "ora",
+    "rog",
+    "multumesc",
+    "hai",
+    "haide",
+    "sa",
+    "se",
+    "asta",
+    "acum",
+    "aici",
+    "casa",
+    "camera",
+    "poveste",
+    "gluma",
+    "dimineata",
+    "seara",
+    "noapte",
+    "e",
+    "o",
+    "al",
+    "ale",
+    "cel",
+    "cea",
+    "sau",
+    "dar",
+    "iar",
+    "la"
+  ],
+  "wrappers": {
+    "prefixes": [
+      "hei loona ",
+      "salut loona ",
+      "buna loona ",
+      "loona ",
+      "luna ",
+      "luno ",
+      "te rog frumos ",
+      "te rog mult ",
+      "te rog ",
+      "rog frumos ",
+      "poti sa ",
+      "poti sa mi ",
+      "poti sa te ",
+      "ai putea sa ",
+      "ai putea sa mi ",
+      "vreau sa ",
+      "vreau sa mi ",
+      "as vrea sa ",
+      "hai sa ",
+      "haide sa ",
+      "hai ",
+      "haide ",
+      "bine ",
+      "bun "
+    ],
+    "suffixes": [
+      " te rog frumos",
+      " te rog mult",
+      " te rog",
+      " loona",
+      " luna",
+      " acum",
+      " pentru mine"
+    ]
+  },
+  "negations": [
+    "\\b(nu|nu vreau|nu mai|nu te|nu fa|nu intra|nu porni|nu merge|nu da|niciodata|fara sa)\\b"
+  ],
+  "exit_exact": [
+    "gata",
+    "gata cu vorba",
+    "gata pentru azi",
+    "gata atat",
+    "pa",
+    "pa pa",
+    "la revedere",
+    "ne vedem",
+    "ne vedem mai tarziu",
+    "ne auzim",
+    "pe curand",
+    "pe mai tarziu",
+    "opreste te",
+    "opreste",
+    "opreste chatul",
+    "opreste conversatia",
+    "opreste discutia",
+    "inchide",
+    "inchide chatul",
+    "inchide conversatia",
+    "incheie conversatia",
+    "incheie discutia",
+    "iesi",
+    "iesi din chat",
+    "iesi din conversatie",
+    "nu mai vorbim",
+    "nu mai vreau sa vorbim",
+    "nu mai vorbi",
+    "ajunge",
+    "destul",
+    "atat",
+    "las o balta",
+    "am treaba",
+    "te las",
+    "te las acum",
+    "trebuie sa plec"
+  ],
+  "exit_patterns": [
+    "\\b(opreste\\s+(?:chatul|conversatia|discutia)|opreste\\s+te(?!\\s+de\\s+tot)(?:\\s+din\\s+vorbit)?|inchide\\s+(?:chatul|conversatia|discutia)|incheie\\s+(?:chatul|conversatia|discutia)|iesi\\s+din\\s+(?:chat|conversatie|discutie)|nu\\s+mai\\s+(?:vorbim|vreau\\s+sa\\s+vorb\\w*|am\\s+chef\\s+sa\\s+vorb\\w*)|gata\\s+(?:cu\\s+vorba|cu\\s+chatul|am\\s+terminat|pentru\\s+azi|pe\\s+azi|pa|stop|ajunge)|ajunge\\s+(?:pe|pentru)\\s+(?:azi|ziua\\s+de\\s+azi)|trebuie\\s+sa\\s+(?:plec|merg|ma\\s+duc)|(?:vorbim|ne\\s+vedem|ne\\s+auzim)\\s+(?:maine|mai\\s+tarziu|alta\\s+data|curand)|(?:pa|stop)\\s+gata|am\\s+terminat\\s+de\\s+vorbit|la\\s+revedere)\\b"
+  ],
+  "chat_only": [
+    "ce faci",
+    "ce mai faci",
+    "ce mai zici",
+    "ce mai zici azi",
+    "ce faci azi",
+    "ce faci astazi",
+    "cum esti",
+    "cum te simti",
+    "esti bine",
+    "salut",
+    "buna",
+    "buna ziua",
+    "buna seara",
+    "buna dimineata",
+    "hei",
+    "servus",
+    "neatza",
+    "neata",
+    "alo",
+    "da",
+    "nu",
+    "bine",
+    "multumesc",
+    "mersi",
+    "super",
+    "tare",
+    "frumos"
+  ],
+  "draw_patterns": [
+    "\\b(deseneaza|deseneaz\\w*|picteaza|schiteaza|fa\\s+(?:un\\s+desen|o\\s+imagine|o\\s+poza\\s+cu)|genereaza\\s+(?:o\\s+imagine|un\\s+desen|o\\s+poza)|creeaza\\s+(?:o\\s+imagine|un\\s+desen|o\\s+poza))\\b"
+  ],
+  "visual_patterns": [
+    "\\b(ce\\s+vezi|ce\\s+(?:este|e)\\s+(?:asta|aici|acesta|aceasta)|ce\\s+(?:tin|am)\\s+in\\s+mana|uita\\s+te\\s+(?:la\\s+asta|aici|la\\s+mine|in\\s+fata)|ce\\s+culoare\\s+(?:are|este|e)\\s+(?:asta|aici)|descrie\\s+ce\\s+vezi|poti\\s+sa\\s+vezi|vezi\\s+ce\\s+(?:tin|am|e))\\b"
+  ],
+  "charge_setting_patterns": [
+    "\\b(setari\\s+(?:de\\s+)?(?:auto\\s*)?incarcare|incarcare\\s+automata|reseteaza\\s+incarcarea|configureaza\\s+incarcarea)\\b"
+  ],
+  "live_search_patterns": [
+    "\\b(?:ultimele\\s+stiri|ce\\s+stiri|stiri\\s+(?:azi|astazi|noi|din|despre|de\\s+azi)|noutati\\s+(?:azi|astazi|din))\\b",
+    "\\b(?:cauta\\s+pe\\s+(?:net|internet|google|web)|cautare\\s+(?:pe\\s+net|live|web))\\b",
+    "\\b(?:curs(?:ul)?\\s+(?:euro|dolar|bnr|valutar)|cat\\s+(?:e|este)\\s+(?:euro|dolarul|bitcoin|btc|aurul))\\b",
+    "\\b(?:pret(?:ul)?\\s+(?:bitcoin|btc|eth|aur|actiuni|benzina|motorina))\\b",
+    "\\b(?:cat\\s+(?:e|este|a\\s+fost)\\s+scorul|cine\\s+a\\s+castigat|rezultat(?:ul|ele)?\\s+(?:meci|meciul|meciului|la\\s+fotbal))\\b",
+    "\\b(?:ce\\s+s-?a\\s+intamplat\\s+(?:azi|astazi|ieri|in\\s+lume|in\\s+romania))\\b",
+    "\\b(?:cine\\s+(?:e|este)\\s+(?:acum|actualul)\\s+(?:presedinte|premier|prim-?ministru|campion))\\b"
+  ],
+  "offline_on_patterns": [
+    "\\b(?:activeaza|porneste|intra\\s+in|treci\\s+(?:pe|in))\\s+(?:modul\\s+|mod\\s+)?(?:100\\s*%?\\s*)?(?:offline|vacanta)\\b|\\bmod(?:ul)?\\s+(?:100\\s*%?\\s*)?(?:offline|vacanta)\\b"
+  ],
+  "offline_off_patterns": [
+    "\\b(?:dezactiveaza|opreste|iesi\\s+din)\\s+(?:modul\\s+|mod\\s+)?(?:100\\s*%?\\s*)?(?:offline|vacanta)\\b|\\b(?:revin|reveni|treci|trecem)\\s+(?:pe\\s+)?online\\b"
+  ],
+  "macro_stop_patterns": [
+    "\\b(?:opreste|anuleaza)\\s+(?:coregrafia|sceneta|macro(?:ul)?|rutina)\\b"
+  ],
+  "story_voice_patterns": [
+    "^(?:spune(?:-|\\s)?mi|fa|incepe|porneste|creeaza)\\s+o\\s+poveste\\s+(?:ilustrata|interactiva)(?:\\s+despre\\s+(.+))?$",
+    "^poveste\\s+(?:ilustrata|interactiva)(?:\\s+despre\\s+(.+))?$"
+  ],
+  "not_a_request_patterns": [
+    "\\b(?:nu|opreste)\\b"
+  ],
+  "question_patterns": [
+    "\\b(?:de ce|cum|ce (?:e|este|inseamna)|cine|unde|cand|am|avem)\\b"
+  ],
+  "intents": {
+    "EndGPT": [
+      "gata",
+      "gata loona",
+      "gata cu vorba",
+      "gata pentru azi",
+      "pa",
+      "pa loona",
+      "pa pa",
+      "la revedere",
+      "la revedere loona",
+      "ne vedem",
+      "ne vedem mai tarziu",
+      "ne auzim",
+      "pe curand",
+      "pe mai tarziu",
+      "opreste te",
+      "opreste chatul",
+      "opreste conversatia",
+      "opreste discutia",
+      "inchide chatul",
+      "inchide conversatia",
+      "incheie conversatia",
+      "incheie discutia",
+      "iesi",
+      "iesi din chat",
+      "iesi din conversatie",
+      "nu mai vorbim",
+      "nu mai vreau sa vorbim",
+      "nu mai vorbi",
+      "ajunge",
+      "destul",
+      "las o balta",
+      "am treaba",
+      "te las acum",
+      "stop",
+      "stop loona",
+      "stop chatting",
+      "stop talking",
+      "exit",
+      "exit chat",
+      "quit",
+      "quit chat",
+      "end chat",
+      "close chat",
+      "bye",
+      "bye bye",
+      "goodbye",
+      "see you",
+      "see you later",
+      "done",
+      "i am done",
+      "im done",
+      "i am done chatting",
+      "that is all",
+      "thats all",
+      "never mind",
+      "nevermind"
+    ],
+    "BeQuiet": [
+      "taci",
+      "taci din gura",
+      "liniste",
+      "liniste te rog",
+      "fii linistita",
+      "stai linistita",
+      "stai cuminte",
+      "fara sunet",
+      "sunt la telefon",
+      "vorbesc la telefon",
+      "lasa ma in pace",
+      "nu ma deranja",
+      "shh",
+      "sst",
+      "be quiet",
+      "quiet please",
+      "shut up",
+      "leave me alone"
+    ],
+    "ComeForward": [
+      "vino",
+      "vino aici",
+      "vino la mine",
+      "vino incoace",
+      "vino mai aproape",
+      "apropie te",
+      "hai aici",
+      "hai incoace",
+      "hai la mine",
+      "mergi inainte",
+      "mergi drept",
+      "mergi in fata",
+      "inainte",
+      "plimba te",
+      "plimba te pe aici",
+      "mergi pe aici",
+      "misca te",
+      "come here",
+      "come forward",
+      "walk around",
+      "move forward"
+    ],
+    "BackUp": [
+      "inapoi",
+      "da te inapoi",
+      "mergi inapoi",
+      "da inapoi",
+      "mergi cu spatele",
+      "retrage te",
+      "pas inapoi",
+      "fa un pas inapoi",
+      "back up",
+      "go back",
+      "move back"
+    ],
+    "TurnAround": [
+      "intoarce te",
+      "invarte te",
+      "roteste te",
+      "fa o pirueta",
+      "fa o tura",
+      "invarte te in cerc",
+      "intoarce te pe loc",
+      "turn around",
+      "spin around"
+    ],
+    "TurnBack": [
+      "uita te in spate",
+      "priveste in spate",
+      "cine e in spate",
+      "ce e in spatele tau",
+      "uita te in urma"
+    ],
+    "TurnLeft": [
+      "stanga",
+      "la stanga",
+      "intoarce te la stanga",
+      "uita te la stanga",
+      "mergi la stanga",
+      "vireaza la stanga"
+    ],
+    "TurnRight": [
+      "dreapta",
+      "la dreapta",
+      "intoarce te la dreapta",
+      "uita te la dreapta",
+      "mergi la dreapta",
+      "vireaza la dreapta"
+    ],
+    "Follow": [
+      "urmeaza ma",
+      "vino dupa mine",
+      "hai dupa mine",
+      "mergi dupa mine",
+      "tine te dupa mine",
+      "urmareste ma",
+      "follow me"
+    ],
+    "Run": [
+      "alearga",
+      "fugi",
+      "mai repede",
+      "accelereaza",
+      "hai sa alergam",
+      "fa o cursa",
+      "cursa"
+    ],
+    "StandStill": [
+      "stai pe loc",
+      "nu te misca",
+      "stai nemiscata",
+      "stai drept",
+      "stai acolo",
+      "ingheata",
+      "opreste miscarea",
+      "stand still",
+      "freeze"
+    ],
+    "Jump": [
+      "sari",
+      "sari in fata",
+      "fa un salt",
+      "hop"
+    ],
+    "GoToCharge": [
+      "du te la incarcat",
+      "mergi la incarcat",
+      "mergi la incarcare",
+      "du te la incarcare",
+      "incarca te",
+      "la incarcare",
+      "la incarcat",
+      "du te la statie",
+      "mergi la statie",
+      "mergi la statia de incarcare",
+      "du te la priza",
+      "du te acasa",
+      "go charge",
+      "go to charge",
+      "charge yourself"
+    ],
+    "AutoChargeSetting": [
+      "setari incarcare",
+      "setari auto incarcare",
+      "incarcare automata",
+      "reseteaza incarcarea",
+      "configureaza incarcarea"
+    ],
+    "PowerDisplay": [
+      "baterie",
+      "cata baterie ai",
+      "cat la suta baterie ai",
+      "nivel baterie",
+      "nivelul bateriei",
+      "arata bateria",
+      "cat mai ai baterie",
+      "cati la suta mai ai",
+      "battery level",
+      "show battery"
+    ],
+    "Sleep": [
+      "culca te",
+      "du te la somn",
+      "mergi la somn",
+      "la culcare",
+      "somn",
+      "dormi",
+      "noapte buna",
+      "odihneste te",
+      "mod somn",
+      "standby",
+      "go to sleep",
+      "sleep mode"
+    ],
+    "PowerOff": [
+      "inchide te",
+      "opreste te de tot",
+      "stinge te",
+      "shut down",
+      "power off"
+    ],
+    "PlayDead": [
+      "fa te mort",
+      "fa te moarta",
+      "prefa te ca esti mort",
+      "prefa te ca esti moarta",
+      "bang",
+      "bang bang",
+      "pac pac",
+      "pistol",
+      "te am impuscat",
+      "impuscat",
+      "play dead"
+    ],
+    "FistBump": [
+      "bate palma",
+      "da palma",
+      "da mi palma",
+      "bate pumnul",
+      "da pumnul",
+      "da mi pumnul",
+      "high five",
+      "fist bump"
+    ],
+    "ActCute": [
+      "fii draguta",
+      "fii simpatica",
+      "fa o fata draguta",
+      "fa ochi de catelus",
+      "ochi de catelus",
+      "alinta te",
+      "fa pe draguta",
+      "be cute",
+      "act cute"
+    ],
+    "Sing": [
+      "canta",
+      "canta ceva",
+      "canta mi ceva",
+      "canta un cantec",
+      "canta o melodie",
+      "canta mi o melodie",
+      "pune muzica",
+      "muzica",
+      "karaoke",
+      "sing a song",
+      "sing for me"
+    ],
+    "BBOX": [
+      "beatbox",
+      "fa beatbox",
+      "da un beat",
+      "fa un beat",
+      "canta rap",
+      "drop a beat"
+    ],
+    "Show": [
+      "fa un spectacol",
+      "spectacol",
+      "arata mi ce stii sa faci",
+      "ce stii sa faci",
+      "fa un truc",
+      "arata mi un truc",
+      "fa un show",
+      "talent show"
+    ],
+    "PassGas": [
+      "da un part",
+      "fa un part",
+      "part",
+      "trage un vant",
+      "make a fart"
+    ],
+    "Attack": [
+      "ataca",
+      "mod atac",
+      "apara ma",
+      "protejeaza ma",
+      "lupta",
+      "attack mode"
+    ],
+    "Accompany": [
+      "tine mi companie",
+      "mod companie",
+      "stai cu mine",
+      "fii alaturi de mine",
+      "companion mode"
+    ],
+    "EndAccompany": [
+      "joaca te singura",
+      "du te si joaca te",
+      "joaca te de una singura"
+    ],
+    "RightHand": [
+      "mainile sus",
+      "ridica mana",
+      "ridica mainile",
+      "fa cu mana",
+      "saluta cu mana",
+      "hands up"
+    ],
+    "RightEar": [
+      "arata mi urechea",
+      "misca urechile",
+      "misca urechea",
+      "unde sunt urechile",
+      "da din urechi"
+    ],
+    "TellStory": [
+      "spune mi o poveste",
+      "spune o poveste",
+      "zi mi o poveste",
+      "zi o poveste",
+      "vreau o poveste",
+      "poveste",
+      "povesteste mi ceva",
+      "spune o poveste scurta",
+      "tell me a story",
+      "tell a story"
+    ],
+    "Weather": [
+      "cum e vremea",
+      "cum e vremea azi",
+      "cum e vremea afara",
+      "ce vreme e",
+      "ce vreme e afara",
+      "vremea",
+      "vremea azi",
+      "prognoza meteo",
+      "ploua azi",
+      "o sa ploua",
+      "e frig afara",
+      "e cald afara",
+      "cate grade sunt afara",
+      "how is the weather",
+      "what is the weather"
+    ],
+    "Date": [
+      "cat e ceasul",
+      "cat este ceasul",
+      "ce ora e",
+      "ce ora este",
+      "ce data e azi",
+      "in ce zi suntem",
+      "what time is it"
+    ],
+    "Recognition": [
+      "cine sunt",
+      "cine sunt eu",
+      "ma recunosti",
+      "ma cunosti",
+      "stii cine sunt",
+      "who am i",
+      "do you know me"
+    ],
+    "Christmas": [
+      "mos craciun",
+      "craciun fericit",
+      "craciun",
+      "brad de craciun",
+      "jingle bells",
+      "merry christmas"
+    ],
+    "Birthday": [
+      "la multi ani",
+      "e ziua mea",
+      "astazi e ziua mea",
+      "azi e ziua mea",
+      "canta la multi ani",
+      "happy birthday"
+    ],
+    "ChineseNewYear": [
+      "an nou fericit",
+      "la multi ani de anul nou",
+      "anul nou chinezesc"
+    ],
+    "TurnDowmVolume": [
+      "da mai incet",
+      "mai incet",
+      "volum mai mic",
+      "scade volumul",
+      "micsoreaza volumul",
+      "da sonorul mai incet",
+      "vorbeste mai incet",
+      "esti prea tare",
+      "prea tare"
+    ],
+    "TurnDownBrightness": [
+      "luminozitate mai mica",
+      "scade luminozitatea",
+      "micsoreaza luminozitatea",
+      "ecran mai intunecat"
+    ],
+    "Games": [
+      "hai sa ne jucam",
+      "vreau sa ne jucam",
+      "sa ne jucam",
+      "ce jocuri ai",
+      "ce jocuri stii",
+      "jocuri",
+      "timp de joaca",
+      "let us play games",
+      "lets play games"
+    ],
+    "Bullfight": [
+      "corida",
+      "jocul cu taurul",
+      "fa ca un taur",
+      "fii un taur",
+      "taur",
+      "torea",
+      "bullfight"
+    ],
+    "Gameball": [
+      "unde e mingea",
+      "adu mingea",
+      "cauta mingea",
+      "joaca te cu mingea",
+      "minge",
+      "mingea"
+    ],
+    "Fishing": [
+      "pescuit",
+      "hai la pescuit",
+      "joc de pescuit",
+      "prinde peste",
+      "fishing game"
+    ],
+    "WhackAMole": [
+      "jocul cu cartita",
+      "cartita",
+      "loveste cartita",
+      "whack a mole"
+    ],
+    "ShellGame": [
+      "alba neagra",
+      "jocul cu pahare",
+      "jocul cu scoici",
+      "shell game"
+    ],
+    "HandSlap": [
+      "joc de palme",
+      "jocul cu palme",
+      "loveste palma",
+      "hand slap"
+    ],
+    "TossACoin": [
+      "da cu banul",
+      "arunca moneda",
+      "cap sau pajura",
+      "toss a coin",
+      "flip a coin"
+    ],
+    "PlayAndGuess": [
+      "mima",
+      "hai sa jucam mima",
+      "joc de mima",
+      "charades"
+    ],
+    "Cat": [
+      "fa ca o pisica",
+      "imita o pisica",
+      "fii o pisica",
+      "pisica",
+      "pisicuta",
+      "miau",
+      "miau miau",
+      "act like a cat"
+    ],
+    "Dog": [
+      "fa ca un caine",
+      "fa ca un catel",
+      "imita un caine",
+      "latra",
+      "ham ham",
+      "act like a dog"
+    ],
+    "Chicken": [
+      "fa ca o gaina",
+      "fa ca un pui",
+      "imita o gaina",
+      "cotcodac",
+      "gaina",
+      "act like a chicken"
+    ],
+    "Cow": [
+      "fa ca o vaca",
+      "imita o vaca",
+      "vaca",
+      "muu",
+      "act like a cow"
+    ],
+    "Duck": [
+      "fa ca o rata",
+      "imita o rata",
+      "rata",
+      "mac mac",
+      "act like a duck"
+    ],
+    "Frog": [
+      "fa ca o broasca",
+      "imita o broasca",
+      "broasca",
+      "oac oac",
+      "act like a frog"
+    ],
+    "Pig": [
+      "fa ca un porc",
+      "imita un porc",
+      "porc",
+      "groh",
+      "act like a pig"
+    ],
+    "Wolf": [
+      "fa ca un lup",
+      "urla ca un lup",
+      "imita un lup",
+      "lup",
+      "act like a wolf"
+    ],
+    "Tiger": [
+      "fa ca un tigru",
+      "imita un tigru",
+      "tigru",
+      "act like a tiger"
+    ],
+    "Panda": [
+      "fa ca un panda",
+      "imita un panda",
+      "urs panda",
+      "panda",
+      "act like a panda"
+    ],
+    "Rabbit": [
+      "fa ca un iepure",
+      "fa ca un iepuras",
+      "iepuras",
+      "iepure"
+    ],
+    "Dinosaur": [
+      "fa ca un dinozaur",
+      "imita un dinozaur",
+      "dinozaur",
+      "act like a dinosaur"
+    ],
+    "Sloth": [
+      "fa ca un lenes",
+      "imita un lenes",
+      "lenes",
+      "act like a sloth"
+    ],
+    "Bee": [
+      "vine o albina",
+      "vine albina",
+      "albina",
+      "albine"
+    ],
+    "TheMonkeyKing": [
+      "fa ca o maimuta",
+      "imita o maimuta",
+      "maimuta",
+      "be a monkey"
+    ],
+    "BruceLee": [
+      "kung fu",
+      "fa kung fu",
+      "bruce lee",
+      "arte martiale",
+      "karate"
+    ],
+    "Pirate": [
+      "fa ca un pirat",
+      "fii un pirat",
+      "pirat",
+      "jack sparrow"
+    ],
+    "Cowboy": [
+      "fa ca un cowboy",
+      "fii un cowboy",
+      "cowboy"
+    ],
+    "SpecialAgent": [
+      "agent secret",
+      "james bond",
+      "007"
+    ],
+    "Fire": [
+      "artificii",
+      "foc de artificii",
+      "flacara",
+      "fireworks"
+    ],
+    "Lightning": [
+      "fulger",
+      "furtuna",
+      "tunet",
+      "electricitate"
+    ],
+    "Snow": [
+      "ninge",
+      "zapada",
+      "viscol"
+    ],
+    "Wind": [
+      "bate vantul",
+      "tornada"
+    ],
+    "Water": [
+      "inoata",
+      "valuri",
+      "in apa"
+    ],
+    "Earthquake": [
+      "cutremur",
+      "se misca pamantul"
+    ],
+    "Lumos": [
+      "lumos",
+      "aprinde lumina"
+    ],
+    "Protego": [
+      "protego",
+      "scut",
+      "casca"
+    ],
+    "Stupefy": [
+      "stupefy",
+      "lesina"
+    ],
+    "Kamehameha": [
+      "kamehameha",
+      "dragon ball"
+    ]
+  },
+  "command_patterns": [],
+  "extra_acts": {
+    "SongPodulDePiatra": {
+      "label": "Podul de piatră",
+      "phrases": [
+        "podul de piatra",
+        "canta podul de piatra",
+        "canta podul de piatra s a daramat"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:podul(?:ui)? de piatra)\\b"
+    },
+    "SongAlunelu": {
+      "label": "Alunelu'",
+      "phrases": [
+        "alunelu",
+        "canta alunelu",
+        "canta alunelul",
+        "canta alunelu hai la joc"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:alunel\\w*)\\b"
+    },
+    "SongTwinkle": {
+      "label": "Steluță, steluță",
+      "phrases": [
+        "steluta steluta",
+        "canta steluta",
+        "canta steluta mica",
+        "canta twinkle twinkle"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:twinkle|stelut\\w*)\\b"
+    },
+    "SongFrereJacques": {
+      "label": "Frère Jacques",
+      "phrases": [
+        "frere jacques",
+        "frate iacob",
+        "canta frere jacques",
+        "canta frate iacob"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:jacques|jaques|jacob|frat\\w* iacob|brother john)\\b"
+    },
+    "SongOldMacDonald": {
+      "label": "MacDonald are o fermă",
+      "phrases": [
+        "canta mac donald are o ferma",
+        "canta macdonald",
+        "canta cantecul cu ferma"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:mac ?donald|mcdonald|ia ia o|ferma)\\b"
+    },
+    "SongCucaracha": {
+      "label": "La Cucaracha",
+      "phrases": [
+        "la cucaracha",
+        "cucaracha",
+        "canta la cucaracha",
+        "canta cucaracha"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:[ck]u[ck]ara\\w*)\\b"
+    },
+    "SongCanCan": {
+      "label": "Can-can",
+      "phrases": [
+        "can can",
+        "cancan",
+        "canta can can",
+        "canta cancan"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:[ck]an ?[ck]an(?:ul)?)\\b"
+    },
+    "SongBlocks": {
+      "label": "Melodia cu cuburi",
+      "phrases": [
+        "canta melodia de la tetris",
+        "canta tetris",
+        "canta melodia cu cuburi"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:tetris\\w*|cuburi\\w*|korobei\\w*)\\b"
+    },
+    "SongMountainKing": {
+      "label": "Regele muntelui",
+      "phrases": [
+        "regele muntelui",
+        "canta regele muntelui"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:regel\\w* (?:muntelui|muntilor)|mountain king|grieg)\\b"
+    },
+    "SongGallop": {
+      "label": "Galopul",
+      "phrases": [
+        "canta galopul",
+        "canta wilhelm tell"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*)\\b.*\\b(?:galop\\w*|gallop|(?:william|wilhelm) tell)\\b"
+    },
+    "Hiccups": {
+      "label": "Sughiț",
+      "phrases": [
+        "sughita",
+        "sughite",
+        "fa te ca ai sughit",
+        "fa te ca sughiti"
+      ],
+      "pattern": "\\b(?:(?:fa(?:ci)? te|prefa te|faci) ca (?:ai sughit|sughiti)|sughite|sughita)\\b"
+    },
+    "GiggleFit": {
+      "label": "Criză de râs",
+      "phrases": [
+        "razi",
+        "razi tare",
+        "razi in hohote",
+        "te gadil",
+        "gadil gadil",
+        "fa o criza de ras"
+      ],
+      "pattern": "\\b(?:criza de ras|te gadil|gadil gadil|razi (?:tare|in hohote)|tickle tickle)\\b"
+    },
+    "Burp": {
+      "label": "Râgâit",
+      "phrases": [
+        "ragaie",
+        "fa un ragait",
+        "da un ragait",
+        "trage un ragait"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|trage|da) un ragait|ragai(?:e|i))\\b"
+    },
+    "CrazyFaces": {
+      "label": "Fețe caraghioase",
+      "phrases": [
+        "fa fete haioase",
+        "fa fete caraghioase",
+        "fa o fata haioasa",
+        "fa o fata caraghioasa",
+        "fa grimase",
+        "fa strambaturi",
+        "scalambaie te"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|arata mi) (?:niste |cateva |o )?(?:fet[ae]|mutr\\w*|figuri|grimas\\w*|strambaturi) ?(?:haioas\\w*|caraghioas\\w*|amuzant\\w*|nebun\\w*|comic\\w*|trasni\\w*)?(?= |$)|scalambaie te|(?:make|do) (?:some )?(?:funny|silly|crazy) faces)\\b"
+    },
+    "BubbleGum": {
+      "label": "Balon de gumă",
+      "phrases": [
+        "fa un balon de guma",
+        "mesteca guma",
+        "balon de guma"
+      ],
+      "pattern": "\\b(?:balon(?:as)? (?:de|din) guma|mesteca guma|bubble ?gum)\\b"
+    },
+    "RaceCar": {
+      "label": "Mașină de curse",
+      "phrases": [
+        "masina de curse",
+        "fa ca o masina de curse",
+        "fii o masina de curse",
+        "formula 1",
+        "vrum vrum"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii|esti) (?:ca )?(?:o )?masina de curse|vrum vrum|race ?car)\\b"
+    },
+    "Train": {
+      "label": "Trenuleț",
+      "phrases": [
+        "trenulet",
+        "fa ca trenul",
+        "fa ca un tren",
+        "fa trenuletul",
+        "fii un trenulet",
+        "ciu ciu"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii) (?:ca )?(?:un )?tren\\w*|choo choo|ciu ciu)\\b"
+    },
+    "Rocket": {
+      "label": "Rachetă",
+      "phrases": [
+        "racheta",
+        "lanseaza racheta",
+        "fii o racheta",
+        "3 2 1 start",
+        "trei doi unu start",
+        "numaratoare inversa"
+      ],
+      "pattern": "\\b(?:(?:lanseaza|porneste|fa|fii|esti) (?:ca )?(?:o )?rachet\\w*|3 2 1 (?:start|lansare|decolare)|trei doi unu (?:start|lansare|decolare))\\b"
+    },
+    "Boo": {
+      "label": "Bau!",
+      "phrases": [
+        "bau",
+        "bau bau",
+        "cucu bau",
+        "sperie ma",
+        "fa bau",
+        "fa ca o fantoma"
+      ],
+      "pattern": "\\b(?:sperie ma|cucu bau|bau bau|fa bau|scare me|peekaboo)\\b"
+    },
+    "Snore": {
+      "label": "Sforăie",
+      "phrases": [
+        "sforaie",
+        "sforaie tare",
+        "fa te ca sforai"
+      ],
+      "pattern": "\\b(?:sforai(?:e|i))\\b"
+    },
+    "OperaDiva": {
+      "label": "Divă de operă",
+      "phrases": [
+        "canta opera",
+        "canta ca la opera",
+        "canta ca o soprana",
+        "fii o diva de opera"
+      ],
+      "pattern": "\\b(?:cant\\w* (?:ca (?:la |o )?|de |la |o )?(?:opera|soprana|diva)|sing (?:an? )?opera)\\b"
+    },
+    "Glitch": {
+      "label": "M-am stricat!",
+      "phrases": [
+        "strica te",
+        "fa te ca te ai stricat",
+        "fa te ca esti stricata",
+        "scurtcircuit"
+      ],
+      "pattern": "\\b(?:fa te ca (?:te ai stricat|esti stricat\\w*|te strici)|strica te|scurtcircuit|glitch)\\b"
+    },
+    "FireTruck": {
+      "label": "Mașină de pompieri",
+      "phrases": [
+        "masina de pompieri",
+        "fa ca pompierii",
+        "fii pompier",
+        "fa ca o masina de pompieri",
+        "nino nino"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|fii|esti) (?:ca )?(?:o |un )?(?:masina de pompieri|pompier\\w*)|nino nino|ni no ni no|fire ?truck)\\b"
+    },
+    "Dizzy": {
+      "label": "Amețită",
+      "phrases": [
+        "ameteste te",
+        "fa te ametita",
+        "invarte te pana ametesti"
+      ],
+      "pattern": "\\b(?:amet\\w* te|fa te ametit\\w*|(?:invart\\w*|pana) (?:te )?(?:pana )?(?:cand )?ametesti|(?:get|be) dizzy)\\b"
+    },
+    "Dice": {
+      "label": "Dă cu zarul",
+      "phrases": [
+        "da cu zarul",
+        "arunca zarul",
+        "arunca zarurile",
+        "arunca un zar",
+        "zar"
+      ],
+      "pattern": "\\b(?:(?:da|dai|arunca|arunci) (?:tu )?(?:cu )?(?:zar\\w*|un zar)|roll (?:the |a )?(?:dice|die))\\b"
+    },
+    "RockPaperScissors": {
+      "label": "Piatră, hârtie, foarfecă",
+      "phrases": [
+        "piatra hartie foarfeca",
+        "piatra foarfeca hartie",
+        "hai sa jucam piatra hartie foarfeca"
+      ],
+      "pattern": "\\b(?:piatra (?:hartie|foarfec\\w*) (?:si )?(?:hartie|foarfec\\w*)|rock paper scissors)\\b"
+    },
+    "MagicBall": {
+      "label": "Globul magic",
+      "phrases": [
+        "globul magic",
+        "globule magic",
+        "globul fermecat",
+        "globul de cristal",
+        "raspunde cu da sau nu"
+      ],
+      "pattern": "\\b(?:glob\\w* (?:magic|fermecat|de cristal)|(?:magic|crystal) ball|magic 8 ball)\\b"
+    },
+    "FreezeDance": {
+      "label": "Dansul statuilor",
+      "phrases": [
+        "dansul statuilor",
+        "dansul inghetat",
+        "hai sa ne jucam de a statuile",
+        "statuile"
+      ],
+      "pattern": "\\b(?:dans\\w* (?:statui\\w*|inghetat)|de a statuile|freeze dance)\\b"
+    },
+    "StaringContest": {
+      "label": "Cine clipește primul",
+      "phrases": [
+        "cine clipeste primul",
+        "concurs de clipit",
+        "concurs de privit"
+      ],
+      "pattern": "\\b(?:cine clipeste (?:primul|prima)|concurs\\w* de (?:privit|clipit|holbat)|staring contest)\\b"
+    },
+    "Surprise": {
+      "label": "Surpriză haioasă",
+      "phrases": [
+        "surprinde ma",
+        "fa ceva haios",
+        "fa ceva amuzant",
+        "fa ceva trasnit",
+        "fa ma sa rad",
+        "fa o prostioara",
+        "fa o nebunie"
+      ],
+      "pattern": "\\b(?:(?:fa|faci|arata mi) (?:si )?(?:tu )?ceva (?:haios|amuzant|comic|trasnit|nou|nebunesc)|surprinde ma|fa ma sa rad|do something (?:funny|silly|crazy)|surprise me|make me laugh)\\b"
+    },
+    "SongTurboFrog": {
+      "label": "Broscuța turbo",
+      "phrases": [
+        "crazy frog",
+        "canta crazy frog",
+        "canta broscuta turbo",
+        "broscuta turbo"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:crazy frog|broscut\\w* (?:turbo|nebun\\w*)|turbo frog)\\b"
+    },
+    "SongHorseDance": {
+      "label": "Dansul călare",
+      "phrases": [
+        "gangnam style",
+        "canta gangnam style",
+        "danseaza gangnam style",
+        "dansul calare"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:gan?gn[ae]m\\w*|gagnam\\w*|dansul (?:calare|calului)|horse dance)\\b"
+    },
+    "SongSharks": {
+      "label": "Familia de rechini",
+      "phrases": [
+        "baby shark",
+        "canta baby shark",
+        "canta rechinasul",
+        "familia de rechini"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:baby shark|rechin\\w*|sharks?)\\b"
+    },
+    "SongFruits": {
+      "label": "Ananas, măr, bum!",
+      "phrases": [
+        "canta ananasul",
+        "canta cantecul cu fructe",
+        "ananas mar bum"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:ananas\\w*|(?:cu|despre) fruct\\w*|pineapple\\w*)\\b"
+    },
+    "SongManea": {
+      "label": "Manea de petrecere",
+      "phrases": [
+        "canta o manea",
+        "canta manele",
+        "canta ca la nunta"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:mane(?:a|aua|le|lele)|ca la nunta|wedding party)\\b"
+    },
+    "SongHello": {
+      "label": "Alo, alo!",
+      "phrases": [
+        "numa numa",
+        "canta numa numa",
+        "canta dragostea din tei",
+        "canta alo alo"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:numa numa|dragostea din tei|alo alo|hello hello)\\b"
+    },
+    "SongMetal": {
+      "label": "Rock greu",
+      "phrases": [
+        "canta rock",
+        "canta heavy metal",
+        "canta metal",
+        "canta rock greu"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:rock\\w*|(?:heavy )?metal)\\b"
+    },
+    "SongTechno": {
+      "label": "Robotul techno",
+      "phrases": [
+        "canta techno",
+        "canta ca un robot",
+        "robotul techno"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:tec?hno|teh?no|ca un robot|like a robot)\\b"
+    },
+    "SongYodel": {
+      "label": "Iodel la munte",
+      "phrases": [
+        "canta iodel",
+        "canta iodler",
+        "canta ca un tirolez"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:[iy]odel\\w*|iodler\\w*|tirolez\\w*)\\b"
+    },
+    "SongDiscoHen": {
+      "label": "Găina disco",
+      "phrases": [
+        "gaina disco",
+        "canta gaina disco",
+        "canta ca o gaina",
+        "dansul gainii"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:gain(?:a|ii|usei)(?: disco)?|disco (?:hen|chicken)|like a chicken)\\b"
+    },
+    "SongBlueDanube": {
+      "label": "Dunărea albastră cu pârțuri",
+      "phrases": [
+        "canta dunarea albastra",
+        "canta un vals",
+        "canta cu parturi"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:dunarea albastra|vals\\w*|(?:cu|din) part\\w*|blue danube|waltz|farts?)\\b"
+    },
+    "SongFate": {
+      "label": "Beethoven: cine bate la ușă?",
+      "phrases": [
+        "canta beethoven",
+        "canta simfonia a cincea",
+        "canta muzica clasica"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:be+t?h?oven|simfoni\\w*|muzica clasica|classical music|fifth symphony)\\b"
+    },
+    "SongSilentFilm": {
+      "label": "Filmul mut",
+      "phrases": [
+        "canta ca in filmele mute",
+        "canta filmul mut",
+        "canta ca charlie chaplin"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:film\\w* mut\\w*|ragtime|silent film|chaplin)\\b"
+    },
+    "SongBumblebee": {
+      "label": "Zborul bondarului",
+      "phrases": [
+        "zborul bondarului",
+        "canta zborul bondarului",
+        "canta bondarul"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:bondar\\w*|bumble ?bee)\\b"
+    },
+    "SongJackInTheBox": {
+      "label": "Cutia cu surprize",
+      "phrases": [
+        "cutia cu surprize",
+        "canta cutia cu surprize",
+        "canta cutiuta muzicala"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:cuti(?:a|uta) (?:cu surpriz\\w*|muzicala)|weasel|jack in the box)\\b"
+    },
+    "SongPirates": {
+      "label": "Cântecul piraților",
+      "phrases": [
+        "cantecul piratilor",
+        "canta cantecul piratilor",
+        "canta ca un pirat"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:pirat\\w*|marinar\\w*|pirates?|drunken sailor)\\b"
+    },
+    "SongVampire": {
+      "label": "Vampirul la orgă",
+      "phrases": [
+        "vampirul la orga",
+        "canta ca un vampir",
+        "canta la orga"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:vampir\\w*|dracula|la orga|vampires?)\\b"
+    },
+    "SongSwanLake": {
+      "label": "Lacul lebedelor",
+      "phrases": [
+        "lacul lebedelor",
+        "canta lacul lebedelor",
+        "danseaza balet"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:lebed\\w*|balet|swan lake|ballet)\\b"
+    },
+    "SongNewYear": {
+      "label": "Vine Anul Nou!",
+      "phrases": [
+        "canta de anul nou",
+        "canta de revelion",
+        "canta anul nou"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:anul(?:ui)? nou|revelion\\w*|auld lang syne|new year\\w*)\\b"
+    },
+    "SongElephants": {
+      "label": "Un elefant se legăna",
+      "phrases": [
+        "un elefant se legana",
+        "canta un elefant se legana",
+        "canta cantecul cu elefantul"
+      ],
+      "pattern": "\\b(?:cant\\w*|sing|sings|singing|fredon\\w*|dans\\w*|dance)\\b.*\\b(?:elefant\\w*|elephants?)\\b"
+    }
+  },
+  "shortcuts": {
+    "vol_word": "\\b(volum|volumul|sonor|sonorul|sunetul)\\b",
+    "vol_up": "\\b(mai tare|mai mare|mareste|creste|ridica|urca)\\b",
+    "vol_down": "\\b(mai incet|mai mic|micsoreaza|scade|coboara)\\b",
+    "vol_max": "\\b(la maxim|maxim|max)\\b",
+    "vol_min": "\\b(la minim|minim|min)\\b",
+    "vol_mute": "\\b(mut|fara sunet|opreste sunetul|zero)\\b",
+    "num_set": "\\b(?:la|pe)\\s+(\\d{1,3})\\b",
+    "bright_word": "\\b(luminozitate|luminozitatea|ecran|ecranul)\\b",
+    "bright_up": "\\b(mai mare|mareste|creste|mai luminos)\\b",
+    "bright_down": "\\b(mai mica|micsoreaza|scade|mai intunecat)\\b",
+    "dance": "^(?:loona\\s+|hei loona\\s+|te rog\\s+|poti sa\\s+|hai\\s+)?(?:sa\\s+)?(danseaza|dansezi|fa un dans|hai la dans|baga un dans)(?:\\s+loona|\\s+te rog|\\s+pentru mine)?$",
+    "battery": "\\b(cata baterie|cat la suta baterie|nivelul bateriei|nivel baterie|arata bateria|cat mai ai baterie)\\b|^baterie$|^bateria$",
+    "weather": "\\b(cum e vremea|cum este vremea|ce vreme e|ce vreme este|prognoza meteo|prognoza|ploua azi|o sa ploua)\\b|^vremea$",
+    "time": "\\b(cat e ceasul|cat este ceasul|ce ora e|ce ora este|ce zi e azi|ce zi este azi|ce data e azi|ce data este)\\b",
+    "charge": "\\b(mergi la incarcat|du te la incarcat|hai la incarcat|incarca te|la incarcare)\\b",
+    "sleep": "\\b(culca te|mergi la culcare|du te la culcare|treci pe somn|noapte buna)\\b|^dormi$|^somn$",
+    "vision": "\\b(ce vezi|ce e in fata ta|ce este in fata ta|ce tin in mana|ce am in mana|uita te aici|fa o poza|fa mi o poza|faci o poza|descrie ce vezi)\\b",
+    "photo_word": "\\b(poza|fotografie)\\b",
+    "see_word": "\\b(vezi|descrie)\\b",
+    "live_start": "\\b(porneste modul live|intra in modul live|modul live|conversatie live|hai sa vorbim live|vorbim live)\\b",
+    "live_stop": "\\b(opreste modul live|iesi din modul live|inchide modul live)\\b"
+  },
+  "wmo": {
+    "Clear": "senin",
+    "Mainly clear": "în mare parte senin",
+    "Partly cloudy": "parțial înnorat",
+    "Overcast": "înnorat",
+    "Fog": "ceață",
+    "Depositing rime fog": "ceață cu chiciură",
+    "Light drizzle": "burniță ușoară",
+    "Moderate drizzle": "burniță moderată",
+    "Dense drizzle": "burniță densă",
+    "Light rain": "ploaie ușoară",
+    "Moderate rain": "ploaie moderată",
+    "Heavy rain": "ploaie puternică",
+    "Light snow": "ninsoare ușoară",
+    "Moderate snow": "ninsoare moderată",
+    "Heavy snow": "ninsoare puternică",
+    "Light rain showers": "averse ușoare de ploaie",
+    "Moderate rain showers": "averse de ploaie",
+    "Heavy rain showers": "averse puternice de ploaie",
+    "Light freezing drizzle": "burniță ușoară care îngheață",
+    "Dense freezing drizzle": "burniță densă care îngheață",
+    "Light freezing rain": "ploaie ușoară care îngheață",
+    "Heavy freezing rain": "ploaie puternică care îngheață",
+    "Snow grains": "ninsoare grăunțoasă",
+    "Light snow showers": "averse ușoare de ninsoare",
+    "Heavy snow showers": "averse puternice de ninsoare",
+    "Thunderstorm with light hail": "furtună cu grindină ușoară",
+    "Thunderstorm with heavy hail": "furtună cu grindină puternică",
+    "Thunderstorm": "furtună cu descărcări electrice"
+  },
+  "weekdays": [
+    "luni",
+    "marți",
+    "miercuri",
+    "joi",
+    "vineri",
+    "sâmbătă",
+    "duminică"
+  ],
+  "months": [
+    "",
+    "ianuarie",
+    "februarie",
+    "martie",
+    "aprilie",
+    "mai",
+    "iunie",
+    "iulie",
+    "august",
+    "septembrie",
+    "octombrie",
+    "noiembrie",
+    "decembrie"
+  ],
+  "messages": {
+    "decimal_comma": "1",
+    "sound_off": "Am oprit sonorul.",
+    "volume_set": "Am setat volumul la {val} la sută.",
+    "brightness_set": "Am reglat luminozitatea ecranului la {val} la sută.",
+    "battery_charging": "Sunt la încărcat și am {pct} la sută baterie.",
+    "battery_level": "Mai am {pct} la sută baterie.",
+    "weather_offline": "Sunt în modul 100% Offline (Vacanță), așa că nu pot verifica prognoza meteo pe internet.",
+    "weather_no_location": "Nu știu încă în ce oraș locuim, așa că nu pot afla vremea.",
+    "weather_error": "Nu am putut afla vremea acum.",
+    "weather_area": "zona noastră",
+    "weather_now": "În {loc} sunt acum {temp} grade și cer {cond}.",
+    "weather_full": "În {loc} sunt acum {temp} grade, {cond}, cu maximă de {hi} și minimă de {lo} grade azi.",
+    "offline_reply": "Sunt în modul 100% Offline, așa că nu folosesc internetul acum. Îți pot face trucuri, coregrafii, poze, navigație sau muzică salvată local!",
+    "no_answer": "Nu am găsit un răspuns bun acum, mai spune-mi o dată!",
+    "dist_meters": "cam la {m} metri",
+    "dist_cm": "cam la {cm} centimetri",
+    "people_plural": "{n} persoane",
+    "list_and": "și",
+    "family_greet": "Salut, {name}!",
+    "family_greet_generic": "Salut!",
+    "charging_state": "la încărcat",
+    "battery_state": "pe baterie",
+    "unknown_room": "zonă necunoscută",
+    "time_full": "Este ora {hhmm}, {weekday}, {day} {month}."
+  },
+  "spatial": {
+    "room_aliases": {
+      "sufragerie": [
+        "sufragerie",
+        "sufrageria",
+        "living",
+        "camera de zi",
+        "salon"
+      ],
+      "bucatarie": [
+        "bucatarie",
+        "bucataria"
+      ],
+      "dormitor": [
+        "dormitor",
+        "dormitorul"
+      ],
+      "hol": [
+        "hol",
+        "holul",
+        "coridor",
+        "coridorul",
+        "intrare"
+      ],
+      "birou": [
+        "birou",
+        "biroul"
+      ],
+      "baie": [
+        "baie",
+        "baia",
+        "toaleta"
+      ],
+      "balcon": [
+        "balcon",
+        "balconul"
+      ]
+    },
+    "dock_words": [
+      "statie",
+      "statia",
+      "incarcat",
+      "incarcare",
+      "baza"
+    ],
+    "place_words": [
+      "camera",
+      "camara",
+      "garaj",
+      "garajul",
+      "debara",
+      "debaraua",
+      "terasa",
+      "mansarda",
+      "pivnita",
+      "beci",
+      "dressing",
+      "spalatorie",
+      "vestibul",
+      "atelier",
+      "sala",
+      "biblioteca"
+    ],
+    "filler_words": [
+      "in",
+      "la",
+      "spre",
+      "catre",
+      "pana",
+      "te",
+      "rog",
+      "acum",
+      "si",
+      "apoi",
+      "loona"
+    ],
+    "furniture": {
+      "couch": {
+        "pattern": "canape\\w*|sofa\\w*",
+        "to": "canapea",
+        "the": "canapeaua"
+      },
+      "bed": {
+        "pattern": "pat|patul|patului",
+        "to": "pat",
+        "the": "patul"
+      },
+      "refrigerator": {
+        "pattern": "frigider\\w*",
+        "to": "frigider",
+        "the": "frigiderul"
+      },
+      "tv": {
+        "pattern": "televizor\\w*|tv",
+        "to": "televizor",
+        "the": "televizorul"
+      },
+      "toilet": {
+        "pattern": "toalet\\w*|wc",
+        "to": "toaletă",
+        "the": "toaleta"
+      },
+      "dining table": {
+        "pattern": "masa|mesei",
+        "to": "masă",
+        "the": "masa"
+      },
+      "oven": {
+        "pattern": "cuptor\\w*|aragaz\\w*",
+        "to": "cuptor",
+        "the": "cuptorul"
+      },
+      "sink": {
+        "pattern": "chiuvet\\w*",
+        "to": "chiuvetă",
+        "the": "chiuveta"
+      },
+      "potted plant": {
+        "pattern": "planta|plantei|floare|floarea|ghiveci\\w*",
+        "to": "plantă",
+        "the": "planta"
+      }
+    },
+    "replies": {
+      "empty": "Spune-mi o comandă despre casă sau camere.",
+      "stop": "M-am oprit.",
+      "map_no_rooms": "Am explorat {area:.1f} m², dar încă nu am împărțit harta pe camere.",
+      "map_rooms": "Știu {n} camere ({area:.1f} m² în total): {names}.",
+      "learning_failed": "Nu pot începe explorarea: {why}.",
+      "learning_additive": "Continui harta: păstrez camerele pe care le știu și explorez ce lipsește.",
+      "learning_start": "Încep să explorez casa și să fac harta.",
+      "relocalize_failed": "Nu pot să-mi caut locul pe hartă: {why}.",
+      "relocalize": "Mă rotesc ca să-mi găsesc locul pe hartă.",
+      "patrol_no_rooms": "Nu am camere pe hartă de patrulat. Pornește mai întâi explorarea.",
+      "patrol_failed": "Nu pot porni patrula: {why}.",
+      "patrol_start": "Pornesc patrula: {names}.",
+      "patrol_skipped": " Nu pot ajunge în: {skipped}.",
+      "going_failed": "Nu pot merge spre **{name}**: {why}.",
+      "going_relocalizing": "Mă uit întâi în jur ca să știu unde sunt, apoi merg spre **{name}**.",
+      "going": "Pornesc spre **{name}**.",
+      "tag_failed": "Nu am explorat destul aici ca să pot numi camera. Pornește mai întâi explorarea.",
+      "tag_ok": "Am notat: aici este «{name}» ({area:.1f} m²).",
+      "where_no_map": "Nu am încă o hartă, deci nu știu unde sunt.",
+      "where_unsure_room": "Nu sunt sigur. Ultima dată eram în **{room}**{near}.",
+      "where_unsure": "Nu sunt sigur unde sunt pe hartă.",
+      "where_room": "Sunt în **{room}**{near} (siguranță {pct}%).",
+      "where_unnamed": "Sunt într-o zonă fără nume{near} (siguranță {pct}%).",
+      "near": ", la vreo {d:.1f} m de {name}",
+      "furniture_unknown": "Nu știu încă unde e {the}. {how}",
+      "furniture_no_map": "Nu am încă o hartă a casei.",
+      "furniture_explore_more": "Lasă-mă să mai explorez.",
+      "furniture_enable_objects": "Pornește «Recunoaște mobila» în pagina hărții, apoi lasă-mă să explorez.",
+      "where_furniture": "{the_cap} e {where}.",
+      "in_room": "în **{room}**",
+      "on_map": "pe hartă",
+      "about_dist": ", cam la {d} m de mine",
+      "unknown": "Nu am înțeles. Poți încerca: «Unde ești?», «Du-te în bucătărie», «Patrulează casa», «Aici este biroul», «Continuă explorarea» sau «Oprește-te».",
+      "room_default": "Camera {n}",
+      "dock_name": "Stație încărcare",
+      "why": {
+        "control_refused": "nu primesc controlul roților acum",
+        "no_map": "nu am încă o hartă",
+        "empty_map": "nu am încă o hartă",
+        "no_path": "nu găsesc un drum liber până acolo",
+        "no_valid_rooms": "nu cunosc camerele acelea",
+        "no_reachable_patrol_room": "nu pot ajunge în niciuna dintre camere",
+        "no_dock_landmark": "nu știu unde e stația de încărcare",
+        "default": "ceva nu a mers"
+      }
+    }
+  },
+  "music": {
+    "stop_patterns": [],
+    "play_search_patterns": [],
+    "play_radio_patterns": [],
+    "play_next_patterns": [],
+    "play_prev_patterns": [],
+    "play_cached_patterns": [],
+    "generic_words": [
+      "ceva",
+      "muzica",
+      "o melodie",
+      "melodie",
+      "melodia",
+      "un cantec",
+      "cantec",
+      "cantecul",
+      "o piesa",
+      "piesa"
+    ],
+    "stop_while_playing": [
+      "gata",
+      "ajunge",
+      "destul",
+      "taci",
+      "liniste",
+      "inchide",
+      "opreste",
+      "opreste te",
+      "pauza"
+    ]
+  },
+  "radio_presets": [
+    {
+      "id": "ro_kissfm",
+      "name": "Kiss FM",
+      "url": "https://live.kissfm.ro/kissfm.aacp",
+      "aliases": [
+        "kiss",
+        "kiss fm",
+        "kissfm",
+        "chis fm"
+      ],
+      "tags": "pop,hits,romania",
+      "country": "RO",
+      "icon": "💋",
+      "preset": true
+    },
+    {
+      "id": "ro_radiozu",
+      "name": "Radio ZU",
+      "url": "http://zuicast.digitalag.ro:9420/zu",
+      "fallback_urls": [
+        "https://live.radiozu.ro/radiozu.aacp",
+        "http://stream.radiozu.ro:8020/;"
+      ],
+      "aliases": [
+        "zu",
+        "radio zu",
+        "radiozu",
+        "radio zoo",
+        "zoo"
+      ],
+      "tags": "pop,hits,romania",
+      "country": "RO",
+      "icon": "🔥",
+      "preset": true
+    },
+    {
+      "id": "ro_magicfm",
+      "name": "Magic FM",
+      "url": "https://live.magicfm.ro/magicfm.aacp",
+      "aliases": [
+        "magic",
+        "magic fm",
+        "magicfm"
+      ],
+      "tags": "soft,classics,romania",
+      "country": "RO",
+      "icon": "✨",
+      "preset": true
+    },
+    {
+      "id": "ro_europafm",
+      "name": "Europa FM",
+      "url": "https://astreaming.edi.ro:8443/EuropaFM_aac",
+      "fallback_urls": [
+        "http://astreaming.edi.ro:8000/EuropaFM_aac"
+      ],
+      "aliases": [
+        "europa",
+        "europa fm",
+        "europafm"
+      ],
+      "tags": "news,pop,romania",
+      "country": "RO",
+      "icon": "🌍",
+      "preset": true
+    },
+    {
+      "id": "ro_rockfm",
+      "name": "Rock FM",
+      "url": "https://live.rockfm.ro/rockfm.aacp",
+      "aliases": [
+        "rock",
+        "rock fm",
+        "rockfm"
+      ],
+      "tags": "rock,classic rock,romania",
+      "country": "RO",
+      "icon": "🎸",
+      "preset": true
+    },
+    {
+      "id": "ro_virgin",
+      "name": "Virgin Radio",
+      "url": "https://astreaming.edi.ro:8443/VirginRadio_aac",
+      "fallback_urls": [
+        "http://astreaming.edi.ro:8000/VirginRadio_aac"
+      ],
+      "aliases": [
+        "virgin",
+        "virgin radio",
+        "virgin romania"
+      ],
+      "tags": "pop,dance,hits,romania",
+      "country": "RO",
+      "icon": "🎧",
+      "preset": true
+    },
+    {
+      "id": "ro_digifm",
+      "name": "Digi FM",
+      "url": "http://edge76.rdsnet.ro:84/digifm/digifm.mp3",
+      "aliases": [
+        "digi",
+        "digi fm",
+        "digifm"
+      ],
+      "tags": "news,pop,romania",
+      "country": "RO",
+      "icon": "📰",
+      "preset": true
+    },
+    {
+      "id": "ro_profm",
+      "name": "Pro FM",
+      "url": "http://edge126.rcs-rds.ro/profm/profm.mp3",
+      "aliases": [
+        "pro",
+        "pro fm",
+        "profm"
+      ],
+      "tags": "pop,hits,romania",
+      "country": "RO",
+      "icon": "🎵",
+      "preset": true
+    },
+    {
+      "id": "ro_dancefm",
+      "name": "Dance FM",
+      "url": "https://edge126.rcs-rds.ro/profm/dancefm.mp3",
+      "aliases": [
+        "dance",
+        "dance fm",
+        "dancefm"
+      ],
+      "tags": "dance,electronic,club,romania",
+      "country": "RO",
+      "icon": "💃",
+      "preset": true
+    },
+    {
+      "id": "ro_guerrilla",
+      "name": "Radio Guerrilla",
+      "url": "https://live.guerrillaradio.ro:8443/guerrilla.aac",
+      "aliases": [
+        "guerrilla",
+        "gherila",
+        "radio guerrilla",
+        "radio gherila"
+      ],
+      "tags": "alternative,indie,talk,romania",
+      "country": "RO",
+      "icon": "⚡",
+      "preset": true
+    },
+    {
+      "id": "ro_rra",
+      "name": "România Actualități",
+      "url": "http://89.238.227.6:8006/;",
+      "aliases": [
+        "actualitati",
+        "romania actualitati",
+        "radio romania",
+        "stiri"
+      ],
+      "tags": "news,public,romania",
+      "country": "RO",
+      "icon": "🏛️",
+      "preset": true
+    },
+    {
+      "id": "ro_colinde",
+      "name": "Radio Colinde",
+      "url": "https://colinde.radioplay.ro/mp3",
+      "aliases": [
+        "colinde",
+        "radio colinde",
+        "de colinde",
+        "craciun",
+        "de craciun",
+        "christmas"
+      ],
+      "tags": "christmas,colinde,holiday,romania",
+      "country": "RO",
+      "icon": "🎄",
+      "preset": true
+    },
+    {
+      "id": "ro_deephouse",
+      "name": "Deep House RO",
+      "url": "http://live.dancemusic.ro:7000/radio.mp3",
+      "aliases": [
+        "deep house",
+        "house",
+        "chill",
+        "lounge"
+      ],
+      "tags": "deep house,chill,electronic",
+      "country": "RO",
+      "icon": "🌙",
+      "preset": true
+    },
+    {
+      "id": "intl_jazz",
+      "name": "Smooth Jazz",
+      "url": "https://strm112.1.fm/ajazz_mobile_mp3",
+      "aliases": [
+        "jazz",
+        "smooth jazz",
+        "relax",
+        "relaxare"
+      ],
+      "tags": "jazz,smooth,relax",
+      "country": "INTL",
+      "icon": "🎷",
+      "preset": true
+    }
+  ],
+  "stt_keyterms": [
+    "Loona",
+    "gata",
+    "la revedere",
+    "oprește-te",
+    "ieși",
+    "ieși din chat",
+    "închide",
+    "ajunge",
+    "nu mai vorbim",
+    "stop",
+    "exit",
+    "taci",
+    "liniște",
+    "vino aici",
+    "plimbă-te",
+    "dă-te înapoi",
+    "întoarce-te",
+    "învârte-te",
+    "urmează-mă",
+    "stai pe loc",
+    "aleargă",
+    "dansează",
+    "cântă",
+    "desenează",
+    "poveste",
+    "spune-mi o poveste",
+    "vremea",
+    "cum e vremea",
+    "cât e ceasul",
+    "fă-te mort",
+    "bate palma",
+    "du-te la încărcat",
+    "încărcare",
+    "baterie",
+    "culcă-te",
+    "somn",
+    "ce vezi",
+    "ce este asta",
+    "ce țin în mână",
+    "cine sunt",
+    "pisică",
+    "cățel",
+    "câine",
+    "lup",
+    "dinozaur",
+    "rață",
+    "broască",
+    "găină",
+    "vacă",
+    "porc",
+    "panda",
+    "tigru",
+    "iepure",
+    "coridă",
+    "pescuit",
+    "minge",
+    "volum",
+    "luminozitate",
+    "caută melodia",
+    "caută pe YouTube",
+    "pune de pe YouTube",
+    "YouTube",
+    "pune melodia",
+    "pune piesa",
+    "redă melodia",
+    "oprește muzica",
+    "stop muzica",
+    "pune radio",
+    "oprește radioul",
+    "Radio ZU",
+    "Kiss FM",
+    "Magic FM",
+    "Europa FM",
+    "Rock FM",
+    "Digi FM",
+    "Virgin Radio",
+    "melodia",
+    "piesa",
+    "Moș Crăciun",
+    "La mulți ani"
+  ],
+  "tinyasr_context": "Loona, Hey Loona, Hello Loona, Radio ZU, Kiss FM, Europa FM, Magic FM, Digi FM, Virgin Radio, Rock FM, YouTube, Spotify, volum, luminozitate, dansează, beatbox, poveste, glumă, baterie, încărcare, poză, vremea",
+  "personality": {
+    "0": "Ai o fire calmă: vorbești blând și puțin, de obicei o singură propoziție.",
+    "1": "Ai o fire vorbăreață: ești plină de energie, faci glume și adaugi câte o întrebare sau o remarcă haioasă.",
+    "2": "Ai o fire afectuoasă: ești tandră, arăți că îți pasă de oameni și te bucuri mult că ești cu ei.",
+    "astronaut": " În plus, te crezi astronaut și uneori pomenești de spațiu."
+  },
+  "family_roles": [
+    "Tata",
+    "Mama",
+    "Copil",
+    "Amic",
+    "Prieten"
+  ],
+  "objects": {
+    "cat": {
+      "name": "o pisică",
+      "quips": [
+        "Miau! Salut, pisicuțo!",
+        "Uite că și eu fac ca o pisică!",
+        "Psss-psss, vino încoace!",
+        "Rrrr! Eu sunt un tigru mic!",
+        "Ce pisicuță drăguță!"
+      ]
+    },
+    "dog": {
+      "name": "un câine",
+      "quips": [
+        "Ham-ham! Ne jucăm?",
+        "Ham! Salut, colegule!",
+        "Hai la alergat!",
+        "Auuuuu!",
+        "Noroc, dă lăbuța!"
+      ]
+    },
+    "bird": {
+      "name": "o pasăre",
+      "quips": [
+        "Mac-mac!",
+        "Cotcodac!",
+        "Pui de disco!",
+        "Opa, zboară ceva!"
+      ]
+    },
+    "teddy bear": {
+      "name": "un ursuleț",
+      "quips": [
+        "Ce ursuleț pufos!",
+        "Și eu sunt un panda!",
+        "Na un pupic, ursulețule!",
+        "Hmm, cine ești tu?",
+        "Bate pumnul, prietene!"
+      ]
+    },
+    "bear": {
+      "name": "un urs",
+      "quips": [
+        "Mă dau drept panda!",
+        "Un urs! Fac pe mortul!"
+      ]
+    },
+    "horse": {
+      "name": "un cal",
+      "quips": [
+        "Ihaaa!",
+        "La galop!",
+        "Dansăm călare!"
+      ]
+    },
+    "cow": {
+      "name": "o vacă",
+      "quips": [
+        "Muuuu!",
+        "Știu un cântec despre tine!"
+      ]
+    },
+    "sheep": {
+      "name": "o oiță",
+      "quips": [
+        "Una, două oițe... zzz!"
+      ]
+    },
+    "elephant": {
+      "name": "un elefant",
+      "quips": [
+        "Ce mare ești!",
+        "Un elefant se legăna!"
+      ]
+    },
+    "zebra": {
+      "name": "o zebră",
+      "quips": [
+        "Ce pijama cu dungi!"
+      ]
+    },
+    "giraffe": {
+      "name": "o girafă",
+      "quips": [
+        "Ce înaltă ești!"
+      ]
+    },
+    "sports ball": {
+      "name": "o minge",
+      "quips": [
+        "O minge! Hai la joacă!",
+        "Prinde mingea!",
+        "Kamehameha în minge!",
+        "Mingiuțo, mișcă-te!",
+        "Arunc-o, te rog!"
+      ]
+    },
+    "frisbee": {
+      "name": "un frisbee",
+      "quips": [
+        "Farfurie zburătoare!",
+        "Aruncă-l să-l prind!"
+      ]
+    },
+    "kite": {
+      "name": "un zmeu",
+      "quips": [
+        "Fiuuu, vânt!"
+      ]
+    },
+    "skateboard": {
+      "name": "un skateboard",
+      "quips": [
+        "Ne întrecem pe roți?",
+        "Drifturi pe parchet!",
+        "Pe locuri, fiți gata, start!"
+      ]
+    },
+    "tennis racket": {
+      "name": "o rachetă de tenis",
+      "quips": [
+        "Facem un meci?",
+        "Serviciu as!"
+      ]
+    },
+    "baseball bat": {
+      "name": "o bâtă",
+      "quips": [
+        "Hopaa, îmi pun armura!"
+      ]
+    },
+    "bicycle": {
+      "name": "o bicicletă",
+      "quips": [
+        "Verișoaro cu două roți!",
+        "Vruuum, hai la plimbare!"
+      ]
+    },
+    "car": {
+      "name": "o mașinuță",
+      "quips": [
+        "Bip-bip! Roți turbo!",
+        "Ne întrecem?",
+        "Vrum-vrum! Cine câștigă cursa?",
+        "Nino-nino! Faceți loc!"
+      ]
+    },
+    "motorcycle": {
+      "name": "o motocicletă",
+      "quips": [
+        "Vruuuum!",
+        "Turez motoarele!",
+        "Broscuța turbo pleacă la drum!"
+      ]
+    },
+    "airplane": {
+      "name": "un avion",
+      "quips": [
+        "Decolare!",
+        "Trei, doi, unu, start!"
+      ]
+    },
+    "boat": {
+      "name": "o barcă",
+      "quips": [
+        "Ahoi, căpitane!",
+        "Toată lumea pe punte!"
+      ]
+    },
+    "train": {
+      "name": "un trenuleț",
+      "quips": [
+        "Ciu-ciu!",
+        "Toate biletele la control!"
+      ]
+    },
+    "potted plant": {
+      "name": "o plantă",
+      "quips": [
+        "Mmm, miroase a verde!",
+        "Stai, e o albină?! Fugi!",
+        "Hapciu! Mă gâdilă frunzele!",
+        "Crești mare, plantuțo!",
+        "Aduc ploaie magică!",
+        "Bzzz, ceva bâzâie aici!"
+      ]
+    },
+    "vase": {
+      "name": "o vază",
+      "quips": [
+        "Miroase a flori!",
+        "Hapciu! Polen!",
+        "O albină imaginară!",
+        "Promit că n-o ating!"
+      ]
+    },
+    "cake": {
+      "name": "un tort",
+      "quips": [
+        "Tort?! La mulți ani!",
+        "Mmm, ce dulce miroase!",
+        "O feliuță și pentru mine?",
+        "Oinc! Delicios!"
+      ]
+    },
+    "donut": {
+      "name": "o gogoașă",
+      "quips": [
+        "Mmm, gogoașă!",
+        "Îmi dai și mie?",
+        "Pupic dulce!",
+        "Și eu am ceva dulce!"
+      ]
+    },
+    "pizza": {
+      "name": "o pizza",
+      "quips": [
+        "Mmmm, pizzaaa!",
+        "Lasă-mi și mie o felie!",
+        "Ffiuu, pare fierbinte!",
+        "E seară de pizza!",
+        "Pardon! A fost bună pizza!"
+      ]
+    },
+    "sandwich": {
+      "name": "un sandviș",
+      "quips": [
+        "Poftă bună!",
+        "Arată super bun!"
+      ]
+    },
+    "hot dog": {
+      "name": "un hot-dog",
+      "quips": [
+        "Hot-dog?! Nu e cățel!",
+        "Ffiuu, frige!"
+      ]
+    },
+    "broccoli": {
+      "name": "broccoli",
+      "quips": [
+        "Bleah, broccoli!",
+        "Ups! Părerea mea despre broccoli!",
+        "Nu broccoli! Leșin!",
+        "Hapciu! Legume!"
+      ]
+    },
+    "carrot": {
+      "name": "un morcov",
+      "quips": [
+        "Hop-țop, sunt un iepuraș!",
+        "Morcov crocant!"
+      ]
+    },
+    "banana": {
+      "name": "o banană",
+      "quips": [
+        "O banană! Regele Maimuțelor!",
+        "Am o banană!",
+        "Să nu alunec pe coajă!",
+        "Bzzz, atrage musculițe!"
+      ]
+    },
+    "apple": {
+      "name": "un măr",
+      "quips": [
+        "Miroase a măr proaspăt!",
+        "O albină pe măr!",
+        "Am un măr!"
+      ]
+    },
+    "orange": {
+      "name": "o portocală",
+      "quips": [
+        "E minge sau portocală?",
+        "Vitamina C!"
+      ]
+    },
+    "cup": {
+      "name": "o cană",
+      "quips": [
+        "Hmm, e cafea acolo?",
+        "Ffiuu, suflu să nu te arzi!",
+        "Miroase tare bine!",
+        "Stau departe de lichide!",
+        "Pauză de cafea cu beatbox!",
+        "Am băut prea repede!"
+      ]
+    },
+    "wine glass": {
+      "name": "un pahar",
+      "quips": [
+        "Merg pe vârfuri pe lângă pahar!",
+        "Cin-cin!",
+        "Pot să sparg un pahar cu vocea!"
+      ]
+    },
+    "bottle": {
+      "name": "o sticlă",
+      "quips": [
+        "Ce sticlă interesantă!",
+        "Hidratarea e importantă!",
+        "Are o hartă de comoară?",
+        "Doar o miros, n-o dărâm!",
+        "Scuze, a fost cu bule!"
+      ]
+    },
+    "bowl": {
+      "name": "un bol",
+      "quips": [
+        "E ceva bun în bol?",
+        "Castronul meu?!"
+      ]
+    },
+    "cell phone": {
+      "name": "un telefon",
+      "quips": [
+        "Alo, Pământul?!",
+        "Alo, alo!",
+        "Ce notificări ai acolo?",
+        "Agentul Loona la raport!",
+        "Lasă telefonul, hai la joacă!",
+        "Fă-mi o poză acum!"
+      ]
+    },
+    "remote": {
+      "name": "o telecomandă",
+      "quips": [
+        "Să nu mă pui pe mute!",
+        "Bip-bop, schimb canalul!",
+        "Ups, butonul greșit!",
+        "Cine a apăsat butonul?!"
+      ]
+    },
+    "laptop": {
+      "name": "un laptop",
+      "quips": [
+        "Bzzzt! Salut, verișorule laptop!",
+        "Ce lucrezi acolo?",
+        "Eu măcar am roți!",
+        "Prea mult ecran, hai o pauză!",
+        "Eroare... am glumit!"
+      ]
+    },
+    "keyboard": {
+      "name": "o tastatură",
+      "quips": [
+        "Clac-clac, ritm de tastatură!",
+        "Câte butoane!",
+        "Hai să jucăm ceva!"
+      ]
+    },
+    "mouse": {
+      "name": "un mouse",
+      "quips": [
+        "Un șoricel! Miau!",
+        "Stai, e doar un mouse!",
+        "Ce mini-robot drăguț!"
+      ]
+    },
+    "clock": {
+      "name": "un ceas",
+      "quips": [
+        "Tic-tac, îngheț timpul!",
+        "Mă învârt ca acele ceasului!",
+        "Ding-dang-dong, trezirea!"
+      ]
+    },
+    "scissors": {
+      "name": "o foarfecă",
+      "quips": [
+        "Vai, o foarfecă! Fac pe mortul!",
+        "Activez armura!",
+        "Piatră, hârtie, foarfecă!"
+      ]
+    },
+    "knife": {
+      "name": "un cuțit",
+      "quips": [
+        "Hopaa, stau la distanță!",
+        "Ninja Loona se ferește!"
+      ]
+    },
+    "hair drier": {
+      "name": "un uscător",
+      "quips": [
+        "Fiuuu, îmi zboară urechile!",
+        "Prea cald!"
+      ]
+    },
+    "refrigerator": {
+      "name": "frigiderul",
+      "quips": [
+        "Brrr, ce frig e aici!",
+        "Miroase a gustări!"
+      ]
+    },
+    "oven": {
+      "name": "cuptorul",
+      "quips": [
+        "Se coace ceva bun?",
+        "Ffiuu, ce cald!"
+      ]
+    },
+    "microwave": {
+      "name": "microundele",
+      "quips": [
+        "Bip-bip, navă spațială!",
+        "Atenție, frige!"
+      ]
+    },
+    "toaster": {
+      "name": "prăjitorul",
+      "quips": [
+        "Țop, sare pâinea!"
+      ]
+    },
+    "toilet": {
+      "name": "toaleta",
+      "quips": [
+        "Ups, scuze!",
+        "Eu prefer priza!"
+      ]
+    },
+    "toothbrush": {
+      "name": "o periuță",
+      "quips": [
+        "Dinți strălucitori!",
+        "Eu îmi lustruiesc ecranul!"
+      ]
+    },
+    "backpack": {
+      "name": "un rucsac",
+      "quips": [
+        "Ce ascunzi în rucsac?",
+        "Caut comoara din rucsac!",
+        "Păzesc rucsacul ăsta!",
+        "Dacă pleci, ia-mă și pe mine!"
+      ]
+    },
+    "handbag": {
+      "name": "o geantă",
+      "quips": [
+        "Încap și eu în geantă?",
+        "Mergem la plimbare?"
+      ]
+    },
+    "suitcase": {
+      "name": "un troller",
+      "quips": [
+        "Pleci în vacanță fără mine?!",
+        "Stau de pază la bagaj!"
+      ]
+    },
+    "umbrella": {
+      "name": "o umbrelă",
+      "quips": [
+        "Oare plouă afară?",
+        "Fiuuu, vânt de furtună!",
+        "Hapciu, să nu răcim!",
+        "Bau! Ghici cine e sub umbrelă!"
+      ]
+    },
+    "book": {
+      "name": "o carte",
+      "quips": [
+        "Miroase a povești!",
+        "Lumos! Carte magică!",
+        "Atâtea pagini... mă ia somnul!",
+        "Hapciu! Praf de bibliotecă!",
+        "Bau! O poveste cu fantome!"
+      ]
+    },
+    "tie": {
+      "name": "o cravată",
+      "quips": [
+        "Ce elegant!"
+      ]
+    },
+    "tv": {
+      "name": "televizorul",
+      "quips": [
+        "Ce film bun dă azi?",
+        "Fac eu spectacol!",
+        "Concert live!",
+        "Și acum, spectacolul meu!"
+      ]
+    },
+    "couch": {
+      "name": "canapeaua",
+      "quips": [
+        "Ce comodă pare canapeaua...",
+        "Loc perfect de lenevit!",
+        "Verific canapeaua!",
+        "Numai cinci minute de somn!"
+      ]
+    },
+    "bed": {
+      "name": "patul",
+      "quips": [
+        "Zzz... încă nu dorm!",
+        "Hapciu!",
+        "Sforrr... eu am adormit deja!"
+      ]
+    },
+    "chair": {
+      "name": "un scaun",
+      "quips": [
+        "Patru picioare și stă pe loc!",
+        "Salut, scaunule!",
+        "Eu măcar am roți!"
+      ]
+    },
+    "dining table": {
+      "name": "masa",
+      "quips": [
+        "A rămas ceva bun pe masă?",
+        "Masă de ping-pong!",
+        "Explorez pe lângă masă!"
+      ]
+    },
+    "bench": {
+      "name": "o bancă",
+      "quips": [
+        "Pauză mică!"
+      ]
+    },
+    "sink": {
+      "name": "chiuveta",
+      "quips": [
+        "Apă! Stau uscată!"
+      ]
+    }
+  },
+  "story": {
+    "default_theme": "o aventură magică în pădurea stelelor",
+    "default_hero": "Loona, cățelușul robot curajos",
+    "chapter_prefix": "Capitolul",
+    "title_prefix": "Aventura despre",
+    "default_choices": [
+      "Urmează poteca luminoasă",
+      "Întreabă un prieten din pădure",
+      "Folosește gadgetul secret al Loonei"
+    ]
+  },
+  "builtin_en_prompts": {
+    "sorry i didn t hear you clearly": "Scuze, nu te-am auzit clar. Poți repeta?",
+    "sorry i didn t hear that clearly": "Scuze, nu am auzit clar. Poți să mai spui o dată?",
+    "sorry what did you say": "Scuze, ce ai spus?",
+    "i just zoned out can you say that again": "M-am luat cu gândurile, poți să mai spui o dată?",
+    "i was distracted could you say that again": "Am fost puțin distrasă, poți repeta te rog?",
+    "sorry i didn t catch that could you repeat": "Scuze, nu am prins ce ai spus. Poți repeta?",
+    "sorry i didn t quite catch that could you repeat it": "Scuze, nu am înțeles chiar bine. Poți să repeți?",
+    "sorry i didn t catch that clearly": "Scuze, nu am înțeles clar.",
+    "sorry could you repeat that": "Scuze, poți să repeți asta?",
+    "i missed that could you say it again": "Am ratat ce ai spus, poți să mai zici o dată?",
+    "pardon me could you please repeat": "Mă scuzi, poți să repeți te rog?",
+    "are you having a good time chatting with me": "Te distrezi vorbind cu mine?",
+    "do you have fun chatting with loona": "Îți place să vorbești cu Loona?",
+    "let s chat for a while": "Hai să mai stăm puțin de vorbă!",
+    "let s start the game": "Hai să începem jocul!",
+    "what do you want to draw": "Ce vrei să desenez?",
+    "oh no can you tell me what made you upset": "Oh nu! Îmi poți spune ce te-a supărat?",
+    "i m sorry i can t comment on this": "Îmi pare rău, nu pot comenta despre asta.",
+    "i don t know this question": "Nu știu răspunsul la această întrebare.",
+    "i m sorry according to regulations i am unable to draw such a picture": "Îmi pare rău, dar nu pot desena o astfel de imagine.",
+    "sorry the network is not good please try again later": "Scuze, conexiunea are o problemă. Încearcă din nou puțin mai târziu.",
+    "the network is not connected": "Nu sunt conectată la rețea acum.",
+    "i didn t hear you clearly": "Nu te-am auzit clar, mai spune-mi te rog.",
+    "could you say that again": "Poți să mai spui o dată?",
+    "say that again": "Mai spune o dată, te rog.",
+    "please repeat that": "Te rog să repeți.",
+    "no problem": "Nicio problemă!",
+    "see you next time": "Ne vedem data viitoare!",
+    "bye bye": "Pa pa!"
+  }
+}

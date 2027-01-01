@@ -112,9 +112,9 @@ export LOONA_ROOTFS_TAR=/path/to/your/rootfs.complete.tar.gz
 
 Neural networks and binary runtimes are kept out of git and listed with SHA-256 hashes in [`assets.sha256`](../assets.sha256):
 
-- `models/ro-romgleza-v1.tzf` — custom-trained offline Romanian/Romglish TinyASR STT model
+- `models/ro-romgleza-v1.tzf` — custom-trained offline Romanian/Romglish TinyASR STT model (38 additional official TinyASR models covering 75 languages + optional `tinylid` can be downloaded on-demand from the Web App or pre-fetched with `python3 scripts/fetch_tinyasr_models.py --langs pl,de,...`)
 - `models/silero_vad.onnx` — Silero voice activity detector
-- `models/supertonic3_q8/` — 8-bit Supertonic 3 local neural TTS models + voice styles (`F1`–`F5`, `M1`)
+- `models/supertonic3_q8/` — 8-bit Supertonic 3 local neural TTS models (31 languages) + voice styles (`F1`–`F5`, `M1` in `assets-v1`; `M2`–`M5` also supported when present)
 - `third_party/onnxruntime/aarch64/libonnxruntime.so` — AArch64 ONNX Runtime (glibc ≤ 2.28)
 - `third_party/yt_runtime/yt_runtime_aarch64.tar.gz` — standalone musl Python + `yt-dlp` runtime (avoids V8/Node on Loona's 39-bit VA Linux 4.14 kernel)
 
@@ -164,7 +164,7 @@ bash tests/rehearse_install.sh
 
 1. Edit [`config/config.robot.json`](../config/config.robot.json) before first install (or later on the robot at `/userdata/loona_hal/config/config.robot.json`):
    - Fill in `location` (`city`, `region`, `country`, `lat`, `lng`, `timezone`) so weather works.
-   - Choose `language.default` (`"ro"` or `"en"`).
+   - Choose `language.default` (default `"ro"`; supports all **36 full UI + voice-command languages** and **76 spoken languages**, switchable anytime from the Web App and saved on the robot in `/userdata/loona_hal/state/language_settings.json` — see [`docs/WAKE_WORDS_AND_LANGUAGES.md`](WAKE_WORDS_AND_LANGUAGES.md)).
    - **Want 100% offline / zero-API-key operation?** Switch `providers.tts.backend` to `"supertonic"` and use the built-in TinyASR local STT (or set them live later from the Settings tab of the web UI). You can also point `providers.chat.backend` to a local LAN Ollama server.
 2. Export whichever secrets you want stored on the robot (kept **only** on the robot in `/userdata/loona_hal/config/secrets.env` with mode `0600` — never saved in git):
 
@@ -214,12 +214,13 @@ Subsequent updates only transfer files whose SHA-256 changed (`bash scripts/inst
 
 ## Step 7 (Optional): Patch & Flash Custom TH1520 Wake-Word Firmware
 
-> **Note:** `loona-hald` already pushes the full English + Romanian wake-phrase list (*"Hello Loona"*, *"Hey/Hei Loona"*, *"Bună Loona"*, *"Salut Loona"*) live over `/dev/ttyS3` (`SetWorkParam 0x0134`) at startup and on every mode switch — so Romanian & English wake phrases work out-of-the-box even on stock `1.1.26.MII.th1520` without flashing.
+> **Note:** `loona-hald` and `loona-intentd` already push the active language's phonetic wake-phrase list (always keeping English *"Hello Loona"* and *"Hey Loona"*, plus native wake words for any of the 36 languages and any custom phrases you add in the Web App) live over `/dev/ttyS3` (`SetWorkParam 0x0134`) at startup and on every mode switch — so multilingual wake phrases work out-of-the-box even on stock `1.1.26.MII.th1520` without flashing. See [`docs/WAKE_WORDS_AND_LANGUAGES.md`](WAKE_WORDS_AND_LANGUAGES.md) for the full 36-language table.
 
-We do **not** redistribute the manufacturer's TH1520 DSP firmware. If you also want the baked-in boot defaults to carry the extended Romanian/English wake phrases (*"Hello Loona"*, *"Hey Loona"*, *"Bună Loona"*), supply your own stock `1.1.26.MII.th1520` (or `.zip`), patch it locally with [`third_party/th1520_fw/patch_th1520_ro.py`](../third_party/th1520_fw/patch_th1520_ro.py), and flash **only** the application region (`offset 0x40000`, leaving the bootloader untouched) over `/dev/ttyS3` via YMODEM-1K with full CRC-16/KERMIT verification using [`third_party/th1520_fw/th1520_flash.py`](../third_party/th1520_fw/th1520_flash.py):
+We do **not** redistribute the manufacturer's TH1520 DSP firmware. If you also want the baked-in boot defaults to carry extended wake phrases for Romanian (`patch_th1520_ro.py`) or any of the 36 languages (`patch_th1520_multi.py`), supply your own stock `1.1.26.MII.th1520` (or `.zip`), patch it locally, and flash **only** the application region (`offset 0x40000`, leaving the bootloader untouched) over `/dev/ttyS3` via YMODEM-1K with full CRC-16/KERMIT verification using [`third_party/th1520_fw/th1520_flash.py`](../third_party/th1520_fw/th1520_flash.py):
 
 ```bash
 # 1. Patch your stock 1.1.26.MII.th1520 locally (output is gitignored) and verify integrity
+#    (Romanian RO4, or replace with patch_th1520_multi.py --lang pl for any other language)
 python3 third_party/th1520_fw/patch_th1520_ro.py /path/to/1.1.26.MII.th1520 -o third_party/th1520_fw/1.1.26.RO4.th1520
 python3 third_party/th1520_fw/th1520_flash.py --verify-only third_party/th1520_fw/1.1.26.RO4.th1520
 

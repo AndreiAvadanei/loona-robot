@@ -14,6 +14,9 @@ import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
+from .languages import resolve_lang_code
+from .locale_loader import get_locale_pack
+
 FACE_ROLES: List[Dict[str, Any]] = [
     {"index": 0, "name": "Papa", "ro": "Tata", "en": "Dad", "label": "Tata (Papa)", "label_en": "Dad (Papa)", "event_code": 32005},
     {"index": 1, "name": "Mama", "ro": "Mama", "en": "Mum", "label": "Mama", "label_en": "Mom (Mama)", "event_code": 33005},
@@ -257,39 +260,62 @@ class FamilyDirectory:
         nm = str(member.get("name") or "").strip()
         if nm:
             return nm
-        return str(member.get("role_en" if lang == "en" else "role_ro") or member.get("role") or "").strip()
+        code = resolve_lang_code(lang, default="ro")
+        if code == "ro":
+            return str(member.get("role_ro") or member.get("role") or "").strip()
+        if code == "en":
+            return str(member.get("role_en") or member.get("role") or "").strip()
+        ridx = member.get("role_index")
+        if ridx is not None:
+            try:
+                return get_locale_pack(code).family_role_name(int(ridx))
+            except Exception:
+                pass
+        return str(member.get("role_en") or member.get("role") or "").strip()
 
     @classmethod
     def greeting_text(cls, member: Optional[Dict[str, Any]], *, lang: str = "ro") -> str:
-        en = str(lang or "ro").lower().startswith("en")
-        who = cls.display_name(member, lang=("en" if en else "ro"))
+        code = resolve_lang_code(lang, default="ro")
+        who = cls.display_name(member, lang=code)
+        if code == "ro":
+            return f"Hei, {who}! Ce mă bucur să te văd!" if who else "Hei, mă bucur să te văd!"
+        if code == "en":
+            return f"Hey {who}! So happy to see you!" if who else "Hey! So happy to see you!"
+        pack = get_locale_pack(code)
         if who:
-            return f"Hey {who}! So happy to see you!" if en else f"Hei, {who}! Ce mă bucur să te văd!"
-        return "Hey! So happy to see you!" if en else "Hei, mă bucur să te văd!"
+            return pack.msg("family_greet", default=f"Hi, {who}!", name=who)
+        return pack.msg("family_greet_generic", default="Hello!")
 
     def format_for_prompt(self, *, lang: str = "ro", active_max_age_sec: float = 120.0) -> str:
-        en = str(lang or "ro").lower().startswith("en")
+        code = resolve_lang_code(lang, default="ro")
+        ro = code == "ro"
+        pack = None if code in ("ro", "en") else get_locale_pack(code)
         members = self.list_members()
         seen = self.last_seen(max_age_sec=active_max_age_sec)
         lines: List[str] = []
         if members:
             parts: List[str] = []
             for m in members[:16]:
-                role_lbl = m["role_en"] if en else m["role_ro"]
+                if ro:
+                    role_lbl = m["role_ro"]
+                elif code == "en":
+                    role_lbl = m["role_en"]
+                else:
+                    role_lbl = pack.family_role_name(int(m.get("role_index", 4))) if pack is not None else m["role_en"]
                 if m["name"]:
                     parts.append(f"{m['name']} ({role_lbl})")
                 else:
                     parts.append(f"{role_lbl} #{m['uid'] + 1}")
-            prefix = "LOONA'S REGISTERED FAMILY: " if en else "FAMILIA ÎNREGISTRATĂ A LOONEI: "
+            prefix = "FAMILIA ÎNREGISTRATĂ A LOONEI: " if ro else "LOONA'S REGISTERED FAMILY: "
             lines.append(prefix + ", ".join(parts) + ".")
         if seen is not None:
-            who = self.display_name(seen, lang=("en" if en else "ro"))
+            who = self.display_name(seen, lang=code)
             if who:
                 age = int(round(float(seen.get("age_sec", 0.0))))
-                if en:
-                    lines.append(f"PERSON CURRENTLY IN FRONT OF CAMERA: {who} (seen {age}s ago).")
-                else:
+                if ro:
                     lines.append(f"PERSOANA RECUNOSCUTĂ ACUM ÎN FAȚA CAMEREI: {who} (văzută acum {age}s).")
+                else:
+                    lines.append(f"PERSON CURRENTLY IN FRONT OF CAMERA: {who} (seen {age}s ago).")
         return "\n".join(lines)
 
     def snapshot(self) -> Dict[str, Any]:

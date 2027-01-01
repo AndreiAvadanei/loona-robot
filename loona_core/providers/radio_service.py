@@ -18,13 +18,15 @@ import http.server
 import re
 import ssl
 import threading
-import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional
 
 from ..http_client import http_request
+from ..languages import get_language, resolve_lang_code
+from ..locale_loader import get_locale_pack
+from ..text_norm import normalize_for_match
 
 _RADIO_BROWSER_MIRRORS = (
     "https://de1.api.radio-browser.info",
@@ -181,49 +183,76 @@ RADIO_PRESETS: List[Dict[str, Any]] = [
 
 
 def _fold_radio(text: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", text or "")
-    s = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
-    s = re.sub(r"[^\w\s]+", " ", s.lower())
-    return re.sub(r"\s+", " ", s).strip()
+    return normalize_for_match(text)
 
 
-def list_radio_presets() -> List[Dict[str, Any]]:
+def _raw_presets_for_lang(lang: str = "ro") -> List[Dict[str, Any]]:
+    code = resolve_lang_code(lang, default="ro")
+    if code == "ro":
+        return list(RADIO_PRESETS)
+    pack = get_locale_pack(code)
+    loc = [dict(p) for p in (pack.radio_presets or []) if isinstance(p, dict) and p.get("url")]
+    if not loc:
+        return list(RADIO_PRESETS)
+    seen = {str(p.get("id") or p.get("url")) for p in loc}
+    # Always append Smooth Jazz / international mood fallback if not already present
+    for p in RADIO_PRESETS:
+        if str(p.get("country") or "").upper() == "INTL":
+            pid = str(p.get("id") or p.get("url"))
+            if pid not in seen:
+                loc.append(dict(p))
+                seen.add(pid)
+    return loc
+
+
+def list_radio_presets(lang: str = "ro") -> List[Dict[str, Any]]:
+    raw = _raw_presets_for_lang(lang)
+    default_country = get_language(lang).country
     return [
         {
-            "id": p["id"],
+            "id": p.get("id") or f"radio_{idx}",
             "name": p["name"],
             "url": p["url"],
             "tags": p.get("tags", ""),
-            "country": p.get("country", "RO"),
+            "country": p.get("country", default_country),
             "icon": p.get("icon", "📻"),
             "preset": True,
         }
-        for p in RADIO_PRESETS
+        for idx, p in enumerate(raw)
     ]
 
 
-def match_radio_preset(query: str) -> Optional[Dict[str, Any]]:
+def match_radio_preset(query: str, lang: str = "ro") -> Optional[Dict[str, Any]]:
+    presets = _raw_presets_for_lang(lang)
     qf = _fold_radio(query)
     if not qf or qf in ("radio", "radioul", "radiou", "un radio", "post", "post de radio"):
-        return dict(RADIO_PRESETS[0])  # Kiss FM default when user just says "pune radioul"
+        return dict(presets[0]) if presets else dict(RADIO_PRESETS[0])
     qf_clean = re.sub(r"^(?:radio|post(?:ul)?(?:\s+de\s+radio)?)\s+", "", qf).strip() or qf
-    best = None
-    best_score = 0.0
-    for p in RADIO_PRESETS:
-        names = [_fold_radio(p["name"])] + [_fold_radio(a) for a in p.get("aliases", [])]
-        tags = _fold_radio(p.get("tags", ""))
-        for nm in names:
-            if qf == nm or qf_clean == nm:
-                return dict(p)
-            if nm and (nm in qf or qf_clean in nm):
-                score = 0.9 if nm in qf else 0.75
-                if score > best_score:
-                    best_score = score
-                    best = p
-        if qf_clean and qf_clean in tags and best_score < 0.65:
-            best_score = 0.65
-            best = p
-    return dict(best) if best else None
+
+    # Search active-language presets first, then fall back to global/RO presets
+    pools = [presets]
+    if resolve_lang_code(lang, default="ro") != "ro":
+        pools.append(RADIO_PRESETS)
+    for pool in pools:
+        best = None
+        best_score = 0.0
+        for p in pool:
+            names = [_fold_radio(p["name"])] + [_fold_radio(a) for a in p.get("aliases", [])]
+            tags = _fold_radio(p.get("tags", ""))
+            for nm in names:
+                if qf == nm or qf_clean == nm:
+                    return dict(p)
+                if nm and (nm in qf or qf_clean in nm):
+                    score = 0.9 if nm in qf else 0.75
+                    if score > best_score:
+                        best_score = score
+                        best = p
+            if qf_clean and qf_clean in tags and best_score < 0.65:
+                best_score = 0.65
+                best = p
+        if best is not None:
+            return dict(best)
+    return None
 
 
 def search_radio_browser(query: str = "", *, country: str = "RO", limit: int = 12, timeout: float = 5.0) -> List[Dict[str, Any]]:
@@ -282,8 +311,8 @@ def search_radio_browser(query: str = "", *, country: str = "RO", limit: int = 1
     return []
 
 
-def resolve_radio_station(query_or_url: str, *, name: str = "") -> Dict[str, Any]:
-    """Resolve a direct stream URL, Romanian preset name, or Radio Browser search query."""
+def resolve_radio_station(query_or_url: str, *, name: str = "", lang: str = "ro") -> Dict[str, Any]:
+    """Resolve a direct stream URL, locale preset name, or Radio Browser search query."""
     raw = (query_or_url or "").strip()
     if raw.startswith(("http://", "https://")):
         return {
@@ -295,10 +324,11 @@ def resolve_radio_station(query_or_url: str, *, name: str = "") -> Dict[str, Any
             "icon": "📻",
             "preset": False,
         }
-    preset = match_radio_preset(raw)
+    preset = match_radio_preset(raw, lang=lang)
     if preset is not None:
         return preset
-    hits = search_radio_browser(raw, limit=5)
+    country = get_language(lang).country
+    hits = search_radio_browser(raw, country=country, limit=5)
     if hits:
         return hits[0]
     raise RuntimeError(f"Nu am găsit niciun post de radio pentru {raw!r}")

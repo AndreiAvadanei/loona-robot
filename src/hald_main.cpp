@@ -357,6 +357,153 @@ bool extract_nested_json_object(const std::string& json, const char* key, std::s
     return false;
 }
 
+// Extract a top-level nested JSON array value (e.g. "phrases": [...]) safely skipping strings
+bool extract_nested_json_array(const std::string& json, const char* key, std::string& out) {
+    const std::string needle = std::string("\"") + key + "\"";
+    const size_t n = json.size();
+    size_t i = 0;
+    int depth = 0;
+    while (i < n) {
+        const char c = json[i];
+        if (c == '{' || c == '[') { ++depth; ++i; continue; }
+        if (c == '}' || c == ']') { if (depth > 0) --depth; ++i; continue; }
+        if (c != '"') { ++i; continue; }
+        const size_t s = i;
+        ++i;
+        while (i < n) {
+            if (json[i] == '\\') { i += 2; continue; }
+            if (json[i] == '"') { ++i; break; }
+            ++i;
+        }
+        if (depth == 1 && (i - s) == needle.size() && json.compare(s, needle.size(), needle) == 0) {
+            size_t p = i;
+            while (p < n && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
+            if (p < n && json[p] == ':') {
+                ++p;
+                while (p < n && (json[p] == ' ' || json[p] == '\t' || json[p] == '\r' || json[p] == '\n')) ++p;
+                if (p < n && json[p] == '[') {
+                    const size_t b = p;
+                    int bd = 0;
+                    bool in_s = false;
+                    for (; p < n; ++p) {
+                        const char ch = json[p];
+                        if (in_s) {
+                            if (ch == '\\') { ++p; continue; }
+                            if (ch == '"') in_s = false;
+                            continue;
+                        }
+                        if (ch == '"') { in_s = true; continue; }
+                        if (ch == '[') ++bd;
+                        else if (ch == ']') {
+                            if (--bd == 0) {
+                                out = json.substr(b, p - b + 1);
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+// Split a JSON array of objects `[{...},{...}]` into top-level object substrings
+bool extract_json_array_objects(const std::string& arr_json, std::vector<std::string>& out_objs) {
+    out_objs.clear();
+    const size_t n = arr_json.size();
+    if (n < 2 || arr_json.front() != '[' || arr_json.back() != ']') return false;
+    size_t i = 1;
+    while (i + 1 < n) {
+        while (i + 1 < n && (arr_json[i] == ' ' || arr_json[i] == '\t' ||
+                             arr_json[i] == '\r' || arr_json[i] == '\n' || arr_json[i] == ',')) {
+            ++i;
+        }
+        if (i + 1 >= n) break;
+        if (arr_json[i] != '{') return false;
+        const size_t start = i;
+        int bd = 0;
+        bool in_s = false;
+        bool closed = false;
+        for (; i + 1 < n; ++i) {
+            const char ch = arr_json[i];
+            if (in_s) {
+                if (ch == '\\') { ++i; continue; }
+                if (ch == '"') in_s = false;
+                continue;
+            }
+            if (ch == '"') { in_s = true; continue; }
+            if (ch == '{') ++bd;
+            else if (ch == '}') {
+                if (--bd == 0) {
+                    out_objs.push_back(arr_json.substr(start, i - start + 1));
+                    ++i;
+                    closed = true;
+                    break;
+                }
+            }
+        }
+        if (!closed) return false;
+    }
+    return true;
+}
+
+// Normalize & validate TH1520 ARPAbet phoneme string (rejects empty, delimiters, control/non-ASCII)
+bool is_valid_th1520_phoneme(const std::string& tok) {
+    // Exact 39 CMU ARPABET phoneme inventory verified in stock 1.1.26.MII.th1520 (sorted).
+    static constexpr const char* kValid[39] = {
+        "aa", "ae", "ah", "ao", "aw", "ay", "b", "ch", "d", "dh",
+        "eh", "er", "ey", "f", "g", "hh", "ih", "iy", "jh", "k",
+        "l", "m", "n", "ng", "ow", "oy", "p", "r", "s", "sh",
+        "t", "th", "uh", "uw", "v", "w", "y", "z", "zh",
+    };
+    size_t lo = 0U, hi = 39U;
+    while (lo < hi) {
+        const size_t mid = lo + (hi - lo) / 2U;
+        const int cmp = tok.compare(kValid[mid]);
+        if (cmp == 0) return true;
+        if (cmp < 0) hi = mid;
+        else lo = mid + 1U;
+    }
+    return false;
+}
+
+bool sanitize_wake_phonemes(const std::string& raw, std::string& out) {
+    out.clear();
+    std::string tok;
+    size_t tok_count = 0U;
+    const auto flush_tok = [&]() -> bool {
+        if (tok.empty()) return true;
+        if (!is_valid_th1520_phoneme(tok)) return false;
+        if (tok_count >= 24U) return false;
+        if (!out.empty()) out.push_back(' ');
+        out += tok;
+        ++tok_count;
+        tok.clear();
+        return true;
+    };
+    for (unsigned char c : raw) {
+        if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
+            if (!flush_tok()) {
+                out.clear();
+                return false;
+            }
+            continue;
+        }
+        if (c >= 'A' && c <= 'Z') c = static_cast<unsigned char>(c - 'A' + 'a');
+        if (c < 'a' || c > 'z') {
+            out.clear();
+            return false;
+        }
+        tok.push_back(static_cast<char>(c));
+    }
+    if (!flush_tok() || tok_count < 3U || out.size() > 128U) {
+        out.clear();
+        return false;
+    }
+    return true;
+}
+
 const char* spatial_preempt_reason_for_event(int32_t code, bool& is_cliff_out) {
     is_cliff_out = false;
     switch (code) {
@@ -2853,6 +3000,56 @@ int main(int argc, char** argv) {
                           "{\"id\":%lld,\"ok\":true,\"cap\":%.3f,\"effective\":%.3f}",
                           static_cast<long long>(req_id), applied, eff);
             return std::string(buf);
+        }
+
+        if (cmd == "set_wake_phrases") {
+            std::string arr_json;
+            if (!extract_nested_json_array(line, "phrases", arr_json)) {
+                return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":0,\"err\":\"missing phrases\"}";
+            }
+            std::vector<std::string> raw_objs;
+            if (!extract_json_array_objects(arr_json, raw_objs) || raw_objs.empty()) {
+                return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":0,\"err\":\"empty phrases\"}";
+            }
+            if (raw_objs.size() > 16U) {
+                return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":0,\"err\":\"too many phrases\"}";
+            }
+            std::vector<Th1520WakePhrase> phrases;
+            phrases.reserve(raw_objs.size());
+            for (const auto& obj : raw_objs) {
+                std::string raw_ph;
+                if (!json_mini::get_string(obj, "phonemes", raw_ph)) {
+                    return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":0,\"err\":\"missing phonemes\"}";
+                }
+                std::string norm_ph;
+                if (!sanitize_wake_phonemes(raw_ph, norm_ph)) {
+                    return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":0,\"err\":\"invalid phonemes\"}";
+                }
+                double off_d = 0.0;
+                (void)json_mini::get_double(obj, "thresh_offset", off_d);
+                if (!std::isfinite(off_d)) off_d = 0.0;
+                off_d = std::max(-0.35, std::min(0.35, off_d));
+                int64_t maj_i = 1;
+                (void)json_mini::get_int64(obj, "major", maj_i);
+                Th1520WakePhrase wp;
+                wp.phonemes = std::move(norm_ph);
+                wp.thresh_offset = static_cast<float>(off_d);
+                wp.major = (maj_i == 0) ? 0 : 1;
+                phrases.push_back(std::move(wp));
+            }
+            float thresh = -1.0f;
+            double th_d = -1.0;
+            if (json_mini::get_double(line, "thresh", th_d) && std::isfinite(th_d) && th_d > 0.0) {
+                thresh = static_cast<float>(std::max(0.35, std::min(0.98, th_d)));
+            }
+            size_t applied = 0;
+            const bool ok = hw->set_th1520_wake_phrases(phrases, thresh, &applied);
+            if (!ok) {
+                return "{\"id\":" + std::to_string(req_id) + ",\"ok\":false,\"applied\":" +
+                       std::to_string(applied) + ",\"err\":\"th1520 set_wake_phrases failed\"}";
+            }
+            return "{\"id\":" + std::to_string(req_id) + ",\"ok\":true,\"applied\":" +
+                   std::to_string(applied) + "}";
         }
 
         if (cmd == "mic_stream") {

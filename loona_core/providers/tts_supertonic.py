@@ -23,21 +23,36 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..config import PROJECT_DIR, ROBOT_HOME
+from ..languages import SUPERTONIC_LANGUAGES, resolve_lang_code
+from ..text_norm import clean_tts_text
 
 SUPERTONIC_VOICES: List[Dict[str, str]] = [
-    {"id": "F1", "label": "F1 — Feminină, caldă & clară"},
-    {"id": "F2", "label": "F2 — Feminină, expresivă & naturală"},
-    {"id": "F3", "label": "F3 — Feminină, calmă"},
-    {"id": "F4", "label": "F4 — Feminină, energică"},
-    {"id": "F5", "label": "F5 — Feminină, radiofonică"},
-    {"id": "M1", "label": "M1 — Masculină, naturală"},
-    {"id": "M2", "label": "M2 — Masculină, gravă"},
-    {"id": "M3", "label": "M3 — Masculină, calmă"},
-    {"id": "M4", "label": "M4 — Masculină, dinamică"},
-    {"id": "M5", "label": "M5 — Masculină, povestitor"},
+    {"id": "F1", "label": "F1 — Feminină, caldă & clară", "label_en": "F1 — Female, warm & clear"},
+    {"id": "F2", "label": "F2 — Feminină, expresivă & naturală", "label_en": "F2 — Female, expressive & natural"},
+    {"id": "F3", "label": "F3 — Feminină, calmă", "label_en": "F3 — Female, calm"},
+    {"id": "F4", "label": "F4 — Feminină, energică", "label_en": "F4 — Female, energetic"},
+    {"id": "F5", "label": "F5 — Feminină, radiofonică", "label_en": "F5 — Female, broadcast"},
+    {"id": "M1", "label": "M1 — Masculină, naturală", "label_en": "M1 — Male, natural"},
+    {"id": "M2", "label": "M2 — Masculină, gravă", "label_en": "M2 — Male, deep"},
+    {"id": "M3", "label": "M3 — Masculină, calmă", "label_en": "M3 — Male, calm"},
+    {"id": "M4", "label": "M4 — Masculină, dinamică", "label_en": "M4 — Male, dynamic"},
+    {"id": "M5", "label": "M5 — Masculină, povestitor", "label_en": "M5 — Male, storyteller"},
 ]
 
 VALID_SUPERTONIC_VOICES = {v["id"] for v in SUPERTONIC_VOICES}
+
+
+def normalize_supertonic_lang(lang: Optional[str], *, default: str = "ro") -> str:
+    """Resolve a Supertonic 3 language tag, falling back cleanly to ``en`` when unsupported."""
+    raw = str(lang or "").strip().lower()
+    if not raw:
+        return default if (default in SUPERTONIC_LANGUAGES or default == "na") else "en"
+    if raw == "na":
+        return "na"
+    code = resolve_lang_code(raw, default="")
+    if code in SUPERTONIC_LANGUAGES:
+        return code
+    return "en"
 
 DEFAULT_ROBOT_WORKER_BIN = str(ROBOT_HOME / "bin" / "supertonic_worker")
 DEFAULT_ROBOT_MODEL_DIR = str(ROBOT_HOME / "models" / "supertonic3_q8")
@@ -63,11 +78,8 @@ def _discover_default_paths() -> Tuple[str, str]:
     return w_bin, m_dir
 
 
-def _clean_ro_text(text: str) -> str:
-    """Fold legacy Turkish cedillas to Romanian comma-below and tidy whitespace."""
-    t = (text or "").replace("\u015f", "\u0219").replace("\u015e", "\u0218")
-    t = t.replace("\u0163", "\u021b").replace("\u0162", "\u021a")
-    return " ".join(t.split()).strip()
+# Backward-compatible alias (now delegates to universal clean_tts_text)
+_clean_ro_text = clean_tts_text
 
 
 class SupertonicWorkerClient:
@@ -95,7 +107,7 @@ class SupertonicWorkerClient:
         self.steps: int = max(1, min(16, int(cfg.get("supertonic_steps", 4) or 4)))
         self.speed: float = max(0.7, min(1.5, float(cfg.get("supertonic_speed", 1.05) or 1.05)))
         self.threads: int = max(1, min(8, int(cfg.get("supertonic_threads", 4) or 4)))
-        self.lang: str = str(cfg.get("supertonic_lang") or "ro").strip().lower() or "ro"
+        self.lang: str = normalize_supertonic_lang(cfg.get("supertonic_lang"), default="ro")
         self.timeout_seconds: float = float(cfg.get("supertonic_timeout_seconds", 45.0) or 45.0)
         self.load_timeout_seconds: float = float(cfg.get("supertonic_load_timeout_seconds", 30.0) or 30.0)
 
@@ -142,7 +154,7 @@ class SupertonicWorkerClient:
             if speed is not None:
                 self.speed = max(0.7, min(1.5, float(speed)))
             if lang is not None and str(lang).strip():
-                self.lang = str(lang).strip().lower()
+                self.lang = normalize_supertonic_lang(lang, default=self.lang)
             if threads is not None:
                 nt = max(1, min(8, int(threads)))
                 if nt != self.threads:
@@ -173,6 +185,7 @@ class SupertonicWorkerClient:
                 "speed": self.speed,
                 "threads": self.threads,
                 "lang": self.lang,
+                "supported_languages": sorted(SUPERTONIC_LANGUAGES),
                 "load_ms": round(self._load_ms, 1),
                 "rss_mb": round(self._rss_mb, 1) if running else 0.0,
                 "synth_count": self._synth_count,
@@ -217,12 +230,18 @@ class SupertonicWorkerClient:
             self._last_error = reason
             raise RuntimeError(f"Supertonic 3 nu este instalat: {reason}")
 
+        styles_dir = pathlib.Path(self.model_dir) / "voice_styles"
+        eff_voice = self.voice
+        if styles_dir.is_dir() and not (styles_dir / f"{eff_voice}.json").is_file():
+            avail = self.available_voices()
+            eff_voice = avail[0]["id"] if avail else "F1"
+
         cmd = [
             self.worker_bin,
             "--model-dir",
             self.model_dir,
             "--voice",
-            self.voice,
+            eff_voice,
             "--lang",
             self.lang,
             "--steps",
@@ -323,7 +342,7 @@ class SupertonicWorkerClient:
         seed: Optional[int] = None,
     ) -> Tuple[bytes, Dict[str, Any]]:
         """Synthesize text to raw 16 kHz 16-bit signed LE mono PCM bytes."""
-        clean = _clean_ro_text(text)
+        clean = clean_tts_text(text)
         if not clean:
             return b"\x00" * 3200, {"backend": "supertonic", "chars": "0", "bytes": "3200"}
 
@@ -331,7 +350,7 @@ class SupertonicWorkerClient:
             eff_voice = (str(voice).strip().upper() if voice else self.voice)
             if eff_voice not in VALID_SUPERTONIC_VOICES:
                 eff_voice = self.voice
-            eff_lang = (str(lang).strip().lower() if lang else self.lang) or "ro"
+            eff_lang = normalize_supertonic_lang(lang, default=self.lang) if lang else normalize_supertonic_lang(self.lang)
             eff_steps = max(1, min(16, int(steps))) if steps is not None else self.steps
             eff_speed = max(0.7, min(1.5, float(speed))) if speed is not None else self.speed
 

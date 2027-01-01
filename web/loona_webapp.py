@@ -91,10 +91,27 @@ from loona_core.config import CONFIG_FILE, DEFAULT_INTENT_DB, SECRETS_FILE, load
 from loona_core.family_store import FACE_ROLES, parse_face_call_cfg_data  # noqa: E402
 from loona_core.fmp4_muxer import Fmp4Muxer, iter_h264_socket_packets  # noqa: E402
 from loona_core.json_store import save_json  # noqa: E402
+from loona_core.languages import (  # noqa: E402
+    FULL_PACK_LANGUAGES,
+    LANG_ALIASES,
+    LANGUAGE_REGISTRY,
+    LanguageSettingsStore,
+    get_language,
+    list_languages,
+    resolve_lang_code,
+)
 from loona_core.providers.chat_gemini import GeminiChatProvider  # noqa: E402
 from loona_core.providers.weather import LocationNotSet, WeatherProvider  # noqa: E402
 from loona_core.spatial.recorder import SpatialRecorder  # noqa: E402
 from loona_core.text_lang import text_lang  # noqa: E402
+from loona_core.wake_phonemes import (  # noqa: E402
+    MAX_TH1520_PAYLOAD_BYTES,
+    VALID_TH1520_PHONEMES,
+    compose_wake_phrases,
+    estimate_payload_bytes,
+    text_to_th1520_phonemes,
+    validate_phonemes,
+)
 from loona_core.wifi_manager import WifiManager  # noqa: E402
 from web import local_tls  # noqa: E402
 from web.screen_renderer import (  # noqa: E402
@@ -169,6 +186,9 @@ _MANIFEST_JSON = json.dumps(
 _CAM_LIVE = "/tmp/loona_cam_live.jpg"
 _CAM_H264_SOCK = "/tmp/loona_cam_h264.sock"
 _SUPERVISOR_STATUS_FILE = "/tmp/loona_supervisor.json"
+_I18N_CODE_RE = re.compile(r"^[a-z]{2,3}(?:-[a-z]{2})?$")
+_MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,47}$")
+_TINYASR_CATALOG_PATH = _HAL_DIR / "loona_core" / "data" / "tinyasr_catalog.json"
 _CAPTIVE_PROBE_PATHS = {
     "/generate_204",
     "/gen_204",
@@ -540,7 +560,13 @@ class LoonaWebApp:
         self._enroll_lock = threading.Lock()
         self._page_lock = threading.Lock()
         self._page: Tuple[Any, bytes, bytes, str] = (None, b"", b"", "")
+        self._i18n_cache: Dict[str, Tuple[Any, bytes, bytes]] = {}
         self._last_intent: Tuple[float, Dict[str, Any]] = (0.0, {})
+        lang_state_dir = (self.log_dir / "lang_mock") if self.mock_providers else self._cfg.state_dir
+        self._lang_store = LanguageSettingsStore(
+            lang_state_dir,
+            config_default=str((self._cfg.language or {}).get("default") or "ro"),
+        )
 
         # Deadman motor safety watchdog (auto-stop wheels if joystick goes silent > 1.5 s)
         self._drive_lock = threading.Lock()
@@ -579,7 +605,344 @@ class LoonaWebApp:
     @staticmethod
     def text_lang(text: str, page_lang: Any) -> str:
         """Language to answer in: the one the text is written in, else the page's; Romanian for older clients."""
-        return text_lang(text, default=str(page_lang)) if page_lang else "ro"
+        if not page_lang:
+            return "ro"
+        norm_page = resolve_lang_code(page_lang, default="ro")
+        detected = text_lang(text, default=norm_page)
+        if detected == "ro" and norm_page not in ("ro", "en") and not re.search(r"[ăâîșşțţ]", str(text or "").lower()):
+            return norm_page
+        return resolve_lang_code(detected, default=norm_page)
+
+    @staticmethod
+    def _validate_supported_lang(raw: Any) -> str:
+        s = str(raw or "").strip().lower()
+        if not s:
+            return ""
+        if s in LANGUAGE_REGISTRY:
+            return s
+        if s in LANG_ALIASES:
+            return LANG_ALIASES[s]
+        base = s.replace("_", "-").split("-", 1)[0]
+        if base in LANGUAGE_REGISTRY:
+            return base
+        if base in LANG_ALIASES:
+            return LANG_ALIASES[base]
+        return ""
+
+    @classmethod
+    def _clean_opt_lang(cls, raw: Any) -> Optional[str]:
+        if raw is None:
+            return None
+        return cls._validate_supported_lang(raw) or None
+
+    def _available_ui_languages(self) -> List[str]:
+        i18n_dir = _WEB_DIR / "static" / "i18n"
+        if not i18n_dir.is_dir():
+            return ["en", "ro"]
+        found = sorted(p.stem for p in i18n_dir.glob("*.json") if p.is_file() and _I18N_CODE_RE.fullmatch(p.stem))
+        return found or ["en", "ro"]
+
+    def _read_i18n_pack(self, code: str) -> Optional[Tuple[bytes, bytes]]:
+        i18n_root = (_WEB_DIR / "static" / "i18n").resolve()
+        fpath = (i18n_root / f"{code}.json").resolve()
+        if fpath.parent != i18n_root or not fpath.is_file():
+            return None
+        st = fpath.stat()
+        key = (st.st_mtime_ns, st.st_size)
+        with self._page_lock:
+            cached = self._i18n_cache.get(code)
+            if cached and cached[0] == key:
+                return cached[1], cached[2]
+            raw = fpath.read_bytes()
+            packed = gzip.compress(raw, 5, mtime=0)
+            self._i18n_cache[code] = (key, raw, packed)
+            return raw, packed
+
+    def _normalize_language_payload(self, src: Dict[str, Any], *, fallback: bool = False) -> Dict[str, Any]:
+        inner = src.get("language") if isinstance(src.get("language"), dict) else src
+        dl = resolve_lang_code(inner.get("default_language") or self._lang_store.default_language, default="ro")
+        prof = get_language(dl)
+        secs = list(inner.get("secondary_languages") or [])
+        ui_raw = str(inner.get("ui_language") or "auto").strip().lower()
+        eff_ui = str(inner.get("effective_ui_language") or (dl if ui_raw == "auto" else resolve_lang_code(ui_raw, default=dl)))
+        if not get_language(eff_ui).has_full_pack:
+            eff_ui = "en"
+        custom_wp = [dict(x) for x in (inner.get("custom_wake_phrases") or []) if isinstance(x, dict)]
+        wake_phrases = inner.get("wake_phrases")
+        if not isinstance(wake_phrases, list):
+            wake_phrases = compose_wake_phrases(dl, custom_wp, secondary_langs=secs)
+        lang_obj: Dict[str, Any] = {
+            "version": int(inner.get("version", 1)),
+            "default_language": dl,
+            "secondary_languages": secs,
+            "ui_language": ui_raw,
+            "effective_ui_language": eff_ui,
+            "auto_detect_speech": bool(inner.get("auto_detect_speech", False)),
+            "custom_wake_phrases": custom_wp,
+            "profile": inner.get("profile") if isinstance(inner.get("profile"), dict) else prof.to_dict(),
+            "wake_phrases": wake_phrases,
+        }
+        out: Dict[str, Any] = {
+            **{k: v for k, v in src.items() if k not in ("id",)},
+            **lang_obj,
+            "ok": True,
+            "language": lang_obj,
+            "languages": src.get("languages") if isinstance(src.get("languages"), list) else list_languages(),
+            "full_pack_languages": list(FULL_PACK_LANGUAGES),
+            "available_ui_languages": self._available_ui_languages(),
+        }
+        if fallback:
+            out["fallback"] = True
+        return out
+
+    def get_language_settings(self) -> Dict[str, Any]:
+        rep = self._query_daemon_safe(self.intent_socket, {"id": 1, "cmd": "get_language"}, timeout=3.0)
+        if rep.get("ok") and ("default_language" in rep or isinstance(rep.get("language"), dict)):
+            return self._normalize_language_payload(rep)
+        self._lang_store._load()
+        return self._normalize_language_payload(self._lang_store.get(), fallback=True)
+
+    def default_language(self) -> str:
+        """Return the robot's live persisted default language (defaults to 'ro' on legacy/fresh setups)."""
+        try:
+            dl = self.get_language_settings().get("default_language")
+            return resolve_lang_code(dl, default="ro")
+        except Exception:
+            return resolve_lang_code(self._lang_store.default_language, default="ro")
+
+    def set_language_settings(self, body: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
+        req: Dict[str, Any] = {"id": 1, "cmd": "set_language"}
+        upd: Dict[str, Any] = {}
+        if "default_language" in body and body.get("default_language") is not None:
+            raw_dl = str(body["default_language"]).strip().lower()
+            dl = self._validate_supported_lang(raw_dl)
+            if not dl:
+                raise ApiError(400, "unsupported_language", f"Limbă nesuportată: {raw_dl}", f"Unsupported language: {raw_dl}")
+            req["default_language"] = dl
+            upd["default_language"] = dl
+        if "secondary_languages" in body and isinstance(body.get("secondary_languages"), list):
+            secs = [str(x).strip() for x in body["secondary_languages"] if str(x).strip()]
+            req["secondary_languages"] = secs
+            upd["secondary_languages"] = secs
+        if "ui_language" in body and body.get("ui_language") is not None:
+            ui = str(body["ui_language"]).strip().lower()
+            req["ui_language"] = ui
+            upd["ui_language"] = ui
+        if "auto_detect_speech" in body and body.get("auto_detect_speech") is not None:
+            req["auto_detect_speech"] = bool(body["auto_detect_speech"])
+            upd["auto_detect_speech"] = bool(body["auto_detect_speech"])
+        if "custom_wake_phrases" in body and isinstance(body.get("custom_wake_phrases"), list):
+            req["custom_wake_phrases"] = body["custom_wake_phrases"]
+            upd["custom_wake_phrases"] = body["custom_wake_phrases"]
+
+        rep = self._query_daemon_safe(self.intent_socket, req, timeout=10.0)
+        if rep.get("ok") and ("default_language" in rep or isinstance(rep.get("language"), dict)):
+            return 200, self._normalize_language_payload(rep)
+        err_s = str(rep.get("err") or "")
+        if not rep.get("ok") and rep.get("online") and err_s and not err_s.startswith(("unknown", "unsupported")):
+            return 400, rep
+        # Graceful fallback when intentd is offline, mocked without set_language, or older
+        updated = self._lang_store.update(**upd)
+        if hasattr(self.hald, "set_wake_phrases"):
+            try:
+                self.hald.set_wake_phrases(updated.get("wake_phrases") or [])
+            except Exception:
+                pass
+        return 200, self._normalize_language_payload(updated, fallback=True)
+
+    def _fallback_stt_models_status(self) -> Dict[str, Any]:
+        lang_cur = self._lang_store.get()
+        cur_lang = lang_cur["default_language"]
+        pref_models = set(get_language(cur_lang).tinyasr_models)
+        search_dirs = [
+            pathlib.Path("/userdata/loona_hal/models"),
+            _HAL_DIR / "models",
+            _HAL_DIR / "models" / "tinyasr",
+        ]
+        models_out: List[Dict[str, Any]] = []
+        tinylid_info: Dict[str, Any] = {"id": "tinylid", "installed": False, "size": 0, "size_mb": 0.0}
+        active_model = ""
+        try:
+            cat = json.loads(_TINYASR_CATALOG_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            cat = {}
+        tl = cat.get("tinylid") if isinstance(cat.get("tinylid"), dict) else {}
+        if tl:
+            tl_name = str(tl.get("filename") or "tinylid.bin")
+            tl_inst = any((d / tl_name).is_file() for d in search_dirs)
+            tl_sz = int(tl.get("size") or 0)
+            tinylid_info = {
+                "id": "tinylid",
+                "filename": tl_name,
+                "size": tl_sz,
+                "size_mb": round(tl_sz / (1024.0 * 1024.0), 1),
+                "installed": tl_inst,
+                "downloading": False,
+                "progress": 0.0,
+                "error": "",
+            }
+        raw_models = cat.get("models") if isinstance(cat.get("models"), dict) else {}
+        for mid, meta in raw_models.items():
+            if not isinstance(meta, dict):
+                continue
+            fname = str(meta.get("filename") or f"{mid}.tzf")
+            installed = any((d / fname).is_file() for d in search_dirs)
+            sz = int(meta.get("size") or 0)
+            is_active = bool(installed and mid in pref_models and not active_model)
+            if is_active:
+                active_model = mid
+            models_out.append(
+                {
+                    "id": mid,
+                    "filename": fname,
+                    "languages": list(meta.get("languages") or []),
+                    "size": sz,
+                    "size_mb": round(sz / (1024.0 * 1024.0), 1),
+                    "bundled": bool(meta.get("bundled", False)),
+                    "installed": installed,
+                    "active": is_active,
+                    "downloading": False,
+                    "progress": 0.0,
+                    "error": "",
+                }
+            )
+        return {
+            "ok": True,
+            "fallback": True,
+            "models": models_out,
+            "tinylid": tinylid_info,
+            "active_model": active_model,
+            "default_language": cur_lang,
+            "auto_detect_speech": bool(lang_cur.get("auto_detect_speech", False)),
+        }
+
+    def get_stt_models_status(self) -> Dict[str, Any]:
+        rep = self._query_daemon_safe(self.intent_socket, {"id": 1, "cmd": "stt_models_status"}, timeout=3.0)
+        if rep.get("ok") and isinstance(rep.get("models"), (list, dict)):
+            models = list(rep["models"].values()) if isinstance(rep["models"], dict) else list(rep["models"])
+            for m in models:
+                if isinstance(m, dict) and "size_mb" not in m and m.get("size"):
+                    m["size_mb"] = round(float(m["size"]) / (1024.0 * 1024.0), 1)
+            return {**rep, "ok": True, "models": models}
+        return self._fallback_stt_models_status()
+
+    def get_wake_phrases(self, preview_text: str = "") -> Dict[str, Any]:
+        lang_data = self.get_language_settings()
+        phrases = list(lang_data.get("wake_phrases") or [])
+        out: Dict[str, Any] = {
+            "ok": True,
+            "language": lang_data["default_language"],
+            "phrases": phrases,
+            "wake_phrases": phrases,
+            "custom_wake_phrases": list(lang_data.get("custom_wake_phrases") or []),
+            "payload_bytes": estimate_payload_bytes(phrases),
+            "max_payload_bytes": MAX_TH1520_PAYLOAD_BYTES,
+            "valid_phonemes": sorted(VALID_TH1520_PHONEMES),
+        }
+        if preview_text:
+            ph = text_to_th1520_phonemes(preview_text)
+            ok_p, detail_p = validate_phonemes(ph) if ph else (False, "Enter a short phrase to preview phonemes")
+            out["preview"] = {
+                "text": preview_text,
+                "phonemes": detail_p if ok_p else ph,
+                "valid": ok_p,
+                "error": "" if ok_p else detail_p,
+            }
+        return out
+
+    def update_wake_phrases(self, body: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
+        preview_out: Optional[Dict[str, Any]] = None
+        if "preview_text" in body or "preview_phonemes" in body:
+            ptext = str(body.get("preview_text") or "").strip()
+            pph_raw = str(body.get("preview_phonemes") or "").strip()
+            ph = pph_raw if pph_raw else (text_to_th1520_phonemes(ptext) if ptext else "")
+            if ph:
+                ok_p, detail_p = validate_phonemes(ph)
+            else:
+                ok_p, detail_p = False, "Enter a short wake phrase (Latin letters) or ARPABET phonemes"
+            preview_out = {
+                "ok": True,
+                "preview_text": ptext,
+                "phonemes": detail_p if ok_p else ph,
+                "valid": ok_p,
+                "validation_error": "" if ok_p else detail_p,
+            }
+            if "custom_wake_phrases" not in body and "phrases" not in body:
+                return 200, preview_out
+
+        raw_custom = body.get("custom_wake_phrases") if "custom_wake_phrases" in body else body.get("phrases")
+        if not isinstance(raw_custom, list):
+            raise ValueError("custom_wake_phrases must be a list")
+        cleaned: List[Dict[str, Any]] = []
+        for idx, item in enumerate(raw_custom[:6]):
+            if not isinstance(item, dict):
+                raise ValueError(f"custom_wake_phrases[{idx}] must be an object")
+            label = str(item.get("label") or "").strip()[:40]
+            raw_ph = str(item.get("phonemes") or "").strip()
+            if not raw_ph and label:
+                raw_ph = text_to_th1520_phonemes(label)
+            ok_v, norm_or_err = validate_phonemes(raw_ph)
+            if not ok_v:
+                raise ApiError(
+                    400,
+                    "invalid_phonemes",
+                    f"Frază de trezire invalidă ({label or idx}): {norm_or_err}",
+                    f"Invalid wake phrase ({label or idx}): {norm_or_err}",
+                )
+            thresh_off = max(-0.15, min(0.15, float(item.get("thresh_offset", -0.05) or -0.05)))
+            cleaned.append(
+                {
+                    "label": label or norm_or_err,
+                    "phonemes": norm_or_err,
+                    "thresh_offset": thresh_off,
+                    "major": 1,
+                    "custom": True,
+                }
+            )
+
+        rep = self._query_daemon_safe(
+            self.intent_socket,
+            {"id": 1, "cmd": "set_wake_phrases", "custom_wake_phrases": cleaned},
+            timeout=8.0,
+        )
+        if rep.get("ok") and (isinstance(rep.get("phrases"), list) or isinstance(rep.get("wake_phrases"), list)):
+            phrases = list(rep.get("phrases") or rep.get("wake_phrases") or [])
+            res = {
+                **rep,
+                "ok": True,
+                "phrases": phrases,
+                "wake_phrases": phrases,
+                "custom_wake_phrases": list(rep.get("custom_wake_phrases") if isinstance(rep.get("custom_wake_phrases"), list) else cleaned),
+                "payload_bytes": estimate_payload_bytes(phrases),
+                "max_payload_bytes": MAX_TH1520_PAYLOAD_BYTES,
+            }
+            if preview_out:
+                res["preview"] = preview_out
+            return 200, res
+        err_s = str(rep.get("err") or "")
+        if not rep.get("ok") and rep.get("online") and err_s and not err_s.startswith(("unknown", "unsupported")):
+            return 400, rep
+
+        updated = self._lang_store.update(custom_wake_phrases=cleaned)
+        phrases = list(updated.get("wake_phrases") or [])
+        if hasattr(self.hald, "set_wake_phrases"):
+            try:
+                self.hald.set_wake_phrases(phrases)
+            except Exception:
+                pass
+        res_fb: Dict[str, Any] = {
+            "ok": True,
+            "fallback": True,
+            "language": updated["default_language"],
+            "phrases": phrases,
+            "wake_phrases": phrases,
+            "custom_wake_phrases": updated["custom_wake_phrases"],
+            "payload_bytes": estimate_payload_bytes(phrases),
+            "max_payload_bytes": MAX_TH1520_PAYLOAD_BYTES,
+        }
+        if preview_out:
+            res_fb["preview"] = preview_out
+        return 200, res_fb
 
     def _resolve_gallery_dir(self) -> pathlib.Path:
         if self._explicit_gallery_dir is not None:
@@ -1475,6 +1838,7 @@ class LoonaWebApp:
         tts_st = (intent_st.get("tts") if isinstance(intent_st.get("tts"), dict) else None) or {"backend": "elevenlabs"}
         spatial_st = (intent_st.get("spatial") if isinstance(intent_st.get("spatial"), dict) else None) or {"mode": "idle"}
         macros_st = (intent_st.get("macros") if isinstance(intent_st.get("macros"), dict) else None) or {"running": False}
+        lang_st = (intent_st.get("language") if isinstance(intent_st.get("language"), dict) else None) or self._lang_store.get()
         offline_mode = bool(intent_st.get("offline_mode", ai_st.get("offline_mode", False)))
         sup_st = self._read_supervisor_status()
         try:
@@ -1502,6 +1866,7 @@ class LoonaWebApp:
             "ai": ai_st,
             "offline_mode": offline_mode,
             "tts": tts_st,
+            "language": lang_st,
             "macros": macros_st,
             "spatial": spatial_st,
             "supervisor": sup_st,
@@ -1766,6 +2131,30 @@ class LoonaWebApp:
                     return
                 if p == "/icon.svg":
                     self._send_bytes(_ICON_SVG, "image/svg+xml", cache_control="max-age=86400")
+                    return
+                if p.startswith("/static/i18n/"):
+                    rest = p[len("/static/i18n/") :]
+                    if not rest.endswith(".json"):
+                        self._send_json({"ok": False, "reason": "bad_request", "error": "Cod de limbă invalid", "error_en": "Invalid language code"}, status=400)
+                        return
+                    code_safe = rest[: -len(".json")]
+                    if not _I18N_CODE_RE.fullmatch(code_safe):
+                        self._send_json({"ok": False, "reason": "bad_request", "error": "Cod de limbă invalid", "error_en": "Invalid language code"}, status=400)
+                        return
+                    pack = app._read_i18n_pack(code_safe)
+                    if pack is None:
+                        self._send_json({"ok": False, "reason": "not_found", "error": "Pachetul de limbă nu există", "error_en": "Language pack not found"}, status=404)
+                        return
+                    raw_i18n, packed_i18n = pack
+                    if "gzip" in (self.headers.get("Accept-Encoding") or "").lower() and len(raw_i18n) > 1024:
+                        self._send_bytes(
+                            packed_i18n,
+                            "application/json; charset=utf-8",
+                            cache_control="no-cache",
+                            extra_headers={"Content-Encoding": "gzip", "Vary": "Accept-Encoding"},
+                        )
+                    else:
+                        self._send_bytes(raw_i18n, "application/json; charset=utf-8", cache_control="no-cache")
                     return
                 if p == "/health":
                     self._send_json({"ok": True, "service": "loona-webapp", "uptime_sec": round(time.time() - app.started_at, 1)})
@@ -2075,6 +2464,19 @@ class LoonaWebApp:
                     if p == "/api/tts/status":
                         rep = app._query_daemon_safe(app.intent_socket, {"id": 1, "cmd": "tts_status"}, timeout=3.0)
                         self._send_json(rep, status=(200 if rep.get("ok") else 503))
+                        return
+
+                    # ---- Multilingual Language, TinyASR Models & TH1520 Wake Phrases ----
+                    if p == "/api/language":
+                        self._send_json(app.get_language_settings())
+                        return
+
+                    if p == "/api/stt/models":
+                        self._send_json(app.get_stt_models_status())
+                        return
+
+                    if p == "/api/wake-phrases":
+                        self._send_json(app.get_wake_phrases(preview_text=str(q.get("preview") or "").strip()))
                         return
 
                     if p == "/api/settings":
@@ -2388,7 +2790,7 @@ class LoonaWebApp:
                         speak = bool(body.get("speak", True))
                         rep = _unix_rpc(
                             app.intent_socket,
-                            {"id": 1, "cmd": "utterance", "text": text, "speak": speak, "lang": body.get("lang")},
+                            {"id": 1, "cmd": "utterance", "text": text, "speak": speak, "lang": app._clean_opt_lang(body.get("lang"))},
                             timeout=60.0,
                         )
                         app.logger.info("webapp.chat", f"Chat '{text[:48]}' -> kind={rep.get('action_kind')} ok={rep.get('ok')}")
@@ -2400,7 +2802,7 @@ class LoonaWebApp:
                         if not text:
                             self._send_json({"ok": False, "reason": "empty", "error": "Scrie mai întâi ceva", "error_en": "Type something first"}, status=400)
                             return
-                        rep = _unix_rpc(app.intent_socket, {"id": 1, "cmd": "say", "text": text, "lang": body.get("lang")}, timeout=50.0)
+                        rep = _unix_rpc(app.intent_socket, {"id": 1, "cmd": "say", "text": text, "lang": app._clean_opt_lang(body.get("lang"))}, timeout=50.0)
                         app.logger.info("webapp.speak", f"Speak '{text[:48]}' ok={rep.get('ok')}")
                         self._send_json(rep)
                         return
@@ -2423,17 +2825,22 @@ class LoonaWebApp:
                                 "Căutarea pe internet este oprită în modul 100% Offline (Vacanță)",
                                 "Web search is disabled in 100% Offline (Vacation) Mode",
                             )
+                        eff_search_lang = app.text_lang(query, body.get("lang") or app.default_language())
                         if app._search_chat is None:
                             ans = f"[MOCK] Rezultat web pentru: {query}"
                             sources: List[Dict[str, str]] = []
                         else:
-                            res_s = app._search_chat.search_web(query, lang=app.text_lang(query, body.get("lang")))
+                            res_s = app._search_chat.search_web(query, lang=eff_search_lang)
                             ans = str(res_s.get("answer") or res_s.get("text") or "").strip()
                             sources = list(res_s.get("sources") or [])
                         tts_rep = None
                         if speak and ans:
                             try:
-                                tts_rep = _unix_rpc(app.intent_socket, {"id": 1, "cmd": "say", "text": ans, "lang": body.get("lang")}, timeout=50.0)
+                                tts_rep = _unix_rpc(
+                                    app.intent_socket,
+                                    {"id": 1, "cmd": "say", "text": ans, "lang": app._clean_opt_lang(body.get("lang")) or eff_search_lang},
+                                    timeout=50.0,
+                                )
                             except Exception as exc:
                                 tts_rep = {"ok": False, "err": str(exc)}
                         self._send_json({"ok": True, "query": query, "answer": ans, "sources": sources, "tts": tts_rep})
@@ -2801,7 +3208,7 @@ class LoonaWebApp:
                                 "take_photo_only": bool(body.get("take_photo_only", False)),
                                 "speak": bool(body.get("speak", True)),
                                 "save_gallery": bool(body.get("save_gallery", True)),
-                                "lang": body.get("lang"),
+                                "lang": app._clean_opt_lang(body.get("lang")),
                             },
                             timeout=30.0,
                         )
@@ -2849,7 +3256,9 @@ class LoonaWebApp:
                         if body.get("name"):
                             req_g["name"] = str(body.get("name")).strip()
                         if body.get("lang"):
-                            req_g["lang"] = str(body.get("lang")).strip()
+                            cl = app._clean_opt_lang(body.get("lang"))
+                            if cl:
+                                req_g["lang"] = cl
                         rep = app._query_daemon_safe(app.intent_socket, req_g, timeout=25.0)
                         self._send_json(rep, status=(200 if rep.get("ok") else 400))
                         return
@@ -2915,15 +3324,24 @@ class LoonaWebApp:
 
                     # ---- Interactive Illustrated Stories ----
                     if p == "/api/stories/start":
-                        rep = _unix_rpc(app.intent_socket, {**body, "id": 1, "cmd": "stories_start"}, timeout=60.0)
+                        st_req = {**body, "id": 1, "cmd": "stories_start"}
+                        if "lang" in body:
+                            st_req["lang"] = app._clean_opt_lang(body.get("lang"))
+                        rep = _unix_rpc(app.intent_socket, st_req, timeout=60.0)
                         self._send_json(rep, status=(200 if rep.get("ok") else 400))
                         return
                     if p == "/api/stories/continue":
-                        rep = _unix_rpc(app.intent_socket, {**body, "id": 1, "cmd": "stories_continue"}, timeout=60.0)
+                        st_req = {**body, "id": 1, "cmd": "stories_continue"}
+                        if "lang" in body:
+                            st_req["lang"] = app._clean_opt_lang(body.get("lang"))
+                        rep = _unix_rpc(app.intent_socket, st_req, timeout=60.0)
                         self._send_json(rep, status=(200 if rep.get("ok") else 400))
                         return
                     if p == "/api/stories/read":
-                        rep = _unix_rpc(app.intent_socket, {**body, "id": 1, "cmd": "stories_read"}, timeout=20.0)
+                        st_req = {**body, "id": 1, "cmd": "stories_read"}
+                        if "lang" in body:
+                            st_req["lang"] = app._clean_opt_lang(body.get("lang"))
+                        rep = _unix_rpc(app.intent_socket, st_req, timeout=20.0)
                         self._send_json(rep, status=(200 if rep.get("ok") else 400))
                         return
                     if p == "/api/stories/delete":
@@ -3140,11 +3558,56 @@ class LoonaWebApp:
                         self._send_json({"ok": True, "status": app.wifi.get_status()})
                         return
 
+                    # ---- Multilingual Language, TinyASR Models & TH1520 Wake Phrases ----
+                    if p == "/api/language":
+                        st_l, res_l = app.set_language_settings(body)
+                        self._send_json(res_l, status=st_l)
+                        return
+
+                    if p == "/api/stt/models/download":
+                        mid = str(body.get("model_id") or "").strip()
+                        if not mid or not _MODEL_ID_RE.fullmatch(mid):
+                            raise ApiError(400, "bad_model_id", "ID de model invalid", "Invalid model ID")
+                        rep = app._query_daemon_safe(
+                            app.intent_socket,
+                            {"id": 1, "cmd": "stt_model_download", "model_id": mid},
+                            timeout=120.0,
+                        )
+                        if rep.get("ok"):
+                            self._send_json(rep)
+                        else:
+                            status_c = 503 if not rep.get("online") else 400
+                            self._send_json(rep, status=status_c)
+                        return
+
+                    if p == "/api/stt/models/delete":
+                        mid = str(body.get("model_id") or "").strip()
+                        if not mid or not _MODEL_ID_RE.fullmatch(mid):
+                            raise ApiError(400, "bad_model_id", "ID de model invalid", "Invalid model ID")
+                        rep = app._query_daemon_safe(
+                            app.intent_socket,
+                            {"id": 1, "cmd": "stt_model_delete", "model_id": mid},
+                            timeout=15.0,
+                        )
+                        if rep.get("ok"):
+                            self._send_json(rep)
+                        else:
+                            status_c = 503 if not rep.get("online") else 400
+                            self._send_json(rep, status=status_c)
+                        return
+
+                    if p == "/api/wake-phrases":
+                        st_w, res_w = app.update_wake_phrases(body)
+                        self._send_json(res_w, status=st_w)
+                        return
+
                     # ---- Choreography / Macro Studio ----
                     if p == "/api/macros/compose":
+                        dl_mc = app.default_language()
+                        mc_lang = resolve_lang_code(body.get("lang") or dl_mc, default=dl_mc)
                         rep = _unix_rpc(app.intent_socket, {
                             "id": 1, "cmd": "macros_compose", "prompt": str(body.get("prompt") or ""), "mode": str(body.get("mode") or "new"),
-                            "macro": body.get("macro"), "lang": "en" if body.get("lang") == "en" else "ro",
+                            "macro": body.get("macro"), "lang": mc_lang,
                         }, timeout=75.0)
                         if not rep.get("ok"):
                             ro, en = _COMPOSE_ERRORS.get(str(rep.get("err")), _COMPOSE_ERRORS["ai_unavailable"])

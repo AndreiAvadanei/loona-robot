@@ -9,7 +9,9 @@ import itertools
 import json
 import pathlib
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
+from .locale_loader import loaded_packs_for_languages
 
 DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 SING, SHOW, SURPRISE = 45002, 45001, 45150
@@ -43,6 +45,7 @@ def manifest(acts: List[Dict[str, Any]]) -> str:
 
 ACTS = load()
 EVENTS: Dict[str, int] = {a["intent"]: int(a["event_code"]) for a in ACTS}
+_QUESTION_ALLOWED: Dict[str, bool] = {a["intent"]: bool(a.get("question")) for a in ACTS}
 
 
 def _states() -> Dict[str, List[int]]:
@@ -52,3 +55,59 @@ def _states() -> Dict[str, List[int]]:
 
 # The states that play an act right away, without the listening face in between
 STATES = _states()
+
+
+def locale_matchers(
+    langs: Optional[List[str]] = None,
+) -> Tuple[List[Dict[str, Any]], Tuple[re.Pattern, ...], Tuple[re.Pattern, ...]]:
+    """Compile extra-act patterns, not-a-request guards, and question guards for ``langs``.
+
+    Always preserves base Romanian/English ``ACTS``, ``NOT_A_REQUEST_RE``, and ``QUESTION_RE``
+    at highest fidelity, and appends active non-RO/EN locale pack rules on top.
+    """
+    compiled_acts: List[Dict[str, Any]] = list(ACTS)
+    not_req: List[re.Pattern] = [NOT_A_REQUEST_RE]
+    q_res: List[re.Pattern] = [QUESTION_RE]
+
+    for pack in loaded_packs_for_languages(langs or []):
+        if pack.code in ("ro", "en"):
+            continue
+        for p in pack.not_a_request_patterns:
+            not_req.append(p)
+        for p in pack.question_patterns:
+            q_res.append(p)
+        for intent_name, meta in (pack.extra_acts or {}).items():
+            if intent_name not in EVENTS or not isinstance(meta, dict):
+                continue
+            pat_str = str(meta.get("pattern") or "").strip()
+            if not pat_str:
+                continue
+            try:
+                creg = re.compile(pat_str, re.UNICODE)
+            except re.error:
+                continue
+            compiled_acts.append(
+                {
+                    "intent": intent_name,
+                    "regex": creg,
+                    "question": _QUESTION_ALLOWED.get(intent_name, False),
+                    "lang": pack.code,
+                }
+            )
+    return compiled_acts, tuple(not_req), tuple(q_res)
+
+
+def locale_phrases(langs: Optional[List[str]] = None) -> List[Tuple[str, str]]:
+    """Return ``(phrase, intent_name)`` pairs from active non-RO/EN locale packs."""
+    out: List[Tuple[str, str]] = []
+    for pack in loaded_packs_for_languages(langs or []):
+        if pack.code in ("ro", "en"):
+            continue
+        for intent_name, meta in (pack.extra_acts or {}).items():
+            if intent_name not in EVENTS or not isinstance(meta, dict):
+                continue
+            for raw in meta.get("phrases") or []:
+                s = str(raw or "").strip()
+                if s:
+                    out.append((s, intent_name))
+    return out

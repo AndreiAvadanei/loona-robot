@@ -31,13 +31,20 @@ import re
 import sqlite3
 import threading
 import time
-import unicodedata
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from . import extra_acts
 from .config import LoonaConfig, resolve_secret
 from .http_client import http_request
+from .languages import resolve_lang_code
+from .locale_loader import loaded_packs_for_languages
 from .providers.chat_gemini import build_thinking_config
+from .text_norm import (
+    fold_diacritics,
+    normalize_for_match as normalize_folded,
+    normalize_text,
+    script_bucket as _script_bucket,
+)
 
 VALID_AGENTS = {
     "chat_agent",
@@ -54,8 +61,6 @@ VALID_TOOLS = {"visual_tool", "none_tool"}
 #   vision questions ("ce vezi", "what is this") are routed cleanly via AgentIntent visual_tool!
 _SKIP_VECTOR_INTENTS = {"GPT", "Chat", "ChatGPT", "Advise"}
 
-_PUNCT_RE = re.compile(r"[^\w\s\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+", re.UNICODE)
-_SPACE_RE = re.compile(r"\s+")
 _MUL = operator.mul
 
 # Polite / conversational prefix & suffix wrappers stripped before Tier-1 command matching
@@ -340,34 +345,23 @@ _COMMAND_PATTERNS: List[Tuple[re.Pattern, str]] = [
 ]
 
 
-def fold_diacritics(text: str) -> str:
-    """Fold diacritics (ș/ş->s, ț/ţ->t, ă/â->a, î->i, etc.) while preserving CJK/Cyrillic."""
-    nfkd = unicodedata.normalize("NFKD", text or "")
-    return "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
-
-
-def normalize_text(text: str) -> str:
-    s = _PUNCT_RE.sub(" ", (text or "").strip().lower())
-    return _SPACE_RE.sub(" ", s).strip()
-
-
-def normalize_folded(text: str) -> str:
-    return normalize_text(fold_diacritics(text))
-
-
-def strip_command_wrappers(folded: str) -> str:
+def strip_command_wrappers(
+    folded: str,
+    prefix_wrappers: Tuple[str, ...] = _PREFIX_WRAPPERS,
+    suffix_wrappers: Tuple[str, ...] = _SUFFIX_WRAPPERS,
+) -> str:
     """Strip conversational politeness wrappers ('loona', 'te rog', 'poți să', 'please', etc.)."""
     s = f" {folded.strip()} "
     changed = True
     while changed:
         changed = False
         cur = s.strip()
-        for pref in _PREFIX_WRAPPERS:
+        for pref in prefix_wrappers:
             if cur.startswith(pref):
                 cur = cur[len(pref) :].strip()
                 changed = True
                 break
-        for suff in _SUFFIX_WRAPPERS:
+        for suff in suffix_wrappers:
             if cur.endswith(suff):
                 cur = cur[: -len(suff)].strip()
                 changed = True
@@ -386,19 +380,6 @@ def _is_exit_utterance(raw_text: str) -> bool:
     if _EXIT_RE.search(folded) or (stripped and _EXIT_RE.search(stripped)):
         return True
     return False
-
-
-def _script_bucket(text: str) -> str:
-    """Classify text script bucket so vector scan stays <250ms on ARM Cortex-A53 and avoids cross-script false hits."""
-    if not text:
-        return "other"
-    for ch in text:
-        o = ord(ch)
-        if 0x4E00 <= o <= 0x9FFF or 0x3040 <= o <= 0x30FF or 0xAC00 <= o <= 0xD7AF:
-            return "cjk"
-        if 0x0400 <= o <= 0x04FF:
-            return "cyrillic"
-    return "latin"
 
 
 def _l2_normalize_list(vec: List[float]) -> List[float]:
@@ -512,20 +493,151 @@ class LocalIntentEngine:
         self._load_sqlite(cfg.intent_db_path)
         self._load_voice_intents_aliases(data_dir / "voice_intents.json")
 
+        # Keep immutable base snapshots so hot-reloading locale packs is instant and leak-free
+        self._base_phrases: List[Tuple[str, str, int]] = list(self.phrases)
+        self._base_exact_map: Dict[str, str] = dict(self.exact_map)
+        self._base_folded_exact_map: Dict[str, str] = dict(self.folded_exact_map)
+        self._base_intent_names: List[str] = list(self.intent_names)
+
+        # Active multilingual pack matchers (populated by reload_languages)
+        self._active_langs: List[str] = []
+        self._prefix_wrappers: Tuple[str, ...] = _PREFIX_WRAPPERS
+        self._suffix_wrappers: Tuple[str, ...] = _SUFFIX_WRAPPERS
+        self._exit_exact: Set[str] = set(_EXIT_EXACT)
+        self._chat_only: Set[str] = set(_CHAT_ONLY_PHRASES)
+        self._exit_patterns: Tuple[re.Pattern, ...] = (_EXIT_RE,)
+        self._draw_patterns: Tuple[re.Pattern, ...] = (_DRAW_RE,)
+        self._visual_patterns: Tuple[re.Pattern, ...] = (_VISUAL_RE,)
+        self._charge_setting_patterns: Tuple[re.Pattern, ...] = (_CHARGE_SETTING_RE,)
+        self._command_patterns: List[Tuple[re.Pattern, str]] = list(_COMMAND_PATTERNS)
+        self._extra_act_matchers: List[Dict[str, Any]] = list(extra_acts.ACTS)
+        self._not_a_request_res: Tuple[re.Pattern, ...] = (extra_acts.NOT_A_REQUEST_RE,)
+        self._question_res: Tuple[re.Pattern, ...] = (extra_acts.QUESTION_RE,)
+        self._phrases_sig: str = ""
+
         # Cached embeddings (stored as Python float lists + script buckets for fast ARM Cortex-A53 dot products)
         self._dim: int = 0
         self._vectors: Optional[List[List[float]]] = None
         self._bucket_indices: Dict[str, List[int]] = {}
         self._index_ready = False
 
+        init_lang = resolve_lang_code((cfg.language or {}).get("default") or "ro", default="ro")
+        self.reload_languages([init_lang])
+
         backend = str(self.resolve_cfg.get("backend", "gemini")).lower()
         if backend in ("gemini", "ollama") and self.resolve_cfg.get("preindex_on_startup"):
             self.ensure_embedding_index()
 
+    def reload_languages(self, langs: List[str]) -> None:
+        """Hot-reload active + secondary locale packs on top of baseline RO/EN intents."""
+        clean_langs: List[str] = []
+        for raw in langs or ["ro"]:
+            a = resolve_lang_code(raw, default="ro")
+            b = resolve_lang_code(raw, default="en")
+            c = a if a == b else ""
+            if c and c not in clean_langs:
+                clean_langs.append(c)
+        if not clean_langs:
+            clean_langs = ["ro"]
+        primary = clean_langs[0]
+
+        with self._lock:
+            self.phrases = list(self._base_phrases)
+            self.exact_map = dict(self._base_exact_map)
+            self.folded_exact_map = dict(self._base_folded_exact_map)
+            intents = set(self._base_intent_names)
+            seen = {(p[0], p[1]) for p in self.phrases}
+
+            prefixes: Set[str] = set(_PREFIX_WRAPPERS)
+            suffixes: Set[str] = set(_SUFFIX_WRAPPERS)
+            exit_exact: Set[str] = set(_EXIT_EXACT)
+            chat_only: Set[str] = set(_CHAT_ONLY_PHRASES)
+            exit_pats: List[re.Pattern] = [_EXIT_RE]
+            draw_pats: List[re.Pattern] = [_DRAW_RE]
+            visual_pats: List[re.Pattern] = [_VISUAL_RE]
+            charge_pats: List[re.Pattern] = [_CHARGE_SETTING_RE]
+            cmd_pats: List[Tuple[re.Pattern, str]] = list(_COMMAND_PATTERNS)
+
+            for pack in loaded_packs_for_languages(clean_langs):
+                for p in pack.prefix_wrappers:
+                    pf = normalize_folded(p)
+                    if pf:
+                        prefixes.add(pf + " ")
+                for s in pack.suffix_wrappers:
+                    sf = normalize_folded(s)
+                    if sf:
+                        suffixes.add(" " + sf)
+                for ex in pack.exit_exact:
+                    exf = normalize_folded(ex)
+                    if exf:
+                        exit_exact.add(exf)
+                for ch in pack.chat_only:
+                    chf = normalize_folded(ch)
+                    if chf:
+                        chat_only.add(chf)
+                if pack.code not in ("ro", "en"):
+                    exit_pats.extend(pack.exit_patterns)
+                    draw_pats.extend(pack.draw_patterns)
+                    visual_pats.extend(pack.visual_patterns)
+                    charge_pats.extend(pack.charge_setting_patterns)
+                    cmd_pats.extend(pack.command_patterns)
+                is_primary_non_ro = (pack.code == primary and pack.code != "ro")
+                for intent_name, phrase_list in (pack.intents or {}).items():
+                    iname = str(intent_name).strip()
+                    if not iname or iname in _SKIP_VECTOR_INTENTS:
+                        continue
+                    for raw in phrase_list:
+                        self._register_phrase(str(raw), iname, seen, intents, priority=is_primary_non_ro)
+                if pack.code not in ("ro", "en"):
+                    for act_intent, meta in (pack.extra_acts or {}).items():
+                        if act_intent not in extra_acts.EVENTS or not isinstance(meta, dict):
+                            continue
+                        for raw in meta.get("phrases") or []:
+                            self._register_phrase(str(raw), act_intent, seen, intents, priority=is_primary_non_ro)
+
+            self.intent_names = sorted(intents)
+            self._active_langs = clean_langs
+            self._prefix_wrappers = tuple(sorted(prefixes, key=len, reverse=True))
+            self._suffix_wrappers = tuple(sorted(suffixes, key=len, reverse=True))
+            self._exit_exact = exit_exact
+            self._chat_only = chat_only
+            self._exit_patterns = tuple(exit_pats)
+            self._draw_patterns = tuple(draw_pats)
+            self._visual_patterns = tuple(visual_pats)
+            self._charge_setting_patterns = tuple(charge_pats)
+            self._command_patterns = cmd_pats
+            self._extra_act_matchers, self._not_a_request_res, self._question_res = extra_acts.locale_matchers(clean_langs)
+
+            new_sig = f"{len(self.phrases)}:{','.join(clean_langs)}"
+            if new_sig != self._phrases_sig:
+                self._phrases_sig = new_sig
+                self._index_ready = False
+                self._vectors = None
+                self._bucket_indices = {}
+
+    def _strip_wrappers(self, folded: str) -> str:
+        return strip_command_wrappers(folded, self._prefix_wrappers, self._suffix_wrappers)
+
+    def _is_exit_utterance_inst(self, raw_text: str) -> bool:
+        folded = normalize_folded(raw_text)
+        if not folded:
+            return False
+        # Never let a stripped cross-language exit word hijack an exact active non-exit intent (e.g. lv "pa labi" -> TurnRight)
+        exact_hit = self.folded_exact_map.get(folded, "")
+        if exact_hit and exact_hit != "EndGPT":
+            return False
+        stripped = self._strip_wrappers(folded)
+        if folded in self._exit_exact or stripped in self._exit_exact:
+            return True
+        for pat in self._exit_patterns:
+            if pat.search(folded) or (stripped and pat.search(stripped)):
+                return True
+        return False
+
     def _register_phrase(self, raw: str, intent_name: str, seen: Set[Tuple[str, str]], intents: Set[str], priority: bool = False) -> None:
         norm = normalize_text(str(raw))
         folded = normalize_folded(str(raw))
-        if not norm or len(norm) < 2:
+        if not norm or (len(norm) < 2 and _script_bucket(norm) not in ("cjk", "kana", "hangul")):
             return
         if (norm, intent_name) not in seen:
             seen.add((norm, intent_name))
@@ -569,17 +681,17 @@ class LocalIntentEngine:
     def match_extra_act(self, text: str) -> str:
         """The performance of our own (loona_core/data/extra_acts.json) this asks for, or ""."""
         folded = normalize_folded(text)
-        stripped = strip_command_wrappers(folded)
+        stripped = self._strip_wrappers(folded)
         for phrase in (folded, stripped):
             name = self.folded_exact_map.get(phrase, "")
             if name in extra_acts.EVENTS:
                 return name
             if name:
                 return ""
-        if extra_acts.NOT_A_REQUEST_RE.search(folded) or len(stripped.split()) > 14:
+        if any(r.search(folded) for r in self._not_a_request_res) or len(stripped.split()) > 14:
             return ""
-        question = bool(extra_acts.QUESTION_RE.search(folded))
-        for act in extra_acts.ACTS:
+        question = any(r.search(folded) for r in self._question_res)
+        for act in self._extra_act_matchers:
             if act["regex"].search(folded) and (act.get("question") or not question):
                 return act["intent"]
         return ""
@@ -765,8 +877,8 @@ class LocalIntentEngine:
             return {"code": 0, "data": {"intent": "", "dis": 0.0}, "msg": "成功"}
 
         # 0. Explicit negative counter-examples (type=0) & conversational small-talk guard
-        stripped = strip_command_wrappers(folded)
-        if folded in self.negative_phrases or folded in _CHAT_ONLY_PHRASES or stripped in _CHAT_ONLY_PHRASES:
+        stripped = self._strip_wrappers(folded)
+        if folded in self.negative_phrases or folded in self._chat_only or stripped in self._chat_only:
             return {"code": 0, "data": {"intent": "", "dis": 0.0}, "msg": "成功"}
 
         # Before the generic patterns: "cântă podul de piatră" is that song, not just any song
@@ -776,11 +888,11 @@ class LocalIntentEngine:
 
         # 1. Coordinate with AgentIntent: let draw_agent & visual_tool handle draw/vision cleanly
         #    so resolveintent never hijacks "desenează un Moș Crăciun" into Christmas animation!
-        if _DRAW_RE.search(folded) or _VISUAL_RE.search(folded):
+        if any(p.search(folded) for p in self._draw_patterns) or any(p.search(folded) for p in self._visual_patterns):
             return {"code": 0, "data": {"intent": "", "dis": 0.0}, "msg": "成功"}
 
         # 2. Sub-millisecond exit check (paired with AgentIntent -> close_agent)
-        if _is_exit_utterance(text):
+        if self._is_exit_utterance_inst(text):
             return {"code": 0, "data": {"intent": "EndGPT", "dis": 0.99}, "msg": "成功"}
 
         # 3. Tier-1 exact & diacritic-folded & wrapper-stripped match (<1 ms, zero API call!)
@@ -791,8 +903,8 @@ class LocalIntentEngine:
         if stripped and stripped in self.folded_exact_map:
             return {"code": 0, "data": {"intent": self.folded_exact_map[stripped], "dis": 0.98}, "msg": "成功"}
 
-        # 4. Curated Romanian + English command regex patterns (<1 ms)
-        for pat, intent_name in _COMMAND_PATTERNS:
+        # 4. Curated multilingual command regex patterns (<1 ms)
+        for pat, intent_name in self._command_patterns:
             if pat.search(folded) or (stripped and pat.search(stripped)):
                 return {"code": 0, "data": {"intent": intent_name, "dis": 0.97}, "msg": "成功"}
 
@@ -817,7 +929,12 @@ class LocalIntentEngine:
                 timeout = float(self.resolve_cfg.get("timeout_seconds", 2.0))
                 embs, _ = self._embed_batch([query_for_embed], timeout=timeout)
                 q_vec = _l2_normalize_list(embs[0])
-                cand_idxs = self._bucket_indices.get(_script_bucket(query_for_embed)) or list(range(len(self._vectors)))
+                if backend == "gemini":
+                    # gemini-embedding-2 is cross-lingual: search across all indexed phrases
+                    # so even Tier-3 languages match canonical intents semantically!
+                    cand_idxs = list(range(len(self._vectors)))
+                else:
+                    cand_idxs = self._bucket_indices.get(_script_bucket(query_for_embed)) or list(range(len(self._vectors)))
                 vecs = self._vectors
                 best_score = -1.0
                 best_intent = ""
@@ -859,17 +976,17 @@ class LocalIntentEngine:
         return {"code": 0, "data": {"intent": "", "dis": round(best_score, 6)}, "msg": "成功"}
 
     def _fast_agent_route(self, user_text: str) -> Optional[Dict[str, str]]:
-        """Sub-millisecond deterministic fast-path for unambiguous RO/EN exit, draw, charge-setting, & vision."""
+        """Sub-millisecond deterministic fast-path for unambiguous multilingual exit, draw, charge-setting, & vision."""
         folded = normalize_folded(user_text)
         if not folded:
             return None
-        if _is_exit_utterance(user_text):
+        if self._is_exit_utterance_inst(user_text):
             return {"Best_agent": "close_agent", "Tool_requirement": "none_tool"}
-        if _DRAW_RE.search(folded):
+        if any(p.search(folded) for p in self._draw_patterns):
             return {"Best_agent": "draw_agent", "Tool_requirement": "none_tool"}
-        if _CHARGE_SETTING_RE.search(folded):
+        if any(p.search(folded) for p in self._charge_setting_patterns):
             return {"Best_agent": "charge_setting_agent", "Tool_requirement": "none_tool"}
-        if _VISUAL_RE.search(folded):
+        if any(p.search(folded) for p in self._visual_patterns):
             return {"Best_agent": "chat_agent", "Tool_requirement": "visual_tool"}
         return None
 
@@ -884,7 +1001,7 @@ class LocalIntentEngine:
         with a clean, concise, bilingual (Romanian & English) routing prompt for fast, accurate LLM routing."""
         clean_sys = (
             "You are the fast intent router for Loona, a pet robot dog. "
-            "Given the user's utterance (typically Romanian or English), select the best agent and tool.\n"
+            "Given the user's utterance (in any language), select the best agent and tool.\n"
             "Agents (choose exactly ONE for Best_agent):\n"
             "1. \"close_agent\": The user wants to end, stop, exit, pause, or wrap up the chat conversation, "
             "even politely or indirectly (e.g. 'gata', 'pa', 'la revedere', 'oprește-te', 'ieși', 'ajunge', "

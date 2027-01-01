@@ -39,6 +39,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from loona_core import extra_acts
+from loona_core.languages import resolve_lang_code
+from loona_core.locale_loader import get_locale_pack
 from loona_core.spatial.tof_3d import CAMERA_HFOV_DEG, TOF_FOV_DEG
 
 
@@ -1174,7 +1176,10 @@ def _spoken_distance(mm: int, en: bool) -> str:
 
 def describe_detections(dets: List[Dict[str, Any]], lang: str = "ro", min_conf: float = 0.40) -> str:
     """"o pisică, cam la 1,1 metri, și o cană": the biggest things in the picture, each kind once. Empty when unsure of all."""
-    en = lang == "en"
+    code = resolve_lang_code(lang, default="ro")
+    ro = code == "ro"
+    en = code == "en"
+    pack = None if (ro or en) else get_locale_pack(code)
     kinds: Dict[str, List[Dict[str, Any]]] = {}
     for d in sorted(dets, key=lambda x: -x["area"]):
         prof = OBJECT_PROFILES.get(d["label"])
@@ -1183,19 +1188,44 @@ def describe_detections(dets: List[Dict[str, Any]], lang: str = "ro", min_conf: 
     parts: List[str] = []
     for label, same in list(kinds.items())[:4]:
         if label == "person" and len(same) > 1:
-            name = f"{len(same)} people" if en else f"{len(same)} persoane"
-        elif not en:
+            if ro:
+                name = f"{len(same)} persoane"
+            elif en:
+                name = f"{len(same)} people"
+            else:
+                name = pack.msg("people_plural", default=f"{len(same)} people", n=len(same)) if pack else f"{len(same)} people"
+        elif ro:
             name = same[0]["ro_name"]
-        elif label in ("scissors", "skis", "broccoli"):
-            name = label
+        elif en:
+            if label in ("scissors", "skis", "broccoli"):
+                name = label
+            else:
+                name = f"{'an' if label[0] in 'aeiou' else 'a'} {'TV' if label == 'tv' else label}"
         else:
-            name = f"{'an' if label[0] in 'aeiou' else 'a'} {'TV' if label == 'tv' else label}"
+            loc_name = pack.object_name(label) if pack else label
+            if loc_name == label:
+                if label in ("scissors", "skis", "broccoli"):
+                    name = label
+                else:
+                    name = f"{'an' if label[0] in 'aeiou' else 'a'} {'TV' if label == 'tv' else label}"
+            else:
+                name = loc_name
         mm = min((d["distance_mm"] for d in same if d["distance_mm"]), default=None)
-        parts.append(f"{name}, {_spoken_distance(mm, en)}" if mm else name)
+        if mm:
+            dist_txt = _spoken_distance(mm, en) if (ro or en) else (pack.format_distance(mm) if pack else _spoken_distance(mm, True))
+            parts.append(f"{name}, {dist_txt}")
+        else:
+            parts.append(name)
     if len(parts) < 2:
         return "".join(parts)
     comma = "," if ", " in parts[-2] else ""
-    return f"{', '.join(parts[:-1])}{comma} {'and' if en else 'și'} {parts[-1]}"
+    if ro:
+        conj = "și"
+    elif en:
+        conj = "and"
+    else:
+        conj = pack.msg("list_and", default="and") if pack else "and"
+    return f"{', '.join(parts[:-1])}{comma} {conj} {parts[-1]}"
 
 
 # ----------------------------------------------------------------------------
@@ -1358,6 +1388,7 @@ class ObjectCuriosityEngine:
         allow_react: bool = True,
         force_react: bool = False,
         now_mono: Optional[float] = None,
+        lang: str = "ro",
     ) -> Optional[ObjectReactionDecision]:
         """Record a YOLO scan result and optionally choose a lifelike pet reaction."""
         now = time.monotonic() if now_mono is None else float(now_mono)
@@ -1467,7 +1498,18 @@ class ObjectCuriosityEngine:
             self._last_skip_reason = ""
 
             want_voice = self._should_speak_quip(best_prof.priority, now, force=force_react)
-            quip_out = raw_quip if want_voice else ""
+            code = resolve_lang_code(lang, default="ro")
+            loc_name = best_prof.ro_name
+            loc_quip = raw_quip
+            if code != "ro":
+                pack = get_locale_pack(code)
+                cand_name = pack.object_name(lbl)
+                if cand_name:
+                    loc_name = cand_name
+                cand_quips = pack.object_quips(lbl)
+                if cand_quips:
+                    loc_quip = self._rng.choice(cand_quips)
+            quip_out = loc_quip if want_voice else ""
             if quip_out:
                 self._last_voice_quip_mono = now
                 self._voice_quips_count += 1
@@ -1480,7 +1522,7 @@ class ObjectCuriosityEngine:
 
             dec = ObjectReactionDecision(
                 label=lbl,
-                ro_name=best_prof.ro_name,
+                ro_name=loc_name,
                 conf=float(best_item["conf"]),
                 cx=cx,
                 cy=cy,
@@ -1508,7 +1550,7 @@ class ObjectCuriosityEngine:
                 "event_code": dec.event_code,
                 "stance": dec.stance,
                 "step_mode": dec.step_mode,
-                "quip_ro": raw_quip,
+                "quip_ro": loc_quip,
                 "spoke": bool(quip_out),
             }
             return dec

@@ -14,6 +14,8 @@ from typing import Any, Dict, Iterator, List, Optional
 
 from ..config import LoonaConfig
 from ..http_client import http_request, iter_response_lines, open_stream_lines
+from ..languages import resolve_lang_code
+from ..locale_loader import language_prompt_label
 from .chat_gemini import apply_default_language_messages
 
 _DATA_URI_RE = re.compile(r"^data:[^;]+;base64,(.+)$", re.S)
@@ -163,9 +165,16 @@ class OllamaChatProvider:
         if not q:
             raise ValueError("missing 'query'")
         req: Dict[str, Any] = {"messages": [{"role": "user", "content": q}]}
-        if lang == "en":
+        if lang:
+            eff_code = resolve_lang_code(lang, default="ro")
             req["skip_language_override"] = True
-            req["messages"].insert(0, {"role": "system", "content": "Answer briefly, in natural English, without markdown or emoji."})
+            if eff_code == "en":
+                prompt = "Answer briefly, in natural English, without markdown or emoji."
+            elif eff_code == "ro":
+                prompt = "Answer briefly, in natural Romanian, without markdown or emoji."
+            else:
+                prompt = f"Answer briefly, in natural {language_prompt_label(eff_code)}, without markdown or emoji."
+            req["messages"].insert(0, {"role": "system", "content": prompt})
         res = self.complete(req)
         ans = str(((res.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
         return {"ok": True, "query": q, "answer": ans, "sources": [], "grounded": False, "model": res.get("model")}

@@ -160,6 +160,15 @@ Wake her without speaking (score 0.96, straight ahead):
 rpc hald '{"cmd":"inject_inner","inner_code":400110,"param_hex":"8fc2753f","doa_raw":45}'
 ```
 
+Inspect or switch active language, TinyASR models, and live TH1520 wake phrases:
+
+```bash
+rpc intentd '{"cmd":"get_language"}'
+rpc intentd '{"cmd":"set_language","default_language":"pl","ui_language":"auto"}'
+rpc intentd '{"cmd":"stt_models_status"}'
+rpc hald '{"cmd":"set_wake_phrases","phrases":[{"phonemes":"hh ah l ow l uw n ah","thresh_offset":0.0,"major":1},{"phonemes":"hh ey l uw n ah","thresh_offset":-0.05,"major":1}]}'
+```
+
 ---
 
 ## 5. Screen (`HB_VOT`), sound (JACK and ALSA), animations
