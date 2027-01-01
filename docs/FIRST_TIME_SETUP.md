@@ -118,7 +118,7 @@ Neural networks and binary runtimes are kept out of git and listed with SHA-256 
 - `third_party/onnxruntime/aarch64/libonnxruntime.so` — AArch64 ONNX Runtime (glibc ≤ 2.28)
 - `third_party/yt_runtime/yt_runtime_aarch64.tar.gz` — standalone musl Python + `yt-dlp` runtime (avoids V8/Node on Loona's 39-bit VA Linux 4.14 kernel)
 
-Download and SHA-256 verify those assets from the release, then fetch and export Ultralytics YOLO26n (`models/yolo26n_416.onnx`, AGPL-3.0, not redistributed in our release archive) directly from upstream:
+Download and SHA-256 verify those assets from the release, then fetch our 26-class floor-level YOLO26n model (`models/loona_floor_320.onnx` + `models/loona_floor_320.labels.txt`, AGPL-3.0, hosted separately on Hugging Face at [`Andreiavadanei/loona-floor-yolo26n-v1`](https://huggingface.co/Andreiavadanei/loona-floor-yolo26n-v1) — not redistributed in this MIT repo or its release archive; pass `--coco80` if you prefer to export stock Ultralytics COCO-80 locally):
 
 ```bash
 bash scripts/fetch_assets.sh
@@ -146,7 +146,7 @@ bash scripts/build_all_aarch64.sh
 
 This builds and tests under **your robot's own `/lib/ld-linux-aarch64.so.1`**:
 1. `build/aarch64/loona-hald`, `loona-perceptiond`, `loona-hald-poc` (plus zero-cloud ELF `DT_NEEDED` audit, all ~1,373 `.txt` animations, 55 modes, 100k chaos transitions, and clean vendor `.so` `dlopen` check)
-2. `build/aarch64/yolo_worker` (verified against `models/yolo26n_416.onnx`)
+2. `build/aarch64/yolo_worker` (verified against `models/loona_floor_320.onnx`, or `models/yolo26n_416.onnx` if using `--coco80`)
 3. `build/aarch64/supertonic_worker` (verified by synthesizing a test WAV via `models/supertonic3_q8`)
 4. `build/aarch64/libtinyasr_loona.so` (Rust + C Cortex-A53 offline STT library)
 

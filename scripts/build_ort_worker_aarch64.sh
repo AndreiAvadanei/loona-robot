@@ -9,13 +9,30 @@ ROOTFS="${LOONA_ROOTFS:-$HAL_ROOT/../system/rootfs}"
 NAME="${1:-}"
 case "$NAME" in yolo_worker|supertonic_worker) ;; *) echo "Usage: $(basename "$0") yolo_worker|supertonic_worker" >&2; exit 2 ;; esac
 [ -f "$ROOTFS/lib/libc.so.6" ] || { echo "ERROR: robot rootfs not found at $ROOTFS" >&2; exit 1; }
-if [ "$NAME" = yolo_worker ] && [ ! -f "$HAL_ROOT/models/yolo26n_416.onnx" ]; then
-  echo "ERROR: models/yolo26n_416.onnx is missing — run: bash scripts/fetch_yolo_model.sh" >&2
-  exit 1
+YOLO_TEST_MODEL=""
+if [ "$NAME" = yolo_worker ]; then
+  if [ -f "$HAL_ROOT/models/loona_floor_320.onnx" ]; then
+    if [ ! -f "$HAL_ROOT/models/loona_floor_320.labels.txt" ]; then
+      echo "ERROR: models/loona_floor_320.labels.txt is missing — run: bash scripts/fetch_yolo_model.sh --force" >&2
+      exit 1
+    fi
+    YOLO_TEST_MODEL="models/loona_floor_320.onnx"
+  elif [ -f "$HAL_ROOT/models/loona_floor_416.onnx" ]; then
+    if [ ! -f "$HAL_ROOT/models/loona_floor_416.labels.txt" ]; then
+      echo "ERROR: models/loona_floor_416.labels.txt is missing alongside models/loona_floor_416.onnx" >&2
+      exit 1
+    fi
+    YOLO_TEST_MODEL="models/loona_floor_416.onnx"
+  elif [ -f "$HAL_ROOT/models/yolo26n_416.onnx" ]; then
+    YOLO_TEST_MODEL="models/yolo26n_416.onnx"
+  else
+    echo "ERROR: no YOLO model found (expected models/loona_floor_320.onnx or models/yolo26n_416.onnx) — run: bash scripts/fetch_yolo_model.sh" >&2
+    exit 1
+  fi
 fi
 mkdir -p "$HAL_ROOT/build/aarch64"
 
-docker run --rm --platform linux/arm64 -e NAME="$NAME" \
+docker run --rm --platform linux/arm64 -e NAME="$NAME" -e YOLO_TEST_MODEL="$YOLO_TEST_MODEL" \
   -v "$HAL_ROOT:/hal" -v "$(cd "$ROOTFS" && pwd):/rootfs:ro" -w /hal \
   arm64v8/debian:buster bash -lc '
     set -euo pipefail
@@ -36,7 +53,8 @@ docker run --rm --platform linux/arm64 -e NAME="$NAME" \
 
     run() { /rootfs/lib/ld-linux-aarch64.so.1 --library-path "/hal/$ORT/aarch64:/rootfs/lib:/rootfs/usr/lib" "/hal/$BIN.new" "$@"; }
     if [ "$NAME" = yolo_worker ]; then
-      run --model models/yolo26n_416.onnx --image tests/fixtures/bus.jpg --threads 2
+      echo "==> Verifying yolo_worker against $YOLO_TEST_MODEL..."
+      run --model "$YOLO_TEST_MODEL" --image tests/fixtures/bus.jpg --threads 2
     else
       run --model-dir models/supertonic3_q8 --voice F1 --lang ro --steps 4 --threads 4 --seed 42 \
         --text "Bună! Eu sunt Loona, robotul tău." --out-wav /tmp/verify.wav --wav-16k

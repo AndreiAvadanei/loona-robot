@@ -1,12 +1,14 @@
-// Native C++17 COCO-80 YOLO ONNX Runtime worker for Loona (aarch64 Linux glibc 2.28 & macOS).
+// Native C++17 YOLO ONNX Runtime worker for Loona (aarch64 Linux glibc 2.28 & macOS).
+// Supports both COCO-80 models and custom floor-object models via --labels <file.labels.txt>
+// (auto-loads <model_stem>.labels.txt when present next to <model>.onnx).
 // Zero external build dependencies beyond onnxruntime_c_api.h + libonnxruntime.so;
 // decodes JPEG frames directly via dlopen("libturbojpeg.so.0") (ships in Loona /lib/) with PPM P6 fallback.
 //
 // Modes:
 //   1. CLI / Benchmark:
-//      yolo_worker --model yolo26n_320_q8.onnx --image snap.jpg [--threads 2] [--conf 0.38] [--repeat 5]
+//      yolo_worker --model loona_floor_320.onnx [--labels loona_floor_320.labels.txt] --image snap.jpg [--threads 2] [--conf 0.35] [--repeat 5]
 //   2. Persistent NDJSON daemon (stdin -> stdout):
-//      yolo_worker --model yolo26n_320_q8.onnx --threads 2 --serve
+//      yolo_worker --model loona_floor_320.onnx [--labels ...] --threads 2 --serve
 //      Req: {"id":1,"image":"/tmp/loona_obj_scan.jpg","conf":0.38,"iou":0.45,"max_det":12}
 //      Req: {"id":2,"cmd":"ping"}
 //      Req: {"id":3,"cmd":"quit"}
@@ -358,9 +360,63 @@ static float box_iou(const Detection& a, const Detection& b) {
     return (uni > 1e-6f) ? (inter / uni) : 0.0f;
 }
 
+static std::string trim_ascii(const std::string& s) {
+    size_t a = 0;
+    while (a < s.size() && (s[a] == ' ' || s[a] == '\t' || s[a] == '\r' || s[a] == '\n')) ++a;
+    size_t b = s.size();
+    while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t' || s[b - 1] == '\r' || s[b - 1] == '\n')) --b;
+    return s.substr(a, b - a);
+}
+
+static bool load_labels_file(const std::string& path, std::vector<std::string>& out) {
+    std::ifstream ifs(path);
+    if (!ifs) return false;
+    std::vector<std::string> names;
+    std::string line;
+    while (std::getline(ifs, line)) {
+        std::string t = trim_ascii(line);
+        if (!t.empty()) names.push_back(t);
+    }
+    if (names.empty()) return false;
+    out = std::move(names);
+    return true;
+}
+
+static std::vector<std::string> resolve_labels(const std::string& model_path,
+                                               const std::string& explicit_labels_path,
+                                               std::string& loaded_from) {
+    std::vector<std::string> names;
+    if (!explicit_labels_path.empty()) {
+        if (!load_labels_file(explicit_labels_path, names)) {
+            throw std::runtime_error("Cannot load labels file: " + explicit_labels_path);
+        }
+        loaded_from = explicit_labels_path;
+        return names;
+    }
+    // Auto-discover sidecar labels file: <stem>.labels.txt or <model>.labels.txt
+    std::vector<std::string> candidates;
+    if (model_path.size() > 5 && model_path.substr(model_path.size() - 5) == ".onnx") {
+        candidates.push_back(model_path.substr(0, model_path.size() - 5) + ".labels.txt");
+    }
+    candidates.push_back(model_path + ".labels.txt");
+    for (const auto& cand : candidates) {
+        if (load_labels_file(cand, names)) {
+            loaded_from = cand;
+            return names;
+        }
+    }
+    // Default backwards-compatible COCO-80 class list
+    names.reserve(80);
+    for (int i = 0; i < 80; ++i) names.emplace_back(kCoco80Names[i]);
+    loaded_from = "builtin:coco80";
+    return names;
+}
+
 class YoloOnnxDetector {
 public:
-    YoloOnnxDetector(const std::string& model_path, int threads) {
+    YoloOnnxDetector(const std::string& model_path, int threads, std::vector<std::string> labels,
+                     const std::string& labels_source = "")
+        : labels_(std::move(labels)) {
         g_ort = OrtGetApiBase()->GetApi(ORT_API_VERSION);
         if (!g_ort) throw std::runtime_error("OrtGetApiBase failed");
 
@@ -401,6 +457,45 @@ public:
             in_h_ = static_cast<int>(dims[2]);
             in_w_ = static_cast<int>(dims[3]);
         }
+
+        // Inspect output shape to infer dynamic class count for [1, 4+C, N] models (always release OrtStatus*)
+        OrtTypeInfo* oti = nullptr;
+        OrtStatus* st_oti = g_ort->SessionGetOutputTypeInfo(sess_, 0, &oti);
+        if (st_oti == nullptr && oti != nullptr) {
+            const OrtTensorTypeAndShapeInfo* otsi = nullptr;
+            OrtStatus* st_cast = g_ort->CastTypeInfoToTensorInfo(oti, &otsi);
+            if (st_cast == nullptr && otsi != nullptr) {
+                size_t ondims = 0;
+                OrtStatus* st_nd = g_ort->GetDimensionsCount(otsi, &ondims);
+                if (st_nd == nullptr && ondims == 3) {
+                    std::vector<int64_t> odims(ondims, 0);
+                    OrtStatus* st_d = g_ort->GetDimensions(otsi, odims.data(), ondims);
+                    if (st_d == nullptr) {
+                        if (odims[2] != 6 && odims[1] > 4) {
+                            model_num_classes_ = static_cast<int>(odims[1] - 4);
+                        }
+                    } else {
+                        g_ort->ReleaseStatus(st_d);
+                    }
+                } else if (st_nd != nullptr) {
+                    g_ort->ReleaseStatus(st_nd);
+                }
+            } else if (st_cast != nullptr) {
+                g_ort->ReleaseStatus(st_cast);
+            }
+            g_ort->ReleaseTypeInfo(oti);
+        } else if (st_oti != nullptr) {
+            g_ort->ReleaseStatus(st_oti);
+        }
+        if (model_num_classes_ <= 0) {
+            model_num_classes_ = static_cast<int>(labels_.size());
+        }
+        if (labels_source == "builtin:coco80" && model_num_classes_ != 80) {
+            throw std::runtime_error(
+                "Model has " + std::to_string(model_num_classes_) +
+                " classes (non-COCO), but no .labels.txt sidecar or --labels file was found");
+        }
+
         input_buf_.assign(static_cast<size_t>(3) * static_cast<size_t>(in_h_) * static_cast<size_t>(in_w_),
                           114.0f / 255.0f);
     }
@@ -414,6 +509,13 @@ public:
 
     int input_w() const { return in_w_; }
     int input_h() const { return in_h_; }
+    int num_classes() const { return model_num_classes_; }
+    std::string label_name(int cls_id) const {
+        if (cls_id >= 0 && static_cast<size_t>(cls_id) < labels_.size()) {
+            return labels_[static_cast<size_t>(cls_id)];
+        }
+        return "class_" + std::to_string(cls_id);
+    }
 
     struct RunResult {
         bool ok = false;
@@ -557,7 +659,7 @@ public:
 
         r.infer_ms = now_ms() - t_inf0;
 
-        // Decode output tensor: supports [1, 84, N] (standard YOLO) OR [1, N, 6] (end2end NMS)
+        // Decode output tensor: supports [1, 4+C, N] (standard YOLO) OR [1, N, 6] (end2end NMS)
         OrtTensorTypeAndShapeInfo* out_info = nullptr;
         check_ort(g_ort->GetTensorTypeAndShape(out_tensor, &out_info), "GetOutShape");
         size_t out_ndims = 0;
@@ -587,12 +689,24 @@ public:
             }
         };
 
-        if (out_ndims == 3 && odims[1] == 84) {
+        if (out_ndims == 3 && odims[2] == 6 && odims[1] > 0) {
+            const int64_t N = odims[1];
+            const int max_cls = std::max(1, model_num_classes_);
+            for (int64_t i = 0; i < N; ++i) {
+                const float* row = out_data + i * 6;
+                const float conf = row[4];
+                const int cls_id = static_cast<int>(std::lround(row[5]));
+                if (conf >= conf_thresh && cls_id >= 0 && cls_id < max_cls) {
+                    to_norm(row[0], row[1], row[2], row[3], cls_id, conf);
+                }
+            }
+        } else if (out_ndims == 3 && odims[1] > 4 && odims[2] > 0) {
+            const int num_c = static_cast<int>(odims[1] - 4);
             const int64_t N = odims[2];
             for (int64_t i = 0; i < N; ++i) {
                 int best_c = -1;
                 float best_s = conf_thresh;
-                for (int c = 0; c < 80; ++c) {
+                for (int c = 0; c < num_c; ++c) {
                     const float s = out_data[(4 + c) * N + i];
                     if (s >= best_s) {
                         best_s = s;
@@ -605,16 +719,6 @@ public:
                 const float bw = out_data[2 * N + i];
                 const float bh = out_data[3 * N + i];
                 to_norm(cx - bw * 0.5f, cy - bh * 0.5f, cx + bw * 0.5f, cy + bh * 0.5f, best_c, best_s);
-            }
-        } else if (out_ndims == 3 && odims[2] == 6) {
-            const int64_t N = odims[1];
-            for (int64_t i = 0; i < N; ++i) {
-                const float* row = out_data + i * 6;
-                const float conf = row[4];
-                const int cls_id = static_cast<int>(std::lround(row[5]));
-                if (conf >= conf_thresh && cls_id >= 0 && cls_id < 80) {
-                    to_norm(row[0], row[1], row[2], row[3], cls_id, conf);
-                }
             }
         } else {
             g_ort->ReleaseValue(out_tensor);
@@ -657,10 +761,12 @@ private:
     std::string output_name_;
     int in_w_ = 320;
     int in_h_ = 320;
+    int model_num_classes_ = 0;
+    std::vector<std::string> labels_;
     std::vector<float> input_buf_;
 };
 
-static std::string format_result_json(int req_id, const YoloOnnxDetector::RunResult& r) {
+static std::string format_result_json(int req_id, const YoloOnnxDetector& det, const YoloOnnxDetector::RunResult& r) {
     std::ostringstream os;
     os.setf(std::ios::fixed);
     os.precision(4);
@@ -684,7 +790,7 @@ static std::string format_result_json(int req_id, const YoloOnnxDetector::RunRes
        << ",\"detections\":[";
     for (size_t i = 0; i < r.detections.size(); ++i) {
         const auto& d = r.detections[i];
-        const char* label = (d.cls_id >= 0 && d.cls_id < 80) ? kCoco80Names[d.cls_id] : "unknown";
+        const std::string label = det.label_name(d.cls_id);
         const float cx = 0.5f * (d.x1 + d.x2);
         const float cy = 0.5f * (d.y1 + d.y2);
         const float bw = d.x2 - d.x1;
@@ -692,7 +798,7 @@ static std::string format_result_json(int req_id, const YoloOnnxDetector::RunRes
         if (i > 0) os << ",";
         os.precision(3);
         os << "{\"cls_id\":" << d.cls_id
-           << ",\"label\":\"" << label << "\""
+           << ",\"label\":\"" << json_escape(label) << "\""
            << ",\"conf\":" << d.conf
            << ",\"x1\":" << d.x1
            << ",\"y1\":" << d.y1
@@ -711,6 +817,7 @@ static std::string format_result_json(int req_id, const YoloOnnxDetector::RunRes
 
 int main(int argc, char** argv) {
     std::string model_path;
+    std::string labels_path;
     std::string image_path;
     int threads = 2;
     float conf = 0.35f;
@@ -724,6 +831,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--model" && i + 1 < argc) model_path = argv[++i];
+        else if (a == "--labels" && i + 1 < argc) labels_path = argv[++i];
         else if (a == "--image" && i + 1 < argc) image_path = argv[++i];
         else if (a == "--threads" && i + 1 < argc) threads = std::atoi(argv[++i]);
         else if (a == "--conf" && i + 1 < argc) conf = static_cast<float>(std::atof(argv[++i]));
@@ -740,13 +848,15 @@ int main(int argc, char** argv) {
     }
 
     if (model_path.empty()) {
-        std::cerr << "Usage: yolo_worker --model <file.onnx> [--image <file.jpg> | --serve] [--threads 2] [--conf 0.35]\n";
+        std::cerr << "Usage: yolo_worker --model <file.onnx> [--labels <file.labels.txt>] [--image <file.jpg> | --serve] [--threads 2] [--conf 0.35]\n";
         return 2;
     }
 
     try {
+        std::string labels_source;
+        auto labels = resolve_labels(model_path, labels_path, labels_source);
         const double t_load0 = now_ms();
-        YoloOnnxDetector det(model_path, threads);
+        YoloOnnxDetector det(model_path, threads, std::move(labels), labels_source);
         const double load_ms = now_ms() - t_load0;
 
         if (!serve) {
@@ -761,9 +871,10 @@ int main(int argc, char** argv) {
                 sum_infer += last.infer_ms;
             }
             std::cerr << "[yolo_worker] loaded " << det.input_w() << "x" << det.input_h()
+                      << " (" << det.num_classes() << " classes from " << labels_source << ")"
                       << " in " << load_ms << " ms, avg_infer=" << (sum_infer / repeat)
                       << " ms (" << repeat << " runs), rss=" << get_rss_mb() << " MB\n";
-            std::cout << format_result_json(-1, last) << "\n";
+            std::cout << format_result_json(-1, det, last) << "\n";
             return last.ok ? 0 : 1;
         }
 
@@ -772,7 +883,8 @@ int main(int argc, char** argv) {
                   << ",\"input_h\":" << det.input_h()
                   << ",\"load_ms\":" << load_ms
                   << ",\"rss_mb\":" << get_rss_mb()
-                  << ",\"classes\":80}\n" << std::flush;
+                  << ",\"classes\":" << det.num_classes()
+                  << ",\"labels_src\":\"" << json_escape(labels_source) << "\"}\n" << std::flush;
 
         std::string line;
         while (std::getline(std::cin, line)) {
@@ -788,7 +900,8 @@ int main(int argc, char** argv) {
                 if (cmd == "ping") {
                     std::cout << "{\"id\":" << req_id << ",\"ok\":true,\"rss_mb\":" << get_rss_mb()
                               << ",\"input_w\":" << det.input_w()
-                              << ",\"input_h\":" << det.input_h() << "}\n" << std::flush;
+                              << ",\"input_h\":" << det.input_h()
+                              << ",\"classes\":" << det.num_classes() << "}\n" << std::flush;
                     continue;
                 }
             }
@@ -814,7 +927,7 @@ int main(int argc, char** argv) {
                                        std::max(1, std::min(50, static_cast<int>(r_max))),
                                        r_luma,
                                        r_edge);
-            std::cout << format_result_json(req_id, res) << "\n" << std::flush;
+            std::cout << format_result_json(req_id, det, res) << "\n" << std::flush;
         }
         return 0;
     } catch (const std::exception& e) {

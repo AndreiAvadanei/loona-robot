@@ -20,11 +20,13 @@ if str(HAL_DIR) not in sys.path:
     sys.path.insert(0, str(HAL_DIR))
 
 from intent.object_curiosity import (  # noqa: E402
+    FLOOR_HAZARD_CLASSES,
     IGNORED_CLASSES,
     OBJECT_PROFILES,
     VALID_VOICE_MODES,
     ObjectCuriosityConfig,
     ObjectCuriosityEngine,
+    YoloWorkerClient,
     describe_detections,
     enrich_detections,
     estimate_object_distance_mm,
@@ -32,6 +34,8 @@ from intent.object_curiosity import (  # noqa: E402
     tof_front_clearance_mm,
 )
 from intent.proactive_loop import (  # noqa: E402
+    EV_EDGE_CLIFF,
+    EV_MINI_OBSTACLE,
     EV_PICK_UP,
     EV_TOUCH,
     ProactiveArbitrator,
@@ -482,6 +486,164 @@ class TestSafetyAndIdleStateGates(unittest.TestCase):
             busy=False, tts_playing=False, capturing=False, posture=0,
         )
         self.assertFalse(ok)
+
+    def test_mini_obstacle_does_not_poison_object_curiosity_and_1110_is_idle(self):
+        arb = ProactiveArbitrator(ProactiveConfig(safety_cooldown_sec=15.0))
+        # State 1110 (ground idle 10) is valid idle
+        ok, _ = arb.is_safe_for_object_curiosity(
+            mode_id=MODE_GROUND, state_id=1110, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+        )
+        self.assertTrue(ok)
+
+        # EV_MINI_OBSTACLE must NOT trigger 15s safety_cooldown for floor object inspection
+        arb.on_hald_event({"event": "sensor_event", "code": EV_MINI_OBSTACLE, "mode_id": MODE_GROUND, "handled": True})
+        ok, why = arb.is_safe_for_object_curiosity(
+            mode_id=MODE_GROUND, state_id=171, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+            obstacle_inspect=True,
+        )
+        self.assertTrue(ok, why)
+        # Without obstacle_inspect=True, state 171 stays gated
+        ok2, why2 = arb.is_safe_for_object_curiosity(
+            mode_id=MODE_GROUND, state_id=171, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+            obstacle_inspect=False,
+        )
+        self.assertFalse(ok2)
+        self.assertEqual(why2, "ground_busy_state_171")
+
+        # Hard cliff safety MUST still block even when obstacle_inspect=True
+        arb.on_hald_event({"event": "sensor_event", "code": EV_EDGE_CLIFF, "mode_id": MODE_GROUND, "handled": True})
+        ok3, why3 = arb.is_safe_for_object_curiosity(
+            mode_id=MODE_GROUND, state_id=171, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+            obstacle_inspect=True,
+        )
+        self.assertFalse(ok3)
+        self.assertEqual(why3, "safety_cooldown")
+
+
+class TestFloorObjectsAndLoopIntegration(unittest.TestCase):
+    def test_floor_profiles_and_obstacle_triggered_single_frame(self):
+        for cls_name in ("shoe", "sock", "toy", "cable", "ball", "pet_mess", "bag", "box", "pillow", "trash_can"):
+            self.assertIn(cls_name, OBJECT_PROFILES)
+        self.assertIn("rug", IGNORED_CLASSES)
+        self.assertIn("cable", FLOOR_HAZARD_CLASSES)
+        self.assertIn("pet_mess", FLOOR_HAZARD_CLASSES)
+
+        eng = ObjectCuriosityEngine(ObjectCuriosityConfig(seed=2, voice_mode="chatty"))
+        # Moderate-confidence shoe (0.45) on a single scan:
+        # - regular periodic scan waits for 2-frame confirm
+        d_norm = eng.ingest_scan(
+            {"ok": True, "detections": [{"label": "shoe", "conf": 0.45, "cx": 0.5, "cy": 0.6, "area": 0.04}]},
+            now_mono=100.0,
+            obstacle_triggered=False,
+        )
+        self.assertIsNone(d_norm)
+        # - obstacle_triggered scan on a fresh engine reacts immediately on frame 1!
+        eng2 = ObjectCuriosityEngine(ObjectCuriosityConfig(seed=2, voice_mode="chatty"))
+        d_obs = eng2.ingest_scan(
+            {"ok": True, "detections": [{"label": "shoe", "conf": 0.45, "cx": 0.5, "cy": 0.6, "area": 0.04}]},
+            now_mono=100.0,
+            obstacle_triggered=True,
+        )
+        self.assertIsNotNone(d_obs)
+        assert d_obs is not None
+        self.assertEqual(d_obs.label, "shoe")
+        self.assertTrue(d_obs.quip_ro)
+
+        # Strict-confirm hazard (pet_mess) still requires 2 frames even on obstacle_triggered!
+        d_pm1 = eng2.ingest_scan(
+            {"ok": True, "detections": [{"label": "pet_mess", "conf": 0.70, "cx": 0.5, "cy": 0.7, "area": 0.05}]},
+            now_mono=200.0,
+            obstacle_triggered=True,
+        )
+        self.assertIsNone(d_pm1)
+
+    def test_scene_memory_feeds_chat_and_live_voice_and_proactive_drives(self):
+        eng = ObjectCuriosityEngine(ObjectCuriosityConfig(seed=1))
+        eng.note_external_detections(
+            [
+                {"label": "shoe", "conf": 0.82, "cx": 0.5, "cy": 0.6, "area": 0.08},
+                {"label": "cable", "conf": 0.77, "cx": 0.4, "cy": 0.7, "area": 0.05},
+                {"label": "rug", "conf": 0.90, "cx": 0.5, "cy": 0.8, "area": 0.40},
+            ],
+            tof_snap={"valid": True, "distances_mm": [600] * 64, "statuses": [5] * 64},
+            now_mono=500.0,
+        )
+        ro_ctx = eng.format_for_prompt(lang="ro", max_age_sec=90.0, now_mono=510.0)
+        en_ctx = eng.format_for_prompt(lang="en", max_age_sec=90.0, now_mono=510.0)
+        self.assertIn("papuc", ro_ctx)
+        self.assertIn("cablu", ro_ctx)
+        self.assertNotIn("covor", ro_ctx)
+        self.assertIn("shoe", en_ctx)
+        self.assertIn("cable", en_ctx)
+        haz = eng.nearby_hazard(max_age_sec=20.0, now_mono=510.0)
+        self.assertIsNotNone(haz)
+        assert haz is not None
+        self.assertEqual(haz["label"], "cable")
+
+        # Low-confidence / tiny glitch hazards MUST NOT poison ProactiveArbitrator!
+        arb_noise = ProactiveArbitrator(ProactiveConfig(enabled=True, min_interval_sec=0.0, safety_cooldown_sec=0.0, seed=4))
+        arb_noise.observe_scene([
+            {"label": "cable", "conf": 0.42, "area": 0.05},   # below 0.55 hazard conf gate
+            {"label": "scissors", "conf": 0.90, "area": 0.005},  # below 0.015 min area
+        ])
+        self.assertEqual(arb_noise.snapshot()["scene_bias"], "")
+
+        # ProactiveArbitrator receives visual scene bias -> turns away on floor hazard!
+        arb = ProactiveArbitrator(ProactiveConfig(enabled=True, min_interval_sec=0.0, safety_cooldown_sec=0.0, seed=4))
+        arb.observe_scene([{"label": "cable", "conf": 0.8, "area": 0.06}])
+        dec_haz = arb.evaluate(
+            mode_id=MODE_GROUND, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+        )
+        self.assertIsNotNone(dec_haz)
+        assert dec_haz is not None
+        self.assertEqual(dec_haz.reason, "scene_hazard_avoid:cable")
+        self.assertIn(dec_haz.intent_name, ("TurnLeft", "TurnRight", "TurnBack"))
+
+        # Play object seen in MODE_FACE accelerates wandering off to explore after 1 trick!
+        arb2 = ProactiveArbitrator(ProactiveConfig(enabled=True, min_interval_sec=0.0, safety_cooldown_sec=0.0, seed=4))
+        arb2._drives.curiosity = 0.60
+        arb2._unanswered_face_tricks = 1
+        arb2.observe_scene([{"label": "toy", "conf": 0.85}])
+        dec_roam = arb2.evaluate(
+            mode_id=MODE_FACE, battery_pct=80, charge_type=0,
+            busy=False, tts_playing=False, capturing=False, posture=0,
+        )
+        self.assertIsNotNone(dec_roam)
+        assert dec_roam is not None
+        self.assertEqual(dec_roam.action_kind, "roam_ground")
+        self.assertEqual(dec_roam.reason, "scene_explore:toy")
+
+    def test_yolo_worker_auto_discovers_sidecar_labels_file(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            model = root / "loona_floor_320.onnx"
+            labels = root / "loona_floor_320.labels.txt"
+            model.touch()
+            labels.write_text("shoe\nsock\ntoy\n", encoding="utf-8")
+            cli = YoloWorkerClient(worker_bin="/bin/true", model_path=str(model))
+            self.assertEqual(cli._resolved_labels_path(), str(labels))
+            self.assertEqual(cli.status()["labels"], "loona_floor_320.labels.txt")
+
+    def test_daemon_injects_scene_context_into_chat_and_live_voice(self):
+        with tempfile.TemporaryDirectory() as td:
+            r = pathlib.Path(td)
+            d = LoonaIntentDaemon(
+                hald_socket=str(r / "h.sock"), perc_socket=str(r / "p.sock"), ctl_socket=str(r / "i.sock"),
+                state_dir=str(r / "state"), log_dir=str(r / "logs"), mock_providers=True,
+            )
+            d._obj_curiosity.note_external_detections(
+                [{"label": "toy", "conf": 0.88, "cx": 0.5, "cy": 0.5, "area": 0.1}],
+                tof_snap={"valid": True, "distances_mm": [500] * 64, "statuses": [5] * 64},
+            )
+            msgs = d._build_chat_messages("Ce vezi pe jos?")
+            self.assertIn("o jucărie", msgs[0]["content"])
+            live_dyn = d._live_voice._build_dynamic_context()
+            self.assertIn("o jucărie", live_dyn)
 
 
 if __name__ == "__main__":

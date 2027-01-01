@@ -150,7 +150,7 @@ for req_asset in \
   fi
 done
 [ -f "$HAL_ROOT/models/silero_vad.onnx" ] || echo "WARNING: optional model missing: models/silero_vad.onnx (run scripts/fetch_assets.sh)" >&2
-[ -f "$HAL_ROOT/models/yolo26n_416.onnx" ] || echo "WARNING: optional model missing: models/yolo26n_416.onnx (run scripts/fetch_yolo_model.sh for object recognition)" >&2
+[ -f "$HAL_ROOT/models/loona_floor_320.onnx" ] || [ -f "$HAL_ROOT/models/loona_floor_416.onnx" ] || [ -f "$HAL_ROOT/models/yolo26n_416.onnx" ] || echo "WARNING: optional model missing: models/loona_floor_320.onnx or models/yolo26n_416.onnx (run scripts/fetch_yolo_model.sh for object recognition)" >&2
 HOME_DIR=/userdata/loona_hal
 
 echo "==> [1/4] Checking the robot..."
@@ -173,7 +173,7 @@ done
 for l in build/aarch64/libtinyasr_loona.so third_party/onnxruntime/aarch64/libonnxruntime.so; do
   send_if_changed "$HAL_ROOT/$l" "$HOME_DIR/lib.new/$(basename "$l")" 755 "$HOME_DIR/lib/$(basename "$l")"
 done
-for m in "$HAL_ROOT"/models/yolo26n_416.onnx "$HAL_ROOT"/models/silero_vad.onnx "$HAL_ROOT"/models/*.tzf; do
+for m in "$HAL_ROOT"/models/loona_floor_*.onnx "$HAL_ROOT"/models/loona_floor_*.labels.txt "$HAL_ROOT"/models/yolo26n_416.onnx "$HAL_ROOT"/models/silero_vad.onnx "$HAL_ROOT"/models/*.tzf; do
   [ ! -f "$m" ] || send_if_changed "$m" "$HOME_DIR/models/$(basename "$m")" 644
 done
 for m in "$HAL_ROOT"/models/tinyasr/*.tzf "$HAL_ROOT"/models/tinyasr/tinylid.bin; do

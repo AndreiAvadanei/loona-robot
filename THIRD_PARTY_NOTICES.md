@@ -3,7 +3,7 @@
 | Component | Where | Terms |
 |---|---|---|
 | ONNX Runtime | `third_party/onnxruntime/` (header in git, library as an asset) | MIT, © Microsoft Corporation |
-| YOLO26n weights (Ultralytics) | fetched/exported locally by `scripts/fetch_yolo_model.sh` to `models/yolo26n_416.onnx` (not distributed here) | AGPL-3.0, or a commercial license from Ultralytics |
+| Floor-level YOLO26n weights ([`Andreiavadanei/loona-floor-yolo26n-v1`](https://huggingface.co/Andreiavadanei/loona-floor-yolo26n-v1), fine-tuned from Ultralytics YOLO26n on ODSR-IHS + Open Images V7; plus optional stock COCO-80 export via `--coco80`) | fetched locally by `scripts/fetch_yolo_model.sh` to `models/loona_floor_320.onnx` + `.labels.txt` (not distributed in this repository or its release archive) | AGPL-3.0 (Ultralytics YOLO26n derivative; training datasets under their respective licenses), or a commercial license from Ultralytics |
 | Supertonic 3 voice model (Supertone), 8-bit version | asset `models/supertonic3_q8/` | BigScience Open RAIL-M; check the model's license and use-restrictions before redistribution |
 | Silero VAD | asset `models/silero_vad.onnx` | MIT, © Silero Team |
 | yt-dlp, CPython, musl and the Alpine libraries they need | asset `third_party/yt_runtime/yt_runtime_aarch64.tar.gz` | Unlicense, PSF License, MIT, and the licenses of each library |

@@ -65,11 +65,16 @@ EV_SAFETY_COOLDOWN_CODES = {
     EV_LINE_CHARGE,
     EV_BASE_CHARGE,
     EV_LOW_BATTERY_20,
-    EV_MINI_OBSTACLE,
     EV_SUDDEN_OBSTACLE,
     EV_EDGE_CLIFF,
     EV_STUCK,
 }
+
+# Semantic visual classes fed by YOLO scans to bias Layer-3 drives & action choice
+_SCENE_HAZARDS = frozenset({"cable", "pet_mess", "scissors", "knife"})
+_SCENE_PETS = frozenset({"cat", "dog"})
+_SCENE_PLAY_OBJECTS = frozenset({"toy", "ball", "sports ball", "shoe", "sock", "box", "frisbee", "teddy bear"})
+_SCENE_COZY = frozenset({"couch", "bed", "pillow"})
 
 # Only ambient roaming/social modes verified in material.db
 AUTONOMOUS_ALLOWED_MODES = {MODE_GROUND, MODE_FACE}
@@ -229,7 +234,13 @@ class ProactiveArbitrator:
         self._last_tick_mono = now
         self._last_action_mono = now - self.cfg.min_interval_sec * 0.5
         self._last_safety_mono = 0.0
+        self._last_mini_obstacle_mono = 0.0
         self._last_stuck_penalty_mono = 0.0
+        self._last_scene_boost_mono = 0.0
+        self._scene_bias = ""
+        self._scene_bias_label = ""
+        self._scene_bias_mono = 0.0
+        self._scene_bias_ttl = 60.0
         self._last_face_seen_mono = 0.0
         self._last_seen_by_person: Dict[str, float] = {}
         self._last_voice_mono = 0.0
@@ -309,11 +320,94 @@ class ProactiveArbitrator:
                 "personality": self._personality,
                 "drives": self._drives.to_dict(),
                 "alone_sec": round(time.monotonic() - self._last_contact_mono),
+                "scene_bias": self._active_scene_bias_locked(time.monotonic())[0],
+                "scene_bias_label": self._active_scene_bias_locked(time.monotonic())[1],
                 "executed_count": self._executed_count,
                 "suppressed_count": self._suppressed_count,
                 "last_suppress_reason": self._last_suppress_reason,
                 "last_decision": dict(self._last_decision) if self._last_decision else None,
             }
+
+    def _active_scene_bias_locked(self, now: float) -> Tuple[str, str]:
+        if self._scene_bias and (now - self._scene_bias_mono) <= self._scene_bias_ttl:
+            return self._scene_bias, self._scene_bias_label
+        return "", ""
+
+    def observe_scene(self, detections: list, *, now_mono: Optional[float] = None) -> None:
+        """Feed quality-filtered YOLO detections into Layer-3 drives & action bias (debounced)."""
+        if not detections:
+            return
+        now = time.monotonic() if now_mono is None else float(now_mono)
+        # Filter out low-confidence or tiny/full-frame glitches so raw detections never poison proactive drives
+        filtered: list = []
+        for d in detections:
+            if not isinstance(d, dict):
+                continue
+            lbl = str(d.get("label") or "").strip().lower()
+            if not lbl or lbl in ("person", "rug"):
+                continue
+            conf = float(d.get("conf", 0.0) or 0.0)
+            min_c = 0.55 if lbl in _SCENE_HAZARDS else 0.45
+            if conf < min_c:
+                continue
+            if "area" in d and d["area"] is not None:
+                area = float(d["area"])
+                if area < 0.015 or area > 0.85:
+                    continue
+            filtered.append(lbl)
+        if not filtered:
+            return
+
+        bias = ""
+        bias_label = ""
+        ttl = 55.0
+        for lbl in filtered:
+            if lbl in _SCENE_HAZARDS:
+                bias, bias_label, ttl = "hazard", lbl, 35.0
+                break
+        if not bias:
+            for lbl in filtered:
+                if lbl in _SCENE_PETS:
+                    bias, bias_label, ttl = "pet", lbl, 65.0
+                    break
+        if not bias:
+            for lbl in filtered:
+                if lbl in _SCENE_PLAY_OBJECTS:
+                    bias, bias_label, ttl = "play_object", lbl, 60.0
+                    break
+        if not bias:
+            for lbl in filtered:
+                if lbl in _SCENE_COZY:
+                    bias, bias_label, ttl = "cozy", lbl, 45.0
+                    break
+
+        with self._lock:
+            if bias:
+                cur_bias, _ = self._active_scene_bias_locked(now)
+                # Never overwrite a fresh hazard/pet/play bias with passive furniture
+                if not (bias == "cozy" and cur_bias in ("hazard", "pet", "play_object")):
+                    self._scene_bias = bias
+                    self._scene_bias_label = bias_label
+                    self._scene_bias_mono = now
+                    self._scene_bias_ttl = ttl
+            # Debounce drive nudges (>= 8s) so frequent 4-5s scans don't saturate drives
+            if (now - self._last_scene_boost_mono) < 8.0:
+                return
+            self._last_scene_boost_mono = now
+            if bias == "hazard":
+                self._drives.play -= 0.06
+                self._drives.curiosity += 0.04
+            elif bias == "pet":
+                self._drives.play += 0.10
+                self._drives.curiosity += 0.08
+                self._drives.mood += 0.06
+            elif bias == "play_object":
+                self._drives.play += 0.09
+                self._drives.curiosity += 0.10
+                self._drives.mood += 0.04
+            elif bias == "cozy":
+                self._drives.mood += 0.02
+            self._drives.clamp()
 
     def on_voice_interaction(self) -> None:
         """Called whenever a voice command or GPT turn runs."""
@@ -330,7 +424,12 @@ class ProactiveArbitrator:
             self._drives.clamp()
 
     # Idle roaming / waiting states safe to inspect objects (never cut off petting/greetings/self-play)
-    IDLE_GROUND_STATES = {0, 111, 112, 113, 114, 115, 116, 117, 118, 119, 131, 132, 133}
+    IDLE_GROUND_STATES = {0, 111, 112, 113, 114, 115, 116, 117, 118, 119, 1110, 131, 132, 133}
+    # Small-obstacle states (171..179, 1710..1790): safe ONLY for event-driven floor object inspection
+    MINI_OBSTACLE_STATES = {
+        171, 172, 173, 174, 175, 176, 177, 178, 179,
+        1710, 1720, 1730, 1740, 1750, 1760, 1770, 1780, 1790,
+    }
     IDLE_FACE_STATES = {0, 211}
 
     def is_safe_for_object_curiosity(
@@ -346,9 +445,10 @@ class ProactiveArbitrator:
         posture: int = 0,
         face_idle_sec: float = 22.0,
         min_battery_pct: int = 22,
+        obstacle_inspect: bool = False,
         force: bool = False,
     ) -> tuple:
-        """Check whether safety/reflex gates allow an autonomous COCO-80 object interaction."""
+        """Check whether safety/reflex gates allow an autonomous floor/household object interaction."""
         now = time.monotonic()
         with self._lock:
             if busy:
@@ -366,7 +466,12 @@ class ProactiveArbitrator:
             if battery_pct <= min_battery_pct:
                 return False, f"low_battery_{battery_pct}"
             if not force:
-                if mode_id == MODE_GROUND and state_id not in self.IDLE_GROUND_STATES:
+                allowed_ground = (
+                    (self.IDLE_GROUND_STATES | self.MINI_OBSTACLE_STATES)
+                    if obstacle_inspect
+                    else self.IDLE_GROUND_STATES
+                )
+                if mode_id == MODE_GROUND and state_id not in allowed_ground:
                     return False, f"ground_busy_state_{state_id}"
                 if mode_id == MODE_FACE and state_id not in self.IDLE_FACE_STATES:
                     return False, f"face_busy_state_{state_id}"
@@ -386,6 +491,8 @@ class ProactiveArbitrator:
         now = time.monotonic()
         with self._lock:
             self._last_action_mono = self._last_contact_mono = now
+            self._scene_bias = ""
+            self._scene_bias_label = ""
             self._drives.curiosity = max(0.0, self._drives.curiosity - 0.30)
             self._drives.play = max(0.0, self._drives.play - 0.20)
             self._drives.mood = min(1.0, self._drives.mood + 0.08)
@@ -426,8 +533,13 @@ class ProactiveArbitrator:
                 # (or any unhandled 20012) must NEVER poison safety_cooldown, mood, or fatigue!
                 if code == EV_STUCK and (handled is False or ev_mode == MODE_FACE):
                     return
-                if code in EV_SAFETY_COOLDOWN_CODES:
-                    if not (handled is False and code in (EV_MINI_OBSTACLE, EV_SUDDEN_OBSTACLE, EV_STUCK)):
+                if code == EV_MINI_OBSTACLE and handled is not False:
+                    # Small floor obstacle (shoe/toy/sock/cable): do NOT poison object-curiosity safety cooldown!
+                    # Record a brief window for generic proactive tricks and nudge curiosity upward.
+                    self._last_mini_obstacle_mono = now
+                    self._drives.curiosity += 0.08
+                elif code in EV_SAFETY_COOLDOWN_CODES:
+                    if not (handled is False and code in (EV_SUDDEN_OBSTACLE, EV_STUCK)):
                         self._last_safety_mono = now
                 if code in EV_CONTACT_CODES:
                     self._last_contact_mono = now
@@ -578,6 +690,10 @@ class ProactiveArbitrator:
                     self._last_suppress_reason = "safety_cooldown"
                     self._suppressed_count += 1
                     return None
+                if self._last_mini_obstacle_mono > 0 and (now - self._last_mini_obstacle_mono) < 3.0:
+                    self._last_suppress_reason = "mini_obstacle_settle"
+                    self._suppressed_count += 1
+                    return None
                 if (now - self._last_voice_mono) < self.cfg.safety_cooldown_sec:
                     self._last_suppress_reason = "voice_cooldown"
                     self._suppressed_count += 1
@@ -594,6 +710,7 @@ class ProactiveArbitrator:
             tender = self._personality == 2 and self._rng.random() < 0.5
             boredom = self._boredom(now)
             alone_or_silent = min(now - self._last_contact_mono, now - self._last_song_mono)
+            scene_bias, scene_label = self._active_scene_bias_locked(now)
 
             # 1. Warm greeting when recognized family face(s) reappear after absence
             if self._pending_face_greet_ts > 0:
@@ -639,6 +756,18 @@ class ProactiveArbitrator:
                 )
                 self._drives.mood = min(1.0, self._drives.mood + 0.15)
 
+            # 2b. Visual hazard bias (cable / pet_mess): turn away gently instead of spinning in place
+            elif scene_bias == "hazard" and mode_id == MODE_GROUND and not force:
+                nm, code = self._pick_varied(self.CURIOUS_ACTIONS)
+                decision = ProactiveDecision(
+                    reason=f"scene_hazard_avoid:{scene_label}",
+                    intent_name=nm,
+                    event_code=code,
+                    drives=self._drives.to_dict(),
+                )
+                self._scene_bias = ""
+                self._drives.curiosity = max(0.0, self._drives.curiosity - 0.25)
+
             # 3. Nobody has done anything with her for minutes and she has not sung either: a song, to pass the time
             elif (
                 boredom > 0
@@ -657,13 +786,26 @@ class ProactiveArbitrator:
                     self._unanswered_face_tricks += 1
                 self._drives.play = max(0.0, self._drives.play - 0.30)
 
-            # 3a. Playful expressive in-place impulse when energized in GROUND mode
-            elif (force or (self._drives.play >= 0.72 and self._drives.fatigue < 0.75)) and (
-                mode_id == MODE_GROUND and battery_pct >= self.cfg.min_battery_for_play
-            ):
-                nm, code = self._pick_playful(self.TENDER_ACTIONS if tender else self.PLAYFUL_ACTIONS, tender=tender, face=False, boredom=boredom)
+            # 3a. Playful expressive in-place impulse when energized in GROUND mode (boosted when floor toys/pets seen)
+            elif (
+                force
+                or (
+                    self._drives.play >= (0.62 if scene_bias in ("play_object", "pet") else 0.72)
+                    and self._drives.fatigue < 0.75
+                )
+            ) and (mode_id == MODE_GROUND and battery_pct >= self.cfg.min_battery_for_play):
+                if scene_bias == "pet":
+                    pet_pool = [("Cat", 43001), ("ActCute", 47019)] if scene_label == "cat" else [("Dog", 43002), ("ActCute", 47019)]
+                    nm, code = self._pick_varied(pet_pool)
+                    why = f"scene_pet_play:{scene_label}"
+                    self._scene_bias = ""
+                else:
+                    nm, code = self._pick_playful(self.TENDER_ACTIONS if tender else self.PLAYFUL_ACTIONS, tender=tender, face=False, boredom=boredom)
+                    why = f"scene_play:{scene_label}" if scene_bias == "play_object" else "playful_impulse"
+                    if scene_bias == "play_object":
+                        self._scene_bias = ""
                 decision = ProactiveDecision(
-                    reason="playful_impulse",
+                    reason=why,
                     intent_name=nm,
                     event_code=code,
                     drives=self._drives.to_dict(),
@@ -672,21 +814,24 @@ class ProactiveArbitrator:
                 self._drives.fatigue = min(1.0, self._drives.fatigue + 0.06)
 
             # 3b. Break boring F_stare_at_1 loops in FACE mode: perform 1-2 varied playful tricks
-            #     for the human in front of Loona, then wander off to explore in GROUND if ignored!
+            #     for the human in front of Loona, then wander off to explore in GROUND if ignored
+            #     (or sooner when YOLO spotted a toy/shoe/pet on the floor!).
             elif mode_id == MODE_FACE and (
                 force
-                or self._drives.curiosity >= 0.72
+                or self._drives.curiosity >= (0.58 if scene_bias in ("play_object", "pet") else 0.72)
                 or (self._drives.play >= 0.65 and self._drives.fatigue < 0.78)
             ):
-                if self._unanswered_face_tricks >= 2 or battery_pct < self.cfg.min_battery_for_play:
+                roam_after = 1 if scene_bias in ("play_object", "pet") else 2
+                if self._unanswered_face_tricks >= roam_after or battery_pct < self.cfg.min_battery_for_play:
                     decision = ProactiveDecision(
-                        reason="face_bored_roam",
+                        reason=f"scene_explore:{scene_label}" if scene_bias in ("play_object", "pet") else "face_bored_roam",
                         intent_name="RoamExplore",
                         event_code=0,
                         drives=self._drives.to_dict(),
                         action_kind="roam_ground",
                     )
                     self._unanswered_face_tricks = 0
+                    self._scene_bias = ""
                     self._drives.curiosity = max(0.0, self._drives.curiosity - 0.45)
                     self._drives.play = max(0.0, self._drives.play - 0.25)
                 else:

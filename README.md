@@ -68,7 +68,7 @@ We wanted two more things:
 ### 🏠 Know your home
 - **Room map:** she explores, draws a map and learns room names, so you can say *"go to the kitchen"*. You can mark areas
   where she must not go.
-- **Curiosity:** she recognizes 67 kinds of everyday objects and reacts to them. This happens on the robot itself.
+- **Curiosity:** she recognizes 77 kinds of everyday objects (including floor-level shoes, socks, toys, cables, balls, pet messes, bags and furniture) and reacts to them. This happens on the robot itself.
   **Objects** on the camera page draws what she recognizes over the live picture, and in Offline Mode *"What do you see?"*
   is answered from the same list.
 - **Your family:** she greets the people she knows by name.
@@ -314,7 +314,7 @@ AI, maps and the web app. The perception process, which holds the camera, has no
 | `loona-perceptiond` (C++17) | Camera, distance sensor, faces and gestures, in a separate network namespace |
 | `loona-intentd` (Python) | Voice, conversation, music, stories, maps, choreographies |
 | `loona-webapp` (Python) | The web app, on ports `8095` (HTTP) and `8443` (HTTPS, needed for the phone's microphone) |
-| Models on the robot | TinyASR and Silero VAD for speech, Supertonic 3 for voice, YOLO26n for objects |
+| Models on the robot | TinyASR and Silero VAD for speech, Supertonic 3 for voice, floor-level YOLO26n for objects |
 | Mapping | 2D and 3D map from an 8×8 distance sensor, the gyroscope and the wheels; two methods, *Walls* and *Classic* |
 
 Robot: Horizon Robotics X3M, AArch64, Linux 4.14.
@@ -325,7 +325,7 @@ Robot: Horizon Robotics X3M, AArch64, Linux 4.14.
 
 ```bash
 bash scripts/fetch_assets.sh           # models and runtimes, checked against assets.sha256
-bash scripts/fetch_yolo_model.sh       # optional: downloads & exports Ultralytics YOLO26n ONNX locally
+bash scripts/fetch_yolo_model.sh       # optional: fetches floor-level YOLO26n ONNX + labels from Hugging Face (AGPL-3.0)
 make -j4 EXTRA_CXXFLAGS=-Werror test   # C++ tests on simulated hardware
 make test-python                       # Python tests
 bash scripts/build_all_aarch64.sh      # programs for the robot, in Docker
@@ -377,5 +377,5 @@ back to this project.
 The license covers our own work. Third-party components keep their own licenses, listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and it does not cover what comes from KEYi (such as the robot image at
 the top). Manufacturer firmware, voice-intent databases, and Ultralytics YOLO weights are not distributed in this repository
-or in its release archive — helper scripts extract, patch, or export them locally from your own robot/APK or upstream. API
+or in its release archive — helper scripts extract, patch, fetch, or export them locally from your own robot/APK, Hugging Face, or upstream. API
 keys and Wi-Fi passwords are never stored in this repository.

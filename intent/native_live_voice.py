@@ -219,6 +219,7 @@ class NativeLiveVoiceService:
         memory: Any = None,
         story: Any = None,
         family: Any = None,
+        scene_context_fn: Optional[Callable[[str], str]] = None,
         mock_mode: bool = False,
         log_cb: Optional[Callable[[str, str, str], None]] = None,
     ):
@@ -232,6 +233,7 @@ class NativeLiveVoiceService:
         self.memory = memory
         self.story = story
         self.family = family
+        self._scene_context_fn = scene_context_fn
         self.mock_mode = bool(mock_mode)
         self._log_cb = log_cb
 
@@ -719,6 +721,13 @@ class NativeLiveVoiceService:
                 fam_ctx = self.family.format_for_prompt(lang=lang)
                 if fam_ctx:
                     blocks.append(fam_ctx)
+            except Exception:
+                pass
+        if self._scene_context_fn is not None:
+            try:
+                scene_ctx = str(self._scene_context_fn(lang) or "").strip()
+                if scene_ctx:
+                    blocks.append(scene_ctx)
             except Exception:
                 pass
         if self.memory is not None:

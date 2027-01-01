@@ -73,6 +73,7 @@ from intent.proactive_loop import (  # noqa: E402
     EV_EDGE_CLIFF,
     EV_FALL,
     EV_LOW_BATTERY_20,
+    EV_MINI_OBSTACLE,
     EV_PAT_HEAD,
     EV_PICK_UP,
     ProactiveArbitrator,
@@ -607,6 +608,7 @@ class LoonaIntentDaemon:
         object_cfg: Optional[ObjectCuriosityConfig] = None,
         yolo_worker_bin: Optional[str] = None,
         yolo_model_path: Optional[str] = None,
+        yolo_labels_path: Optional[str] = None,
         allow_poweroff: bool = False,
         max_gpt_turns: int = 8,
         wake_settle_ms: int = 700,
@@ -652,6 +654,7 @@ class LoonaIntentDaemon:
         self._yolo_worker = YoloWorkerClient(
             worker_bin=self._resolve_yolo_worker_bin(yolo_worker_bin),
             model_path=self._resolve_yolo_model_path(yolo_model_path),
+            labels_path=yolo_labels_path,
             threads=2,
             conf=self._obj_curiosity.cfg.min_conf,
             log_cb=self._on_sub_log,
@@ -660,6 +663,9 @@ class LoonaIntentDaemon:
         self._boxes_lock = threading.Lock()
         self._boxes: Dict[str, Any] = {}
         self._boxes_mono = 0.0
+        self._obstacle_inspect_lock = threading.Lock()
+        self._last_obstacle_inspect_mono = 0.0
+        self._obstacle_inspect_active = False
 
         self._secrets_loaded = 0
         if not self.mock_providers:
@@ -834,6 +840,7 @@ class LoonaIntentDaemon:
             memory=self._memory,
             story=self._story,
             family=self._family,
+            scene_context_fn=lambda lang: self._obj_curiosity.format_for_prompt(lang=lang, max_age_sec=90.0),
             mock_mode=self.mock_providers,
             log_cb=self._on_sub_log,
         )
@@ -951,14 +958,16 @@ class LoonaIntentDaemon:
     def _resolve_yolo_model_path(override: Optional[str]) -> str:
         if override:
             return str(override)
-        for cand in (
-            "/userdata/loona_hal/models/yolo26n_416.onnx",
-            "/tmp/yolo26n_416.onnx",
-            str(_HAL_DIR / "models" / "yolo26n_416.onnx"),
-        ):
-            if os.path.isfile(cand):
-                return cand
-        return "/userdata/loona_hal/models/yolo26n_416.onnx"
+        # Prefer custom floor-level models (320x320 native match for Loona's 320x240 camera) when present,
+        # falling back cleanly to the stock COCO-80 yolo26n_416.onnx checkpoint.
+        model_names = ("loona_floor_320.onnx", "loona_floor_416.onnx", "yolo26n_416.onnx")
+        search_dirs = ("/userdata/loona_hal/models", "/tmp", str(_HAL_DIR / "models"))
+        for fname in model_names:
+            for d in search_dirs:
+                cand = os.path.join(d, fname)
+                if os.path.isfile(cand):
+                    return cand
+        return "/userdata/loona_hal/models/loona_floor_320.onnx"
 
     def _make_native_spatial_bridge(self, calibration: Any) -> Any:
         from intent.native_spatial_bridge import NativeHalBridge
@@ -975,13 +984,21 @@ class LoonaIntentDaemon:
         )
 
     def _detect_furniture(self, image_path: str) -> List[Dict[str, Any]]:
-        """What YOLO sees in a picture taken while mapping (only asked for when it is switched on in the app)."""
+        """What YOLO sees in a picture taken while mapping (also feeds scene memory & proactive drives)."""
         if not self._yolo_worker.is_available():
             return []
-        res = self._yolo_worker.detect(image_path, conf=0.4)
+        res = self._yolo_worker.detect(image_path, conf=0.38)
         if not res.get("ok") or res.get("dark") or res.get("blur"):
             return []
-        return list(res.get("detections") or [])
+        dets = list(res.get("detections") or [])
+        if dets:
+            try:
+                enriched = self._obj_curiosity.note_external_detections(dets, tof_snap=self._tof_or_none())
+                if self._obj_curiosity.cfg.enabled:
+                    self._proactive.observe_scene(enriched)
+            except Exception:
+                pass
+        return dets
 
     def _on_spatial_acquire_preempt(self, reason: str) -> None:
         """Stop conversations and choreographies before Spatial drives the robot. Music plays on (without the dance)."""
@@ -2336,9 +2353,11 @@ class LoonaIntentDaemon:
         with self._boxes_lock:
             if time.monotonic() - self._boxes_mono > 0.7:
                 res = (self._scan_camera() if self._yolo_worker.is_available() else None) or {"ok": False, "err": "no_picture"}
+                tof_snap = self._tof_or_none()
+                dets = enrich_detections(res.get("detections") or [], tof_snap)
                 self._boxes = {
                     "ok": bool(res.get("ok")),
-                    "detections": enrich_detections(res.get("detections") or [], self._tof_or_none()),
+                    "detections": dets,
                 }
                 if not res.get("ok"):
                     self._boxes["err"] = str(res.get("err") or "scan_failed")
@@ -2693,6 +2712,11 @@ class LoonaIntentDaemon:
             gkey = _GESTURE_EVENT_CODES.get(code)
             if gkey is not None and self._handle_music_visual_gesture(gkey):
                 return
+            if code == EV_MINI_OBSTACLE and ev.get("handled") is not False:
+                raw_mode = ev.get("mode_id")
+                ev_mode = int(raw_mode) if raw_mode else int(self._hald.state_snapshot().mode_id)
+                if ev_mode == MODE_GROUND:
+                    self._spawn_obstacle_inspect()
             if code in _BARGE_IN_SENSOR_CODES:
                 if code != EV_PAT_HEAD and self._parrot.is_active:
                     threading.Thread(
@@ -3256,6 +3280,12 @@ class LoonaIntentDaemon:
                         f"you are in {sp_ctx.get('current_room') or unk}"
                         + (f"; rooms you know: {rnames}." if rnames else ".")
                     )
+        except Exception:
+            pass
+        try:
+            scene_ctx = self._obj_curiosity.format_for_prompt(lang=lang, max_age_sec=90.0)
+            if scene_ctx:
+                sys_prompt += "\n\n" + scene_ctx
         except Exception:
             pass
 
@@ -4388,19 +4418,49 @@ class LoonaIntentDaemon:
                     pass
             return {"ok": False, "err": str(exc)}
 
+    def _spawn_obstacle_inspect(self, settle_sec: float = 0.90) -> bool:
+        """Debounced event-driven YOLO look right when Loona pauses at a small floor obstacle (shoe/toy/sock/cable)."""
+        if self._stop_ev.is_set() or not self._obj_curiosity.cfg.enabled or not self._yolo_worker.is_available():
+            return False
+        now = time.monotonic()
+        with self._obstacle_inspect_lock:
+            if self._obstacle_inspect_active or (now - self._last_obstacle_inspect_mono) < 4.5:
+                return False
+            self._obstacle_inspect_active = True
+            self._last_obstacle_inspect_mono = now
+
+        def _worker() -> None:
+            try:
+                if settle_sec > 0 and self._stop_ev.wait(timeout=settle_sec):
+                    return
+                self.run_object_curiosity_tick(force=False, react=True, obstacle_triggered=True)
+            except Exception as exc:
+                self._record_error("obstacle_inspect", exc)
+            finally:
+                with self._obstacle_inspect_lock:
+                    self._obstacle_inspect_active = False
+
+        threading.Thread(target=_worker, name="intent-obstacle-inspect", daemon=True).start()
+        return True
+
     def run_object_curiosity_tick(
         self,
         *,
         force: bool = False,
         react: bool = True,
+        obstacle_triggered: bool = False,
         mock_detections: Optional[List[Dict[str, Any]]] = None,
     ) -> Optional[Dict[str, Any]]:
-        """Capture one frame, run local COCO-80 YOLO26n, and perform a natural pet reaction if novel.
+        """Capture one frame, run local floor/household YOLO26n, feed all loops, and react naturally if novel.
 
         ``force`` always looks; when a reaction is not safe (charging, held, asleep, busy) she looks without reacting.
+        ``obstacle_triggered`` fires right after ``EV_MINI_OBSTACLE`` so Loona inspects what stopped her on the floor.
         """
-        if not self._obj_curiosity.should_scan(force=force):
-            self._yolo_worker.unload_if_idle(idle_sec=300.0)
+        if not obstacle_triggered:
+            if not self._obj_curiosity.should_scan(force=force):
+                self._yolo_worker.unload_if_idle(idle_sec=300.0)
+                return None
+        elif not self._obj_curiosity.cfg.enabled:
             return None
         if mock_detections is None and not self._yolo_worker.is_available():
             return None
@@ -4437,6 +4497,7 @@ class LoonaIntentDaemon:
             posture=st.posture,
             face_idle_sec=self._obj_curiosity.cfg.face_idle_sec,
             min_battery_pct=self._obj_curiosity.cfg.min_battery_pct,
+            obstacle_inspect=obstacle_triggered,
             force=force,
         )
         if not safe_ok and not force:
@@ -4475,8 +4536,18 @@ class LoonaIntentDaemon:
                 tof_snap=tof_snap,
                 allow_react=can_react,
                 force_react=bool(force and can_react),
+                obstacle_triggered=obstacle_triggered,
                 lang=self._reply_lang(),
             )
+            # Feed filtered sightings into Layer-3 proactive drives when curiosity didn't react directly
+            if (
+                dec is None
+                and self._obj_curiosity.cfg.enabled
+                and scan_res.get("ok")
+                and not scan_res.get("dark")
+                and not scan_res.get("blur")
+            ):
+                self._proactive.observe_scene(self._obj_curiosity.snapshot().get("last_detections") or [])
             if dec is None:
                 return None
             self._session_active = True
@@ -5452,7 +5523,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--object-voice-mode", choices=["animal", "rare", "chatty"], default="rare", help="Object reaction voice style")
     ap.add_argument("--no-object-voice", action="store_true", help="Shortcut for --object-voice-mode animal")
     ap.add_argument("--yolo-worker", default=None, help="Path to native C++ yolo_worker binary")
-    ap.add_argument("--yolo-model", default=None, help="Path to COCO-80 YOLO ONNX model")
+    ap.add_argument("--yolo-model", default=None, help="Path to YOLO ONNX model (floor or COCO-80)")
+    ap.add_argument("--yolo-labels", default=None, help="Optional labels.txt path for custom YOLO model")
     ap.add_argument("--allow-poweroff", action="store_true", help="Allow voice PowerOff command")
     ap.add_argument("--wake-settle-ms", type=int, default=700, help="Delay after KWS before mic capture")
     ap.add_argument("--echo-tail-ms", type=int, default=200, help="Delay after TTS before follow-up capture")
@@ -5496,6 +5568,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         object_cfg=ocfg,
         yolo_worker_bin=args.yolo_worker,
         yolo_model_path=args.yolo_model,
+        yolo_labels_path=args.yolo_labels,
         allow_poweroff=args.allow_poweroff,
         wake_settle_ms=args.wake_settle_ms,
         echo_tail_ms=args.echo_tail_ms,

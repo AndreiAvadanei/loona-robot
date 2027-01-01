@@ -35,7 +35,7 @@ and no proxy, and the boot hooks can be undone. On the robot and in the code the
 ### 2. Network-Isolated Perception & Local Object Vision (`loona-perceptiond`, `yolo_worker`)
 - **Fail-Closed Network Namespace:** Runs under `unshare(CLONE_NEWNET)` with `lo` only, trapping `libvision_control.so`'s internal ZMQ proxy (`13579`/`24680`) away from LAN/WAN and enforcing `workflow.json` `display.on == false`.
 - **Clean Offline Vendor `.so` Bridge:** Loads only offline vision/nav/eye libraries with `RTLD_DEEPBIND` isolation, serving all 100 registered algorithms (`alg_id` `1..901`), 30 Hz VL53L5CX 8×8 ToF extraction, 25 FPS zero-copy VividEyes SHM, BPU Face ID enrollment, **hardware H.264 VENC streaming** (`800×600` / `1600×1200` over `/tmp/loona_cam_h264.sock` → pure-stdlib fMP4 MSE), and multi-viewer MJPEG fallback.
-- **Local YOLO26n ONNX Worker (`src/yolo_worker.cpp`):** Persistent C++17 ONNX Runtime worker (~50 MB RSS) with `libturbojpeg` 1/2 & 1/4 DCT prescaling and blur/darkness gating.
+- **Local YOLO26n ONNX Worker (`src/yolo_worker.cpp`):** Persistent C++17 ONNX Runtime worker (~45–50 MB RSS) running our 26-class floor-level YOLO26n model (`320×320` with auto-discovered `.labels.txt`, or fallback to stock COCO-80 `416×416`), with `libturbojpeg` 1/2 & 1/4 DCT prescaling and blur/darkness gating.
 
 ### 3. Hybrid Offline & Cloud Voice, Conversation & Gemini Live (`loona-intentd`, `supertonic_worker`)
 - **On-Device Speech & Multilingual Wake Words:** Cortex-A53 `libtinyasr_loona.so` (Rust + zero-copy int16 C shim) with bundled `ro-romgleza-v1.tzf`, 38 on-demand SHA-256-verified TinyASR models (75 languages, max 1 in RAM), optional `tinylid` spoken-language ID, and `silero_vad.onnx`; C++17 ONNX `supertonic_worker` running 4-stage Supertonic 3 Q8 with full BMP NFKD + Hangul Jamo tokenization (31 languages, 10 voices), Lanczos 16 kHz resampling, and inline PCM streaming (zero flash writes); live TH1520 multilingual ARPABET wake phrases over UART (`set_wake_phrases` IPC, always preserving English *Hello/Hey Loona*).
@@ -67,7 +67,7 @@ robot/             On-robot lifecycle: start_stack.sh, stop_stack.sh, supervisor
 config/            Default config.robot.json and stack.env (API keys are never stored here)
 models/            Neural networks (fetched via scripts/fetch_assets.sh, fetch_tinyasr_models.py & fetch_yolo_model.sh)
 third_party/       ONNX Runtime header/lib, musl yt-dlp runtime, TH1520 wake-phrase patchers (RO & multi-lang) & YMODEM-1K flasher
-scripts/           AArch64 Docker cross-builders, asset/TinyASR fetchers & packer, YOLO exporter, atomic A/B installer
+scripts/           AArch64 Docker cross-builders, asset/TinyASR fetchers & packer, YOLO fetcher/exporter, atomic A/B installer
 tools/             Stock SSH bootstrapper (bootstrap_ssh.py), rootfs puller (pull_robot_rootfs.sh),
                    vendor intent extractor (extract_vendor_intents.py), Wi-Fi boot decoder, live SSH monitor,
                    Supertonic NFKD generator (gen_supertonic_nfkd.py), 36-pack validator (i18n_validate.py),

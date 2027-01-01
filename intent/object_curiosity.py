@@ -747,6 +747,133 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         reactions=(("BowHead", 2208, 40021, "Ce elegant!", "affection"),),
     ),
 
+    # ── Floor-Level Objects (Custom Floor YOLO + Open-Vocab Classes) ─────────
+    "shoe": ObjectProfile(
+        ro_name="un papuc",
+        priority=3,
+        cooldown_sec=65.0,
+        min_conf=0.38,
+        reactions=(
+            ("PuppySniff", 142, 0, "Hmm, al cui e papucul ăsta?", "curious"),
+            ("PuppySneeze", 141, 0, "Hapciu! Miroase a aventură!", "curious"),
+            ("CloseInspect", 2610, 0, "Încălțări pe podea! Le păzesc!", "curious"),
+            ("PlayDead", 2601, 47012, "Vai, m-a doborât papucul!", "startled"),
+            ("ActCute", 2607, 47019, "Mergem afară la plimbare?", "affection"),
+        ),
+    ),
+    "sock": ObjectProfile(
+        ro_name="o șosetă",
+        priority=3,
+        cooldown_sec=65.0,
+        min_conf=0.38,
+        reactions=(
+            ("PuppySniff", 142, 0, "O șosetă rătăcită! Unde e perechea?", "curious"),
+            ("PuppySneeze", 141, 0, "Hapciu! Șosetă suspectă!", "startled"),
+            ("BreakWind", 2605, 47016, "Ups, nu era de la mine!", "playful"),
+            ("MakeFace", 280030, 47028, "Cine a lăsat șoseta pe jos?", "playful"),
+            ("PuppySpin", 28001, 44002, "Am găsit o șosetă!", "playful"),
+        ),
+    ),
+    "toy": ObjectProfile(
+        ro_name="o jucărie",
+        priority=3,
+        cooldown_sec=60.0,
+        min_conf=0.36,
+        reactions=(
+            ("PuppySpin", 28001, 44002, "O jucărie! Hai să ne jucăm!", "playful"),
+            ("PingPong", 144, 0, "Jucărie nouă pe podea!", "playful"),
+            ("ActCute", 2607, 47019, "Pot să mă joc și eu?", "affection"),
+            ("Kiss", 2606, 47018, "Ce jucărie simpatică!", "affection"),
+            ("CloseInspect", 2610, 0, "Hmm, cum funcționează jucăria asta?", "curious"),
+        ),
+    ),
+    "cable": ObjectProfile(
+        ro_name="un cablu",
+        priority=3,
+        cooldown_sec=75.0,
+        min_conf=0.40,
+        reactions=(
+            ("Electric", 270050, 42007, "Bzzzt! Atenție la cablu!", "startled"),
+            ("WearArmor", 27005, 42017, "Un cablu pe jos! Îl ocolesc!", "startled"),
+            ("Shy", 28007, 44003, "Nu vreau să mă încurc în fire!", "startled"),
+            ("CloseInspect", 2610, 0, "Hopa, un fir pe podea!", "startled"),
+        ),
+    ),
+    "ball": ObjectProfile(
+        ro_name="o minge",
+        priority=3,
+        cooldown_sec=60.0,
+        min_conf=0.36,
+        reactions=(
+            ("PuppySpin", 28001, 44002, "O minge! Hai la joacă!", "playful"),
+            ("PingPong", 144, 0, "Prinde mingea!", "playful"),
+            ("HeyHa", 27009, 42011, "Pasează mingea!", "playful"),
+            ("CloseInspect", 2610, 0, "Mingiuțo, mișcă-te!", "curious"),
+            ("ActCute", 2607, 47019, "Arunc-o, te rog!", "affection"),
+        ),
+    ),
+    "pet_mess": ObjectProfile(
+        ro_name="o surpriză pe podea",
+        priority=3,
+        cooldown_sec=90.0,
+        min_conf=0.46,
+        strict_confirm=True,
+        reactions=(
+            ("MakeFace", 280030, 47028, "Vaiii, ocolesc zona asta!", "startled"),
+            ("PlayDead", 2601, 47012, "Alarmă pe podea! Mă retrag!", "startled"),
+            ("BreakWind", 2605, 47016, "Jur că nu am fost eu!", "startled"),
+            ("PuppySneeze", 141, 0, "Hapciu! Trebuie curățat aici!", "startled"),
+        ),
+    ),
+    "bag": ObjectProfile(
+        ro_name="o geantă",
+        priority=3,
+        cooldown_sec=100.0,
+        min_conf=0.40,
+        reactions=(
+            ("PuppySniff", 142, 0, "Ce ascunzi în geantă?", "curious"),
+            ("Pirate", 24009, 45004, "Caut comoara din geantă!", "playful"),
+            ("Guard", 220100, 40033, "Păzesc bagajul ăsta!", "curious"),
+            ("Spy", 240030, 45007, "Dacă pleci, ia-mă și pe mine!", "affection"),
+        ),
+    ),
+    "box": ObjectProfile(
+        ro_name="o cutie",
+        priority=3,
+        cooldown_sec=90.0,
+        min_conf=0.40,
+        reactions=(
+            ("PuppySniff", 142, 0, "O cutie! Ce o fi înăuntru?", "curious"),
+            ("Boo", 0, 45129, "Bau! E cineva în cutie?", "playful"),
+            ("CloseInspect", 2610, 0, "A venit un colet nou?", "curious"),
+            ("ActCute", 2607, 47019, "Încap și eu în cutie?", "affection"),
+        ),
+    ),
+    "pillow": ObjectProfile(
+        ro_name="o pernă",
+        priority=2,
+        cooldown_sec=120.0,
+        min_conf=0.42,
+        reactions=(
+            ("Sloth", 25008, 43006, "Ce pernă moale... mă ia somnul!", "sleepy"),
+            ("CatLick", 25002, 43001, "Loc perfect de lenevit!", "sleepy"),
+            ("Snore", 0, 45130, "Cinci minute pe pernă!", "sleepy"),
+            ("PuppySniff", 142, 0, "Verific dacă e pufoasă!", "curious"),
+        ),
+    ),
+    "trash_can": ObjectProfile(
+        ro_name="coșul de gunoi",
+        priority=2,
+        cooldown_sec=140.0,
+        min_conf=0.44,
+        reactions=(
+            ("PuppySniff", 142, 0, "Mmm, mai bine nu caut aici!", "curious"),
+            ("MakeFace", 280030, 47028, "Coșul de gunoi! Trec mai departe!", "startled"),
+            ("BreakWind", 2605, 47016, "Ups, miroase ciudat pe aici!", "playful"),
+            ("Shy", 28007, 44003, "Promit că nu-l răstorn!", "affection"),
+        ),
+    ),
+
     # ── Static Background Furniture (Priority 1, Long Cooldown, Animal-Only in Rare Mode!) ──
     "tv": ObjectProfile(
         ro_name="televizorul",
@@ -821,7 +948,40 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
     ),
 }
 
-IGNORED_CLASSES = {"person"}
+IGNORED_CLASSES = {"person", "rug"}
+
+# Semantic groups shared with ProactiveArbitrator, obstacle handler, and spatial/chat loops
+FLOOR_HAZARD_CLASSES = frozenset({"cable", "pet_mess", "scissors", "knife"})
+FLOOR_PLAY_CLASSES = frozenset({
+    "toy", "ball", "sports ball", "shoe", "sock", "box", "frisbee", "teddy bear", "cat", "dog",
+})
+FLOOR_COZY_CLASSES = frozenset({"couch", "bed", "pillow"})
+
+_FLOOR_EN_NAMES: Dict[str, str] = {
+    "shoe": "a shoe",
+    "sock": "a sock",
+    "toy": "a toy",
+    "cable": "a cable",
+    "ball": "a ball",
+    "pet_mess": "a mess on the floor",
+    "bag": "a bag",
+    "box": "a box",
+    "pillow": "a pillow",
+    "trash_can": "a trash can",
+    "rug": "a rug",
+}
+_FLOOR_EN_QUIPS: Dict[str, Tuple[str, ...]] = {
+    "shoe": ("Whose shoe is this?", "Shoes on the floor! Going for a walk?", "Sniff check on this shoe!"),
+    "sock": ("A stray sock! Where's its pair?", "Who left a sock on the floor?", "Found a runaway sock!"),
+    "toy": ("A toy! Let's play!", "Can I play with this toy too?", "New toy on the floor!"),
+    "cable": ("Watch out, a cable!", "Going around this wire!", "Don't want to tangle in cables!"),
+    "ball": ("A ball! Let's play!", "Roll the ball to me!", "Catch the ball!"),
+    "pet_mess": ("Whoa, steering clear of this spot!", "I swear it wasn't me!", "Floor alert, backing up!"),
+    "bag": ("What's hiding in this bag?", "Guarding the bag!", "If you're leaving, take me too!"),
+    "box": ("A box! What's inside?", "Did a package arrive?", "Can I fit inside this box?"),
+    "pillow": ("Such a cozy pillow...", "Five minute nap time!", "Checking how fluffy it is!"),
+    "trash_can": ("Better not dig in the trash!", "I promise I won't tip it over!", "Moving past the trash can!"),
+}
 
 
 def normalize_voice_mode(raw: Any, default: str = "rare") -> str:
@@ -848,6 +1008,7 @@ class YoloWorkerClient:
         self,
         worker_bin: str = "/userdata/loona_hal/bin/yolo_worker",
         model_path: str = "/userdata/loona_hal/models/yolo26n_416.onnx",
+        labels_path: Optional[str] = None,
         threads: int = 2,
         conf: float = 0.36,
         min_luma: float = 20.0,
@@ -857,6 +1018,7 @@ class YoloWorkerClient:
     ):
         self.worker_bin = str(worker_bin)
         self.model_path = str(model_path)
+        self.labels_path = str(labels_path) if labels_path else ""
         self.threads = max(1, min(4, int(threads)))
         self.conf = float(conf)
         self.min_luma = float(min_luma)
@@ -870,6 +1032,16 @@ class YoloWorkerClient:
         self._meta: Dict[str, Any] = {}
         self._last_err: str = ""
         self._last_used_mono: float = 0.0
+
+    def _resolved_labels_path(self) -> str:
+        if self.labels_path and os.path.isfile(self.labels_path):
+            return self.labels_path
+        if self.model_path:
+            p = pathlib.Path(self.model_path)
+            for cand in (p.with_suffix(".labels.txt"), pathlib.Path(self.model_path + ".labels.txt")):
+                if cand.is_file():
+                    return str(cand)
+        return ""
 
     def _log(self, level: str, msg: str) -> None:
         if self._log_cb is not None:
@@ -957,6 +1129,9 @@ class YoloWorkerClient:
             f"{self.min_edge:.1f}",
             "--serve",
         ]
+        lbl_file = self._resolved_labels_path()
+        if lbl_file:
+            cmd.extend(["--labels", lbl_file])
         try:
             proc = subprocess.Popen(
                 cmd,
@@ -1055,10 +1230,13 @@ class YoloWorkerClient:
     def status(self) -> Dict[str, Any]:
         with self._lock:
             alive = self._proc is not None and self._proc.poll() is None
+            lbl_file = self._resolved_labels_path()
             return {
                 "available": self.is_available(),
                 "running": alive,
                 "model": pathlib.Path(self.model_path).name if self.model_path else "",
+                "labels": pathlib.Path(lbl_file).name if lbl_file else "coco80",
+                "classes": int(self._meta.get("classes", 0) or 0),
                 "input_w": int(self._meta.get("input_w", 0) or 0),
                 "input_h": int(self._meta.get("input_h", 0) or 0),
                 "rss_mb": round(float(self._meta.get("rss_mb", 0.0) or 0.0), 1) if alive else 0.0,
@@ -1137,7 +1315,8 @@ def tof_front_clearance_mm(tof_snap: Optional[Dict[str, Any]]) -> Optional[int]:
 
 # The COCO classes she recognises without having a reaction for them
 _OTHER_RO_NAMES = {
-    "person": "o persoană", "bus": "un autobuz", "truck": "un camion", "traffic light": "un semafor", "fire hydrant": "un hidrant",
+    "person": "o persoană", "rug": "un covor", "bus": "un autobuz", "truck": "un camion",
+    "traffic light": "un semafor", "fire hydrant": "un hidrant",
     "stop sign": "un semn de oprire", "parking meter": "un aparat de parcare", "skis": "niște schiuri", "snowboard": "un snowboard",
     "baseball glove": "o mănușă de baseball", "surfboard": "o placă de surf", "fork": "o furculiță", "spoon": "o lingură",
 }
@@ -1162,6 +1341,7 @@ def enrich_detections(raw: List[Dict[str, Any]], tof_snap: Optional[Dict[str, An
             "area": round(float(d.get("area") or 0.0), 4),
             "distance_mm": estimate_object_distance_mm(tof_snap, cx, cy),
             "interactive": bool(prof is not None and lbl not in IGNORED_CLASSES),
+            "hazard": bool(lbl in FLOOR_HAZARD_CLASSES),
         })
     return out
 
@@ -1197,14 +1377,18 @@ def describe_detections(dets: List[Dict[str, Any]], lang: str = "ro", min_conf: 
         elif ro:
             name = same[0]["ro_name"]
         elif en:
-            if label in ("scissors", "skis", "broccoli"):
+            if label in _FLOOR_EN_NAMES:
+                name = _FLOOR_EN_NAMES[label]
+            elif label in ("scissors", "skis", "broccoli"):
                 name = label
             else:
                 name = f"{'an' if label[0] in 'aeiou' else 'a'} {'TV' if label == 'tv' else label}"
         else:
             loc_name = pack.object_name(label) if pack else label
             if loc_name == label:
-                if label in ("scissors", "skis", "broccoli"):
+                if label in _FLOOR_EN_NAMES:
+                    name = _FLOOR_EN_NAMES[label]
+                elif label in ("scissors", "skis", "broccoli"):
                     name = label
                 else:
                     name = f"{'an' if label[0] in 'aeiou' else 'a'} {'TV' if label == 'tv' else label}"
@@ -1236,13 +1420,13 @@ def describe_detections(dets: List[Dict[str, Any]], lang: str = "ro", min_conf: 
 class ObjectCuriosityConfig:
     enabled: bool = True
     voice_mode: str = "rare"       # "animal" | "rare" (recommended) | "chatty"
-    voice_rare_prob: float = 0.32  # Probability of short quip on priority>=2 in "rare" mode
-    voice_cooldown_sec: float = 180.0
+    voice_rare_prob: float = 0.45  # Probability of short quip on priority>=2 in "rare" mode
+    voice_cooldown_sec: float = 90.0
     scan_interval_sec: float = 4.0
-    reaction_interval_sec: float = 34.0
+    reaction_interval_sec: float = 24.0
     face_idle_sec: float = 22.0
-    min_conf: float = 0.40
-    min_area: float = 0.014
+    min_conf: float = 0.38
+    min_area: float = 0.012
     max_area: float = 0.85         # Reject full-frame close-up wall/tablecloth blurs
     min_battery_pct: int = 22
     seed: int = 0
@@ -1301,6 +1485,109 @@ class ObjectCuriosityEngine:
         self._last_detections: List[Dict[str, Any]] = []
         self._last_reaction: Optional[Dict[str, Any]] = None
         self._last_skip_reason: str = ""
+        # Short-term visual scene memory shared across chat, Live Voice, proactive, and spatial loops
+        self._scene_memory: Dict[str, Dict[str, Any]] = {}
+
+    def _record_scene_locked(self, enriched: List[Dict[str, Any]], now: float) -> None:
+        """Merge fresh YOLO sightings into rolling 3-minute short-term scene memory."""
+        cutoff = now - 180.0
+        for k in [k for k, v in self._scene_memory.items() if float(v.get("seen_mono", 0.0)) < cutoff]:
+            del self._scene_memory[k]
+        for item in enriched:
+            lbl = str(item.get("label") or "").strip().lower()
+            if not lbl or lbl == "person":
+                continue
+            prof = OBJECT_PROFILES.get(lbl)
+            eff_min = max(self.cfg.min_conf, prof.min_conf) if prof else self.cfg.min_conf
+            if float(item.get("conf", 0.0)) < eff_min:
+                continue
+            prev = self._scene_memory.get(lbl)
+            prev_cnt = int(prev.get("count", 0)) if prev else 0
+            self._scene_memory[lbl] = {
+                "label": lbl,
+                "ro_name": item.get("ro_name") or (prof.ro_name if prof else _OTHER_RO_NAMES.get(lbl, lbl)),
+                "conf": float(item.get("conf", 0.0)),
+                "area": float(item.get("area", 0.0)),
+                "cx": float(item.get("cx", 0.5)),
+                "cy": float(item.get("cy", 0.5)),
+                "distance_mm": item.get("distance_mm"),
+                "hazard": bool(lbl in FLOOR_HAZARD_CLASSES),
+                "priority": int(prof.priority) if prof else 0,
+                "seen_mono": now,
+                "count": prev_cnt + 1,
+            }
+        if len(self._scene_memory) > 24:
+            oldest = sorted(self._scene_memory.items(), key=lambda kv: float(kv[1].get("seen_mono", 0.0)))
+            for k, _ in oldest[: len(self._scene_memory) - 24]:
+                del self._scene_memory[k]
+
+    def note_external_detections(
+        self,
+        raw_detections: List[Dict[str, Any]],
+        *,
+        tof_snap: Optional[Dict[str, Any]] = None,
+        now_mono: Optional[float] = None,
+    ) -> List[Dict[str, Any]]:
+        """Share YOLO detections from other callers (e.g. spatial mapping / live boxes) into scene memory."""
+        now = time.monotonic() if now_mono is None else float(now_mono)
+        enriched = enrich_detections(raw_detections, tof_snap)
+        with self._lock:
+            self._record_scene_locked(enriched, now)
+        return enriched
+
+    def recent_scene(self, *, max_age_sec: float = 90.0, now_mono: Optional[float] = None) -> List[Dict[str, Any]]:
+        """Return recent non-person objects seen around Loona, freshest & highest-priority first."""
+        now = time.monotonic() if now_mono is None else float(now_mono)
+        cutoff = now - max(1.0, float(max_age_sec))
+        with self._lock:
+            items = []
+            for v in self._scene_memory.values():
+                seen_m = float(v.get("seen_mono", 0.0))
+                if seen_m < cutoff:
+                    continue
+                row = dict(v)
+                row["age_sec"] = round(max(0.0, now - seen_m), 1)
+                items.append(row)
+        items.sort(key=lambda x: (-int(x.get("hazard", False)), -int(x.get("priority", 0)), float(x.get("age_sec", 999.0))))
+        return items
+
+    def nearby_hazard(
+        self,
+        *,
+        max_age_sec: float = 20.0,
+        max_distance_mm: int = 950,
+        now_mono: Optional[float] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Return closest recent floor hazard (cable/pet_mess/scissors/knife) if within range or large in frame."""
+        for item in self.recent_scene(max_age_sec=max_age_sec, now_mono=now_mono):
+            if not item.get("hazard"):
+                continue
+            d = item.get("distance_mm")
+            if (d is not None and int(d) <= max_distance_mm) or float(item.get("area", 0.0)) >= 0.04:
+                return item
+        return None
+
+    def format_for_prompt(self, *, lang: str = "ro", max_age_sec: float = 90.0, now_mono: Optional[float] = None) -> str:
+        """Compact 1-sentence recent visual context for chat LLM & Live Voice prompts."""
+        items = [x for x in self.recent_scene(max_age_sec=max_age_sec, now_mono=now_mono) if x.get("label") != "rug"]
+        if not items:
+            return ""
+        desc = describe_detections(items[:5], lang=lang, min_conf=self.cfg.min_conf)
+        if not desc:
+            return ""
+        freshest = int(round(min(float(x.get("age_sec", 0.0)) for x in items[:5])))
+        code = resolve_lang_code(lang, default="ro")
+        if code == "ro":
+            ago = "chiar acum" if freshest <= 5 else f"acum ~{freshest}s"
+            return (
+                f"Obiecte văzute recent cu camera pe lângă tine ({ago}): {desc}. "
+                "Menționează-le natural doar dacă are legătură cu ce te întreabă persoana."
+            )
+        ago = "just now" if freshest <= 5 else f"~{freshest}s ago"
+        return (
+            f"Objects recently spotted nearby with your camera ({ago}): {desc}. "
+            "Mention them naturally only when relevant to what the user says."
+        )
 
     def update_config(
         self,
@@ -1387,6 +1674,7 @@ class ObjectCuriosityEngine:
         tof_snap: Optional[Dict[str, Any]] = None,
         allow_react: bool = True,
         force_react: bool = False,
+        obstacle_triggered: bool = False,
         now_mono: Optional[float] = None,
         lang: str = "ro",
     ) -> Optional[ObjectReactionDecision]:
@@ -1417,6 +1705,7 @@ class ObjectCuriosityEngine:
             enriched = enrich_detections(list(scan_res.get("detections") or []), tof_snap)
             self._last_detections = enriched
             self.looks_count += 1
+            self._record_scene_locked(enriched, now)
 
             # 2-frame anti-flicker temporal confirmation window
             fresh_prev: Dict[str, float] = {}
@@ -1437,7 +1726,8 @@ class ObjectCuriosityEngine:
                 self._last_skip_reason = "observe_only"
                 return None
 
-            if not force_react and self._last_reaction_mono > 0 and (now - self._last_reaction_mono) < self.cfg.reaction_interval_sec:
+            eff_react_gap = self.cfg.reaction_interval_sec * (0.5 if obstacle_triggered else 1.0)
+            if not force_react and self._last_reaction_mono > 0 and (now - self._last_reaction_mono) < eff_react_gap:
                 self._last_skip_reason = "reaction_cooldown"
                 return None
 
@@ -1458,12 +1748,16 @@ class ObjectCuriosityEngine:
                 if not force_react:
                     if item["area"] < self.cfg.min_area or item["area"] > self.cfg.max_area:
                         continue
-                    # Strict classes ALWAYS require 2-frame confirmation; solid objects allow high-conf single frame
+                    # Strict classes ALWAYS require 2-frame confirmation;
+                    # obstacle-triggered scans (paused right in front of an object) or crisp floor detections can react on 1 frame
                     if prof.strict_confirm:
                         if lbl not in confirmed_labels:
                             continue
                     else:
-                        strong_single = item["conf"] >= max(eff_min_conf + 0.22, 0.72) and item["area"] >= 0.030
+                        strong_single = (
+                            obstacle_triggered
+                            or (item["conf"] >= max(eff_min_conf + 0.16, 0.58) and item["area"] >= 0.025)
+                        )
                         if lbl not in confirmed_labels and not strong_single:
                             continue
                     cd_until = self._label_cooldowns.get(lbl, 0.0)
@@ -1477,7 +1771,8 @@ class ObjectCuriosityEngine:
                         dist_bonus = 0.20
                 center_bonus = 0.25 * (1.0 - min(1.0, abs(item["cx"] - 0.5) * 2.0))
                 size_bonus = min(0.50, item["area"] * 2.2)
-                score = prof.priority * 2.0 + item["conf"] + dist_bonus + center_bonus + size_bonus
+                hazard_bonus = 0.65 if lbl in FLOOR_HAZARD_CLASSES else 0.0
+                score = prof.priority * 2.0 + item["conf"] + dist_bonus + center_bonus + size_bonus + hazard_bonus
                 if score > best_score:
                     best_score = score
                     best_item = item
@@ -1504,11 +1799,15 @@ class ObjectCuriosityEngine:
             if code != "ro":
                 pack = get_locale_pack(code)
                 cand_name = pack.object_name(lbl)
-                if cand_name:
+                if cand_name and cand_name != lbl:
                     loc_name = cand_name
+                elif lbl in _FLOOR_EN_NAMES:
+                    loc_name = _FLOOR_EN_NAMES[lbl]
                 cand_quips = pack.object_quips(lbl)
                 if cand_quips:
                     loc_quip = self._rng.choice(cand_quips)
+                elif lbl in _FLOOR_EN_QUIPS:
+                    loc_quip = self._rng.choice(_FLOOR_EN_QUIPS[lbl])
             quip_out = loc_quip if want_voice else ""
             if quip_out:
                 self._last_voice_quip_mono = now
@@ -1563,6 +1862,21 @@ class ObjectCuriosityEngine:
                 for k, v in self._label_cooldowns.items()
                 if v > now
             }
+            recent = [
+                {
+                    "label": v["label"],
+                    "ro_name": v["ro_name"],
+                    "conf": round(float(v["conf"]), 2),
+                    "distance_mm": v["distance_mm"],
+                    "hazard": bool(v.get("hazard")),
+                    "age_sec": round(max(0.0, now - float(v["seen_mono"])), 1),
+                }
+                for v in sorted(
+                    (x for x in self._scene_memory.values() if (now - float(x["seen_mono"])) <= 90.0),
+                    key=lambda x: -float(x["seen_mono"]),
+                )[:6]
+            ]
+            w_classes = int((worker_status or {}).get("classes") or 0)
             return {
                 "enabled": self.cfg.enabled,
                 "voice_mode": self.cfg.voice_mode,
@@ -1570,7 +1884,7 @@ class ObjectCuriosityEngine:
                 "scan_interval_sec": self.cfg.scan_interval_sec,
                 "reaction_interval_sec": self.cfg.reaction_interval_sec,
                 "min_conf": self.cfg.min_conf,
-                "classes_supported": 80,
+                "classes_supported": w_classes if w_classes > 0 else 80,
                 "interactive_profiles": len(OBJECT_PROFILES),
                 "scans_count": self._scans_count,
                 "reactions_count": self._reactions_count,
@@ -1583,6 +1897,7 @@ class ObjectCuriosityEngine:
                 "last_blur": self._last_blur,
                 "last_skip_reason": self._last_skip_reason,
                 "last_detections": list(self._last_detections),
+                "recent_scene": recent,
                 "last_reaction": dict(self._last_reaction) if self._last_reaction else None,
                 "active_cooldowns": active_cds,
                 "worker": dict(worker_status) if worker_status else None,
