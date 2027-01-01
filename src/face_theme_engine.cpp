@@ -1684,8 +1684,8 @@ void FaceThemeEngine::process_eye_pixels(const EyeBlob& eye, bool is_right, floa
         }
     }
 
-    const int hx_fast_beg = (bx0 + 1) >> 1; // first hx where 2*hx >= bx0
-    const int hx_fast_end = ((bx1 - 1) >> 1); // last hx where 2*hx + 1 <= bx1
+    [[maybe_unused]] const int hx_fast_beg = (bx0 + 1) >> 1; // first hx where 2*hx >= bx0
+    [[maybe_unused]] const int hx_fast_end = ((bx1 - 1) >> 1); // last hx where 2*hx + 1 <= bx1
     const uint8_t* const orig_y_base = orig_y_.data();
     uint8_t* const work_y_base = work_y_.data();
     uint8_t* const work_u_base = work_u_.data();
@@ -1778,8 +1778,8 @@ void FaceThemeEngine::process_eye_pixels(const EyeBlob& eye, bool is_right, floa
                 }
             }
 
-            const uint8_t* const lut_y0 = recolor ? row_py0 : kIdLut;
-            const uint8_t* const lut_y1 = (Pack == FacePack::PixelArcade)
+            [[maybe_unused]] const uint8_t* const lut_y0 = recolor ? row_py0 : kIdLut;
+            [[maybe_unused]] const uint8_t* const lut_y1 = (Pack == FacePack::PixelArcade)
                 ? (recolor ? row_py1 : kIdLut)
                 : (recolor ? py_lut : kIdLut);
 
