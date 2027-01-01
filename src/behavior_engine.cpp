@@ -395,6 +395,22 @@ bool BehaviorEngine::play_rsp_id(uint64_t rsp_id, int64_t now_ms) {
         return false;
     }
 
+    // Keep live BPU face identification (alg_id=1 "facerec") active during Face Mode states
+    // that already run camera persondet (alg_id=2), matching rsp 27012 (F_stare_at_1), so Loona
+    // identifies who is in front of her (and notices when family members join or swap places)
+    // without waiting for a wake-word transition into Mode 4.
+    if (cur_mode_ == ModeId::FACE) {
+        bool has_body_det = false;
+        bool has_face_rec = false;
+        for (const auto& a : next.algs) {
+            if (a.alg_id == 2U) has_body_det = true;
+            if (a.alg_id == 1U) has_face_rec = true;
+        }
+        if (has_body_det && !has_face_rec) {
+            next.algs.insert(next.algs.begin(), AlgSpec{1U, 0U});
+        }
+    }
+
     const bool had_prev = has_rsp_;
     const ResolvedRsp prev = cur_rsp_;
 

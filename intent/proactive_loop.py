@@ -238,7 +238,7 @@ class ProactiveArbitrator:
         self._touch_start_mono = 0.0
         self._pending_affection_ts = 0.0
         self._pending_face_greet_ts = 0.0
-        self._pending_face_greet_member: Optional[Dict[str, Any]] = None
+        self._pending_face_greet_members: List[Dict[str, Any]] = []
         self._unanswered_face_tricks = 0
         self._last_intent_name = ""
         self._recent_own: Deque[str] = deque(maxlen=20)
@@ -466,9 +466,9 @@ class ProactiveArbitrator:
                     self._pending_affection_ts = 0.0
                 elif code in EV_FACE_ANY_CODES:
                     overall_absence = (now - self._last_face_seen_mono) if self._last_face_seen_mono > 0 else 9999.0
-                    self._last_face_seen_mono = now
                     self._drives.mood += 0.08
                     if code in EV_FACE_KNOWN_CODES:
+                        self._last_face_seen_mono = now
                         member: Optional[Dict[str, Any]] = None
                         if self._family_dir is not None:
                             uid = decode_uid_from_param_hex(str(ev.get("param_hex") or "")) if code == EV_FACE_RECOGNIZED else None
@@ -477,6 +477,10 @@ class ProactiveArbitrator:
                                 role_code=(None if code == EV_FACE_RECOGNIZED else code),
                                 now_mono=now,
                             )
+                        # Ignore unrecognized/stranger (-1) 30005 frames without a valid family match
+                        if code == EV_FACE_RECOGNIZED and member is None:
+                            self._drives.clamp()
+                            return
                         has_uid = member is not None and int(member.get("uid", -1)) >= 0
                         pkey = f"uid:{member['uid']}" if has_uid else f"role:{code}"
                         person_absence = (
@@ -486,11 +490,17 @@ class ProactiveArbitrator:
                         )
                         self._last_seen_by_person[pkey] = now
                         is_named = bool(member and str(member.get("name") or "").strip())
-                        min_social = 0.10 if self._personality == 2 else 0.20 if is_named else 0.35
+                        # Named family members reappearing after absence are never starved when 10-20 Hz
+                        # body/face detections or greeting another family member reduced social earlier!
+                        min_social = 0.0 if is_named else (0.10 if self._personality == 2 else 0.35)
                         if person_absence >= self.cfg.face_greet_absence_sec and self._drives.social >= min_social:
                             self._pending_face_greet_ts = now
-                            self._pending_face_greet_member = dict(member) if member else None
-                    self._drives.social -= 0.12
+                            entry = dict(member) if member else {"uid": -1, "name": "", "role_index": -1}
+                            entry["_pkey"] = pkey
+                            if not any(m.get("_pkey") == pkey for m in self._pending_face_greet_members):
+                                self._pending_face_greet_members.append(entry)
+                    else:
+                        self._last_face_seen_mono = now
                 self._drives.clamp()
 
     def evaluate(
@@ -534,7 +544,7 @@ class ProactiveArbitrator:
             ttl = max(5.0, float(self.cfg.pending_ttl_sec))
             if self._pending_face_greet_ts > 0 and (now - self._pending_face_greet_ts) > ttl:
                 self._pending_face_greet_ts = 0.0
-                self._pending_face_greet_member = None
+                self._pending_face_greet_members.clear()
             if self._pending_affection_ts > 0 and (now - self._pending_affection_ts) > ttl:
                 self._pending_affection_ts = 0.0
 
@@ -572,7 +582,12 @@ class ProactiveArbitrator:
                     self._last_suppress_reason = "voice_cooldown"
                     self._suppressed_count += 1
                     return None
-                if (now - self._last_action_mono) < self.cfg.min_interval_sec * self.PACE[self._personality][0]:
+                req_gap = self.cfg.min_interval_sec * self.PACE[self._personality][0]
+                if self._pending_face_greet_ts > 0:
+                    # Do not let a 55-80s general boredom interval outlive pending_ttl_sec (20s) or
+                    # starve a 2nd/3rd family member arriving right after the 1st!
+                    req_gap = min(req_gap, 4.0)
+                if (now - self._last_action_mono) < req_gap:
                     return None
 
             decision: Optional[ProactiveDecision] = None
@@ -580,21 +595,26 @@ class ProactiveArbitrator:
             boredom = self._boredom(now)
             alone_or_silent = min(now - self._last_contact_mono, now - self._last_song_mono)
 
-            # 1. Warm greeting when recognized owner face reappears after absence
+            # 1. Warm greeting when recognized family face(s) reappear after absence
             if self._pending_face_greet_ts > 0:
                 self._pending_face_greet_ts = 0.0
-                member = self._pending_face_greet_member
-                self._pending_face_greet_member = None
+                members = list(self._pending_face_greet_members)
+                self._pending_face_greet_members.clear()
                 lang = "ro"
                 if self._reply_lang_fn is not None:
                     try:
                         lang = str(self._reply_lang_fn() or "ro")
                     except Exception:
                         lang = "ro"
-                person_name = FamilyDirectory.display_name(member, lang=lang) if member else ""
-                has_explicit_name = bool(member and str(member.get("name") or "").strip())
+                names = []
+                for m in members:
+                    dn = FamilyDirectory.display_name(m, lang=lang)
+                    if dn and dn not in names:
+                        names.append(dn)
+                person_name = ", ".join(names)
+                has_explicit_name = any(bool(str(m.get("name") or "").strip()) for m in members)
                 if (has_explicit_name and self.cfg.greet_family_by_name) or self.cfg.proactive_voice:
-                    say = FamilyDirectory.greeting_text(member, lang=lang)
+                    say = FamilyDirectory.greeting_text_many(members, lang=lang)
                 else:
                     say = ""
                 decision = ProactiveDecision(
@@ -605,7 +625,7 @@ class ProactiveArbitrator:
                     drives=self._drives.to_dict(),
                     person_name=person_name,
                 )
-                self._drives.social = max(0.0, self._drives.social - 0.45)
+                self._drives.social = max(0.0, self._drives.social - 0.35)
 
             # 2. Affection bloom right after prolonged head petting
             elif self._pending_affection_ts > 0:

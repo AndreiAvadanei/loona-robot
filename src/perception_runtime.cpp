@@ -2017,8 +2017,9 @@ bool RealPerceptionBackend::start(PerceptionBridgeCallbacks cb) {
                         if (f_bytes && !f_bytes->empty()) {
                             std::string fjson(f_bytes->begin(), f_bytes->end());
                             std::vector<SensorEvent> fevs;
+                            std::vector<int32_t> extra_uids;
                             // Pass -1 so per-UID cfg_.face_roles takes priority over default_face_role!
-                            parse_facerec_json(fjson, -1, fevs);
+                            parse_facerec_json(fjson, -1, fevs, &extra_uids);
                             bool has_role = false;
                             int32_t matched_uid = -1;
                             for (const auto& fe : fevs) {
@@ -2042,6 +2043,21 @@ bool RealPerceptionBackend::start(PerceptionBridgeCallbacks cb) {
                                     re.code = 32005 + role * 1000;
                                     fevs.push_back(std::move(re));
                                 }
+                            }
+                            // Emit 30005 for every additional known person present in the same frame
+                            // BEFORE the primary (closest/largest) person + role transition event.
+                            for (int32_t euid : extra_uids) {
+                                SensorEvent sev;
+                                sev.is_inner = false;
+                                sev.code = 30005;
+                                const uint32_t u = static_cast<uint32_t>(euid);
+                                sev.param = {
+                                    static_cast<uint8_t>(u & 0xFF),
+                                    static_cast<uint8_t>((u >> 8) & 0xFF),
+                                    static_cast<uint8_t>((u >> 16) & 0xFF),
+                                    static_cast<uint8_t>((u >> 24) & 0xFF),
+                                };
+                                evs.push_back(std::move(sev));
                             }
                             evs.insert(evs.end(), fevs.begin(), fevs.end());
                         }
@@ -3496,10 +3512,12 @@ bool MockPerceptionBackend::prepare_suspend(bool suspend, bool keep_camera_sleep
 void MockPerceptionBackend::inject_vision_json(const std::string& topic, const std::string& json) {
     std::vector<SensorEvent> evs;
     if (topic == "facerec") {
-        parse_facerec_json(json, -1, evs);
+        std::vector<SensorEvent> fevs;
+        std::vector<int32_t> extra_uids;
+        parse_facerec_json(json, -1, fevs, &extra_uids);
         bool has_role = false;
         int32_t matched_uid = -1;
-        for (const auto& fe : evs) {
+        for (const auto& fe : fevs) {
             if (fe.code >= 32005 && fe.code <= 36005) has_role = true;
             if (fe.code == 30005 && fe.param.size() == 4) {
                 matched_uid = static_cast<int32_t>(read_le32(fe.param.data()));
@@ -3517,8 +3535,22 @@ void MockPerceptionBackend::inject_vision_json(const std::string& topic, const s
             SensorEvent re;
             re.is_inner = false;
             re.code = 32005 + role * 1000;
-            evs.push_back(std::move(re));
+            fevs.push_back(std::move(re));
         }
+        for (int32_t euid : extra_uids) {
+            SensorEvent sev;
+            sev.is_inner = false;
+            sev.code = 30005;
+            const uint32_t u = static_cast<uint32_t>(euid);
+            sev.param = {
+                static_cast<uint8_t>(u & 0xFF),
+                static_cast<uint8_t>((u >> 8) & 0xFF),
+                static_cast<uint8_t>((u >> 16) & 0xFF),
+                static_cast<uint8_t>((u >> 24) & 0xFF),
+            };
+            evs.push_back(std::move(sev));
+        }
+        evs.insert(evs.end(), fevs.begin(), fevs.end());
     }
     else if (topic == "persondet") parse_persondet_json(json, evs);
     else if (topic == "objdet") {

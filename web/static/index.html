@@ -5738,6 +5738,11 @@ async function loadFaces() {
     if (d.perception_online === false) {
       seenEl.style.display = 'block';
       seenEl.textContent = T('Face recognition service is offline right now.');
+    } else if (Array.isArray(d.currently_seen) && d.currently_seen.length >= 2) {
+      const names = d.currently_seen.map(s => s.name || roleLabel(s.role)).filter(Boolean);
+      const minAge = Math.min(...d.currently_seen.map(s => Number(s.age_sec || 0)));
+      seenEl.style.display = 'block';
+      seenEl.textContent = T('Last seen: {name} ({when})', { name: names.join(', '), when: fmtAgeShort(minAge) });
     } else if (d.last_seen && (d.last_seen.name || d.last_seen.role)) {
       const who = d.last_seen.name || roleLabel(d.last_seen.role);
       seenEl.style.display = 'block';

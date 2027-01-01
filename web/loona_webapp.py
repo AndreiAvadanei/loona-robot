@@ -1028,6 +1028,7 @@ class LoonaWebApp:
             "db_only_uids": db_only_uids,
             "perception_online": perc_ok,
             "last_seen": fam_snap.get("last_seen"),
+            "currently_seen": fam_snap.get("currently_seen") or [],
             "greet_family_by_name": bool(pro_snap.get("greet_family_by_name", True)),
             "roles": _FACE_ROLES,
             "cfg_path": str(self.face_cfg_path),

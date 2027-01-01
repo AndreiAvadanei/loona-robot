@@ -96,6 +96,7 @@ class FamilyDirectory:
         self._entries: List[Dict[str, Any]] = []
         self._by_uid: Dict[int, Dict[str, Any]] = {}
         self._last_seen: Optional[Dict[str, Any]] = None
+        self._seen_by_uid: Dict[int, Dict[str, Any]] = {}
         self._last_uid_mono: float = 0.0
         self.reload(force=True)
 
@@ -221,6 +222,7 @@ class FamilyDirectory:
             rec["mono"] = mono
             with self._lock:
                 self._last_seen = rec
+                self._seen_by_uid[int(uid)] = dict(rec)
                 self._last_uid_mono = mono
             return dict(rec)
 
@@ -231,6 +233,9 @@ class FamilyDirectory:
                 if self._last_seen is not None and (mono - self._last_uid_mono) <= 1.5:
                     self._last_seen["ts"] = round(wall, 2)
                     self._last_seen["mono"] = mono
+                    luid = int(self._last_seen.get("uid", -1))
+                    if luid >= 0:
+                        self._seen_by_uid[luid] = dict(self._last_seen)
                     return dict(self._last_seen)
             member = self.lookup_role_code(int(role_code))
             if member is not None:
@@ -239,19 +244,56 @@ class FamilyDirectory:
                 rec["mono"] = mono
                 with self._lock:
                     self._last_seen = rec
+                    muid = int(rec.get("uid", -1))
+                    if muid >= 0:
+                        self._seen_by_uid[muid] = dict(rec)
                 return dict(rec)
         return None
 
+    def _hydrate_seen_locked(self, rec: Dict[str, Any], now_m: float) -> Dict[str, Any]:
+        out = {k: v for k, v in rec.items() if k != "mono"}
+        uid = int(rec.get("uid", -1))
+        if uid >= 0 and uid in self._by_uid:
+            out.update(self._by_uid[uid])
+        age = max(0.0, now_m - float(rec.get("mono", 0.0)))
+        out["age_sec"] = round(age, 1)
+        return out
+
     def last_seen(self, *, max_age_sec: Optional[float] = None) -> Optional[Dict[str, Any]]:
+        self.reload(force=False)
+        now_m = time.monotonic()
         with self._lock:
             if self._last_seen is None:
                 return None
-            age = max(0.0, time.monotonic() - float(self._last_seen.get("mono", 0.0)))
+            age = max(0.0, now_m - float(self._last_seen.get("mono", 0.0)))
             if max_age_sec is not None and age > float(max_age_sec):
                 return None
-            out = {k: v for k, v in self._last_seen.items() if k != "mono"}
-            out["age_sec"] = round(age, 1)
-            return out
+            return self._hydrate_seen_locked(self._last_seen, now_m)
+
+    def recent_seen(
+        self,
+        *,
+        max_age_sec: float = 15.0,
+        now_mono: Optional[float] = None,
+    ) -> List[Dict[str, Any]]:
+        """Return all distinct recognized family members seen within ``max_age_sec`` (freshest/primary first)."""
+        self.reload(force=False)
+        now_m = time.monotonic() if now_mono is None else float(now_mono)
+        limit = max(0.0, float(max_age_sec))
+        with self._lock:
+            primary_uid = int(self._last_seen.get("uid", -1)) if self._last_seen is not None else -1
+            candidates: List[Tuple[int, float, Dict[str, Any]]] = []
+            for uid, rec in self._seen_by_uid.items():
+                mono = float(rec.get("mono", 0.0))
+                if (now_m - mono) <= limit:
+                    is_primary = 1 if uid == primary_uid else 0
+                    candidates.append((is_primary, mono, self._hydrate_seen_locked(rec, now_m)))
+            if not candidates and self._last_seen is not None:
+                mono = float(self._last_seen.get("mono", 0.0))
+                if (now_m - mono) <= limit:
+                    return [self._hydrate_seen_locked(self._last_seen, now_m)]
+            candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+            return [item[2] for item in candidates]
 
     @staticmethod
     def display_name(member: Optional[Dict[str, Any]], *, lang: str = "ro") -> str:
@@ -286,12 +328,38 @@ class FamilyDirectory:
             return pack.msg("family_greet", default=f"Hi, {who}!", name=who)
         return pack.msg("family_greet_generic", default="Hello!")
 
-    def format_for_prompt(self, *, lang: str = "ro", active_max_age_sec: float = 120.0) -> str:
+    @classmethod
+    def greeting_text_many(cls, members: List[Dict[str, Any]], *, lang: str = "ro") -> str:
+        code = resolve_lang_code(lang, default="ro")
+        names: List[str] = []
+        for m in members or []:
+            nm = cls.display_name(m, lang=code)
+            if nm and nm not in names:
+                names.append(nm)
+        if len(names) <= 1:
+            return cls.greeting_text(members[0] if members else None, lang=code)
+        if code == "ro":
+            joined = ", ".join(names[:-1]) + " și " + names[-1]
+            return f"Hei, {joined}! Ce mă bucur să vă văd!"
+        if code == "en":
+            joined = ", ".join(names[:-1]) + " and " + names[-1]
+            return f"Hey {joined}! So happy to see you!"
+        joined = ", ".join(names)
+        pack = get_locale_pack(code)
+        return pack.msg("family_greet", default=f"Hi, {joined}!", name=joined)
+
+    def format_for_prompt(
+        self,
+        *,
+        lang: str = "ro",
+        active_max_age_sec: float = 120.0,
+        simultaneous_window_sec: float = 12.0,
+    ) -> str:
         code = resolve_lang_code(lang, default="ro")
         ro = code == "ro"
         pack = None if code in ("ro", "en") else get_locale_pack(code)
         members = self.list_members()
-        seen = self.last_seen(max_age_sec=active_max_age_sec)
+        recent = self.recent_seen(max_age_sec=active_max_age_sec)
         lines: List[str] = []
         if members:
             parts: List[str] = []
@@ -308,14 +376,57 @@ class FamilyDirectory:
                     parts.append(f"{role_lbl} #{m['uid'] + 1}")
             prefix = "FAMILIA ÎNREGISTRATĂ A LOONEI: " if ro else "LOONA'S REGISTERED FAMILY: "
             lines.append(prefix + ", ".join(parts) + ".")
-        if seen is not None:
-            who = self.display_name(seen, lang=code)
+        named_recent = []
+        for s in recent:
+            who = self.display_name(s, lang=code)
             if who:
-                age = int(round(float(seen.get("age_sec", 0.0))))
+                age = int(round(float(s.get("age_sec", 0.0))))
+                named_recent.append((who, age))
+        if named_recent:
+            sim_lim = max(1.0, float(simultaneous_window_sec))
+            now_group = [(w, a) for w, a in named_recent if a <= sim_lim]
+            earlier_group = [(w, a) for w, a in named_recent if a > sim_lim]
+            if len(now_group) >= 2:
                 if ro:
-                    lines.append(f"PERSOANA RECUNOSCUTĂ ACUM ÎN FAȚA CAMEREI: {who} (văzută acum {age}s).")
+                    desc = ", ".join(f"{w} (acum {a}s)" for w, a in now_group)
+                    lines.append(f"PERSOANE RECUNOSCUTE ACUM ÎN FAȚA CAMEREI: {desc}.")
                 else:
-                    lines.append(f"PERSON CURRENTLY IN FRONT OF CAMERA: {who} (seen {age}s ago).")
+                    desc = ", ".join(f"{w} ({a}s ago)" for w, a in now_group)
+                    lines.append(f"PEOPLE CURRENTLY IN FRONT OF CAMERA: {desc}.")
+                if earlier_group:
+                    if ro:
+                        edesc = ", ".join(f"{w} (acum {a}s)" for w, a in earlier_group)
+                        lines.append(f"ALȚI MEMBRI VĂZUȚI RECENT: {edesc}.")
+                    else:
+                        edesc = ", ".join(f"{w} ({a}s ago)" for w, a in earlier_group)
+                        lines.append(f"OTHER FAMILY MEMBERS SEEN RECENTLY: {edesc}.")
+            else:
+                who0, age0 = named_recent[0]
+                if ro:
+                    lines.append(f"PERSOANA RECUNOSCUTĂ ACUM ÎN FAȚA CAMEREI: {who0} (văzută acum {age0}s).")
+                else:
+                    lines.append(f"PERSON CURRENTLY IN FRONT OF CAMERA: {who0} (seen {age0}s ago).")
+                rest = named_recent[1:]
+                if rest:
+                    if ro:
+                        rdesc = ", ".join(f"{w} (acum {a}s)" for w, a in rest)
+                        lines.append(f"ALȚI MEMBRI VĂZUȚI RECENT: {rdesc}.")
+                    else:
+                        rdesc = ", ".join(f"{w} ({a}s ago)" for w, a in rest)
+                        lines.append(f"OTHER FAMILY MEMBERS SEEN RECENTLY: {rdesc}.")
+        elif members:
+            if ro:
+                lines.append(
+                    "IDENTITATE VIZUALĂ ACTIVĂ: Nicio față nu este identificată de cameră în acest moment — "
+                    "NU presupune că vorbești cu prima persoană din listă și nu prelua un apelativ din "
+                    "replicile mai vechi decât dacă persoana îți spune cine este."
+                )
+            else:
+                lines.append(
+                    "ACTIVE VISUAL IDENTITY: No face is visually identified by the camera right now — "
+                    "do NOT assume you are speaking to the first person on the list and do not carry over "
+                    "a name from older turns unless the speaker tells you who they are."
+                )
         return "\n".join(lines)
 
     def snapshot(self) -> Dict[str, Any]:
@@ -324,5 +435,6 @@ class FamilyDirectory:
             "count": len(members),
             "members": members,
             "last_seen": self.last_seen(),
+            "currently_seen": self.recent_seen(max_age_sec=15.0),
             "cfg_path": str(self.face_cfg_path),
         }

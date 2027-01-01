@@ -313,6 +313,29 @@ void test_vision_json_parsers() {
     check(evs.size() == 1 && evs[0].code == 31005,
           "parse_facerec_json C2: is_simlar==1 emits STRANGE_FACE_RECOGNITION (31005)");
 
+    // Cached stranger-* row in LoonaFaceID_v0.0.1.db matching with is_simlar==0 must emit 31005 (NOT 30005 uid=-1)
+    // and must NEVER shadow real family members (0, 1, 2) present in the same frame!
+    evs.clear();
+    std::vector<int32_t> extra_uids;
+    parse_facerec_json(
+        R"({"face_disappear":0,"face_info":[{"uid":"stranger-20261231104543","is_simlar":0,"box":{"x1":0,"y1":0,"x2":200,"y2":200}}]})",
+        -1, evs, &extra_uids);
+    check(evs.size() == 1 && evs[0].code == 31005 && extra_uids.empty(),
+          "parse_facerec_json treats auto-cached stranger-* DB match (is_simlar==0) as UNRECOGNIZED (31005)");
+
+    evs.clear();
+    extra_uids.clear();
+    parse_facerec_json(
+        R"({"face_disappear":0,"face_info":[)"
+        R"({"uid":"stranger-20261231104543","is_simlar":0,"box":{"x1":0,"y1":0,"x2":300,"y2":300}},)"
+        R"({"uid":"0","is_simlar":0,"box":{"x1":0,"y1":0,"x2":40,"y2":40}},)"
+        R"({"uid":"2","is_simlar":0,"box":{"x1":0,"y1":0,"x2":70,"y2":70}},)"
+        R"({"uid":"1","is_simlar":0,"box":{"x1":0,"y1":0,"x2":100,"y2":100}}]})",
+        -1, evs, &extra_uids);
+    check(evs.size() == 1 && evs[0].code == 30005 && read_le32(evs[0].param.data()) == 1U &&
+              extra_uids.size() == 2 && extra_uids[0] == 0 && extra_uids[1] == 2,
+          "parse_facerec_json extracts all 3 known family UIDs (primary=1, extras=0,2) ignoring larger cached stranger-*");
+
     // face_disappear == 1 ignored; == 2 emits 31000
     evs.clear();
     parse_facerec_json(R"({"face_disappear":1,"face_info":[]})", -1, evs);
@@ -1551,6 +1574,12 @@ void test_face_idle_loop_and_watchdogs(const std::string& db_path) {
     check(eng.switch_state_direct(211, 1000) && eng.snapshot().state_id == 211 &&
               eng.snapshot().rsp_id == 2111,
           "Enter Mode 2 state 211 (F_stare_at_1)");
+    {
+        const auto s211_algs = eng.snapshot().active_algs;
+        const bool has_facerec = std::any_of(s211_algs.begin(), s211_algs.end(),
+                                             [](const AlgSpec& a) { return a.alg_id == 1U; });
+        check(has_facerec, "Mode 2 state 211 co-enables alg_id=1 (facerec) alongside persondet (alg_id=2)");
+    }
 
     // 1. Replaying identical rsp 2111 on 99999 must NOT thrash algorithms (zero alg_diff!)
     alg_diff_calls = 0;

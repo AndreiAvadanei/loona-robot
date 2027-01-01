@@ -182,6 +182,76 @@ class TestFamilyDirectoryAndGreetings(unittest.TestCase):
             self.assertEqual(dec3.reason, "greet_known_face")
             self.assertEqual(dec3.say_text, "")
 
+    def test_three_family_members_simultaneous_sequential_and_prompt_guard(self):
+        with tempfile.TemporaryDirectory(prefix="loona_fam3_") as td:
+            cfg = pathlib.Path(td) / "face_call_cfg"
+            cfg.write_text(
+                json.dumps(
+                    [
+                        {"index": 0, "myName": "Andrei", "callingName": "Papa", "callingNameIndex": 0},
+                        {"index": 1, "myName": "Aria", "callingName": "Kiddo", "callingNameIndex": 2},
+                        {"index": 2, "myName": "Florina", "callingName": "Mama", "callingNameIndex": 1},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            fdir = FamilyDirectory(cfg)
+            # 1. Before any face is visually recognized, prompt explicitly forbids assuming the 1st listed person
+            unseen_ro = fdir.format_for_prompt(lang="ro")
+            self.assertIn("Andrei (Tata), Aria (Copil), Florina (Mama)", unseen_ro)
+            self.assertIn("Nicio față nu este identificată", unseen_ro)
+            unseen_en = fdir.format_for_prompt(lang="en")
+            self.assertIn("No face is visually identified", unseen_en)
+
+            arb = ProactiveArbitrator(
+                ProactiveConfig(enabled=True, min_interval_sec=55.0, safety_cooldown_sec=0.0, face_greet_absence_sec=90.0),
+                family_dir=fdir,
+                reply_lang_fn=lambda: "ro",
+            )
+            # 2. 25 high-frequency FACE_DETECT (30000..30004) frames MUST NOT drain social and block 30005 greeting
+            for _ in range(25):
+                arb.on_hald_event({"event": "sensor_event", "code": 30000, "param_hex": ""})
+            # All 3 family members appear simultaneously in the same frame!
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "00000000"})
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "02000000"})
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "01000000"})
+            arb.on_hald_event({"event": "sensor_event", "code": 34005, "param_hex": ""})
+
+            cur_seen = fdir.recent_seen(max_age_sec=15.0)
+            self.assertEqual([m["name"] for m in cur_seen], ["Aria", "Florina", "Andrei"])
+            ctx_multi = fdir.format_for_prompt(lang="ro")
+            self.assertIn("PERSOANE RECUNOSCUTE ACUM ÎN FAȚA CAMEREI:", ctx_multi)
+            self.assertIn("Aria", ctx_multi)
+            self.assertIn("Florina", ctx_multi)
+            self.assertIn("Andrei", ctx_multi)
+
+            dec_all = arb.evaluate(mode_id=2, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+            self.assertIsNotNone(dec_all)
+            self.assertEqual(dec_all.reason, "greet_known_face")
+            for nm in ("Andrei", "Florina", "Aria"):
+                self.assertIn(nm, dec_all.say_text)
+            self.assertIn("să vă văd", dec_all.say_text)
+
+            # 3. Sequential arrival: greeting person 1 must NOT starve person 2 or person 3 arriving 5s later
+            arb._last_seen_by_person.clear()
+            arb._last_action_mono -= 10.0
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "00000000"})
+            d_p1 = arb.evaluate(mode_id=2, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+            self.assertIsNotNone(d_p1)
+            self.assertEqual(d_p1.person_name, "Andrei")
+
+            arb._last_action_mono -= 5.0  # only 5s later (much less than min_interval_sec=55s!)
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "01000000"})
+            d_p2 = arb.evaluate(mode_id=2, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+            self.assertIsNotNone(d_p2)
+            self.assertEqual(d_p2.person_name, "Aria")
+
+            arb._last_action_mono -= 5.0
+            arb.on_hald_event({"event": "sensor_event", "code": 30005, "param_hex": "02000000"})
+            d_p3 = arb.evaluate(mode_id=2, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+            self.assertIsNotNone(d_p3)
+            self.assertEqual(d_p3.person_name, "Florina")
+
 
 class TestFamilyFullStackE2E(unittest.TestCase):
     def test_full_family_faces_and_notes_lifecycle(self):
@@ -345,6 +415,38 @@ class TestFamilyFullStackE2E(unittest.TestCase):
                 time.sleep(0.1)
             self.assertTrue(seen_ok, "Live facerec UID 1 must flow perceptiond -> hald -> intentd -> /api/faces last_seen")
 
+            # 5b. Enrolling a 3rd member ("Aria", UID 2) and injecting all 3 + cached stranger-* in one frame
+            #     recognizes ALL 3 in /api/faces currently_seen!
+            st_e3, de3 = _http_json(base, "/api/faces/enroll", {"name": "Aria", "role_index": 2, "timeout_ms": 5000})
+            self.assertEqual(st_e3, 200)
+            self.assertTrue(de3["ok"])
+            self.assertEqual(de3["face"]["index"], 2)
+            inj3 = _unix_rpc(
+                perc_sock,
+                {
+                    "id": 100,
+                    "cmd": "inject_vision",
+                    "topic": "facerec",
+                    "face_info": [
+                        {"uid": "stranger-20261231104543", "is_simlar": 0, "box": {"x1": 0, "y1": 0, "x2": 260, "y2": 260}},
+                        {"uid": "0", "is_simlar": 0, "box": {"x1": 10, "y1": 10, "x2": 60, "y2": 60}},
+                        {"uid": "1", "is_simlar": 0, "box": {"x1": 10, "y1": 10, "x2": 90, "y2": 90}},
+                        {"uid": "2", "is_simlar": 0, "box": {"x1": 10, "y1": 10, "x2": 130, "y2": 130}},
+                    ],
+                },
+            )
+            self.assertTrue(inj3.get("ok"))
+            seen3_ok = False
+            for _ in range(30):
+                _, df3 = _http_json(base, "/api/faces")
+                cseen = df3.get("currently_seen") or []
+                cnames = [m.get("name") for m in cseen]
+                if set(cnames) == {"Mihai", "Maria", "Aria"} and df3.get("last_seen", {}).get("name") == "Aria":
+                    seen3_ok = True
+                    break
+                time.sleep(0.1)
+            self.assertTrue(seen3_ok, "Simultaneous 3-person facerec frame must report all 3 in /api/faces currently_seen")
+
             # 6. On-demand personalized greeting via POST /api/faces/greet
             st_g, dg = _http_json(base, "/api/faces/greet", {"uid": "1", "lang": "ro"})
             self.assertEqual(st_g, 200)
@@ -360,9 +462,10 @@ class TestFamilyFullStackE2E(unittest.TestCase):
             self.assertFalse(df2["greet_family_by_name"])
 
             # 8. Delete all faces cleanly (empty [] clears roles)
+            st_d2, _ = _http_json(base, "/api/faces/delete", {"uid": "2"})
             st_d1, _ = _http_json(base, "/api/faces/delete", {"uid": "1"})
             st_d0, _ = _http_json(base, "/api/faces/delete", {"uid": "0"})
-            self.assertEqual((st_d1, st_d0), (200, 200))
+            self.assertEqual((st_d2, st_d1, st_d0), (200, 200, 200))
             _, df_empty = _http_json(base, "/api/faces")
             self.assertEqual(df_empty["faces"], [])
 

@@ -65,7 +65,8 @@ bool is_nav_sync_motor_cmd(int write_cmd);
 //   - Scans face_info[] array; largest-bbox known face takes priority over strangers.
 void parse_facerec_json(const std::string& json,
                         int known_face_role, // -1=none, 0=PAPA..4=FRIEND
-                        std::vector<SensorEvent>& out);
+                        std::vector<SensorEvent>& out,
+                        std::vector<int32_t>* extra_known_uids_out = nullptr);
 void parse_persondet_json(const std::string& json, std::vector<SensorEvent>& out);
 // Stateful overload edge-triggers STUCK (20012) ONLY on false -> true (VisionReadGameBall @ 12788).
 void parse_objdet_json(const std::string& json, std::vector<SensorEvent>& out, bool* prev_stuck = nullptr);

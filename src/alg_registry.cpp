@@ -322,7 +322,9 @@ void map_nav_write_to_events(int write_cmd,
 
 void parse_facerec_json(const std::string& json,
                         int known_face_role,
-                        std::vector<SensorEvent>& out) {
+                        std::vector<SensorEvent>& out,
+                        std::vector<int32_t>* extra_known_uids_out) {
+    if (extra_known_uids_out) extra_known_uids_out->clear();
     // Exact match to VisionReadFace::callback_sub @ vision_perception.clean.c:1037-1557:
     //   - face_disappear == 1: ignored; face_disappear == 2: 31000 (FACE_DISAPPEAR).
     //   - face_info[]: scan all objects, compute bbox area = |(x1-x2)*(y1-y2)|.
@@ -425,10 +427,12 @@ void parse_facerec_json(const std::string& json,
         return 0.0;
     };
 
-    bool has_known = false;
-    double best_known_area = -1.0;
-    int32_t best_known_uid = 0;
-    int best_known_role = known_face_role;
+    struct KnownFaceHit {
+        int32_t uid = 0;
+        double area = 0.0;
+        int role = -1;
+    };
+    std::vector<KnownFaceHit> known_hits;
     bool has_stranger = false;
 
     const auto faces = extract_face_objects(json);
@@ -453,26 +457,48 @@ void parse_facerec_json(const std::string& json,
         if (!found_flag) continue;
 
         if (known) {
+            const int32_t uid = parse_uid(obj);
+            // Auto-cached "stranger-YYYYMMDDHHMMSS" entries in LoonaFaceID_v0.0.1.db match with
+            // is_simlar == 0 on subsequent frames; parse_uid returns -1 for them so they NEVER
+            // masquerade as a known family member or shadow a smaller real family face in the frame!
+            if (uid < 0) {
+                has_stranger = true;
+                continue;
+            }
             const double area = parse_area(obj);
-            if (!has_known || area > best_known_area) {
-                has_known = true;
-                best_known_area = area;
-                best_known_uid = parse_uid(obj);
-                int64_t role_i = -1;
-                if (json_mini::get_int64(obj, "role", role_i) && role_i >= 0 && role_i <= 4) {
-                    best_known_role = static_cast<int>(role_i);
-                } else {
-                    best_known_role = known_face_role;
-                }
+            int role = known_face_role;
+            int64_t role_i = -1;
+            if (json_mini::get_int64(obj, "role", role_i) && role_i >= 0 && role_i <= 4) {
+                role = static_cast<int>(role_i);
+            }
+            auto existing = std::find_if(known_hits.begin(), known_hits.end(),
+                                         [uid](const KnownFaceHit& h) { return h.uid == uid; });
+            if (existing == known_hits.end()) {
+                known_hits.push_back(KnownFaceHit{uid, area, role});
+            } else if (area > existing->area) {
+                existing->area = area;
+                existing->role = role;
             }
         } else {
             has_stranger = true;
         }
     }
 
-    if (has_known) {
+    if (!known_hits.empty()) {
+        std::stable_sort(known_hits.begin(), known_hits.end(),
+                         [](const KnownFaceHit& a, const KnownFaceHit& b) {
+                             return a.area > b.area;
+                         });
+        const KnownFaceHit& best = known_hits.front();
+        if (extra_known_uids_out && known_hits.size() > 1U) {
+            extra_known_uids_out->reserve(known_hits.size() - 1U);
+            // Order smaller->larger so when emitted before best.uid, the closest/largest face ends up primary last_seen
+            for (size_t idx = known_hits.size() - 1U; idx >= 1U; --idx) {
+                extra_known_uids_out->push_back(known_hits[idx].uid);
+            }
+        }
         SensorEvent ev = mk_resp(30005); // RECOGNIZED_1 with 4-byte LE uid param
-        const uint32_t u = static_cast<uint32_t>(best_known_uid);
+        const uint32_t u = static_cast<uint32_t>(best.uid);
         ev.param = {
             static_cast<uint8_t>(u & 0xFF),
             static_cast<uint8_t>((u >> 8) & 0xFF),
@@ -480,9 +506,9 @@ void parse_facerec_json(const std::string& json,
             static_cast<uint8_t>((u >> 24) & 0xFF),
         };
         out.push_back(std::move(ev));
-        if (best_known_role >= 0 && best_known_role <= 4) {
+        if (best.role >= 0 && best.role <= 4) {
             // 0->32005 PAPA, 1->33005 MAMA, 2->34005 KIDDO, 3->35005 BRO, 4->36005 FRIEND
-            out.push_back(mk_resp(32005 + best_known_role * 1000));
+            out.push_back(mk_resp(32005 + best.role * 1000));
         }
     } else if (has_stranger) {
         out.push_back(mk_resp(31005)); // UNRECOGNIZED
