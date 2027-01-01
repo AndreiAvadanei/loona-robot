@@ -44,10 +44,26 @@ enum class Th1520Cmd : uint16_t {
     UnsolFactoryStep4  = 0x0396,
 };
 
-constexpr const char* kDefaultKwsPhonemes = "hh ah l ow l uw n ah"; // "Hello Loona"
+constexpr const char* kDefaultKwsPhonemes = "hh ah l ow l uw n ah"; // "Hello Loona" (stock single phrase)
 constexpr float kTh1520ThreshFullspeed    = 0.60f;
 constexpr float kTh1520ThreshOneway       = 0.85f;
 constexpr float kTh1520ThreshRecord       = 0.945f;
+
+struct Th1520WakePhrase {
+    std::string phonemes;       // ARPAbet phonemes from TH1520 41-phoneme model
+    float thresh_offset = 0.0f; // delta relative to base fullspeed/oneway threshold
+    int major           = 1;
+};
+
+// Default multilingual EN + RO wake phrases pushed via SetWorkParam (0x0134):
+//   - "Hello Loona" (EN schwa + RO/EU clear 'e', both in stock .res_ xcheck)
+//   - "Hey Loona" / "Hei Loona"
+//   - "Bună Loona" (RO)
+//   - "Salut Loona" (RO open/reduced 'a')
+// Sending the full list over UART works on BOTH stock 1.1.26.MII.th1520 and
+// patched 1.1.26.RO4.th1520 (and stops loona-hald from wiping RO4's baked-in phrases).
+std::vector<Th1520WakePhrase> th1520_default_wake_phrases();
+std::vector<Th1520WakePhrase> th1520_ro4_wake_phrases();
 
 // Custom CRC-32 matching th1520::crc32 @ 0x1092360 (IEEE table + abs((int32_t)(~acc)))
 uint32_t th1520_crc32(const uint8_t* data, size_t len);
@@ -82,6 +98,12 @@ bool th1520_kws_passes_threshold(float score, double rsp_wake_up_threshold);
 std::vector<uint8_t> th1520_build_work_param_payload(float thresh,
                                                      const std::string& words = kDefaultKwsPhonemes,
                                                      int major = 1);
+
+// Format multi-phrase ASCII payload for SetWorkParam (0x0134):
+// "words=w1,w2,...;thresh=t1,t2,...;major=m1,m2,...;\n" (<= 480 B for 512 B g_scMajorWkpEnv)
+std::vector<uint8_t> th1520_build_multi_work_param_payload(
+    float base_thresh,
+    const std::vector<Th1520WakePhrase>& phrases);
 
 struct Th1520KwsEvent {
     float confidence     = 0.0f; // from 0x0222
@@ -131,6 +153,12 @@ public:
                         const std::string& words = kDefaultKwsPhonemes,
                         int major = 1,
                         int timeout_ms = 250);
+    // Push multi-phrase EN/RO wake list via SetWorkParam (0x0134), falling back
+    // automatically to RO4 (4 phrases) -> stock single phrase if rejected.
+    bool set_work_param_phrases(float base_thresh,
+                                const std::vector<Th1520WakePhrase>& phrases,
+                                size_t* out_applied_count = nullptr,
+                                int timeout_ms = 250);
     bool get_work_param(float& out_thresh, int timeout_ms = 250);
     bool get_version(std::string& out_ver, int timeout_ms = 250);
     bool get_volume(uint8_t& out_vol, int timeout_ms = 250);
@@ -139,8 +167,10 @@ public:
     bool switch_dynamic_scene(int timeout_ms = 250);
 
     // Full boot initialization sequence matching main() @ 0x5f63f8:
-    // connect -> set_ASR -> fullspeed -> set_work_param(0.6f, "hh ah l ow l uw n ah", 1)
-    bool init_kws_fullspeed(float thresh = kTh1520ThreshFullspeed, int timeout_ms = 250);
+    // connect -> set_ASR -> fullspeed -> set_work_param_phrases(EN + RO wake phrases)
+    bool init_kws_fullspeed(float thresh = kTh1520ThreshFullspeed,
+                            int timeout_ms = 250,
+                            size_t* out_applied_phrases = nullptr);
 
     // Feed raw bytes into the frame parser (used by unit tests & mock harnesses)
     void process_unsolicited_frame(const Th1520Frame& f);

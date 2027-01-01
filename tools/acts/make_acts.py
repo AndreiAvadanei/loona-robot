@@ -19,8 +19,9 @@ sys.path.insert(0, HERE)
 
 def table():
     out = {}
-    from acts_songs import SONGS
-    for k, fn in SONGS.items():
+    import acts_hits
+    import acts_songs
+    for k, fn in {**acts_songs.SONGS, **acts_hits.SONGS}.items():
         for v in (0, 1):
             out[f"LX_song_{k}_{v + 1}"] = (fn, (bool(v),))
     from acts_fun import ACTS

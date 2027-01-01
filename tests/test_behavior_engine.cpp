@@ -419,6 +419,24 @@ void test_th1520_kws_doa() {
     check(wps == "words=hh ah l ow l uw n ah;thresh=0.600000;major=1;\n",
           "TH1520 SetWorkParam ASCII payload matches 0x1096300 verbatim");
 
+    // Multi-phrase EN + RO SetWorkParam payload (preserves RO phrases instead of overwriting with single EN word)
+    auto ro_phrases = th1520_default_wake_phrases();
+    auto mwp = th1520_build_multi_work_param_payload(0.60f, ro_phrases);
+    std::string mwps(mwp.begin(), mwp.end());
+    check(ro_phrases.size() == 6 && mwp.size() < 480U &&
+              mwps.find("hh ah l ow l uw n ah") != std::string::npos &&
+              mwps.find("hh eh l ow l uw n ah") != std::string::npos &&
+              mwps.find("hh ey l uw n ah") != std::string::npos &&
+              mwps.find("b uw n ah l uw n ah") != std::string::npos &&
+              mwps.find("s aa l uw t l uw n ah") != std::string::npos &&
+              mwps.find("s ah l uw t l uw n ah") != std::string::npos &&
+              mwps.find("thresh=0.600,0.600,0.550,0.550,0.550,0.550;major=1,1,1,1,1,1;\n") != std::string::npos,
+          "TH1520 multi-phrase EN+RO SetWorkParam payload packs all 6 phrases & thresholds under 480 B");
+    auto ro4_mwp = th1520_build_multi_work_param_payload(0.85f, th1520_ro4_wake_phrases());
+    std::string ro4_s(ro4_mwp.begin(), ro4_mwp.end());
+    check(ro4_s.find("thresh=0.850,0.850,0.800,0.800;major=1,1,1,1;\n") != std::string::npos,
+          "TH1520 RO4 fallback oneway payload applies -0.05 offset to non-xcheck phrases");
+
     // Unsolicited 0x0220 -> 0x0221 -> 0x0222 parsing & dispatch
     Th1520Client cli;
     bool got_kws = false;
@@ -716,6 +734,33 @@ void test_real_material_db_and_lifecycle(const std::string& db_path) {
     check(eng.snapshot().mode_id != ModeId::VOICE,
           "Global VC_AROUSAL (40000) excluded in Accompany mode 80 (0xc68b90 parity)");
     check(eng.switch_mode(ModeId::GROUND, {}, t + 8900), "Return to Ground");
+
+    // Regression: Stage-2 KWS baseline threshold (0.85 default, Strict 0.90 honored on 0.85 idle state)
+    // and own-audio KWS protection floor (rejects self-triggers up to 0.966, passes 0.99 human wake).
+    {
+        eng.switch_mode(ModeId::GROUND, {}, t + 9000);
+        eng.set_kws_threshold_cap(0.85);
+        check(std::fabs(eng.effective_kws_threshold() - 0.85) < 1e-6,
+              "Quiet-room KWS threshold honors configured baseline 0.85");
+        eng.set_kws_threshold_cap(0.90);
+        check(std::fabs(eng.effective_kws_threshold() - 0.90) < 1e-6,
+              "Strict KWS threshold 0.90 is honored even on 0.85 idle states");
+        eng.set_kws_threshold_cap(0.85);
+        check(std::fabs(eng.effective_kws_threshold(0.968) - 0.968) < 1e-6,
+              "Own-audio KWS protection raises effective threshold to active speaker floor 0.968");
+        std::vector<uint8_t> sc_self(4), sc_human(4);
+        float f_self = 0.966f, f_human = 0.990f;
+        std::memcpy(sc_self.data(), &f_self, 4);
+        std::memcpy(sc_human.data(), &f_human, 4);
+        check(!eng.handle_inner_event(EventCode::INNER_WAKEUP_CON, sc_self, t + 9100, false, 0, 0.968) &&
+                  eng.snapshot().mode_id == ModeId::GROUND,
+              "Own-audio KWS floor rejects 0.966 self-trigger during boosted speaker playback");
+        check(eng.handle_inner_event(EventCode::INNER_WAKEUP_CON, sc_human, t + 9200, false, 0, 0.968) &&
+                  eng.snapshot().mode_id == ModeId::VOICE,
+              "Own-audio KWS floor still accepts strong 0.990 human wakeup");
+        eng.set_kws_threshold_cap(0.0);
+        eng.switch_mode(ModeId::GROUND, {}, t + 9300);
+    }
 
     // Regression H5.4 + H1: BASE_CHARGE passes {0}, CHARGE_FG KEY_POWER_TRIGGER stays in-place while charging,
     // SLEEP -> BASE_CHARGE syncs charge_type_=2 & INNER_BATTERY_CHANGED(111) updates battery_pct_ for auto-drive-out!
@@ -1730,7 +1775,7 @@ void test_extra_acts(const std::string& db_path) {
         if (kv.first < 45100) continue;
         for (const uint32_t from : {411u, 211u}) {
             std::set<std::string> seen;
-            for (int i = 0; i < 400 && seen.size() < kv.second.size(); ++i, t += 60000) {
+            for (int i = 0; i < 4000 && seen.size() < kv.second.size(); ++i, t += 60000) {
                 go_to(from, t);
                 const bool ok = eng.handle_response_event(kv.first, {}, t + 100);
                 const auto s = eng.snapshot();

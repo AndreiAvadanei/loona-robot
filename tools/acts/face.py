@@ -4,6 +4,8 @@ Props must not touch the eyes with amber, red or white: the face themes recolour
 to an eye. Every prop therefore gets a dark outline (see Canvas),
 reds and browns lean to pink, and nothing bright fills the outermost 4 pixels: a frame with a
 bright border counts as a full picture and stays unthemed.
+
+Her screen shows rows 16 to 255 only. What is drawn above row 52 is squeezed into the part of it that can be seen.
 """
 from __future__ import annotations
 
@@ -159,7 +161,10 @@ class Canvas:
         self.d = ImageDraw.Draw(self.im)
 
     def over(self, img: np.ndarray) -> None:
-        a = np.asarray(self.im.resize((W, H), Image.LANCZOS), dtype=np.float32)
+        im, s = self.im.resize((W, H), Image.LANCZOS), self.S
+        im.paste((0, 0, 0, 0), (0, 0, W, 52))
+        im.paste(self.im.resize((W, 52 - 17), Image.LANCZOS, (0, 0, W * s, 52 * s)), (0, 17))
+        a = np.asarray(im, dtype=np.float32)
         al = a[..., 3:] / 255
         img[:] = img * (1 - al) + a[..., :3] * al
 

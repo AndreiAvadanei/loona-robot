@@ -357,11 +357,26 @@ def main() -> int:
                 quiet = daemon.speak_text("Acum pot vorbi din nou.")
                 check(quiet.get("ok") is True and not quiet.get("interrupted"), "A cancelled session does not silence what comes after it")
 
-                # 5. Proactive Autonomous Tick in GROUND mode
+                # 4c. Clean exit from Mode 4 (VOICE): _exit_voice_or_gpt_cleanly switches directly to GROUND (never L_think_1 4114)
+                hald_direct.switch_state(411)
+                time.sleep(0.05)
+                daemon._exit_voice_or_gpt_cleanly(in_gpt=False)
+                st_ex = hald_direct.get_state()
+                check(
+                    st_ex.get("mode_id") == 1 and st_ex.get("state_id") != 411,
+                    f"Clean VOICE exit leaves Mode 4 immediately into GROUND (mode={st_ex.get('mode_id')}, state={st_ex.get('state_id')})",
+                )
+
+                # 5. Proactive Autonomous Tick in GROUND mode (must play via Mode 2 state 211, NEVER Mode 4 VOICE!)
                 hald_direct.switch_mode(1)
                 time.sleep(0.05)
                 p_rep = ctl_rpc(ctl_sock, {"id": 18, "cmd": "proactive_tick", "force": True})
-                check(p_rep.get("ok") and p_rep.get("triggered"), "Proactive tick executes safely in GROUND mode")
+                p_dec = p_rep.get("decision") or {}
+                p_hal = p_dec.get("hal") or {}
+                check(
+                    p_rep.get("ok") and p_rep.get("triggered") and p_hal.get("mode_id") == 2,
+                    f"Proactive tick in GROUND executes via Mode 2 without flashing Mode 4 (mode={p_hal.get('mode_id')}, intent={p_dec.get('intent')})",
+                )
 
                 # 5b. Proactive Autonomous Tick in FACE mode (state 211 F_stare_at_1)
                 hald_direct.switch_mode(2)

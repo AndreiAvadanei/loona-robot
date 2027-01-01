@@ -141,7 +141,7 @@ public:
     }
     const LowBatteryConfig& low_battery_config() const { return low_batt_cfg_; }
 
-    // Optional Stage-2 KWS threshold cap (0.0 = stock material.db unmodified; 0.60..0.95 caps wake_up_threshold)
+    // Optional Stage-2 KWS threshold (0.0 = stock material.db unmodified; 0.60..0.95 = user baseline when quiet).
     void set_kws_threshold_cap(double cap) {
         if (!std::isfinite(cap) || cap <= 0.0) {
             kws_threshold_cap_ = 0.0;
@@ -150,9 +150,21 @@ public:
         }
     }
     double kws_threshold_cap() const { return kws_threshold_cap_; }
-    double effective_kws_threshold() const {
-        double t = has_rsp_ ? cur_rsp_.info.wake_up_threshold : 0.9;
-        if (kws_threshold_cap_ > 0.0 && t > kws_threshold_cap_) t = kws_threshold_cap_;
+    double current_rsp_wake_up_threshold() const {
+        return has_rsp_ ? cur_rsp_.info.wake_up_threshold : 0.9;
+    }
+    // Effective KWS threshold:
+    // - kws_threshold_cap_ == 0.0: stock material.db wake_up_threshold (0.85..0.95, fallback 0.90).
+    // - kws_threshold_cap_ > 0.0: user baseline threshold when quiet.
+    // - own_audio_floor > 0.0 (recent speaker output): preserves material.db's loud-clip threshold
+    //   and enforces at least own_audio_floor so Loona's own audio doesn't self-trigger KWS.
+    double effective_kws_threshold(double own_audio_floor = 0.0) const {
+        const double rsp_t = has_rsp_ ? cur_rsp_.info.wake_up_threshold : 0.9;
+        double t = (kws_threshold_cap_ > 0.0) ? kws_threshold_cap_ : rsp_t;
+        if (own_audio_floor > 0.0) {
+            if (rsp_t > t) t = rsp_t;
+            if (own_audio_floor > t) t = own_audio_floor;
+        }
         return t;
     }
 
@@ -195,7 +207,8 @@ public:
                             const std::vector<uint8_t>& param,
                             int64_t now_ms,
                             bool has_doa = false,
-                            int16_t doa_body_deg = 0);
+                            int16_t doa_body_deg = 0,
+                            double kws_own_audio_floor = 0.0);
     bool handle_sensor_event(const SensorEvent& ev, int64_t now_ms);
 
     // Convenience helper to notify normal .txt completion (emits 99999 with 8-byte LE rsp_id)

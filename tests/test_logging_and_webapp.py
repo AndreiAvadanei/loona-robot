@@ -36,6 +36,7 @@ import sys
 import tempfile
 import threading
 import time
+from unittest import mock
 import urllib.error
 import urllib.request
 import wave
@@ -440,9 +441,14 @@ def test_webapp_e2e() -> None:
                 )
 
                 # 4. Native Actions & Modes
+                time.sleep(0.5)  # longer than the pause between two wake-ups
+                with mock.patch.object(intentd, "_spawn_voice_session") as listens:
+                    http_json(base, "/api/action/intent", {"intent": "Cat"})
+                    time.sleep(0.6)
                 _, r_cat = http_json(base, "/api/action/intent", {"intent": "Cat"})
                 check(r_cat.get("ok") and r_cat.get("event_code") == 43001 and r_cat["hal"].get("handled"),
                       "POST /api/action/intent executes Cat (43001) natively")
+                check(not listens.called, "a button in the app does not make her listen (that would cut a song short)")
                 _, r_dnc = http_json(base, "/api/action/mode", {"mode_id": 6})
                 check(r_dnc.get("ok"), "POST /api/action/mode switches natively into Dance (Mode 6)")
 

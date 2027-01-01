@@ -241,6 +241,53 @@ class TestMusicService(TempDirCase):
         self.assertTrue(safe("satalena", "Satalana"))
         self.assertTrue(safe("Satalana", "Charmonix - Satalana"))
 
+    def test_pick_next_and_prev_walk_full_library_stably(self) -> None:
+        lib = MusicLibrary(self.dir / "music_order", max_cache_mb=20)
+        ids = ["yt_a", "yt_b", "yt_c", "yt_d"]
+        for i, tid in enumerate(ids):
+            f = lib.music_dir / f"{tid}.m4a"
+            f.write_bytes(b"ftypM4A " + b"\x00" * 4096)
+            lib.upsert(
+                {
+                    "id": tid,
+                    "title": f"Song {tid}",
+                    "artist": "Test",
+                    "source": "youtube",
+                    "source_id": tid,
+                    "duration_sec": 120,
+                    "file": f.name,
+                    "bytes": f.stat().st_size,
+                    "downloaded_at": 1000 + i * 10,
+                }
+            )
+        # Walk next across all tracks while mark_played() mutates last_played_at each step
+        cur = "yt_d"
+        visited = [cur]
+        for _ in range(len(ids) - 1):
+            nxt = lib.pick_next(cur)
+            self.assertIsNotNone(nxt)
+            cur = nxt["id"]
+            lib.mark_played(cur)
+            visited.append(cur)
+        self.assertEqual(visited, ["yt_d", "yt_c", "yt_b", "yt_a"])
+        # Wrap around forward and walk back with prev
+        self.assertEqual(lib.pick_next("yt_a")["id"], "yt_d")
+        self.assertEqual(lib.pick_prev("yt_d")["id"], "yt_a")
+        self.assertEqual(lib.pick_prev("yt_b")["id"], "yt_c")
+
+    def test_default_music_gestures_only_stop_on_fist(self) -> None:
+        cfg = make_cfg(self.dir, music={"playback_backend": "mock", "play_chimes": False})
+        svc = MusicService(cfg, dance_factory=FakeDance)
+        ga = svc.status()["gesture_actions"]
+        self.assertEqual(ga["stop"], ["fist"])
+        self.assertEqual(ga["next"], [])
+        self.assertEqual(ga["prev"], [])
+        self.assertEqual(ga["vol_up"], [])
+        self.assertEqual(ga["vol_down"], [])
+        # Explicit customization still works via update_config
+        svc.update_config(gesture_actions={"stop": ["fist"], "next": ["point_right"]})
+        self.assertEqual(svc.status()["gesture_actions"]["next"], ["point_right"])
+
 
 class TestRadioAndYouTube(unittest.TestCase):
     def test_voice_commands(self) -> None:

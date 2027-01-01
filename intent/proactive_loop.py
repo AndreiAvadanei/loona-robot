@@ -13,7 +13,7 @@ import threading
 import time
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Any, Callable, Deque, Dict, Optional
+from typing import Any, Callable, Deque, Dict, Optional, Tuple
 
 from loona_core import extra_acts
 from loona_core.family_store import FamilyDirectory, decode_uid_from_param_hex
@@ -42,6 +42,16 @@ EV_FACE_RECOGNIZED = 30005
 EV_GESTURE_CODES = {30010, 30011, 30013, 30014, 30015, 30016, 30019, 30031, 30032, 30035, 30143}
 EV_FACE_KNOWN_CODES = {30005, 32005, 33005, 34005, 35005, 36005}
 EV_FACE_ANY_CODES = {30000, 30001, 30002, 30003, 30004, 30005, 31001, 31005, 32001, 32005, 33005, 34005, 35005, 36005}
+# Somebody is doing something with her. Merely seeing a face, or a wall, is not company
+EV_CONTACT_CODES = {
+    EV_PICK_UP,
+    EV_TOUCH,
+    EV_PAT_HEAD,
+    EV_PUSH_BODY,
+    EV_BREAK_LEFT_EAR,
+    EV_BREAK_RIGHT_EAR,
+    EV_GIVE_FIVE,
+} | EV_GESTURE_CODES
 EV_SAFETY_COOLDOWN_CODES = {
     EV_PICK_UP,
     EV_FALL,
@@ -74,6 +84,12 @@ class ProactiveConfig:
     min_battery_for_play: int = 25
     proactive_voice: bool = False
     greet_family_by_name: bool = True
+    # Left alone, she sings to herself: more and more likely from the first of these to the second ...
+    bored_after_sec: float = 120.0
+    bored_fully_sec: float = 600.0
+    # ... and at least this often once nobody has done anything with her for as long
+    bored_song_sec: float = 480.0
+    quiet_hours: Tuple[int, int] = (22, 8)  # no extra songs in between, only what she would have done anyway
     seed: int = 0
 
 
@@ -161,6 +177,8 @@ class ProactiveArbitrator:
     TENDER_FACE_ACTIONS = [("ActCute", 47019), ("Kiss", 47018)]
     # Our own songs, silly scenes and invitations to play. Not the ones that drive about: nobody may be watching the table
     OWN_SONGS = [(a["intent"], a["event_code"]) for a in extra_acts.ACTS if a["group"] == "song"]
+    FACTORY_SONG = ("Sing", extra_acts.SING)
+    SONG_NAMES = {n for n, _ in OWN_SONGS} | {"Sing"}
     OWN_SCENES = [
         (a["intent"], a["event_code"])
         for a in extra_acts.ACTS
@@ -202,13 +220,15 @@ class ProactiveArbitrator:
         self._last_face_seen_mono = 0.0
         self._last_seen_by_person: Dict[str, float] = {}
         self._last_voice_mono = 0.0
+        self._last_contact_mono = now
+        self._last_song_mono = now
         self._touch_start_mono = 0.0
         self._pending_affection_ts = 0.0
         self._pending_face_greet_ts = 0.0
         self._pending_face_greet_member: Optional[Dict[str, Any]] = None
         self._unanswered_face_tricks = 0
         self._last_intent_name = ""
-        self._recent_own: Deque[str] = deque(maxlen=12)
+        self._recent_own: Deque[str] = deque(maxlen=20)
         self._executed_count = 0
         self._suppressed_count = 0
         self._last_suppress_reason = ""
@@ -220,8 +240,29 @@ class ProactiveArbitrator:
         filtered = [item for item in pool if item[0] != self._last_intent_name]
         return self._rng.choice(filtered if filtered else pool)
 
-    def _pick_playful(self, factory: list, *, tender: bool, face: bool) -> tuple:
-        """Half of the time something from the factory, half of the time something of our own, none of it twice in a row."""
+    def _boredom(self, now: float) -> float:
+        """0 with company, 1 after ten minutes in which nobody spoke to her, touched her or showed her anything."""
+        start, end = self.cfg.quiet_hours
+        hour = time.localtime().tm_hour
+        if (start <= hour or hour < end) if start > end else (start <= hour < end):
+            return 0.0
+        alone = now - self._last_contact_mono - self.cfg.bored_after_sec
+        return max(0.0, min(1.0, alone / max(1.0, self.cfg.bored_fully_sec - self.cfg.bored_after_sec)))
+
+    def _pick_song(self, *, tender: bool) -> tuple:
+        own = [item for item in (self.OWN_LULLABIES if tender else self.OWN_SONGS) if item[0] not in self._recent_own]
+        if not own or self._rng.random() < 0.15:
+            return self.FACTORY_SONG
+        picked = self._rng.choice(own)
+        self._recent_own.append(picked[0])
+        return picked
+
+    def _pick_playful(self, factory: list, *, tender: bool, face: bool, boredom: float = 0.0) -> tuple:
+        """Half of the time something from the factory, half of the time something of our own, none of it twice in a row.
+
+        The longer she has been alone, the more often it is a song."""
+        if self._rng.random() < 0.12 * boredom:
+            return self._pick_song(tender=tender)
         if tender:
             own = self.OWN_LULLABIES
         else:  # first the kind, or the longer list would always win
@@ -254,6 +295,7 @@ class ProactiveArbitrator:
                 "min_interval_sec": self.cfg.min_interval_sec,
                 "personality": self._personality,
                 "drives": self._drives.to_dict(),
+                "alone_sec": round(time.monotonic() - self._last_contact_mono),
                 "executed_count": self._executed_count,
                 "suppressed_count": self._suppressed_count,
                 "last_suppress_reason": self._last_suppress_reason,
@@ -264,7 +306,7 @@ class ProactiveArbitrator:
         """Called whenever a voice command or GPT turn runs."""
         now = time.monotonic()
         with self._lock:
-            self._last_voice_mono = now
+            self._last_voice_mono = self._last_contact_mono = now
             self._last_action_mono = now
             self._pending_affection_ts = 0.0
             self._pending_face_greet_ts = 0.0
@@ -330,7 +372,7 @@ class ProactiveArbitrator:
         """Record that Loona just had a funny interaction with a household object."""
         now = time.monotonic()
         with self._lock:
-            self._last_action_mono = now
+            self._last_action_mono = self._last_contact_mono = now
             self._drives.curiosity = max(0.0, self._drives.curiosity - 0.30)
             self._drives.play = max(0.0, self._drives.play - 0.20)
             self._drives.mood = min(1.0, self._drives.mood + 0.08)
@@ -342,12 +384,16 @@ class ProactiveArbitrator:
         now = time.monotonic()
         with self._lock:
             if name in ("mode_changed", "play_rsp"):
+                old_mode = int(ev.get("old_mode", 0) or 0)
                 new_mode = int(ev.get("new_mode", ev.get("mode_id", 0)) or 0)
+                if old_mode in (16000, 17000, 18000) or new_mode in (16000, 17000, 18000):
+                    # Sleep / charging is not awake alone-time; avoid singing 1s after waking up
+                    self._last_contact_mono = now
                 if new_mode in (4, 200):
-                    self._last_voice_mono = now
+                    self._last_voice_mono = self._last_contact_mono = now
                 elif new_mode == MODE_GROUND:
                     self._unanswered_face_tricks = 0
-                elif new_mode in (16000, 18000):
+                elif new_mode in (16000, 17000, 18000):
                     self._pending_affection_ts = 0.0
                     self._pending_face_greet_ts = 0.0
                     self._pending_face_greet_member = None
@@ -356,7 +402,7 @@ class ProactiveArbitrator:
                 # Ignore rejected ambient-noise wakeups (passed=False) so background speech
                 # does not perpetually suppress proactive behavior.
                 if ev.get("passed", True):
-                    self._last_voice_mono = now
+                    self._last_voice_mono = self._last_contact_mono = now
                     self._last_safety_mono = now
                     self._unanswered_face_tricks = 0
             elif name == "sensor_event":
@@ -370,6 +416,8 @@ class ProactiveArbitrator:
                 if code in EV_SAFETY_COOLDOWN_CODES:
                     if not (handled is False and code in (EV_MINI_OBSTACLE, EV_SUDDEN_OBSTACLE, EV_STUCK)):
                         self._last_safety_mono = now
+                if code in EV_CONTACT_CODES:
+                    self._last_contact_mono = now
                 if code == EV_TOUCH:
                     self._touch_start_mono = now
                     self._unanswered_face_tricks = 0
@@ -516,6 +564,8 @@ class ProactiveArbitrator:
 
             decision: Optional[ProactiveDecision] = None
             tender = self._personality == 2 and self._rng.random() < 0.5
+            boredom = self._boredom(now)
+            alone_or_silent = min(now - self._last_contact_mono, now - self._last_song_mono)
 
             # 1. Warm greeting when recognized owner face reappears after absence
             if self._pending_face_greet_ts > 0:
@@ -556,11 +606,29 @@ class ProactiveArbitrator:
                 )
                 self._drives.mood = min(1.0, self._drives.mood + 0.15)
 
-            # 3. Playful expressive in-place impulse when energized in GROUND mode
+            # 3. Nobody has done anything with her for minutes and she has not sung either: a song, to pass the time
+            elif (
+                boredom > 0
+                and alone_or_silent >= self.cfg.bored_song_sec * self.PACE[self._personality][0]
+                and battery_pct >= self.cfg.min_battery_for_play
+                and not (mode_id == MODE_FACE and self._unanswered_face_tricks >= 2)  # then she goes exploring first
+            ):
+                nm, code = self._pick_song(tender=tender)
+                decision = ProactiveDecision(
+                    reason="bored_song",
+                    intent_name=nm,
+                    event_code=code,
+                    drives=self._drives.to_dict(),
+                )
+                if mode_id == MODE_FACE:
+                    self._unanswered_face_tricks += 1
+                self._drives.play = max(0.0, self._drives.play - 0.30)
+
+            # 3a. Playful expressive in-place impulse when energized in GROUND mode
             elif (force or (self._drives.play >= 0.72 and self._drives.fatigue < 0.75)) and (
                 mode_id == MODE_GROUND and battery_pct >= self.cfg.min_battery_for_play
             ):
-                nm, code = self._pick_playful(self.TENDER_ACTIONS if tender else self.PLAYFUL_ACTIONS, tender=tender, face=False)
+                nm, code = self._pick_playful(self.TENDER_ACTIONS if tender else self.PLAYFUL_ACTIONS, tender=tender, face=False, boredom=boredom)
                 decision = ProactiveDecision(
                     reason="playful_impulse",
                     intent_name=nm,
@@ -590,7 +658,7 @@ class ProactiveArbitrator:
                     self._drives.play = max(0.0, self._drives.play - 0.25)
                 else:
                     nm, code = self._pick_playful(
-                        self.TENDER_FACE_ACTIONS if tender else self.FACE_PLAYFUL_ACTIONS, tender=tender, face=True
+                        self.TENDER_FACE_ACTIONS if tender else self.FACE_PLAYFUL_ACTIONS, tender=tender, face=True, boredom=boredom
                     )
                     decision = ProactiveDecision(
                         reason="face_playful_impulse",
@@ -618,6 +686,8 @@ class ProactiveArbitrator:
                 self._drives.clamp()
                 self._last_action_mono = now
                 self._last_intent_name = decision.intent_name
+                if decision.intent_name in self.SONG_NAMES:
+                    self._last_song_mono = now
                 self._executed_count += 1
                 self._last_suppress_reason = ""
                 self._last_decision = {

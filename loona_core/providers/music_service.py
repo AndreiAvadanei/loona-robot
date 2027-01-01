@@ -181,10 +181,10 @@ VISUAL_STOP_GESTURES: Dict[str, Dict[str, Any]] = {
 
 DEFAULT_GESTURE_ACTIONS: Dict[str, List[str]] = {
     "stop": ["fist"],
-    "next": ["point_right"],
-    "prev": ["point_left"],
-    "vol_up": ["thumbs_up"],
-    "vol_down": ["thumbs_down"],
+    "next": [],
+    "prev": [],
+    "vol_up": [],
+    "vol_down": [],
 }
 
 
@@ -648,8 +648,21 @@ class MusicLibrary:
                     best["path"] = str(fpath)
             return best
 
+    def _playlist_order(self) -> List[Dict[str, Any]]:
+        """Stable order independent of ``last_played_at`` so next/prev walk the full library without ping-ponging."""
+        with self._lock:
+            out = []
+            for t in sorted(
+                self._tracks,
+                key=lambda x: (-int(x.get("downloaded_at", 0) or 0), str(x.get("id", ""))),
+            ):
+                item = dict(t)
+                item["path"] = str(self.music_dir / str(t["file"]))
+                out.append(item)
+            return out
+
     def pick_next(self, current_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        tracks = self.list_tracks()
+        tracks = self._playlist_order()
         if not tracks:
             return None
         if not current_id or len(tracks) == 1:
@@ -660,7 +673,7 @@ class MusicLibrary:
         return tracks[0]
 
     def pick_prev(self, current_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        tracks = self.list_tracks()
+        tracks = self._playlist_order()
         if not tracks:
             return None
         if not current_id or len(tracks) == 1:

@@ -754,6 +754,31 @@ static void test_jack_ringbuffer() {
             assert(bout[2] > 0.85f && bout[2] < 0.962f);
             // Full-scale 32767*2.64 -> strictly below 0.965 ceiling!
             assert(bout[3] > 0.94f && bout[3] < 0.965f);
+            assert(boosted.last_tts_audio_ms() > 0);
+            assert(boosted.last_anim_audio_ms() == 0);
+        }
+
+        // Audible speaker activity tracking for own-audio KWS protection (silent frames stay 0, loud anim updates timestamp)
+        {
+            JackAudioClient monitor;
+            monitor.set_output_boost(1.6f, 2.64f);
+            std::vector<int16_t> silent(256, 120); // ~0.0036 raw * 1.6 = 0.0058 (well below audible gate)
+            std::vector<float> out(256, 0.0f);
+            assert(monitor.push_s16(silent.data(), silent.size(), 1.0f) == silent.size());
+            assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == silent.size());
+            assert(monitor.last_anim_audio_ms() == 0 && monitor.last_tts_audio_ms() == 0);
+
+            // Soft single-sample click / faint idle breath must NOT pin own_audio=1
+            std::vector<int16_t> click(256, 0);
+            click[10] = 6000; // peak ~0.29 boosted, but frame RMS ~0.018 (< 0.08) -> ignored
+            assert(monitor.push_s16(click.data(), click.size(), 1.0f) == click.size());
+            assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == click.size());
+            assert(monitor.last_anim_audio_ms() == 0 && monitor.last_tts_audio_ms() == 0);
+
+            std::vector<int16_t> loud(256, 16000); // ~0.49 raw * 1.6 -> soft-limited ~0.77 (peak & RMS audible)
+            assert(monitor.push_s16(loud.data(), loud.size(), 1.0f) == loud.size());
+            assert(monitor.pop_mixed_floats_rt(out.data(), out.size()) == loud.size());
+            assert(monitor.last_anim_audio_ms() > 0 && monitor.last_tts_audio_ms() == 0);
         }
 
         // Music from another program plays: her sounds are heard at half, loud ones too; her voice stays as it was

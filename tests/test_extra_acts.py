@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import time
 import unittest
 from unittest import mock
 
@@ -42,6 +43,16 @@ ASKED = {
     "cine clipește primul?": "StaringContest",
     "cântă ca la operă": "OperaDiva",
     "fă ca pompierii": "FireTruck",
+    "Loona, cântă-mi Gangnam Style!": "SongHorseDance",
+    "dansează gagnam style": "SongHorseDance",
+    "cântă crazy frog": "SongTurboFrog",
+    "cântă baby shark": "SongSharks",
+    "vreau să cânți o manea": "SongManea",
+    "cântă o melodie rock": "SongMetal",
+    "cântă ca un robot": "SongTechno",
+    "cântă ceva despre pirați": "SongPirates",
+    "dansează un vals": "SongBlueDanube",
+    "cântă de anul nou": "SongNewYear",
 }
 NOT_ASKED = [
     "cântă", "cântă ceva", "cântă un colind", "sing a song", "dansează", "învârte-te", "strâmbă-te", "fă un spectacol",
@@ -49,6 +60,8 @@ NOT_ASKED = [
     "cum funcționează un tren?", "când vine trenul?", "povestește-mi despre podul de piatră", "pune melodia Alunelu",
     "te-ai stricat?", "fă ochii roz", "fă-te mort", "dă cu banul", "cine sunt eu?", "hai la fermă", "spune-mi o poveste",
     "cine este regele muntelui?", "arată-mi o figurină",
+    "fă ca un pirat", "fă ca o găină", "la mulți ani", "cântă la mulți ani", "cântă rap", "pune melodia Gangnam Style",
+    "ce mănâncă rechinii?", "cine a fost Beethoven?", "povestește-mi despre elefanți", "când e revelionul?",
 ]
 
 
@@ -109,6 +122,61 @@ class TestExtraActs(BrainCase):
             self.assertFalse({"RaceCar", "Train", "FireTruck"} & set(ours), "they drive about")
             self.assertEqual("RockPaperScissors" in ours, invites)
             self.assertTrue(all(a != b for a, b in zip(names, names[1:])), "never the same twice in a row")
+
+    def _songs_in_an_hour(self, company: bool, hour: int = 15) -> int:
+        """Loona on the floor for ten hours, on a made-up clock: how many songs an hour."""
+        now, songs = [1000.0], 0
+        day = time.struct_time((2026, 12, 30, hour, 0, 0, 0, 0, 0))
+        with mock.patch("intent.proactive_loop.time.monotonic", lambda: now[0]), \
+                mock.patch("intent.proactive_loop.time.localtime", lambda: day):
+            arb = ProactiveArbitrator(ProactiveConfig(seed=5))
+            while now[0] < 37000:
+                now[0] += 5
+                if company and now[0] % 90 < 5:
+                    arb.on_hald_event({"event": "sensor_event", "code": 12004})  # a pat on the head
+                dec = arb.evaluate(mode_id=MODE_GROUND, battery_pct=80, charge_type=0, busy=False, tts_playing=False,
+                                   capturing=False)
+                songs += dec is not None and dec.intent_name in arb.SONG_NAMES
+        return songs // 10
+
+    def test_left_alone_she_sings_more(self) -> None:
+        alone, company, night = (self._songs_in_an_hour(False), self._songs_in_an_hour(True), self._songs_in_an_hour(False, 23))
+        self.assertGreaterEqual(alone, 1.6 * company)
+        self.assertGreaterEqual(alone, 1.6 * night)
+        self.assertLessEqual(alone, 14)
+
+    def test_boredom_never_beats_safety(self) -> None:
+        arb = ProactiveArbitrator(ProactiveConfig(seed=5, quiet_hours=(0, 0)))
+        calm = dict(mode_id=MODE_GROUND, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+        now = [time.monotonic() + 3600]
+        with mock.patch("intent.proactive_loop.time.monotonic", lambda: now[0]):
+            for change in ({"busy": True}, {"charge_type": 1}, {"posture": 2}, {"capturing": True}, {"battery_pct": 15},
+                           {"mode_id": 16000}):
+                self.assertIsNone(arb.evaluate(**{**calm, **change}), change)
+            self.assertEqual(arb.evaluate(**calm).reason, "bored_song")
+            now[0] += 120
+            arb.on_voice_interaction()
+            now[0] += 600  # spoken to since, and then left alone again
+            arb._drives.play = arb._drives.curiosity = 0.0
+            self.assertEqual(arb.evaluate(**calm).reason, "bored_song")
+            now[0] += 60
+            arb._drives.play = arb._drives.curiosity = 0.0
+            self.assertIsNone(arb.evaluate(**calm), "she has just sung")
+
+    def test_waking_from_sleep_resets_boredom_timer(self) -> None:
+        arb = ProactiveArbitrator(ProactiveConfig(seed=5, quiet_hours=(0, 0)))
+        calm = dict(mode_id=MODE_GROUND, battery_pct=80, charge_type=0, busy=False, tts_playing=False, capturing=False)
+        now = [time.monotonic() + 36000]  # 10 hours overnight
+        with mock.patch("intent.proactive_loop.time.monotonic", lambda: now[0]):
+            arb.on_hald_event({"event": "mode_changed", "old_mode": 18000, "new_mode": 16000})
+            arb.on_hald_event({"event": "mode_changed", "old_mode": 16000, "new_mode": 17000})
+            arb.on_hald_event({"event": "mode_changed", "old_mode": 17000, "new_mode": MODE_GROUND})
+            now[0] += 1.0
+            arb._drives.play = arb._drives.curiosity = 0.0
+            self.assertIsNone(arb.evaluate(**calm), "must not burst into bored_song 1s after waking")
+            now[0] += 600.0
+            arb._drives.play = arb._drives.curiosity = 0.0
+            self.assertEqual(arb.evaluate(**calm).reason, "bored_song")
 
     def test_objects_remind_her_of_them(self) -> None:
         cur = ObjectCuriosityEngine(ObjectCuriosityConfig(seed=3))

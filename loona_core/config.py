@@ -224,10 +224,10 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "stop_gestures": ["fist"],  # fist | thumbs_up | thumbs_down | wave_palm | heart | victory | shush | rock | clap | finger_gun | point_right | point_left
         "gesture_actions": {
             "stop": ["fist"],
-            "next": ["point_right"],
-            "prev": ["point_left"],
-            "vol_up": ["thumbs_up"],
-            "vol_down": ["thumbs_down"],
+            "next": [],
+            "prev": [],
+            "vol_up": [],
+            "vol_down": [],
         },
         "dance_enabled": True,
         "dance_style": "gentle",  # off | leds_only | gentle | party

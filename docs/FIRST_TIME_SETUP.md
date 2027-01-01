@@ -214,7 +214,9 @@ Subsequent updates only transfer files whose SHA-256 changed (`bash scripts/inst
 
 ## Step 7 (Optional): Patch & Flash Custom TH1520 Wake-Word Firmware
 
-We do **not** redistribute the manufacturer's TH1520 DSP firmware. If you want the extended Romanian/English wake phrases (*"Hello Loona"*, *"Hey Loona"*, *"Bună Loona"*), supply your own stock `1.1.26.MII.th1520` (or `.zip`), patch it locally with [`third_party/th1520_fw/patch_th1520_ro.py`](../third_party/th1520_fw/patch_th1520_ro.py), and flash **only** the application region (`offset 0x40000`, leaving the bootloader untouched) over `/dev/ttyS3` via YMODEM-1K with full CRC-16/KERMIT verification using [`third_party/th1520_fw/th1520_flash.py`](../third_party/th1520_fw/th1520_flash.py):
+> **Note:** `loona-hald` already pushes the full English + Romanian wake-phrase list (*"Hello Loona"*, *"Hey/Hei Loona"*, *"Bună Loona"*, *"Salut Loona"*) live over `/dev/ttyS3` (`SetWorkParam 0x0134`) at startup and on every mode switch — so Romanian & English wake phrases work out-of-the-box even on stock `1.1.26.MII.th1520` without flashing.
+
+We do **not** redistribute the manufacturer's TH1520 DSP firmware. If you also want the baked-in boot defaults to carry the extended Romanian/English wake phrases (*"Hello Loona"*, *"Hey Loona"*, *"Bună Loona"*), supply your own stock `1.1.26.MII.th1520` (or `.zip`), patch it locally with [`third_party/th1520_fw/patch_th1520_ro.py`](../third_party/th1520_fw/patch_th1520_ro.py), and flash **only** the application region (`offset 0x40000`, leaving the bootloader untouched) over `/dev/ttyS3` via YMODEM-1K with full CRC-16/KERMIT verification using [`third_party/th1520_fw/th1520_flash.py`](../third_party/th1520_fw/th1520_flash.py):
 
 ```bash
 # 1. Patch your stock 1.1.26.MII.th1520 locally (output is gitignored) and verify integrity

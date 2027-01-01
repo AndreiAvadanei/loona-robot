@@ -13,8 +13,7 @@
 #include <poll.h>
 #include <string>
 #include <sys/socket.h>
-#include <sys/un.h>
-#include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/un.h>
 #include <sys/wait.h>
 #include <thread>
@@ -1474,6 +1473,56 @@ int main(int argc, char** argv) {
     ::unlink(perc_sock.c_str());
     ::unlink(shm_vivid.c_str());
     ::unlink((hald_sock + ".lock").c_str());
+
+    // Regression: set_kws_threshold persists <config_dir>/kws_threshold.json and reloads across restart
+    {
+        const std::string cfg_dir = "/tmp/test_loona_kws_cfg_" + std::to_string(pid_tag);
+        const std::string kws_sock = "/tmp/test_loona_kws_" + std::to_string(pid_tag) + ".sock";
+        const std::string kws_file = cfg_dir + "/kws_threshold.json";
+        ::mkdir(cfg_dir.c_str(), 0755);
+        ::unlink(kws_file.c_str());
+        ::unlink(kws_sock.c_str());
+
+        pid_t p1 = spawn_proc({
+            hald_bin, "--mock-hw", "--socket", kws_sock,
+            "--db", db_path, "--materials", mat_dir,
+            "--config-dir", cfg_dir, "--playback-scale", "0.02", "--seed", "7"
+        });
+        IpcClient c1;
+        bool c1_ok = (p1 > 0) && c1.connect(kws_sock, 4000);
+        double cap1 = 0.0;
+        if (c1_ok) {
+            c1.request("{\"id\":901,\"cmd\":\"set_kws_threshold\",\"threshold\":0.85}", reply, 1000);
+            json_mini::get_double(reply, "cap", cap1);
+            c1.close();
+        }
+        stop_proc(p1);
+        ::unlink(kws_sock.c_str());
+        ::unlink((kws_sock + ".lock").c_str());
+        check(c1_ok && std::fabs(cap1 - 0.85) < 1e-3, "set_kws_threshold applies and persists 0.85 to config_dir");
+
+        pid_t p2 = spawn_proc({
+            hald_bin, "--mock-hw", "--socket", kws_sock,
+            "--db", db_path, "--materials", mat_dir,
+            "--config-dir", cfg_dir, "--playback-scale", "0.02", "--seed", "7"
+        });
+        IpcClient c2;
+        bool c2_ok = (p2 > 0) && c2.connect(kws_sock, 4000);
+        double cap2 = 0.0, eff2 = 0.0;
+        if (c2_ok) {
+            c2.request("{\"id\":902,\"cmd\":\"get_kws_threshold\"}", reply, 1000);
+            json_mini::get_double(reply, "cap", cap2);
+            json_mini::get_double(reply, "effective", eff2);
+            c2.close();
+        }
+        stop_proc(p2);
+        ::unlink(kws_sock.c_str());
+        ::unlink((kws_sock + ".lock").c_str());
+        ::unlink(kws_file.c_str());
+        ::rmdir(cfg_dir.c_str());
+        check(c2_ok && std::fabs(cap2 - 0.85) < 1e-3 && std::fabs(eff2 - 0.85) < 1e-3,
+              "Persisted kws_threshold.json reloads 0.85 cleanly after loona-hald restart");
+    }
 
     if (g_fail == 0) {
         std::printf("\nALL TWO-DAEMON IPC INTEGRATION TESTS PASSED.\n");

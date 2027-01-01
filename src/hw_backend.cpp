@@ -357,10 +357,23 @@ bool RealHardwareBackend::start(EventCallback on_event) {
     // Exact stock parity (touch_power_kws.clean.c:2137-2151): 0x0220 clears VOA only and NEVER
     // emits INNER_WAKEUP_START (which would wipe per-animation KWS threshold before 0x0222 arrives!).
     if (cfg_.enable_th1520 && th1520_.open(cfg_.th1520_dev, 115200)) {
-        const bool th_ok = th1520_.init_kws_fullspeed(kTh1520ThreshFullspeed, 250);
+        std::string th_ver;
+        (void)th1520_.get_version(th_ver, 250);
+        size_t applied_phrases = 0;
+        const bool th_ok = th1520_.init_kws_fullspeed(kTh1520ThreshFullspeed, 250, &applied_phrases);
         th1520_asr_inited_.store(th_ok, std::memory_order_release);
-        if (!th_ok) {
-            LOONA_LOGW("hald.th1520", "TH1520 boot KWS init incomplete (will auto-retry on mode change)");
+        {
+            std::lock_guard<std::mutex> lk(state_mtx_);
+            state_.th1520_version = th_ver;
+            state_.th1520_kws_phrases = applied_phrases;
+        }
+        if (th_ok) {
+            LOONA_LOGI("hald.th1520", "TH1520 ready: version=%s mode=fullspeed thresh=%.2f phrases=%zu",
+                       th_ver.empty() ? "unknown" : th_ver.c_str(),
+                       static_cast<double>(kTh1520ThreshFullspeed), applied_phrases);
+        } else {
+            LOONA_LOGW("hald.th1520", "TH1520 boot KWS init incomplete (version=%s phrases=%zu; will auto-retry on mode change)",
+                       th_ver.empty() ? "unknown" : th_ver.c_str(), applied_phrases);
         }
         (void)start_th1520_rx();
     }
@@ -909,13 +922,20 @@ bool RealHardwareBackend::set_th1520_mode(bool fullspeed, float thresh) {
         asr_ok = th1520_.set_asr(250);
     }
     bool ok = fullspeed ? th1520_.set_fullspeed(250) : th1520_.set_oneway(250);
-    bool wp_ok = th1520_.set_work_param(thresh, kDefaultKwsPhonemes, 1, 250);
+    size_t applied_phrases = 0;
+    bool wp_ok = th1520_.set_work_param_phrases(thresh, th1520_default_wake_phrases(), &applied_phrases, 250);
+    if (wp_ok) {
+        std::lock_guard<std::mutex> lk(state_mtx_);
+        state_.th1520_kws_phrases = applied_phrases;
+    }
     if (asr_ok && ok && wp_ok) {
         th1520_asr_inited_.store(true, std::memory_order_release);
+        LOONA_LOGI("hald.th1520", "set_th1520_mode(%s, %.2f) ok (phrases=%zu)",
+                   fullspeed ? "full" : "oneway", static_cast<double>(thresh), applied_phrases);
     } else {
-        LOONA_LOGW("hald.th1520", "set_th1520_mode(%s, %.2f) partial failure: asr=%d mode=%d wp=%d",
+        LOONA_LOGW("hald.th1520", "set_th1520_mode(%s, %.2f) partial failure: asr=%d mode=%d wp=%d phrases=%zu",
                    fullspeed ? "full" : "oneway", static_cast<double>(thresh),
-                   asr_ok ? 1 : 0, ok ? 1 : 0, wp_ok ? 1 : 0);
+                   asr_ok ? 1 : 0, ok ? 1 : 0, wp_ok ? 1 : 0, applied_phrases);
     }
     return asr_ok && ok && wp_ok;
 }

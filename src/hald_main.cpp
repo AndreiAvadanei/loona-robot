@@ -426,6 +426,8 @@ std::string snapshot_to_json(const BehaviorSnapshot& b,
        << ",\"vivideyes_frames\":" << hw.vivideyes_frames
        << ",\"playback_count\":" << hw.playback_count
        << ",\"th1520_fullspeed\":" << (hw.th1520_fullspeed ? "true" : "false")
+       << ",\"th1520_version\":\"" << json_mini::escape(hw.th1520_version) << "\""
+       << ",\"th1520_kws_phrases\":" << hw.th1520_kws_phrases
        << ",\"spatial_active\":" << (spatial_active ? "true" : "false")
        << ",\"stay\":" << (stay ? "true" : "false")
        << ",\"low_power_mode\":" << (low_power_mode ? "true" : "false");
@@ -481,7 +483,7 @@ int main(int argc, char** argv) {
     bool enable_deep_sleep = false;
     bool enable_charge_deep_sleep = true;
     int charge_sleep_delay_sec = 35; // idle delay in CHARGE_FG before Suspend-to-RAM (after boot/SSH/WebApp quiet)
-    double kws_threshold_cap = -1.0; // <0 => auto (0.78 real HW for reliable Hey/Hello Loona, 0.0 mock stock)
+    double kws_threshold_cap = -1.0; // <0 => auto (0.80 real HW or persisted kws_threshold.json, 0.0 mock stock)
     std::string perc_sock_path = "/tmp/loona_perceptiond.sock";
     std::string settings_ini_path = kDefaultSettingsIniPath;
     std::string config_dir = kDefaultMiiConfigDir;
@@ -631,6 +633,46 @@ int main(int argc, char** argv) {
             }
         }
     }
+    const std::string kws_threshold_path = config_dir + "/kws_threshold.json";
+    if (kws_threshold_cap < 0.0 && (!mock_hw || cli_config_dir)) {
+        std::ifstream kt_ifs(kws_threshold_path);
+        if (kt_ifs.is_open()) {
+            std::string kt_txt((std::istreambuf_iterator<char>(kt_ifs)), std::istreambuf_iterator<char>());
+            double kt_val = 0.0;
+            if (json_mini::get_double(kt_txt, "kws_threshold", kt_val) && std::isfinite(kt_val)) {
+                kws_threshold_cap = (kt_val <= 0.0) ? 0.0 : std::max(0.60, std::min(0.95, kt_val));
+                LOONA_LOGI("hald.kws", "Loaded persisted kws_threshold=%.3f from %s",
+                           kws_threshold_cap, kws_threshold_path.c_str());
+            }
+        }
+    }
+    auto compute_own_audio_kws_floor = [&](int64_t now_ms, double rsp_t) -> double {
+        // Measured speaker-to-TH1520 KWS latency is ~150..550 ms. Holding 3500 ms bridged the
+        // ~3.5 s spacing between brief idle chirps (F_stare_at_1) and pinned own_audio=1 ~95% of
+        // the day. 900 ms catches 100% of speaker self-triggers while keeping idle gaps wide open.
+        constexpr int64_t kAnimAudioHoldMs = 900;
+        constexpr int64_t kTtsAudioHoldMs  = 900;
+        const int64_t anim_ms = hw->last_anim_audio_ms();
+        const bool recent_anim = (anim_ms > 0 && now_ms >= anim_ms && (now_ms - anim_ms) <= kAnimAudioHoldMs);
+        const int64_t tts_ms = hw->last_tts_audio_ms();
+        const bool recent_tts = hw->is_tts_playing() ||
+                                (tts_ms > 0 && now_ms >= tts_ms && (now_ms - tts_ms) <= kTtsAudioHoldMs);
+        if (recent_anim) {
+            const double boost = static_cast<double>(hw->get_audio_boost());
+            const double extra = std::max(0.0, boost - 1.0);
+            // Honor material.db per-clip noise rating:
+            // - Quiet/idle clips (rsp_t <= 0.85, e.g. F_stare_at_1, walk_*, G_breath_1): modest floor (~0.89 at 1.6x)
+            // - Louder/self-triggering clips (rsp_t >= 0.90, e.g. F_find_owner_1, G_stand_1): strict floor (~0.968 at 1.6x)
+            if (rsp_t <= 0.855) {
+                return std::min(0.92, 0.86 + 0.05 * extra);
+            }
+            return std::min(0.97, std::max(0.92, rsp_t) + 0.08 * extra);
+        }
+        if (recent_tts) {
+            return 0.92;
+        }
+        return 0.0;
+    };
     std::atomic<bool> theme_music_playing{false};
     std::atomic<bool> theme_live_active{false};
     // "Stay": no roaming and no tricks of her own until somebody lets her go (see stay_tick)
@@ -2770,10 +2812,13 @@ int main(int argc, char** argv) {
                 cap = engine.kws_threshold_cap();
                 eff = engine.effective_kws_threshold();
             }
-            char buf[160];
+            const auto hs = hw->sensor_state();
+            const std::string ver_esc = json_mini::escape(hs.th1520_version);
+            char buf[320];
             std::snprintf(buf, sizeof(buf),
-                          "{\"id\":%lld,\"ok\":true,\"cap\":%.3f,\"effective\":%.3f}",
-                          static_cast<long long>(req_id), cap, eff);
+                          "{\"id\":%lld,\"ok\":true,\"cap\":%.3f,\"effective\":%.3f,\"phrases\":%zu,\"th1520_version\":\"%.64s\"}",
+                          static_cast<long long>(req_id), cap, eff, hs.th1520_kws_phrases,
+                          ver_esc.c_str());
             return std::string(buf);
         }
 
@@ -2789,6 +2834,18 @@ int main(int argc, char** argv) {
                 engine.set_kws_threshold_cap(cap);
                 applied = engine.kws_threshold_cap();
                 eff = engine.effective_kws_threshold();
+            }
+            if (!mock_hw || cli_config_dir) {
+                std::lock_guard<std::mutex> dlk(disk_save_mtx);
+                const std::string tmp = kws_threshold_path + ".tmp";
+                std::ofstream ofs(tmp, std::ios::trunc);
+                if (ofs.is_open()) {
+                    char jb[96];
+                    std::snprintf(jb, sizeof(jb), "{\"kws_threshold\":%.3f}\n", applied);
+                    ofs << jb;
+                    ofs.close();
+                    if (ofs) (void)std::rename(tmp.c_str(), kws_threshold_path.c_str());
+                }
             }
             LOONA_LOGI("hald.kws", "kws_threshold_cap=%.2f (effective=%.2f)", applied, eff);
             char buf[160];
@@ -2868,20 +2925,25 @@ int main(int argc, char** argv) {
             int64_t doa_raw = -1;
             bool has_doa = json_mini::get_int64(line, "doa_raw", doa_raw) && doa_raw >= 0;
             int16_t doa_deg = has_doa ? th1520_doa_raw_to_body_deg(static_cast<uint16_t>(doa_raw)) : 0;
+            const int64_t ev_now_ms = steady_ms();
             bool handled = false;
             BehaviorSnapshot b;
             {
                 std::lock_guard<std::mutex> lk(eng_mtx);
+                const double rsp_t = engine.current_rsp_wake_up_threshold();
+                const double own_audio_floor = (static_cast<int32_t>(code) == EventCode::INNER_WAKEUP_CON)
+                                                   ? compute_own_audio_kws_floor(ev_now_ms, rsp_t)
+                                                   : 0.0;
                 if (static_cast<int32_t>(code) == EventCode::INNER_WAKEUP_CON && (spatial_ctrl.is_active() || stays_here())) {
                     float sc_pre = 0.0f;
                     if (param.size() >= 4) std::memcpy(&sc_pre, param.data(), 4);
-                    if (th1520_kws_passes_threshold(sc_pre, engine.effective_kws_threshold())) {
+                    if (th1520_kws_passes_threshold(sc_pre, engine.effective_kws_threshold(own_audio_floor))) {
                         if (spatial_ctrl.is_active()) spatial_ctrl.preempt("kws_wakeup");
-                        engine.switch_mode(ModeId::GROUND, {}, steady_ms());
+                        engine.switch_mode(ModeId::GROUND, {}, ev_now_ms);
                     }
                 }
                 handled = engine.handle_inner_event(static_cast<int32_t>(code), param,
-                                                    steady_ms(), has_doa, doa_deg);
+                                                    ev_now_ms, has_doa, doa_deg, own_audio_floor);
                 b = engine.snapshot();
             }
             if (static_cast<int32_t>(code) == EventCode::INNER_WAKEUP_CON) {
@@ -3862,7 +3924,7 @@ int main(int argc, char** argv) {
     });
 
     // 4. Boot BehaviorEngine BEFORE opening IPC socket so early clients never see mode_id == 0!
-    const double init_kws_cap = (kws_threshold_cap >= 0.0) ? kws_threshold_cap : (mock_hw ? 0.0 : 0.78);
+    const double init_kws_cap = (kws_threshold_cap >= 0.0) ? kws_threshold_cap : (mock_hw ? 0.0 : 0.80);
     BehaviorSnapshot snap0;
     {
         const auto hs0 = hw->sensor_state();
@@ -3915,37 +3977,46 @@ int main(int argc, char** argv) {
                     if (g_quit.load(std::memory_order_acquire)) break;
                     if (qe.kind == QueuedEvent::Kind::Hw) {
                         if (qe.hw_ev.is_inner) {
+                            const int64_t ev_now_ms = steady_ms();
+                            const double rsp_t = engine.current_rsp_wake_up_threshold();
+                            const double own_audio_floor = (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON)
+                                                               ? compute_own_audio_kws_floor(ev_now_ms, rsp_t)
+                                                               : 0.0;
                             if (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON && (spatial_ctrl.is_active() || stays_here())) {
                                 float sc_pre = 0.0f;
                                 if (qe.hw_ev.param.size() >= 4) std::memcpy(&sc_pre, qe.hw_ev.param.data(), 4);
-                                if (th1520_kws_passes_threshold(sc_pre, engine.effective_kws_threshold())) {
+                                if (th1520_kws_passes_threshold(sc_pre, engine.effective_kws_threshold(own_audio_floor))) {
                                     if (spatial_ctrl.is_active()) spatial_ctrl.preempt("kws_wakeup");
-                                    engine.switch_mode(ModeId::GROUND, {}, steady_ms());
+                                    engine.switch_mode(ModeId::GROUND, {}, ev_now_ms);
                                 }
                             }
                             const double kws_thr_before = (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON)
-                                                              ? engine.effective_kws_threshold()
+                                                              ? engine.effective_kws_threshold(own_audio_floor)
                                                               : 0.0;
                             const bool ok = engine.handle_inner_event(
-                                qe.hw_ev.code, qe.hw_ev.param, steady_ms(),
-                                qe.hw_ev.has_doa, qe.hw_ev.doa_body_deg);
+                                qe.hw_ev.code, qe.hw_ev.param, ev_now_ms,
+                                qe.hw_ev.has_doa, qe.hw_ev.doa_body_deg, own_audio_floor);
                             if (qe.hw_ev.code == EventCode::INNER_WAKEUP_CON) {
                                 if (ok) hw->face_theme().notify_voice_wake();
                                 float sc = 0.0f;
                                 if (qe.hw_ev.param.size() >= 4) std::memcpy(&sc, qe.hw_ev.param.data(), 4);
                                 const auto snap = engine.snapshot();
-                                LOONA_LOGI("hald.kws", "wakeup score=%.3f thresh=%.2f passed=%d doa=%d mode=%u state=%u",
-                                           static_cast<double>(sc), kws_thr_before, ok ? 1 : 0,
+                                LOONA_LOGI("hald.kws", "wakeup score=%.3f thresh=%.3f rsp_t=%.2f own_audio=%d passed=%d has_doa=%d doa=%d mode=%u state=%u",
+                                           static_cast<double>(sc), kws_thr_before, rsp_t, (own_audio_floor > 0.0) ? 1 : 0,
+                                           ok ? 1 : 0, qe.hw_ev.has_doa ? 1 : 0,
                                            static_cast<int>(qe.hw_ev.doa_body_deg), snap.mode_id, snap.state_id);
                                 std::ostringstream kos;
                                 kos << "{\"event\":\"kws_wakeup\",\"score\":" << sc
                                     << ",\"threshold\":" << kws_thr_before
+                                    << ",\"own_audio\":" << ((own_audio_floor > 0.0) ? "true" : "false")
                                     << ",\"passed\":" << (ok ? "true" : "false")
                                     << ",\"has_doa\":" << (qe.hw_ev.has_doa ? "true" : "false")
                                     << ",\"doa_deg\":" << qe.hw_ev.doa_body_deg
                                     << ",\"mode_id\":" << snap.mode_id
                                     << ",\"state_id\":" << snap.state_id << "}";
                                 pending_bcasts.push_back(kos.str());
+                            } else if (qe.hw_ev.code == EventCode::INNER_DELAYED_DOA && ok) {
+                                LOONA_LOGI("hald.kws", "delayed DOA turn doa=%d", static_cast<int>(qe.hw_ev.doa_body_deg));
                             }
                         } else {
                             if (spatial_ctrl.is_active()) {

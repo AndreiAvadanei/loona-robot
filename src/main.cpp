@@ -575,9 +575,13 @@ int cmd_th1520(int argc, char** argv) {
 
     bool asr_ok = dsp.set_asr(300);
     bool fs_ok  = dsp.set_fullspeed(300);
-    bool wp_ok  = dsp.set_work_param(kTh1520ThreshFullspeed, kDefaultKwsPhonemes, 1, 300);
-    std::printf("[th1520] KWS init: set_asr=%s fullspeed=%s work_param=%s\n",
-                asr_ok ? "OK" : "FAIL", fs_ok ? "OK" : "FAIL", wp_ok ? "OK" : "FAIL");
+    size_t applied_phrases = 0;
+    bool wp_ok  = dsp.set_work_param_phrases(kTh1520ThreshFullspeed, th1520_default_wake_phrases(), &applied_phrases, 300);
+    float rb_thresh = 0.0f;
+    bool rb_ok = dsp.get_work_param(rb_thresh, 300);
+    std::printf("[th1520] KWS init: set_asr=%s fullspeed=%s work_param=%s (phrases=%zu, readback=%.3f%s)\n",
+                asr_ok ? "OK" : "FAIL", fs_ok ? "OK" : "FAIL", wp_ok ? "OK" : "FAIL",
+                applied_phrases, static_cast<double>(rb_thresh), rb_ok ? "" : " TIMEOUT");
 
     // Note: connect(0x0190) is a boot handshake that does not reply once the DSP is already up.
     bool all_ok = ver_ok && vol_ok && asr_ok && fs_ok && wp_ok;

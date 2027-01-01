@@ -2576,6 +2576,21 @@ class LoonaIntentDaemon:
             rep = self._hald.inject_event(event_code)
         return rep
 
+    def _exec_proactive_event(self, event_code: int) -> Dict[str, Any]:
+        """Run an autonomous proactive animation via Mode 2 state 211 (F_stare_at_1)
+        so Loona never flashes Mode 4 (VOICE / listening eyes) during idle self-play.
+        Falls back to STATE_VOICE_STANDBY only if state 211 does not handle the event."""
+        st = self._hald.state_snapshot()
+        if st.state_id != 211:
+            self._hald.switch_state(211)
+        rep = self._hald.inject_event(event_code)
+        if not rep.get("handled"):
+            self._hald.switch_state(211)
+            rep = self._hald.inject_event(event_code)
+        if not rep.get("handled"):
+            rep = self._exec_native_voice_event(event_code)
+        return rep
+
     def _exit_voice_or_gpt_cleanly(self, *, in_gpt: bool = False) -> None:
         try:
             st = self._hald.state_snapshot()
@@ -2584,9 +2599,10 @@ class LoonaIntentDaemon:
                 if not r.get("handled"):
                     self._hald.switch_mode(MODE_GROUND)
             elif st.mode_id == MODE_VOICE:
-                r = self._hald.inject_event(EV_VC_END_SPEECH)
-                if not r.get("handled"):
-                    self._hald.switch_mode(MODE_GROUND)
+                # Never inject EV_VC_END_SPEECH (40100) to exit Mode 4: in material.db
+                # state 411 maps 40100 -> 4114 (L_think_1, ~35s) -> 452/453 -> state 2101
+                # (F_find_owner_2), leaving Loona stuck in Mode 4 listening/thinking eyes.
+                self._hald.switch_mode(MODE_GROUND)
         except Exception as exc:
             self._logger.warn("intentd.voice", f"Clean exit from voice/GPT failed: {exc}")
 
@@ -3541,14 +3557,8 @@ class LoonaIntentDaemon:
             with self._turn_lock:
                 if getattr(dec, "action_kind", "voice_event") == "roam_ground":
                     hal_res = self._run_proactive_roam()
-                elif st.mode_id == MODE_FACE and st.state_id == 211:
-                    # Seamless direct execution inside Mode 2 state 211 (avoids flashing Mode 4
-                    # listening eyes); fall back to STATE_VOICE_STANDBY only if unhandled.
-                    hal_res = self._hald.inject_event(dec.event_code)
-                    if not hal_res.get("handled"):
-                        hal_res = self._exec_native_voice_event(dec.event_code)
                 else:
-                    hal_res = self._exec_native_voice_event(dec.event_code)
+                    hal_res = self._exec_proactive_event(dec.event_code)
                 if dec.say_text:
                     self.speak_text(dec.say_text, allow_barge_in=True)
         except Exception as exc:
@@ -3768,10 +3778,7 @@ class LoonaIntentDaemon:
             # 3. Direct material.db state switch (ZERO Mode 4 listening-face flash!)
             hal_res = self._hald.switch_state(dec.direct_state_id)
             if not hal_res.get("ok") and dec.event_code > 0:
-                if origin_mode == MODE_FACE and st.state_id == 211:
-                    hal_res = self._hald.inject_event(dec.event_code)
-                if not hal_res.get("handled"):
-                    hal_res = self._exec_native_voice_event(dec.event_code)
+                hal_res = self._exec_proactive_event(dec.event_code)
 
             # 4. If an occasional quip was selected, wait cleanly for the pet animation to finish, then speak!
             if tts_thr is not None and not self._session_cancel.is_set():
@@ -4162,6 +4169,10 @@ class LoonaIntentDaemon:
                             self._end_session_locked()
                 res["id"] = req_id
                 return res
+
+            if cmd == "play_event":  # a button in the app: played like a spoken request, without opening the microphone
+                self._proactive.on_voice_interaction()
+                return {"id": req_id, **self._exec_native_voice_event(int(req.get("event_code") or 0))}
 
             if cmd == "proactive_tick":
                 force = bool(req.get("force", False))

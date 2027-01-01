@@ -1706,7 +1706,7 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
             <button class="btn sm" data-style="party" onclick="setDanceStyle('party')">Party</button>
           </div>
           <div class="set-row">
-            <div><div class="set-label">Hand gestures</div><div class="set-hint">A fist stops, a finger changes the volume, a hand skips the song</div></div>
+            <div><div class="set-label">Hand gestures</div><div class="set-hint">Show a fist to stop the music</div></div>
             <label class="switch"><input id="visGestToggle" type="checkbox" checked aria-label="Hand gestures" onchange="saveMusicCfg()"><span class="switch-sl"></span></label>
           </div>
           <div class="set-row">
@@ -1769,16 +1769,16 @@ body[data-tab="map"] .toast { bottom: auto; top: calc(var(--topbar-h) + 72px + v
         <div class="card">
           <h2 class="card-title" style="margin-bottom:12px">When you call her</h2>
           <div class="slider-row">
-            <div class="slider-head" style="margin-bottom:8px"><span>“Hey Loona” sensitivity</span><span id="valKwsThr" class="slider-val">0.78</span></div>
+            <div class="slider-head" style="margin-bottom:8px"><span>Wake-word sensitivity</span><span id="valKwsThr" class="slider-val">0.80</span></div>
             <div class="grid-3">
-              <button id="kws-hi" class="btn sm" onclick="setKwsPreset(0.72)">Sensitive</button>
-              <button id="kws-mid" class="btn sm selected" onclick="setKwsPreset(0.78)">Balanced</button>
-              <button id="kws-lo" class="btn sm" onclick="setKwsPreset(0.86)">Strict</button>
+              <button id="kws-hi" class="btn sm" onclick="setKwsPreset(0.74)">Sensitive</button>
+              <button id="kws-mid" class="btn sm selected" onclick="setKwsPreset(0.80)">Balanced</button>
+              <button id="kws-lo" class="btn sm" onclick="setKwsPreset(0.88)">Strict</button>
             </div>
-            <input id="slKwsThr" type="range" min="0.65" max="0.92" step="0.01" value="0.78" aria-label="Hey Loona sensitivity"
+            <input id="slKwsThr" type="range" min="0.60" max="0.95" step="0.01" value="0.80" aria-label="Wake-word sensitivity"
                    oninput="syncKwsSlider(+this.value)"
                    onchange="apiPost('/api/settings',{kws_threshold:+this.value},T('Voice sensitivity saved'))">
-            <div class="card-sub">Sensitive answers more easily. Strict wakes up by mistake less often.</div>
+            <div class="card-sub">Say “Hello Loona”, “Hey/Hei Loona”, “Bună Loona”, or “Salut Loona”. Sensitive answers more easily; Strict wakes up by mistake less often.</div>
           </div>
           <div class="divider">
             <div class="slider-head" style="margin-bottom:8px"><span>How she understands you</span><span id="sttActiveBadge" class="live-badge">Cloud</span></div>
@@ -2432,7 +2432,7 @@ const RO = {
 "Not at all": "Deloc",
 "Gentle": "Blând",
 "Hand gestures": "Control prin gesturi",
-"A fist stops, a finger changes the volume, a hand skips the song": "Pumn oprește, degetul schimbă volumul, mâna schimbă piesa",
+"Show a fist to stop the music": "Arată pumnul ca să oprești muzica",
 "Title on her screen": "Titlul pe ecran",
 "Loona shows which song is playing": "Loona arată ce melodie cântă",
 "Saved on the robot": "Salvate pe robot",
@@ -2452,11 +2452,13 @@ const RO = {
 "Maximum": "Maxim",
 "Boost saved": "Amplificare salvată",
 "When you call her": "Când o strigi",
+"Wake-word sensitivity": "Sensibilitate cuvânt de trezire",
 "“Hey Loona” sensitivity": "Sensibilitate „Hey Loona”",
 "Sensitive": "Sensibil",
 "Balanced": "Echilibrat",
 "Hey Loona sensitivity": "Sensibilitate Hey Loona",
 "Voice sensitivity saved": "Sensibilitate vocală salvată",
+"Say “Hello Loona”, “Hey/Hei Loona”, “Bună Loona”, or “Salut Loona”. Sensitive answers more easily; Strict wakes up by mistake less often.": "Spune „Bună Loona”, „Salut Loona”, „Hei Loona” sau „Hello Loona”. Sensibil răspunde mai ușor; Strict se trezește mai rar din greșeală.",
 "Sensitive answers more easily. Strict wakes up by mistake less often.": "Sensibil răspunde mai ușor. Strict se trezește mai rar din greșeală.",
 "How she understands you": "Cum te înțelege",
 "On the robot": "Pe robot",
@@ -3846,7 +3848,7 @@ function renderState(st) {
     setChk('deepSleepToggle', h.deep_sleep_enabled);
   }
   if (h.kws_threshold && h.kws_threshold.ok && !isMine('slKwsThr')) {
-    const kv = h.kws_threshold.cap > 0 ? h.kws_threshold.cap : (h.kws_threshold.effective || 0.78);
+    const kv = h.kws_threshold.cap > 0 ? h.kws_threshold.cap : (h.kws_threshold.effective || 0.80);
     const sk = document.getElementById('slKwsThr');
     sk.value = kv.toFixed(2);
     syncKwsSlider(kv);
@@ -5339,9 +5341,9 @@ function syncKwsSlider(v) {
   const el = document.getElementById('slKwsThr');
   paintSlider(el);
   document.getElementById('valKwsThr').textContent = Number(v).toFixed(2);
-  document.getElementById('kws-hi').classList.toggle('selected', v <= 0.74);
-  document.getElementById('kws-mid').classList.toggle('selected', v > 0.74 && v < 0.83);
-  document.getElementById('kws-lo').classList.toggle('selected', v >= 0.83);
+  document.getElementById('kws-hi').classList.toggle('selected', v <= 0.77);
+  document.getElementById('kws-mid').classList.toggle('selected', v > 0.77 && v < 0.84);
+  document.getElementById('kws-lo').classList.toggle('selected', v >= 0.84);
 }
 function setKwsPreset(v) {
   const el = document.getElementById('slKwsThr');

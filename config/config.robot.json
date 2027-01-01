@@ -116,18 +116,10 @@
       "stop": [
         "fist"
       ],
-      "next": [
-        "point_right"
-      ],
-      "prev": [
-        "point_left"
-      ],
-      "vol_up": [
-        "thumbs_up"
-      ],
-      "vol_down": [
-        "thumbs_down"
-      ]
+      "next": [],
+      "prev": [],
+      "vol_up": [],
+      "vol_down": []
     },
     "dance_enabled": false,
     "dance_style": "gentle",

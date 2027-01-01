@@ -187,6 +187,26 @@ bool th1520_kws_passes_threshold(float score, double rsp_wake_up_threshold) {
     return s_i >= t_i;
 }
 
+std::vector<Th1520WakePhrase> th1520_ro4_wake_phrases() {
+    return {
+        {"hh ah l ow l uw n ah",  0.00f, 1}, // "Hello Loona" (EN schwa)
+        {"hh eh l ow l uw n ah",  0.00f, 1}, // "Hello Loona" (RO/EU clear 'e')
+        {"hh ey l uw n ah",      -0.05f, 1}, // "Hey Loona" / "Hei Loona"
+        {"b uw n ah l uw n ah",  -0.05f, 1}, // "Bună Loona" (RO)
+    };
+}
+
+std::vector<Th1520WakePhrase> th1520_default_wake_phrases() {
+    return {
+        {"hh ah l ow l uw n ah",   0.00f, 1}, // "Hello Loona" (EN schwa)
+        {"hh eh l ow l uw n ah",   0.00f, 1}, // "Hello Loona" (RO/EU clear 'e')
+        {"hh ey l uw n ah",       -0.05f, 1}, // "Hey Loona" / "Hei Loona"
+        {"b uw n ah l uw n ah",   -0.05f, 1}, // "Bună Loona" (RO)
+        {"s aa l uw t l uw n ah", -0.05f, 1}, // "Salut Loona" (RO open 'a')
+        {"s ah l uw t l uw n ah", -0.05f, 1}, // "Salut Loona" (RO reduced 'a')
+    };
+}
+
 std::vector<uint8_t> th1520_build_work_param_payload(float thresh,
                                                      const std::string& words,
                                                      int major) {
@@ -197,6 +217,42 @@ std::vector<uint8_t> th1520_build_work_param_payload(float thresh,
     const size_t len = static_cast<size_t>(std::min<int>(n, static_cast<int>(sizeof(buf) - 1)));
     return std::vector<uint8_t>(reinterpret_cast<const uint8_t*>(buf),
                                 reinterpret_cast<const uint8_t*>(buf) + len);
+}
+
+std::vector<uint8_t> th1520_build_multi_work_param_payload(
+    float base_thresh,
+    const std::vector<Th1520WakePhrase>& phrases) {
+    std::string words_s;
+    std::string thresh_s;
+    std::string major_s;
+    size_t count = 0;
+    for (const auto& p : phrases) {
+        if (p.phonemes.empty()) continue;
+        if (count > 0) {
+            words_s.push_back(',');
+            thresh_s.push_back(',');
+            major_s.push_back(',');
+        }
+        words_s += p.phonemes;
+        float t = base_thresh + p.thresh_offset;
+        if (!std::isfinite(t)) t = kTh1520ThreshFullspeed;
+        t = std::max(0.35f, std::min(0.98f, t));
+        char tbuf[32];
+        std::snprintf(tbuf, sizeof(tbuf), "%.3f", static_cast<double>(t));
+        thresh_s += tbuf;
+        major_s += std::to_string(p.major);
+        ++count;
+    }
+    if (count == 0) {
+        return th1520_build_work_param_payload(base_thresh);
+    }
+    std::string full = "words=" + words_s + ";thresh=" + thresh_s + ";major=" + major_s + ";\n";
+    // Guard against TH1520's 512-byte g_scMajorWkpEnv slot in .data
+    if (full.size() > 480U) {
+        return th1520_build_work_param_payload(base_thresh);
+    }
+    return std::vector<uint8_t>(reinterpret_cast<const uint8_t*>(full.data()),
+                                reinterpret_cast<const uint8_t*>(full.data()) + full.size());
 }
 
 Th1520Client::~Th1520Client() {
@@ -676,6 +732,37 @@ bool Th1520Client::set_work_param(float thresh, const std::string& words, int ma
     return send_and_wait(static_cast<uint16_t>(Th1520Cmd::SetWorkParam), 1, pl, rsp, timeout_ms);
 }
 
+bool Th1520Client::set_work_param_phrases(float base_thresh,
+                                          const std::vector<Th1520WakePhrase>& phrases,
+                                          size_t* out_applied_count,
+                                          int timeout_ms) {
+    if (out_applied_count) *out_applied_count = 0;
+    if (!phrases.empty()) {
+        Th1520Frame rsp;
+        auto pl = th1520_build_multi_work_param_payload(base_thresh, phrases);
+        if (!pl.empty() && send_and_wait(static_cast<uint16_t>(Th1520Cmd::SetWorkParam), 1, pl, rsp, timeout_ms)) {
+            if (out_applied_count) *out_applied_count = phrases.size();
+            return true;
+        }
+    }
+    // Graceful fallback 1: 4-phrase RO4 list (verified on 1.1.26.RO4.th1520)
+    if (phrases.size() > 4U) {
+        auto ro4 = th1520_ro4_wake_phrases();
+        Th1520Frame rsp;
+        auto pl = th1520_build_multi_work_param_payload(base_thresh, ro4);
+        if (!pl.empty() && send_and_wait(static_cast<uint16_t>(Th1520Cmd::SetWorkParam), 1, pl, rsp, timeout_ms)) {
+            if (out_applied_count) *out_applied_count = ro4.size();
+            return true;
+        }
+    }
+    // Graceful fallback 2: stock single-phrase "Hello Loona"
+    if (set_work_param(base_thresh, kDefaultKwsPhonemes, 1, timeout_ms)) {
+        if (out_applied_count) *out_applied_count = 1;
+        return true;
+    }
+    return false;
+}
+
 bool Th1520Client::get_work_param(float& out_thresh, int timeout_ms) {
     Th1520Frame rsp;
     if (!send_and_wait(static_cast<uint16_t>(Th1520Cmd::GetWorkParam), 1, {}, rsp, timeout_ms)) {
@@ -727,11 +814,12 @@ bool Th1520Client::switch_dynamic_scene(int timeout_ms) {
     return send_and_wait(static_cast<uint16_t>(Th1520Cmd::SwitchDynamicScene), 1, {}, rsp, timeout_ms);
 }
 
-bool Th1520Client::init_kws_fullspeed(float thresh, int timeout_ms) {
+bool Th1520Client::init_kws_fullspeed(float thresh, int timeout_ms, size_t* out_applied_phrases) {
     // Live robot logs + silicon probes show TH1520 Connect (0x0190) can drop early-boot
     // probes AND stays silent once the DSP is already booted; retry connect twice, then
-    // always execute set_asr -> set_fullspeed -> set_work_param with retries so KWS is
-    // always configured cleanly.
+    // always execute set_asr -> set_fullspeed -> set_work_param_phrases with retries so
+    // EN + RO wake phrases are always configured cleanly.
+    if (out_applied_phrases) *out_applied_phrases = 0;
     bool connected = false;
     for (int attempt = 0; attempt < 2; ++attempt) {
         if (!is_open()) return false;
@@ -751,10 +839,16 @@ bool Th1520Client::init_kws_fullspeed(float thresh, int timeout_ms) {
     for (int attempt = 0; attempt < 2 && is_open(); ++attempt) {
         if (set_fullspeed(timeout_ms)) { fs_ok = true; break; }
     }
+    const auto phrases = th1520_default_wake_phrases();
     bool wp_ok = false;
+    size_t applied = 0;
     for (int attempt = 0; attempt < 2 && is_open(); ++attempt) {
-        if (set_work_param(thresh, kDefaultKwsPhonemes, 1, timeout_ms)) { wp_ok = true; break; }
+        if (set_work_param_phrases(thresh, phrases, &applied, timeout_ms)) {
+            wp_ok = true;
+            break;
+        }
     }
+    if (out_applied_phrases) *out_applied_phrases = applied;
     return asr_ok && fs_ok && wp_ok;
 }
 

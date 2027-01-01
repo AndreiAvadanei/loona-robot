@@ -1148,8 +1148,17 @@ size_t JackAudioClient::pop_mixed_floats_rt(float* dst, size_t nframes) {
     const float release_step = (1.0f - kDuckFloor) / std::max(1.0f, static_cast<float>(sr) * 0.150f);
     const int hold_reset     = static_cast<int>(sr / 12U); // ~83 ms hold across brief inter-chunk gaps
 
+    float anim_peak = 0.0f;
+    float tts_peak = 0.0f;
+    float anim_sq_sum = 0.0f;
+    float tts_sq_sum = 0.0f;
+    size_t anim_n = 0;
+    size_t tts_n = 0;
+
     if (tts_take > 0 || duck_gain_ < 0.9999f || duck_hold_samples_ > 0) {
         constexpr uint64_t kTtsMask = static_cast<uint64_t>(kTtsRingCap - 1);
+        anim_n = nframes;
+        tts_n = nframes;
         for (size_t i = 0; i < nframes; ++i) {
             float tts_s = 0.0f;
             if (i < tts_take) {
@@ -1165,20 +1174,68 @@ size_t JackAudioClient::pop_mixed_floats_rt(float* dst, size_t nframes) {
             }
             if (use_boost) {
                 const float own = dst[i] * (duck_gain_ * anim_g);
-                dst[i] = soft_limit_speaker(own + tts_s * tts_g) - (1.0f - next_bg()) * soft_limit_speaker(own);
+                const float bg = next_bg();
+                const float lim_own = soft_limit_speaker(own);
+                const float tts_scaled = tts_s * tts_g;
+                dst[i] = soft_limit_speaker(own + tts_scaled) - (1.0f - bg) * lim_own;
+                const float ap = std::fabs(lim_own * bg);
+                if (ap > anim_peak) anim_peak = ap;
+                anim_sq_sum += ap * ap;
+                const float tp = std::fabs(tts_scaled);
+                if (tp > tts_peak) tts_peak = tp;
+                tts_sq_sum += tp * tp;
             } else {
-                float v = dst[i] * duck_gain_ * next_bg() + tts_s;
+                const float own_out = dst[i] * duck_gain_ * next_bg();
+                float v = own_out + tts_s;
                 if (v > 1.0f) v = 1.0f;
                 else if (v < -1.0f) v = -1.0f;
                 dst[i] = v;
+                const float ap = std::fabs(own_out);
+                if (ap > anim_peak) anim_peak = ap;
+                anim_sq_sum += ap * ap;
+                const float tp = std::fabs(tts_s);
+                if (tp > tts_peak) tts_peak = tp;
+                tts_sq_sum += tp * tp;
             }
         }
         if (tts_take > 0) {
             tts_read_pos_.store(tr + tts_take, std::memory_order_release);
         }
     } else if ((use_boost || bg_goal < 1.0f || background_now_ < 1.0f) && anim_take > 0) {
+        anim_n = anim_take;
         for (size_t i = 0; i < anim_take; ++i) {
-            dst[i] = (use_boost ? soft_limit_speaker(dst[i] * anim_g) : dst[i]) * next_bg();
+            const float out_s = (use_boost ? soft_limit_speaker(dst[i] * anim_g) : dst[i]) * next_bg();
+            dst[i] = out_s;
+            const float ap = std::fabs(out_s);
+            if (ap > anim_peak) anim_peak = ap;
+            anim_sq_sum += ap * ap;
+        }
+    } else if (anim_take > 0) {
+        anim_n = anim_take;
+        for (size_t i = 0; i < anim_take; ++i) {
+            const float ap = std::fabs(dst[i]);
+            if (ap > anim_peak) anim_peak = ap;
+            anim_sq_sum += ap * ap;
+        }
+    }
+    // Require meaningful frame energy (peak + RMS) so tiny ticks/breaths don't keep own_audio_floor pinned
+    constexpr float kAnimAudiblePeak = 0.25f;
+    constexpr float kAnimAudibleRms  = 0.08f;
+    constexpr float kTtsAudiblePeak  = 0.18f;
+    constexpr float kTtsAudibleRms   = 0.05f;
+    const float anim_rms = (anim_n > 0) ? std::sqrt(anim_sq_sum / static_cast<float>(anim_n)) : 0.0f;
+    const float tts_rms  = (tts_n  > 0) ? std::sqrt(tts_sq_sum  / static_cast<float>(tts_n))  : 0.0f;
+    const bool anim_audible = (anim_peak >= kAnimAudiblePeak && anim_rms >= kAnimAudibleRms);
+    const bool tts_audible  = (tts_peak  >= kTtsAudiblePeak  && tts_rms  >= kTtsAudibleRms);
+    if (anim_audible || tts_audible) {
+        const int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                                   std::chrono::steady_clock::now().time_since_epoch())
+                                   .count();
+        if (anim_audible) {
+            last_anim_audio_ms_.store(now_ms, std::memory_order_release);
+        }
+        if (tts_audible) {
+            last_tts_audio_ms_.store(now_ms, std::memory_order_release);
         }
     }
     return (anim_take > tts_take) ? anim_take : tts_take;

@@ -106,7 +106,7 @@ games, maps, music, family, Wi-Fi and every setting in one place.
 | **Speech on the robot** | Speech recognition and voices that work without internet, in English and Romanian |
 | **App** | Works in the browser on your Wi-Fi, with no account and an optional access code |
 | **Home** | A saved map with rooms, no-go areas and "go to the kitchen" |
-| **Performances** | 29 songs, scenes and mini-games of our own, in 63 versions |
+| **Performances** | 50 songs, scenes and mini-games of our own, in 103 versions |
 | **Looks** | 7 eye styles × 8 colours, plus your own content on her screen |
 | **Creativity** | Choreography Studio and interactive illustrated stories |
 | **Music** | YouTube, internet radio and gesture control |

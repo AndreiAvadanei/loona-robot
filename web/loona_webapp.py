@@ -2354,8 +2354,10 @@ class LoonaWebApp:
                         if ev_code <= 0:
                             self._send_json({"ok": False, "reason": "unknown_intent", "error": f"Loona nu știe asta: {name}", "error_en": f"Loona doesn't know that one: {name}"}, status=400)
                             return
-                        app.hald.switch_state(STATE_VOICE_STANDBY)
-                        rep = app.hald.inject_event(ev_code)
+                        # Through the brain, or it takes the change of mode for a wake-up, listens and cuts the act short
+                        rep = app._query_daemon_safe(
+                            app.intent_socket, {"id": 1, "cmd": "play_event", "event_code": ev_code}, timeout=5.0
+                        )
                         if not rep.get("handled"):
                             app.hald.switch_state(STATE_VOICE_STANDBY)
                             rep = app.hald.inject_event(ev_code)

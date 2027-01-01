@@ -900,7 +900,8 @@ bool BehaviorEngine::handle_inner_event(int32_t inner_code,
                                         const std::vector<uint8_t>& param,
                                         int64_t now_ms,
                                         bool has_doa,
-                                        int16_t doa_body_deg) {
+                                        int16_t doa_body_deg,
+                                        double kws_own_audio_floor) {
     if (inner_code == EventCode::INNER_POWERKEY_DOWN) {
         // Exact match to ControllerRoleBase @ 21741 + special_process_inner_powerkey_down NO-OPs
         // in DANCE (6), NOVICE_* (50..53), LAN_CONTROL (1000), GRAPHIC (3000), DIR_CALIB (5000), & sys modes
@@ -1036,7 +1037,7 @@ bool BehaviorEngine::handle_inner_event(int32_t inner_code,
         // In Sleep/ChargeFg, TH1520 is already locked to stricter "oneway" 0.85f -> emit 40000 directly
         bool pass = (cur_mode_ == ModeId::SLEEP || cur_mode_ == ModeId::CHARGE_FG);
         if (!pass) {
-            const double thresh = effective_kws_threshold();
+            const double thresh = effective_kws_threshold(kws_own_audio_floor);
             pass = th1520_kws_passes_threshold(score, thresh);
         }
         if (pass) {

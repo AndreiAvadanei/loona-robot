@@ -101,6 +101,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         reactions=(
             ("Duck", 250050, 43009, "Mac-mac!", "curious"),
             ("Chicken", 250040, 43010, "Cotcodac!", "playful"),
+            ("SongDiscoHen", 0, 45120, "Pui de disco!", "playful"),
             ("BeeChase", 2608, 47021, "Opa, zboară ceva!", "startled"),
         ),
     ),
@@ -136,6 +137,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         reactions=(
             ("Cowboy", 240010, 45005, "Ihaaa!", "playful"),
             ("SongGallop", 0, 45110, "La galop!", "playful"),
+            ("SongHorseDance", 0, 45112, "Dansăm călare!", "playful"),
         ),
     ),
     "cow": ObjectProfile(
@@ -163,7 +165,10 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         cooldown_sec=150.0,
         min_conf=0.54,
         strict_confirm=True,
-        reactions=(("Dinosaur", 250020, 43012, "Ce mare ești!", "curious"),),
+        reactions=(
+            ("Dinosaur", 250020, 43012, "Ce mare ești!", "curious"),
+            ("SongElephants", 0, 45160, "Un elefant se legăna!", "playful"),
+        ),
     ),
     "zebra": ObjectProfile(
         ro_name="o zebră",
@@ -274,6 +279,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         reactions=(
             ("BruceLee", 240050, 45008, "Vruuuum!", "playful"),
             ("RaceCar", 0, 45126, "Turez motoarele!", "playful"),
+            ("SongTurboFrog", 0, 45111, "Broscuța turbo pleacă la drum!", "playful"),
         ),
     ),
     "airplane": ObjectProfile(
@@ -293,7 +299,10 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         cooldown_sec=150.0,
         min_conf=0.60,
         strict_confirm=True,
-        reactions=(("Pirate", 24009, 45004, "Ahoi, căpitane!", "playful"),),
+        reactions=(
+            ("Pirate", 24009, 45004, "Ahoi, căpitane!", "playful"),
+            ("SongPirates", 0, 45156, "Toată lumea pe punte!", "playful"),
+        ),
     ),
     "train": ObjectProfile(
         ro_name="un trenuleț",
@@ -422,6 +431,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         min_conf=0.44,
         reactions=(
             ("MonkeySun", 240040, 45009, "O banană! Regele Maimuțelor!", "playful"),
+            ("SongFruits", 0, 45114, "Am o banană!", "playful"),
             ("PlayDead", 2601, 47012, "Să nu alunec pe coajă!", "startled"),
             ("FlyBuzz", 143, 0, "Bzzz, atrage musculițe!", "curious"),
         ),
@@ -434,6 +444,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         reactions=(
             ("PuppySniff", 142, 0, "Miroase a măr proaspăt!", "curious"),
             ("BeeChase", 2608, 47021, "O albină pe măr!", "startled"),
+            ("SongFruits", 0, 45114, "Am un măr!", "playful"),
         ),
     ),
     "orange": ObjectProfile(
@@ -504,6 +515,7 @@ OBJECT_PROFILES: Dict[str, ObjectProfile] = {
         min_conf=0.44,
         reactions=(
             ("CallEarth", 240060, 45010, "Alo, Pământul?!", "playful"),
+            ("SongHello", 0, 45116, "Alo, alo!", "playful"),
             ("CloseInspect", 2610, 0, "Ce notificări ai acolo?", "curious"),
             ("Spy", 240030, 45007, "Agentul Loona la raport!", "curious"),
             ("MakeFace", 280030, 47028, "Lasă telefonul, hai la joacă!", "playful"),

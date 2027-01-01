@@ -41,6 +41,8 @@ struct HardwareSensorState {
     bool wheel_right_locked    = false;
     bool th1520_fullspeed      = true;
     float th1520_thresh        = kTh1520ThreshFullspeed;
+    std::string th1520_version;
+    size_t th1520_kws_phrases  = 0;
     bool is_mock               = false;
 };
 
@@ -161,6 +163,8 @@ public:
     virtual void stop_tts_audio() {}
     virtual bool is_tts_playing() const { return false; }
     virtual int tts_buffered_ms() const { return 0; }
+    virtual int64_t last_anim_audio_ms() const { return 0; }
+    virtual int64_t last_tts_audio_ms() const { return 0; }
     virtual bool has_mic_capture() const { return false; }
     virtual void set_mic_capture_enabled(bool enable) { (void)enable; }
     virtual size_t pop_mic_s16(int16_t* dst, size_t max_samples) {
@@ -282,6 +286,8 @@ public:
     void stop_tts_audio() override;
     bool is_tts_playing() const override;
     int tts_buffered_ms() const override;
+    int64_t last_anim_audio_ms() const override { return jack_audio_.last_anim_audio_ms(); }
+    int64_t last_tts_audio_ms() const override { return jack_audio_.last_tts_audio_ms(); }
     bool has_mic_capture() const override;
     void set_mic_capture_enabled(bool enable) override;
     size_t pop_mic_s16(int16_t* dst, size_t max_samples) override;
