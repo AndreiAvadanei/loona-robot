@@ -4689,6 +4689,7 @@ async function doClearMem(clearNotes) {
 let camStreamMode = (typeof MediaSource !== 'undefined' || typeof ManagedMediaSource !== 'undefined') ? 'h264' : 'mjpeg';
 let camH264Ctl = null;
 let camH264Url = '';
+let camH264Timer = 0;
 function syncCamModeBtn() {
   const b = document.getElementById('camModeBtn');
   if (b) b.textContent = camStreamMode === 'h264' ? 'HD H.264' : 'MJPEG';
@@ -4726,9 +4727,11 @@ function setCamBadge(text, cls) {
   b.textContent = text; b.className = 'vf-badge' + (cls ? ' ' + cls : '');
 }
 function stopH264Player() {
+  if (camH264Timer) { clearInterval(camH264Timer); camH264Timer = 0; }
   if (camH264Ctl) { try { camH264Ctl.abort(); } catch (_) {} camH264Ctl = null; }
   const v = document.getElementById('camVideo');
   if (v) {
+    v.onerror = null;
     v.pause();
     v.removeAttribute('src');
     try { v.load(); } catch (_) {}
@@ -4771,29 +4774,94 @@ async function startH264Stream() {
   const ms = new MS();
   camH264Url = URL.createObjectURL(ms);
   v.src = camH264Url;
+  const failToMjpeg = () => {
+    if (!ctl.signal.aborted && camStreaming && camH264Ctl === ctl) {
+      startMjpegFallback();
+    }
+  };
+  v.onerror = failToMjpeg;
   ms.addEventListener('sourceopen', async () => {
+    if (ctl.signal.aborted || camH264Ctl !== ctl) return;
     let sb;
-    try { sb = ms.addSourceBuffer(mime); } catch (_) { return startMjpegFallback(); }
-    sb.mode = 'segments';
+    try { sb = ms.addSourceBuffer(mime); } catch (_) { return failToMjpeg(); }
+    try { sb.mode = 'segments'; } catch (_) {}
     const q = [];
-    let busy = false;
-    const pump = () => {
-      if (busy || !q.length || sb.updating || ctl.signal.aborted) return;
-      busy = true;
-      try { sb.appendBuffer(q.shift()); } catch (_) { busy = false; }
+    let qBytes = 0;
+    let lastPos = -1, stallTicks = 0;
+    const takeChunk = () => {
+      if (!q.length) return null;
+      if (q.length === 1) {
+        const one = q.shift();
+        qBytes = 0;
+        return one;
+      }
+      // Coalesce queued chunks without ever splitting or dropping ISO-BMFF boxes
+      const merged = new Uint8Array(qBytes);
+      let off = 0;
+      for (let i = 0; i < q.length; i++) {
+        merged.set(q[i], off);
+        off += q[i].byteLength;
+      }
+      q.length = 0;
+      qBytes = 0;
+      return merged;
     };
+    const trimOld = (force) => {
+      if (sb.updating || ms.readyState !== 'open' || !v.buffered.length) return false;
+      const start = v.buffered.start(0);
+      const keep = force ? 0.8 : 3.0;
+      const threshold = force ? 1.8 : 8.0;
+      if (v.currentTime - start > threshold) {
+        const rmEnd = Math.max(start + 0.1, v.currentTime - keep);
+        if (rmEnd > start + 0.05) {
+          try { sb.remove(start, rmEnd); return true; } catch (_) {}
+        }
+      }
+      return false;
+    };
+    const pump = () => {
+      if (!q.length || sb.updating || ctl.signal.aborted || ms.readyState !== 'open') return;
+      if (trimOld(false)) return;
+      const chunk = takeChunk();
+      if (!chunk || !chunk.byteLength) return;
+      try {
+        sb.appendBuffer(chunk);
+      } catch (err) {
+        if (err && err.name === 'QuotaExceededError') {
+          q.unshift(chunk);
+          qBytes += chunk.byteLength;
+          if (!trimOld(true)) failToMjpeg();
+        } else {
+          failToMjpeg();
+        }
+      }
+    };
+    sb.addEventListener('error', failToMjpeg);
     sb.addEventListener('updateend', () => {
-      busy = false;
+      if (ctl.signal.aborted || camH264Ctl !== ctl) return;
       try {
         if (v.buffered.length) {
           const end = v.buffered.end(v.buffered.length - 1);
-          if (end - v.currentTime > 0.9) v.currentTime = Math.max(0, end - 0.12);
-          if (v.currentTime > 4 && !sb.updating) sb.remove(0, v.currentTime - 2.0);
+          if (end - v.currentTime > 1.2) v.currentTime = Math.max(v.buffered.start(0), end - 0.15);
         }
         if (v.paused) v.play().catch(() => {});
       } catch (_) {}
-      pump();
+      if (!trimOld(false)) pump();
     });
+    if (camH264Timer) clearInterval(camH264Timer);
+    camH264Timer = setInterval(() => {
+      if (ctl.signal.aborted || camH264Ctl !== ctl || !camStreaming) {
+        clearInterval(camH264Timer); camH264Timer = 0; return;
+      }
+      const pos = v.currentTime || 0;
+      if (pos > lastPos + 0.01) {
+        lastPos = pos; stallTicks = 0;
+      } else {
+        stallTicks++;
+        if (v.buffered.length && v.paused) v.play().catch(() => {});
+        if (stallTicks >= 7) failToMjpeg();
+      }
+    }, 1000);
     try {
       setCamBadge(T('H.264 HD live'), 'live');
       const reader = resp.body.getReader();
@@ -4801,14 +4869,15 @@ async function startH264Stream() {
         const { done, value } = await reader.read();
         if (done) break;
         if (value && value.byteLength) {
-          if (q.length > 24) q.splice(0, q.length - 4);
           q.push(value);
+          qBytes += value.byteLength;
+          if (qBytes > 8 * 1024 * 1024) { failToMjpeg(); return; }
           pump();
         }
       }
-      if (!ctl.signal.aborted && camStreaming) startMjpegFallback();
+      failToMjpeg();
     } catch (_) {
-      if (!ctl.signal.aborted && camStreaming) startMjpegFallback();
+      failToMjpeg();
     }
   }, { once: true });
 }
@@ -4837,7 +4906,7 @@ async function pollCamBoxes() {
     try { d = await api('POST', '/api/objects', { action: 'boxes' }); } catch (e) { if (!e.ui) throw e; }
     if (!watching()) return;
     drawCamBoxes(d.detections || []);
-    await new Promise(ok => setTimeout(ok, d.ok ? 300 : 2000));
+    await new Promise(ok => setTimeout(ok, d.ok ? 900 : 2000));
   }
 }
 function drawCamBoxes(dets) {

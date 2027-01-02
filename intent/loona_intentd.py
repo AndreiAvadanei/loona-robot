@@ -2351,7 +2351,7 @@ class LoonaIntentDaemon:
     def object_boxes(self) -> Dict[str, Any]:
         """Boxes to draw over the live camera. Everybody who watches shares a scan, and curiosity is left alone."""
         with self._boxes_lock:
-            if time.monotonic() - self._boxes_mono > 0.7:
+            if time.monotonic() - self._boxes_mono > 1.1:
                 res = (self._scan_camera() if self._yolo_worker.is_available() else None) or {"ok": False, "err": "no_picture"}
                 tof_snap = self._tof_or_none()
                 dets = enrich_detections(res.get("detections") or [], tof_snap)
